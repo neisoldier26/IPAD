@@ -1,8 +1,8 @@
 /* Funcionamiento sin conexión: la app se guarda en el iPad y los datos se
    actualizan desde la red cuando hay internet (si no, se usa la última copia). */
-const VERSION = 'ncp-v1';
+const VERSION = 'ncp-v2';
 const APP = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js', 'js/asistente.js', 'vendor/anthropic-sdk.min.js',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/jspdf.umd.min.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/fuentes.json', 'data/novedades.json', 'data/contraloria.json', 'data/meta.json', 'data/docs/nci.json',
@@ -19,7 +19,7 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return; // la API de Claude va directo a la red
   const esDato = url.pathname.includes('/data/');
   const esApp = /\.(html|css|js)$/.test(url.pathname) || url.pathname.endsWith('/');
   if (esDato || esApp) {

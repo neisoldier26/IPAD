@@ -194,6 +194,7 @@
     else if (r === 'biblioteca') { marcarMenu('biblioteca'); vistaBiblioteca(); }
     else if (r === 'importar') { marcarMenu('biblioteca'); vistaBiblioteca(partes[1] || 'otro'); }
     else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
+    else if (r === 'preguntar' && window.NCP.vistas.preguntar) { marcarMenu('preguntar'); window.NCP.vistas.preguntar(params.get('q') || ''); }
     else { marcarMenu('inicio'); vistaInicio(); }
     actualizarBarraSel();
     if (partes[0] !== 'doc' || !partes[2]) window.scrollTo(0, 0);
@@ -241,6 +242,10 @@
         <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
       </div>
       ${alertas.map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      <form class="tarjeta pregunta-inicio" id="form-pregunta">
+        <div><b>Pregunta a la normativa</b><span>Respuestas fundamentadas con artículos de la LOSNCP, el Reglamento y las NCI.</span></div>
+        <div class="fila-pregunta"><input id="pregunta-inicio" type="search" placeholder="Ej.: ¿Cómo se aplican las multas por incumplimiento del cronograma?" autocomplete="off" enterkeyhint="go"><button class="btn oro" type="submit">Preguntar</button></div>
+      </form>
       <h2 class="seccion">Favoritos</h2>
       ${tarjetasFavoritos()}
       <h2 class="seccion">Novedades del Registro Oficial ${nuevas.length ? `<span class="cuenta">${nuevas.length} nuevas</span>` : ''}</h2>
@@ -249,6 +254,11 @@
       <div class="tarjeta novedades" id="lista-nov"></div>`;
     pintarFiltrosNov();
     pintarNovedades();
+    document.getElementById('form-pregunta').addEventListener('submit', ev => {
+      ev.preventDefault();
+      const q = document.getElementById('pregunta-inicio').value.trim();
+      location.hash = '#/preguntar' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
     document.getElementById('txt-nov').addEventListener('input', e => { E.textoNov = e.target.value; E.limiteNov = 40; pintarNovedades(); });
   }
 
@@ -767,6 +777,9 @@
   window.addEventListener('hashchange', render);
   window.addEventListener('online', pintarMenu);
   window.addEventListener('offline', pintarMenu);
+
+  // Interfaz compartida con el asistente de consultas (js/asistente.js).
+  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, vistas: {} };
 
   // ------------------------------------------------------------ arranque
   (async function iniciar() {

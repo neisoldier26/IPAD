@@ -71,7 +71,7 @@
     for (let i = 1; i <= total; i++) {
       doc.setPage(i);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(8); doc.setTextColor(...GRIS);
-      doc.text(seguro('Verifique siempre el texto en la fuente oficial.'), M, ALTO - 10);
+      doc.text(seguro('Normativa CP · by Hernando Mendoza · Verifique siempre el texto en la fuente oficial.'), M, ALTO - 10);
       doc.text(`${i} / ${total}`, W - M, ALTO - 10, { align: 'right' });
     }
     return { blob: doc.output('blob'), nombre: nombreArchivo(frags, 'pdf') };
@@ -147,7 +147,7 @@
     });
     ctx.fillStyle = '#f4f2ee'; ctx.fillRect(0, altoTotal - 56, W, 56);
     ctx.fillStyle = '#586174'; ctx.font = `400 19px ${sans}`;
-    ctx.fillText('Verifique siempre el texto en la fuente oficial.', M, altoTotal - 22);
+    ctx.fillText('Normativa CP · by Hernando Mendoza · Verifique siempre el texto en la fuente oficial.', M, altoTotal - 22);
 
     const blob = await new Promise(r => c.toBlob(r, 'image/png'));
     return { blob, nombre: nombreArchivo(frags, 'png') };

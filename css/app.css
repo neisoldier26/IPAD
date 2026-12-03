@@ -248,6 +248,38 @@ mark { background: var(--marca-sel); color: inherit; border-radius: 3px; padding
 .barra-inferior { display: none; }
 .solo-movil { display: none; }
 
+/* Firma */
+.firma-lateral { display: block; font-style: normal; font-size: 11.5px; color: #f0cf8f; letter-spacing: .3px; margin-top: 2px; }
+.firma { font: italic 500 14px var(--serif); color: var(--oro); }
+.firma-movil { display: none; }
+
+/* Consulta legal */
+.pregunta-inicio { padding: 18px 20px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 12px; border-left: 4px solid var(--oro); }
+.pregunta-inicio b { font: 600 18px var(--serif); display: block; }
+.pregunta-inicio span { color: var(--texto-2); font-size: 14px; }
+.fila-pregunta { display: flex; gap: 10px; }
+.fila-pregunta input { flex: 1; min-width: 0; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde); background: var(--fondo); font-size: 16px; }
+#pregunta { width: 100%; resize: vertical; padding: 14px; border-radius: 12px; border: 1px solid var(--borde); background: var(--fondo); font: 17px/1.5 var(--sans); }
+#pregunta:focus, .fila-pregunta input:focus { outline: 2px solid var(--azul-3); outline-offset: 1px; }
+.respuesta-ia { padding: 0; overflow: hidden; }
+.resp-cab { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 16px 20px; background: var(--fondo); border-bottom: 1px solid var(--borde); }
+.resp-cab .sigla { font-size: 11.5px; font-weight: 700; letter-spacing: 1px; color: var(--oro); margin-bottom: 2px; }
+.resp-cab b { font: 600 17px/1.35 var(--serif); }
+.resp-cuerpo { padding: 6px 22px 4px; font: 17px/1.65 var(--serif); }
+.resp-cuerpo h3 { font: 700 13px/1 var(--sans); text-transform: uppercase; letter-spacing: 1px; color: var(--oro); margin: 20px 0 8px; }
+.resp-cuerpo p { margin: 0 0 .7em; }
+.resp-cuerpo ol, .resp-cuerpo ul { margin: 0 0 .8em; padding-left: 1.4em; }
+.resp-cuerpo li { margin-bottom: .45em; }
+.cita { display: inline-block; font: 600 13px/1.4 var(--sans); background: var(--oro-suave); color: #7a5716; border-radius: 6px; padding: 0 6px; text-decoration: none; white-space: nowrap; }
+:root[data-theme="dark"] .cita { color: #f0cf8f; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cita { color: #f0cf8f; } }
+a.cita:hover { outline: 1px solid var(--oro); }
+.resp-estado { display: flex; gap: 10px; align-items: center; padding: 12px 22px 18px; color: var(--texto-2); font-size: 14.5px; }
+.resp-estado[hidden] { display: none; }
+.girando { width: 16px; height: 16px; border: 2px solid var(--borde); border-top-color: var(--oro); border-radius: 50%; animation: giro .8s linear infinite; }
+@keyframes giro { to { transform: rotate(360deg); } }
+.resp-aviso { margin: 8px 22px 18px; font-size: 12.5px; color: var(--texto-2); border-top: 1px dashed var(--borde); padding-top: 10px; }
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 1024px) {
   .app { grid-template-columns: 240px 1fr; }
@@ -272,6 +304,8 @@ mark { background: var(--marca-sel); color: inherit; border-radius: 3px; padding
   .nov .fecha b { font-size: 16px; display: inline; }
   .rejilla-2 { grid-template-columns: 1fr; }
   .solo-movil { display: block; }
+  .firma-movil { display: block; text-align: center; font: italic 13px var(--serif); color: var(--oro); padding: 0 16px calc(env(safe-area-inset-bottom) + 84px); margin-top: -90px; }
+  .fila-pregunta { flex-direction: column; }
   .art { padding: 16px; }
 }
 @media print {
