@@ -1,0 +1,19 @@
+{
+ "losncp": {
+  "descargado": "2026-12-03T06:29:14+00:00",
+  "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=968&tipo=nor",
+  "sha256": "d7d99592f65c045e2c69fae9a6a1bfd79f682a35858a28e6fb75aef3c5c87a9d",
+  "bytes": 446569,
+  "archivo": "data/oficial/losncp.pdf",
+  "origen": "Contraloría",
+  "reforma": "2025-10-07",
+  "fuentes": [
+   {
+    "origen": "Contraloría",
+    "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=968&tipo=nor",
+    "reforma": "2025-10-07"
+   }
+  ],
+  "verificado": "2026-12-03T06:29:14+00:00"
+ }
+}

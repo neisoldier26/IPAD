@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-03T05:40:40+00:00",
+ "actualizado": "2026-12-03T06:31:38+00:00",
  "fuentes": {
   "registro_oficial": {
    "ok": true,
@@ -12,6 +12,12 @@
   "nci": {
    "ok": true,
    "normas": 142
+  },
+  "sercop": {
+   "ok": true,
+   "documentos": [
+    "losncp"
+   ]
   }
  }
 }
