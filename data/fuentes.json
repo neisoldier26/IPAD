@@ -1,0 +1,93 @@
+{
+ "_nota": "Fuentes oficiales de los cuatro documentos principales. Si el SERCOP publica un PDF nuevo, actualizar 'pdf' y 'ultimaReforma'.",
+ "favoritos": [
+  {
+   "id": "losncp",
+   "sigla": "LOSNCP",
+   "titulo": "Ley Orgánica del Sistema Nacional de Contratación Pública",
+   "emisor": "Asamblea Nacional",
+   "modo": "importar",
+   "pdf": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2025/12/LOSNCP.pdf",
+   "pagina": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/losncp",
+   "ultimaReforma": "2025-10-07",
+   "ultimaReformaTexto": "Ley Orgánica Reformatoria, Cuarto Suplemento del R.O. 140 de 07-oct-2025",
+   "alertaReforma": "(ley|ley org[aá]nica)[^.]{0,80}(reforma|reformatoria)[^.]{0,80}sistema nacional de contrataci[oó]n p[uú]blica",
+   "excluirAlerta": "reglamento",
+   "corto": "Ley Orgánica"
+  },
+  {
+   "id": "rglosncp",
+   "sigla": "RGLOSNCP",
+   "titulo": "Reglamento General a la LOSNCP",
+   "emisor": "Presidencia de la República (Decreto Ejecutivo 193)",
+   "modo": "importar",
+   "pdf": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
+   "pagina": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/losncp",
+   "ultimaReforma": "2026-07-30",
+   "ultimaReformaTexto": "Decreto Ejecutivo 461, Tercer Suplemento del R.O. 337 de 30-jul-2026",
+   "alertaReforma": "reglamento general de la ley org[aá]nica del sistema nacional de contrataci[oó]n p[uú]blica",
+   "excluirAlerta": "delega|designa",
+   "corto": "Reglamento General"
+  },
+  {
+   "id": "nci",
+   "sigla": "NCI",
+   "titulo": "Normas de Control Interno",
+   "emisor": "Contraloría General del Estado (Acuerdo 004-CG-2023)",
+   "modo": "automatico",
+   "archivo": "data/docs/nci.json",
+   "pagina": "https://www.contraloria.gob.ec/Normatividad/BaseLegal",
+   "alertaReforma": "normas de control interno",
+   "excluirAlerta": "instructivo|evaluaci[oó]n al cumplimiento",
+   "corto": "Control Interno"
+  },
+  {
+   "id": "pge",
+   "sigla": "PGE",
+   "titulo": "Pronunciamientos de la Procuraduría",
+   "emisor": "Procuraduría General del Estado",
+   "modo": "pronunciamientos",
+   "pagina": "https://www.pge.gob.ec/",
+   "corto": "Pronunciamientos"
+  }
+ ],
+ "enlaces": [
+  {
+   "titulo": "SERCOP · Ley, Reglamento y normativa",
+   "url": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/losncp"
+  },
+  {
+   "titulo": "SERCOP · Resoluciones externas",
+   "url": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/nor_res_ext"
+  },
+  {
+   "titulo": "Procuraduría General del Estado · Consultas y pronunciamientos",
+   "url": "https://www.pge.gob.ec/"
+  },
+  {
+   "titulo": "Contraloría · Base legal y normativa vigente",
+   "url": "https://www.contraloria.gob.ec/Normatividad/BaseLegal"
+  },
+  {
+   "titulo": "Registro Oficial · Ediciones",
+   "url": "https://www.registroficial.gob.ec/"
+  }
+ ],
+ "consultasRapidas": [
+  "administrador del contrato",
+  "fiscalización",
+  "términos de referencia",
+  "especificaciones técnicas",
+  "estudios",
+  "necesidad",
+  "certificación presupuestaria",
+  "recepción",
+  "multas",
+  "garantías",
+  "contratos complementarios",
+  "ínfima cuantía",
+  "régimen especial",
+  "terminación unilateral",
+  "liquidación"
+ ]
+}

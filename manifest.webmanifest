@@ -1,0 +1,16 @@
+{
+  "name": "Normativa de Contratación Pública",
+  "short_name": "Normativa CP",
+  "description": "LOSNCP, RGLOSNCP, Normas de Control Interno y pronunciamientos de la Procuraduría, siempre actualizados.",
+  "lang": "es-EC",
+  "start_url": "./#/inicio",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f2ee",
+  "theme_color": "#0e2545",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

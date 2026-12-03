@@ -1,0 +1,405 @@
+/* Consulta legal asistida: busca los artículos pertinentes en los textos
+   cargados y pide a Claude una respuesta fundamentada, con base legal. */
+(function () {
+  'use strict';
+  const N = window.NCP;
+  if (!N) return;
+  const { E, esc, normLen, LS, aviso, icono } = N;
+
+  const MODELO = 'claude-opus-5-5';
+  const MAX_VUELTAS = 6;
+  const EJEMPLOS = [
+    '¿Cuál es el procedimiento para aplicar multas por incumplimiento del cronograma?',
+    '¿Qué debe contener el informe de necesidad y quién lo elabora?',
+    '¿Cuáles son las funciones del administrador del contrato?',
+    '¿Cuándo procede un contrato complementario y qué límites tiene?',
+    '¿Cómo se realiza la terminación unilateral de un contrato?',
+    '¿Qué responsabilidades tiene el fiscalizador de una obra?',
+  ];
+
+  // ------------------------------------------------------------ búsqueda local
+  const VACIAS = new Set(('a al ante bajo cabe con contra de del desde durante en entre hacia hasta mediante para por segun sin sobre tras ' +
+    'el la los las lo un una unos unas y o u e ni que se su sus es son ser sera como cual cuales cuando donde quien quienes ' +
+    'debe deben puede pueden hay este esta estos estas ese esa eso esto mas muy ya no si le les me mi tu nos cuanto que ' +
+    'procedimiento aplicar caso casos forma manera tiene tienen hace hacer segun ley articulo articulos norma normas').split(' '));
+  const SINONIMOS = {
+    cronograma: ['plazo', 'programa'], multa: ['multas', 'sancion'], multas: ['multa'], incumplimiento: ['incumpla', 'retardo', 'mora'],
+    fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia'], necesidad: ['necesidades', 'estudios'],
+    terminacion: ['terminar'], complementario: ['complementarios'], garantia: ['garantias'], anticipo: ['anticipos'],
+  };
+  const raiz = w => w.length > 5 ? w.replace(/(es|s)$/, '') : w;
+  const palabras = t => normLen(t).split(/[^a-z0-9ñ]+/).filter(w => w.length > 2 && !VACIAS.has(w));
+
+  function indice() {
+    const docs = [...E.docs.values()];
+    const firma = docs.map(d => d.id + ':' + (d.articulos || []).length).join('|');
+    if (indice._firma === firma) return indice._datos;
+    const unidades = [];
+    const df = new Map();
+    for (const d of docs) {
+      for (const a of d.articulos || []) {
+        const toks = palabras(a.titulo + ' ' + a.texto).map(raiz);
+        const tf = new Map();
+        for (const t of toks) tf.set(t, (tf.get(t) || 0) + 1);
+        const tit = new Set(palabras(a.titulo || '').map(raiz));
+        for (const t of tf.keys()) df.set(t, (df.get(t) || 0) + 1);
+        unidades.push({ d, a, tf, tit, largo: toks.length });
+      }
+    }
+    indice._firma = firma;
+    indice._datos = { unidades, df, total: unidades.length };
+    return indice._datos;
+  }
+
+  function buscarLocal(consulta, docId, limite = 8) {
+    const { unidades, df, total } = indice();
+    let terms = palabras(consulta).map(raiz);
+    terms = [...new Set(terms.concat(terms.flatMap(t => (SINONIMOS[t] || []).map(raiz))))];
+    if (!terms.length) return [];
+    const res = [];
+    for (const u of unidades) {
+      if (docId && docId !== 'todos' && u.d.id !== docId) continue;
+      let p = 0, distintos = 0;
+      for (const t of terms) {
+        let f = u.tf.get(t) || 0;
+        if (!f) for (const [k, v] of u.tf) { if (k.length > 4 && t.length > 4 && (k.startsWith(t) || t.startsWith(k))) f += v; }
+        if (!f) continue;
+        distintos++;
+        const idf = Math.log(1 + total / (df.get(t) || 1));
+        p += idf * (1 + Math.log(f)) * (u.tit.has(t) ? 2.5 : 1);
+      }
+      if (!p) continue;
+      p *= (0.5 + distintos / terms.length) / Math.sqrt(1 + u.largo / 400);
+      res.push({ u, p });
+    }
+    return res.sort((a, b) => b.p - a.p).slice(0, limite).map(r => r.u);
+  }
+
+  function leerArticulo(docId, numero) {
+    const d = E.docs.get(docId);
+    if (!d) return null;
+    const n = normLen(String(numero)).replace(/^(art(iculo)?\.?\s*)/, '').trim();
+    return (d.articulos || []).find(a => {
+      const an = normLen(a.num).replace(/^(art\.?\s*)/, '').trim();
+      return an === n || a.id === numero || an === normLen(String(numero)).trim();
+    }) || null;
+  }
+
+  const etiqueta = (d, a) => `[${d.sigla || d.titulo}] ${a.num}${a.titulo ? ' – ' + a.titulo : ''}`;
+  function formatear(d, a, max = 7000) {
+    const ref = (a.reformas || []).filter(r => r.aplicada).map(r => ` (texto reformado por ${r.acuerdo})`).join('');
+    const t = a.texto.length > max ? a.texto.slice(0, max) + ' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]' : a.texto;
+    return `### ${etiqueta(d, a)}${ref}\n${a.grupo ? 'Ubicación: ' + a.grupo + '\n' : ''}${t}`;
+  }
+
+  // ------------------------------------------------------------ Claude
+  const SISTEMA = `Eres un asesor jurídico experto en contratación pública del Ecuador. Apoyas a un profesional que administra contratos, fiscaliza obras y elabora informes de necesidad, especificaciones técnicas y términos de referencia.
+
+Reglas:
+- Responde únicamente con base en los textos normativos que recibes en esta conversación (artículos entregados al inicio o mediante las herramientas). Son la versión vigente cargada en la app.
+- Respalda cada afirmación con su cita exacta en el formato [SIGLA Art. N] o [NCI 408-17], usando la sigla y numeración tal como aparecen en los textos. Nunca cites un artículo que no hayas leído en esta conversación.
+- Si la información no es suficiente, usa las herramientas buscar_normativa y leer_articulo antes de responder (normalmente la LOSNCP, su Reglamento General y las Normas de Control Interno se complementan). Busca con términos jurídicos variados.
+- Si después de buscar algo no consta en los textos cargados, dilo con claridad e indica qué norma o instancia convendría revisar (por ejemplo, el pliego, el contrato, resoluciones del SERCOP o pronunciamientos de la Procuraduría). No inventes contenido.
+- Interpreta la norma de forma práctica y aplicada al trabajo del administrador o fiscalizador del contrato.
+
+Formato de la respuesta (en español, Markdown sencillo):
+## Respuesta
+Dos a cuatro líneas que contesten directamente.
+## Procedimiento
+Pasos numerados, cada uno con su cita.
+## Base legal
+Lista de los artículos usados, con una línea sobre qué establece cada uno.
+## Observaciones
+Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o reformas que deban verificarse.`;
+
+  const HERRAMIENTAS = () => {
+    const ids = ['todos', ...[...E.docs.keys()]];
+    return [
+      {
+        name: 'buscar_normativa',
+        description: 'Busca artículos por palabras clave en los textos normativos cargados en la app (LOSNCP, Reglamento General, Normas de Control Interno y documentos importados). Devuelve los artículos más pertinentes con su texto.',
+        input_schema: {
+          type: 'object',
+          properties: {
+            consulta: { type: 'string', description: 'Palabras clave jurídicas, por ejemplo: "multas retardo ejecución contrato".' },
+            documento: { type: 'string', enum: ids, description: 'Documento donde buscar, o "todos".' },
+          },
+          required: ['consulta', 'documento'],
+          additionalProperties: false,
+        },
+        strict: true,
+        eager_input_streaming: true,
+      },
+      {
+        name: 'leer_articulo',
+        description: 'Devuelve el texto completo de un artículo o norma concreta, por ejemplo documento "losncp" y numero "71", o documento "nci" y numero "408-17", o "DG Primera" para disposiciones.',
+        input_schema: {
+          type: 'object',
+          properties: {
+            documento: { type: 'string', enum: ids.filter(i => i !== 'todos') },
+            numero: { type: 'string', description: 'Número del artículo o código de la norma.' },
+          },
+          required: ['documento', 'numero'],
+          additionalProperties: false,
+        },
+        strict: true,
+        eager_input_streaming: true,
+      },
+    ];
+  };
+
+  function ejecutarHerramienta(bloque, usados) {
+    const inp = bloque.input || {};
+    if (bloque.name === 'buscar_normativa') {
+      if (typeof inp.consulta !== 'string' || !inp.consulta.trim()) return { error: true, texto: 'Falta el parámetro "consulta".' };
+      const r = buscarLocal(inp.consulta, inp.documento, 8);
+      r.forEach(u => usados.set(u.d.id + '::' + u.a.id, u));
+      return { texto: r.length ? r.map(u => formatear(u.d, u.a, 5000)).join('\n\n') : 'Sin resultados para esa búsqueda. Prueba con otros términos.' };
+    }
+    if (bloque.name === 'leer_articulo') {
+      if (typeof inp.documento !== 'string' || typeof inp.numero !== 'string') return { error: true, texto: 'Faltan "documento" y "numero".' };
+      const d = E.docs.get(inp.documento);
+      const a = leerArticulo(inp.documento, inp.numero);
+      if (!d || !a) return { texto: `No se encontró ${inp.numero} en ${inp.documento}.` };
+      usados.set(d.id + '::' + a.id, { d, a });
+      return { texto: formatear(d, a, 20000) };
+    }
+    return { error: true, texto: 'Herramienta desconocida.' };
+  }
+
+  function cliente() {
+    const clave = LS.get('claveApi', '');
+    if (!clave) throw new Error('Configura tu clave de API para usar las respuestas con IA.');
+    return new window.AnthropicSDK.default({ apiKey: clave, dangerouslyAllowBrowser: true, maxRetries: 2 });
+  }
+
+  async function preguntar(pregunta, alTexto, alEstado) {
+    const usados = new Map();
+    const iniciales = buscarLocal(pregunta, 'todos', 12);
+    iniciales.forEach(u => usados.set(u.d.id + '::' + u.a.id, u));
+    const catalogo = [...E.docs.values()].map(d => `- ${d.id}: ${d.sigla ? d.sigla + ' · ' : ''}${d.titulo}${d.version ? ' (última reforma ' + d.version + ')' : ''}, ${(d.articulos || []).length} unidades`).join('\n');
+    const faltan = E.fuentes.favoritos.filter(f => f.modo === 'importar' && !E.docs.has(f.id)).map(f => f.sigla);
+    const mensajes = [{
+      role: 'user',
+      content: `Documentos cargados en la app:\n${catalogo}${faltan.length ? `\nNo cargados todavía: ${faltan.join(', ')} (si la respuesta depende de ellos, adviértelo).` : ''}\n\nArtículos encontrados por la búsqueda inicial:\n\n${iniciales.map(u => formatear(u.d, u.a)).join('\n\n') || '(ninguno)'}\n\nPregunta: ${pregunta}`,
+    }];
+    const api = cliente();
+    let texto = '';
+    for (let vuelta = 0; vuelta < MAX_VUELTAS; vuelta++) {
+      alEstado(vuelta === 0 ? 'Analizando la normativa…' : 'Revisando más artículos…');
+      const stream = api.beta.messages.stream({
+        model: MODELO,
+        max_tokens: 64000,
+        betas: ['server-side-fallback-2026-07-01'],
+        fallbacks: 'default',
+        output_config: { effort: 'medium' },
+        cache_control: { type: 'ephemeral' },
+        system: SISTEMA,
+        tools: HERRAMIENTAS(),
+        messages: mensajes,
+      });
+      stream.on('text', delta => { texto += delta; alTexto(texto); });
+      const msg = await stream.finalMessage();
+      if (msg.stop_reason === 'refusal') {
+        texto += '\n\n_La consulta no pudo ser respondida por el modelo. Reformúlala con más contexto._';
+        alTexto(texto); break;
+      }
+      if (msg.stop_reason !== 'tool_use') {
+        if (msg.stop_reason === 'max_tokens') { texto += '\n\n_(Respuesta interrumpida por longitud.)_'; alTexto(texto); }
+        break;
+      }
+      mensajes.push({ role: 'assistant', content: msg.content });
+      const resultados = msg.content.filter(b => b.type === 'tool_use').map(b => {
+        const r = ejecutarHerramienta(b, usados);
+        alEstado(b.name === 'buscar_normativa' ? `Buscando: ${b.input && b.input.consulta || ''}` : `Leyendo ${b.input && b.input.documento || ''} ${b.input && b.input.numero || ''}`);
+        return { type: 'tool_result', tool_use_id: b.id, content: r.texto, ...(r.error ? { is_error: true } : {}) };
+      });
+      mensajes.push({ role: 'user', content: resultados });
+      if (texto && !texto.endsWith('\n\n')) { texto += '\n\n'; }
+    }
+    return { texto, usados: [...usados.values()] };
+  }
+
+  // ------------------------------------------------------------ Markdown seguro y citas enlazadas
+  function enlazarCitas(html) {
+    const siglas = {};
+    for (const d of E.docs.values()) if (d.sigla) siglas[d.sigla.toUpperCase()] = d.id;
+    return html.replace(/\[([A-ZÁÉÍÓÚ]{2,10})\s+((?:Art\.?\s*)?[0-9]{1,3}(?:-[0-9]{2})?(?:\.[0-9]+)?(?:\s*(?:bis|ter))?|(?:D[GTDRF])\s+[A-Za-zÁÉÍÓÚáéíóú ]+?)([^\]]*)\]/g, (m, sig, num, resto) => {
+      const docId = siglas[sig.toUpperCase()];
+      if (!docId) return `<span class="cita">${m}</span>`;
+      const a = leerArticulo(docId, num.replace(/^Art\.?\s*/i, '').trim());
+      return a ? `<a class="cita" href="#/doc/${esc(docId)}/${esc(a.id)}">${m.slice(1, -1)}</a>` : `<span class="cita">${m.slice(1, -1)}</span>`;
+    });
+  }
+
+  function markdown(md) {
+    const lineas = esc(md).split('\n');
+    let out = '', lista = null;
+    const cerrar = () => { if (lista) { out += `</${lista}>`; lista = null; } };
+    const inline = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[^*])\*(?!\s)(.+?)\*(?!\*)/g, '$1<i>$2</i>').replace(/_(.+?)_/g, '<i>$1</i>');
+    for (const l of lineas) {
+      let m;
+      if ((m = l.match(/^#{1,4}\s+(.*)$/))) { cerrar(); out += `<h3>${inline(m[1])}</h3>`; }
+      else if ((m = l.match(/^\s*\d+[.)]\s+(.*)$/))) { if (lista !== 'ol') { cerrar(); out += '<ol>'; lista = 'ol'; } out += `<li>${inline(m[1])}</li>`; }
+      else if ((m = l.match(/^\s*[-*•]\s+(.*)$/))) { if (lista !== 'ul') { cerrar(); out += '<ul>'; lista = 'ul'; } out += `<li>${inline(m[1])}</li>`; }
+      else if (!l.trim()) { cerrar(); }
+      else { cerrar(); out += `<p>${inline(l)}</p>`; }
+    }
+    cerrar();
+    return enlazarCitas(out);
+  }
+
+  const aTextoPlano = md => md.replace(/^#{1,4}\s+/gm, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/_(.+?)_/g, '$1');
+
+  // ------------------------------------------------------------ vista
+  function vista(q) {
+    const v = document.getElementById('vista');
+    const clave = LS.get('claveApi', '');
+    const faltan = E.fuentes.favoritos.filter(f => f.modo === 'importar' && !E.docs.has(f.id));
+    const historial = LS.get('consultas', []);
+    v.innerHTML = `
+      <div class="encabezado"><div><h1>Consulta legal</h1>
+        <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI y los documentos cargados, citando cada artículo.</p></div>
+        <span class="firma">by Hernando Mendoza</span></div>
+      ${faltan.length ? `<div class="info-caja">Para respuestas completas importa ${faltan.map(f => `<a href="#/doc/${f.id}">${esc(f.sigla)}</a>`).join(' y ')}. Por ahora solo se consultarán los textos cargados.</div>` : ''}
+      <section class="tarjeta" style="padding:18px">
+        <textarea id="pregunta" rows="3" placeholder="Ej.: ¿Cuál es el procedimiento para aplicar multas por incumplimiento del cronograma?">${esc(q || '')}</textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
+          <button class="btn primario" data-ia="preguntar">${icono.buscar} Preguntar</button>
+          <button class="btn" data-ia="solo-base">Solo ver la base legal</button>
+          <button class="btn peq" data-ia="config" style="margin-left:auto">${clave ? 'Clave de API configurada ✓' : 'Configurar clave de API'}</button>
+        </div>
+        <div class="chips" style="margin-top:14px">${EJEMPLOS.map(e => `<button class="chip" data-ejemplo="${esc(e)}">${esc(e)}</button>`).join('')}</div>
+      </section>
+      <div id="config-ia"></div>
+      <div id="respuesta"></div>
+      ${historial.length ? `<h2 class="seccion">Consultas anteriores</h2><div class="tarjeta lista">${historial.map((h, i) => `<button class="fila" data-hist="${i}" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--borde)"><div class="grow"><div class="t">${esc(h.pregunta)}</div><div class="s">${esc(N.fechaCorta(h.fecha))}</div></div></button>`).join('')}</div>` : ''}`;
+    if (!clave) pintarConfig();
+  }
+
+  function pintarConfig() {
+    const c = document.getElementById('config-ia');
+    if (!c) return;
+    c.innerHTML = `<section class="tarjeta" style="padding:20px;margin-top:16px">
+      <h2 style="margin:0 0 6px;font:600 19px var(--serif)">Activar respuestas con IA</h2>
+      <p style="margin:0 0 10px;color:var(--texto-2)">Las respuestas interpretadas las genera Claude (Anthropic) con tu propia clave. <b>No es una suscripción</b>: pagas solo por uso, normalmente unos centavos de dólar por consulta, y puedes recargar el saldo que quieras.</p>
+      <ol class="pasos">
+        <li>Crea una cuenta en <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> y añade saldo en <i>Billing</i>.</li>
+        <li>En <i>API Keys</i> crea una clave y pégala aquí. Se guarda solo en este iPad.</li>
+      </ol>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <input id="clave-api" type="password" autocomplete="off" placeholder="sk-ant-…" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--borde);background:var(--papel);font-size:16px">
+        <button class="btn primario" data-ia="guardar-clave">Guardar</button>
+        ${LS.get('claveApi', '') ? '<button class="btn" data-ia="borrar-clave">Borrar clave</button>' : ''}
+      </div>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">Sin clave igual puedes usar “Solo ver la base legal”: la app te muestra los artículos relacionados con tu pregunta.</p>
+    </section>`;
+  }
+
+  function pintarBase(usados, titulo) {
+    if (!usados.length) return '';
+    const claves = new Set();
+    const unicos = usados.filter(u => { const k = u.d.id + '::' + u.a.id; if (claves.has(k)) return false; claves.add(k); return true; });
+    return `<h2 class="seccion">${esc(titulo)} <span class="cuenta">${unicos.length}</span></h2>
+      <div class="tarjeta lista">${unicos.map(u => `<a class="res" href="#/doc/${esc(u.d.id)}/${esc(u.a.id)}"><div class="t"><span class="num">${esc((u.d.sigla ? u.d.sigla + ' ' : '') + u.a.num)}</span> ${esc(u.a.titulo || '')}</div><div class="s">${esc(u.a.texto.slice(0, 220))}…</div></a>`).join('')}</div>`;
+  }
+
+  function guardarHistorial(pregunta, texto, usados) {
+    const h = LS.get('consultas', []);
+    h.unshift({ pregunta, texto, fecha: new Date().toISOString().slice(0, 10), base: usados.map(u => [u.d.id, u.a.id]) });
+    LS.set('consultas', h.slice(0, 25));
+  }
+
+  function mostrarRespuesta(pregunta, texto, usados, cargando) {
+    const r = document.getElementById('respuesta');
+    if (!r) return;
+    r.innerHTML = `<article class="tarjeta respuesta-ia" style="margin-top:16px">
+      <div class="resp-cab"><div><div class="sigla">CONSULTA</div><b>${esc(pregunta)}</b></div>
+        ${cargando ? '' : `<div style="display:flex;gap:4px"><button class="icono-btn" data-ia="copiar" title="Copiar">${icono.copiar}</button><button class="icono-btn" data-ia="pdf" title="Exportar PDF">${icono.pdf}</button><button class="icono-btn" data-ia="img" title="Exportar imagen">${icono.img}</button></div>`}</div>
+      <div class="resp-cuerpo" id="resp-cuerpo">${texto ? markdown(texto) : ''}</div>
+      <div class="resp-estado" id="resp-estado" ${cargando ? '' : 'hidden'}><span class="girando"></span><span id="resp-estado-txt">Analizando la normativa…</span></div>
+      ${cargando ? '' : '<p class="resp-aviso">Respuesta generada con IA a partir de los textos cargados. Verifica las citas en el texto oficial antes de usarla en un documento. · by Hernando Mendoza</p>'}
+    </article>${cargando ? '' : pintarBase(usados, 'Base legal consultada')}`;
+    r._datos = { pregunta, texto, usados };
+  }
+
+  async function ejecutar(pregunta, soloBase) {
+    pregunta = pregunta.trim();
+    if (pregunta.length < 8) { aviso('Escribe tu pregunta con un poco más de detalle.'); return; }
+    if (!E.docs.size) { aviso('No hay textos cargados todavía.'); return; }
+    if (soloBase || !LS.get('claveApi', '')) {
+      const usados = buscarLocal(pregunta, 'todos', 15);
+      const r = document.getElementById('respuesta');
+      r.innerHTML = (soloBase ? '' : `<div class="info-caja" style="margin-top:16px">Configura tu clave de API para recibir una respuesta interpretada. Mientras tanto, estos son los artículos relacionados:</div>`) +
+        (pintarBase(usados, 'Artículos relacionados con tu pregunta') || '<div class="vacio">No se encontraron artículos relacionados.</div>');
+      if (!soloBase) pintarConfig();
+      return;
+    }
+    const boton = document.querySelector('[data-ia="preguntar"]');
+    if (boton) boton.disabled = true;
+    mostrarRespuesta(pregunta, '', [], true);
+    let ultimo = '';
+    try {
+      const { texto, usados } = await preguntar(pregunta,
+        t => { ultimo = t; const c = document.getElementById('resp-cuerpo'); if (c) c.innerHTML = markdown(t); },
+        e => { const s = document.getElementById('resp-estado-txt'); if (s) s.textContent = e; });
+      mostrarRespuesta(pregunta, texto, usados, false);
+      guardarHistorial(pregunta, texto, usados);
+    } catch (e) {
+      console.error(e);
+      const st = e && e.status;
+      const msg = st === 401 ? 'La clave de API no es válida. Revísala en “Configurar clave de API”.'
+        : st === 402 || /credit|balance|billing/i.test(e && e.message) ? 'Tu cuenta de API no tiene saldo. Recarga en platform.claude.com → Billing.'
+        : st === 429 ? 'Demasiadas consultas seguidas. Espera un momento e inténtalo de nuevo.'
+        : !navigator.onLine ? 'Sin conexión a internet. Puedes usar “Solo ver la base legal”, que funciona sin conexión.'
+        : 'No se pudo completar la consulta: ' + ((e && e.message) || e);
+      mostrarRespuesta(pregunta, ultimo, [], false);
+      document.getElementById('respuesta').insertAdjacentHTML('afterbegin', `<div class="alerta-caja" style="margin-top:16px">${esc(msg)}</div>`);
+    } finally {
+      const b = document.querySelector('[data-ia="preguntar"]');
+      if (b) b.disabled = false;
+    }
+  }
+
+  document.addEventListener('click', async e => {
+    const ej = e.target.closest('[data-ejemplo]');
+    if (ej) { const t = document.getElementById('pregunta'); t.value = ej.dataset.ejemplo; t.focus(); return; }
+    const h = e.target.closest('[data-hist]');
+    if (h) {
+      const item = LS.get('consultas', [])[+h.dataset.hist];
+      if (!item) return;
+      const usados = (item.base || []).map(([d, a]) => { const doc = E.docs.get(d); const art = doc && doc.articulos.find(x => x.id === a); return doc && art ? { d: doc, a: art } : null; }).filter(Boolean);
+      document.getElementById('pregunta').value = item.pregunta;
+      mostrarRespuesta(item.pregunta, item.texto, usados, false);
+      document.getElementById('respuesta').scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+    const b = e.target.closest('[data-ia]');
+    if (!b) return;
+    const acc = b.dataset.ia;
+    if (acc === 'preguntar' || acc === 'solo-base') return ejecutar(document.getElementById('pregunta').value, acc === 'solo-base');
+    if (acc === 'config') { pintarConfig(); document.getElementById('config-ia').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (acc === 'guardar-clave') {
+      const v = document.getElementById('clave-api').value.trim();
+      if (!/^sk-ant-/.test(v)) { aviso('La clave debe empezar con “sk-ant-”.'); return; }
+      LS.set('claveApi', v); aviso('Clave guardada en este iPad'); vista(document.getElementById('pregunta').value); return;
+    }
+    if (acc === 'borrar-clave') { LS.set('claveApi', ''); aviso('Clave borrada'); vista(document.getElementById('pregunta').value); return; }
+    const datos = document.getElementById('respuesta') && document.getElementById('respuesta')._datos;
+    if (!datos) return;
+    const frag = {
+      sigla: 'Consulta', docTitulo: 'Consulta legal · by Hernando Mendoza', num: 'legal ' + new Date().toISOString().slice(0, 10), titulo: datos.pregunta, grupo: '',
+      texto: aTextoPlano(datos.texto), nota: 'Respuesta generada con IA a partir de la normativa cargada; verifique las citas en el texto oficial.',
+      fuente: datos.usados.map(u => (u.d.sigla ? u.d.sigla + ' ' : '') + u.a.num).join(', ') || 'Normativa cargada en la app',
+    };
+    if (acc === 'copiar') { try { await navigator.clipboard.writeText(`${datos.pregunta}\n\n${frag.texto}`); aviso('Respuesta copiada'); } catch { aviso('No se pudo copiar'); } }
+    if (acc === 'pdf' || acc === 'img') N.exportar([frag], acc);
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.target && e.target.id === 'pregunta' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ejecutar(e.target.value, false);
+  });
+
+  N.vistas.preguntar = vista;
+  N.buscarLocal = buscarLocal;
+})();
