@@ -454,6 +454,63 @@ def normas_control_interno(instrumentos: list[dict]) -> dict | None:
     }
 
 
+# ------------------------------------------------- PDF oficiales del SERCOP
+
+RE_ENLACE_PDF = re.compile(r'href=["\']([^"\']+?/wp-content/uploads/(\d{4})/(\d{2})/[^"\']+?\.pdf)["\']', re.I)
+
+
+def pdf_mas_reciente(fav: dict) -> str:
+    """Busca en la página de normativa del SERCOP el PDF más reciente del documento."""
+    url = fav["pdf"]
+    if not fav.get("pagina") or not fav.get("patronPdf"):
+        return url
+    try:
+        pagina = descargar(fav["pagina"], intentos=2, timeout=60).decode("utf-8", errors="ignore")
+    except Exception as e:  # noqa: BLE001
+        log(f"  página {fav['pagina']}: {e}")
+        return url
+    patron = re.compile(fav["patronPdf"], re.I)
+    actual = re.search(r"/uploads/(\d{4})/(\d{2})/", url)
+    mejor = (actual.group(1) + actual.group(2)) if actual else ""
+    for m in RE_ENLACE_PDF.finditer(pagina):
+        enlace = urllib.parse.urljoin(fav["pagina"], html.unescape(m.group(1)))
+        if patron.search(enlace.rsplit("/", 1)[-1]) and m.group(2) + m.group(3) > mejor:
+            mejor, url = m.group(2) + m.group(3), enlace
+    return url
+
+
+def documentos_sercop(fuentes: dict) -> dict:
+    """Descarga los PDF oficiales (LOSNCP, RGLOSNCP) para que la app los cargue sola."""
+    registro = leer("oficial.json", {})
+    for fav in fuentes["favoritos"]:
+        if fav.get("modo") != "importar" or not fav.get("pdf"):
+            continue
+        url = pdf_mas_reciente(fav)
+        log(f"SERCOP {fav['sigla']}: {url}")
+        try:
+            contenido = descargar(url, intentos=3, timeout=120)
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! {e}")
+            continue
+        if not contenido.startswith(b"%PDF"):
+            log("  ! la respuesta no es un PDF")
+            continue
+        sha = hashlib.sha256(contenido).hexdigest()
+        previo = registro.get(fav["id"], {})
+        ruta = DATA / "oficial" / f"{fav['id']}.pdf"
+        if previo.get("sha256") != sha or not ruta.exists():
+            ruta.parent.mkdir(parents=True, exist_ok=True)
+            ruta.write_bytes(contenido)
+            previo = {"descargado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            log(f"  -> nueva versión ({len(contenido) // 1024} KB)")
+        registro[fav["id"]] = {**previo, "url": url, "sha256": sha, "bytes": len(contenido),
+                               "archivo": f"data/oficial/{fav['id']}.pdf",
+                               "verificado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    if registro:
+        guardar("oficial.json", registro)
+    return registro
+
+
 # ---------------------------------------------------------------------- main
 
 def main() -> int:
@@ -477,6 +534,13 @@ def main() -> int:
     except Exception as e:  # noqa: BLE001
         log(f"! Contraloría: {e}")
         estado["contraloria"] = {"ok": False, "error": str(e)}
+    try:
+        fuentes = json.loads((DATA / "fuentes.json").read_text(encoding="utf-8"))
+        oficial = documentos_sercop(fuentes)
+        estado["sercop"] = {"ok": bool(oficial), "documentos": sorted(oficial)}
+    except Exception as e:  # noqa: BLE001
+        log(f"! SERCOP: {e}")
+        estado["sercop"] = {"ok": False, "error": str(e)}
     guardar("meta.json", {"actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fuentes": estado})
     return 0 if any(v.get("ok") for v in estado.values()) else 1
 
