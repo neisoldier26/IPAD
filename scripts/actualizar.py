@@ -18,6 +18,7 @@ import hashlib
 import html
 import json
 import re
+import signal
 import subprocess
 import sys
 import tempfile
@@ -64,12 +65,22 @@ def descargar(url: str, datos: bytes | None = None, cabeceras: dict | None = Non
     for n in range(intentos):
         try:
             req = urllib.request.Request(url, data=datos, headers={"User-Agent": UA, **(cabeceras or {})})
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.read()
+            # Límite duro por intento: un servidor que no responde no debe colgar la actualización.
+            signal.signal(signal.SIGALRM, _sin_tiempo)
+            signal.alarm(timeout + 30)
+            try:
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    return r.read()
+            finally:
+                signal.alarm(0)
         except Exception as e:  # noqa: BLE001
             ultimo = e
             time.sleep(2 + 3 * n)
     raise RuntimeError(f"No se pudo descargar {url}: {ultimo}")
+
+
+def _sin_tiempo(*_):
+    raise TimeoutError("tiempo de espera agotado")
 
 
 def sin_tildes(s: str) -> str:
@@ -287,9 +298,9 @@ def actualizar_registro_oficial() -> list[dict]:
 
 # ---------------------------------------------------------------- Contraloría
 
-def normativa_contraloria() -> list[dict]:
-    log("Contraloría: consultando normativa vigente…")
-    cuerpo = json.dumps({"bl": "0", "aa": "0", "cr": "", "vi": "V", "am": "1"}).encode()
+def normativa_contraloria(ambito: str = "1", criterio: str = "") -> list[dict]:
+    log(f"Contraloría: consultando normativa vigente (ámbito {ambito} {criterio})…")
+    cuerpo = json.dumps({"bl": "0", "aa": "0", "cr": criterio, "vi": "V", "am": ambito}).encode()
     crudo = descargar(CGE_BASE + "sistema/WFNormativa.aspx/ConsultaNormativa", datos=cuerpo,
                       cabeceras={"Content-Type": "application/json; charset=utf-8"})
     d = json.loads(crudo)["d"]
@@ -465,7 +476,7 @@ def pdf_mas_reciente(fav: dict) -> str:
     if not fav.get("pagina") or not fav.get("patronPdf"):
         return url
     try:
-        pagina = descargar(fav["pagina"], intentos=2, timeout=60).decode("utf-8", errors="ignore")
+        pagina = descargar(fav["pagina"], intentos=1, timeout=40).decode("utf-8", errors="ignore")
     except Exception as e:  # noqa: BLE001
         log(f"  página {fav['pagina']}: {e}")
         return url
@@ -479,22 +490,83 @@ def pdf_mas_reciente(fav: dict) -> str:
     return url
 
 
+MESES = {m: i + 1 for i, m in enumerate(["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+                                        "septiembre", "octubre", "noviembre", "diciembre"])}
+ROMANOS = {r: i + 1 for i, r in enumerate(["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"])}
+RE_REFORMA = re.compile(r"[úu]ltima\s+(?:reforma|modificaci[oó]n)\s*:?[\s\S]{0,90}?"
+                        r"(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-/.]\d{1,2}[-/.]\d{4}|\d{1,2}-[IVX]{1,4}-\d{4}|"
+                        r"\d{1,2}\s+de\s+[a-záéíóú]+\s+de(?:l)?\s+\d{4})", re.I)
+
+
+def fecha_ultima_reforma(pdf: bytes) -> str:
+    """Fecha ISO de la 'Última reforma' que declara el propio PDF (primeras páginas)."""
+    try:
+        texto = re.sub(r"\s+", " ", pdf_a_texto(pdf)[:8000])
+    except Exception:  # noqa: BLE001
+        return ""
+    m = RE_REFORMA.search(texto)
+    if not m:
+        return ""
+    f = m.group(1)
+    try:
+        if re.match(r"\d{4}-", f):
+            a, mes, d = f.split("-")
+        elif "de" in f:
+            p = f.split()
+            d, mes, a = p[0], MESES.get(sin_tildes(p[2]), 0), p[-1]
+        elif re.search(r"[IVX]", f):
+            d, r, a = f.split("-")
+            mes = ROMANOS.get(r.upper(), 0)
+        else:
+            d, mes, a = re.split(r"[-/.]", f)
+        return f"{int(a):04d}-{int(mes):02d}-{int(d):02d}" if int(mes) else ""
+    except ValueError:
+        return ""
+
+
+def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
+    """Fuentes oficiales del PDF en orden: portal del SERCOP y, si está, la base legal de la Contraloría."""
+    salida = [("SERCOP", pdf_mas_reciente(fav))] if fav.get("pdf") else []
+    cge = fav.get("contraloria")
+    if cge:
+        try:
+            for it in normativa_contraloria(cge.get("ambito", "2"), cge.get("criterio", "")):
+                titulos = " ".join(p["descripcion"] + " " + p["acuerdo"] for p in it["partes"])
+                if sin_tildes(cge["titulo"]) in sin_tildes(titulos) and it["enlaces"]:
+                    salida.append(("Contraloría", it["enlaces"][0]))
+                    break
+        except Exception as e:  # noqa: BLE001
+            log(f"  Contraloría: {e}")
+    return salida
+
+
 def documentos_sercop(fuentes: dict) -> dict:
     """Descarga los PDF oficiales (LOSNCP, RGLOSNCP) para que la app los cargue sola."""
     registro = leer("oficial.json", {})
     for fav in fuentes["favoritos"]:
-        if fav.get("modo") != "importar" or not fav.get("pdf"):
+        if fav.get("modo") != "importar":
             continue
-        url = pdf_mas_reciente(fav)
-        log(f"SERCOP {fav['sigla']}: {url}")
-        try:
-            contenido = descargar(url, intentos=3, timeout=120)
-        except Exception as e:  # noqa: BLE001
-            log(f"  ! {e}")
+        obtenidos = []
+        for origen, url in candidatos_pdf(fav):
+            log(f"{fav['sigla']} ({origen}): {url}")
+            try:
+                # El portal del SERCOP puede no responder fuera de Ecuador: un intento corto.
+                datos = descargar(url, intentos=1 if origen == "SERCOP" else 3, timeout=40 if origen == "SERCOP" else 120)
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! {e}")
+                continue
+            if not datos.startswith(b"%PDF"):
+                log("  ! la respuesta no es un PDF")
+                continue
+            reforma = fecha_ultima_reforma(datos)
+            log(f"  ok, última reforma indicada en el texto: {reforma or 'no detectada'}")
+            obtenidos.append((reforma, origen, url, datos))
+        if not obtenidos:
             continue
-        if not contenido.startswith(b"%PDF"):
-            log("  ! la respuesta no es un PDF")
-            continue
+        # Todas las fuentes cuentan: se queda la de reforma más reciente (en empate, la primera: SERCOP).
+        mejor = max(obtenidos, key=lambda x: x[0])
+        reforma, origen, url, contenido = mejor
+        log(f"  elegida: {origen} (reforma {reforma or '?'})")
         sha = hashlib.sha256(contenido).hexdigest()
         previo = registro.get(fav["id"], {})
         ruta = DATA / "oficial" / f"{fav['id']}.pdf"
@@ -504,7 +576,8 @@ def documentos_sercop(fuentes: dict) -> dict:
             previo = {"descargado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             log(f"  -> nueva versión ({len(contenido) // 1024} KB)")
         registro[fav["id"]] = {**previo, "url": url, "sha256": sha, "bytes": len(contenido),
-                               "archivo": f"data/oficial/{fav['id']}.pdf",
+                               "archivo": f"data/oficial/{fav['id']}.pdf", "origen": origen, "reforma": reforma,
+                               "fuentes": [{"origen": o, "url": u, "reforma": r} for r, o, u, _ in obtenidos],
                                "verificado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
     if registro:
         guardar("oficial.json", registro)
