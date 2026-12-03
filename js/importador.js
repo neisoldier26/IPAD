@@ -122,7 +122,10 @@
     for (let i = 0; i < lineas.length; i++) {
       const { l, p } = lineas[i];
       const mg = l.match(RE_GRUPO);
-      if (mg && l.length < 160 && l === l.toUpperCase()) {
+      // "TÍTULO I" en mayúsculas, o "Título I" solo, seguido del nombre en mayúsculas.
+      const sigL = lineas[i + 1] ? lineas[i + 1].l : '';
+      const etiquetaSola = mg && !(mg[3] || '').trim() && sigL && sigL === sigL.toUpperCase() && /[A-ZÁÉÍÓÚÑ]{3}/.test(sigL);
+      if (mg && l.length < 160 && (l === l.toUpperCase() || etiquetaSola)) {
         cerrar();
         let nombre = mg[3] ? mg[3].replace(/^[.\-–—:\s]+/, '') : '';
         const sig = lineas[i + 1] && lineas[i + 1].l;
@@ -206,7 +209,7 @@
   function detectarReforma(paginas) {
     const texto = paginas.slice(0, 4).map(p => p.join(' ')).join(' ').replace(/\s+/g, ' ');
     const pats = [
-      /(?:fecha\s+de\s+)?[úu]ltima\s+(?:reforma|modificaci[oó]n)\s*:?\s*(?:[^0-9]{0,60}?)(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}|\d{1,2}-[IVX]{1,4}-\d{4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de(?:l)?\s+\d{4})/i,
+      /(?:fecha\s+de\s+)?[úu]ltima\s+(?:reforma|modificaci[oó]n)\s*:?\s*(?:[^0-9]{0,60}?|[\s\S]{0,80}?)(\d{4}-\d{1,2}-\d{1,2}|\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}|\d{1,2}-[IVX]{1,4}-\d{4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de(?:l)?\s+\d{4})/i,
       /reformado\s+(?:por|el|hasta)[^0-9]{0,80}(\d{1,2}[-\/.]\d{1,2}[-\/.]\d{4}|\d{1,2}-[IVX]{1,4}-\d{4}|\d{1,2}\s+de\s+[a-záéíóú]+\s+de(?:l)?\s+\d{4})/i
     ];
     for (const p of pats) {

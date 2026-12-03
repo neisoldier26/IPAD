@@ -12,9 +12,14 @@
    "ultimaReforma": "2025-10-07",
    "ultimaReformaTexto": "Ley Orgánica Reformatoria, Cuarto Suplemento del R.O. 140 de 07-oct-2025",
    "alertaReforma": "(ley|ley org[aá]nica)[^.]{0,80}(reforma|reformatoria)[^.]{0,80}sistema nacional de contrataci[oó]n p[uú]blica",
-   "excluirAlerta": "reglamento",
+   "excluirAlerta": "reglamento|fe de erratas|^a la publicaci[oó]n",
    "corto": "Ley Orgánica",
-   "patronPdf": "^LOSNCP.*\\.pdf$"
+   "patronPdf": "^LOSNCP.*\\.pdf$",
+   "contraloria": {
+    "ambito": "2",
+    "criterio": "contratacion",
+    "titulo": "Ley Orgánica del Sistema Nacional de Contratación Pública"
+   }
   },
   {
    "id": "rglosncp",

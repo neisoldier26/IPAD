@@ -121,10 +121,11 @@
   // LOSNCP y RGLOSNCP: la actualización automática deja el PDF oficial del SERCOP
   // en data/oficial/. La app lo divide en artículos en el iPad, sin intervención,
   // y lo vuelve a procesar cuando el SERCOP publica un PDF distinto.
+  const FORMATO_OFICIAL = 2; // subir si cambia el importador, para volver a procesar
   async function sincronizarOficiales() {
     const pendientes = E.fuentes.favoritos.filter(f => {
       const o = (E.oficial || {})[f.id], d = E.docs.get(f.id);
-      return f.modo === 'importar' && o && o.archivo && !(d && d.oficialSha === o.sha256);
+      return f.modo === 'importar' && o && o.archivo && !(d && d.oficialSha === o.sha256 && d.formato === FORMATO_OFICIAL);
     });
     for (const fav of pendientes) {
       const o = E.oficial[fav.id];
@@ -137,7 +138,7 @@
         const paginas = await Importador.leerPDF(new Uint8Array(await r.arrayBuffer()));
         const { unidades, modo } = Importador.dividir(paginas);
         const ref = Importador.detectarReforma(paginas);
-        const version = ref.fecha || (o.url === fav.pdf ? fav.ultimaReforma : '') || '';
+        const version = ref.fecha || o.reforma || (o.url === fav.pdf ? fav.ultimaReforma : '') || '';
         const previo = E.docs.get(fav.id);
         // No pisar una copia que el usuario importó a mano y es más reciente.
         if (previo && previo.origen === 'importado' && previo.version && version && previo.version > version) {
@@ -146,8 +147,8 @@
         const doc = {
           id: fav.id, tipo: fav.id, origen: 'oficial', modo, sigla: fav.sigla, titulo: fav.titulo,
           instrumento: fav.emisor, version, versionTexto: ref.fragmento, fuente: o.url,
-          archivo: o.url.split('/').pop(), importado: (o.descargado || hoyISO()).slice(0, 10),
-          oficialSha: o.sha256, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+          archivo: o.url.split('/').pop(), emisorDescarga: o.origen || 'SERCOP', importado: (o.descargado || hoyISO()).slice(0, 10),
+          oficialSha: o.sha256, formato: FORMATO_OFICIAL, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
         };
         await BD.guardar(doc).catch(e => console.warn('IndexedDB', e));
         E.docs.set(fav.id, doc);
@@ -423,7 +424,7 @@
         <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
         <h1>${esc(d.titulo)}</h1>
         ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
-        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? 'Descargado automáticamente del SERCOP el ' + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ' + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
@@ -431,7 +432,7 @@
           <button class="btn peq oro" data-accion="todo-pdf">${icono.pdf} Exportar documento</button>
         </div>
       </div>
-      ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? 'La app cargará sola la nueva versión en cuanto el SERCOP publique el texto actualizado. Mientras tanto, revisa la reforma en el enlace.' : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
+      ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
       ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
       <div class="lector">
         <nav class="tarjeta indice" aria-label="Índice">
