@@ -13,7 +13,8 @@
    "ultimaReformaTexto": "Ley Orgánica Reformatoria, Cuarto Suplemento del R.O. 140 de 07-oct-2025",
    "alertaReforma": "(ley|ley org[aá]nica)[^.]{0,80}(reforma|reformatoria)[^.]{0,80}sistema nacional de contrataci[oó]n p[uú]blica",
    "excluirAlerta": "reglamento",
-   "corto": "Ley Orgánica"
+   "corto": "Ley Orgánica",
+   "patronPdf": "^LOSNCP.*\\.pdf$"
   },
   {
    "id": "rglosncp",
@@ -27,7 +28,8 @@
    "ultimaReformaTexto": "Decreto Ejecutivo 461, Tercer Suplemento del R.O. 337 de 30-jul-2026",
    "alertaReforma": "reglamento general de la ley org[aá]nica del sistema nacional de contrataci[oó]n p[uú]blica",
    "excluirAlerta": "delega|designa",
-   "corto": "Reglamento General"
+   "corto": "Reglamento General",
+   "patronPdf": "REGLAMENTO.*CONTRATACION.*PUBLICA.*\\.pdf$"
   },
   {
    "id": "nci",
