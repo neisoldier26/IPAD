@@ -1,0 +1,63 @@
+name: Actualizar normativa y publicar
+
+on:
+  schedule:
+    # 06:17 y 18:17 hora de Ecuador (UTC-5)
+    - cron: '17 11 * * *'
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: actualizar
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Instalar pdftotext
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
+      - name: Descargar normativa oficial
+        run: python3 scripts/actualizar.py
+
+      - name: Guardar cambios en el repositorio
+        run: |
+          git config user.name "actualizador-normativa"
+          git config user.email "actions@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "Sin cambios en la normativa."
+          else
+            git commit -m "Actualización automática de normativa $(date -u +%Y-%m-%d)"
+            git push
+          fi
+
+      - name: Preparar sitio
+        run: |
+          mkdir -p _sitio
+          cp -r index.html sw.js manifest.webmanifest css js vendor icons data _sitio/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _sitio
+
+  publicar:
+    needs: actualizar
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    steps:
+      - id: despliegue
+        uses: actions/deploy-pages@v4

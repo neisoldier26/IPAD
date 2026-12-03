@@ -1,0 +1,17 @@
+{
+ "actualizado": "2026-12-03T05:26:19+00:00",
+ "fuentes": {
+  "registro_oficial": {
+   "ok": true,
+   "items": 326
+  },
+  "contraloria": {
+   "ok": true,
+   "items": 134
+  },
+  "nci": {
+   "ok": true,
+   "normas": 142
+  }
+ }
+}

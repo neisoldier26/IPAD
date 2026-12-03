@@ -1,0 +1,783 @@
+/* Normativa CP — aplicación principal. */
+(function () {
+  'use strict';
+
+  // ------------------------------------------------------------ estado
+  const E = {
+    fuentes: { favoritos: [], enlaces: [], consultasRapidas: [] },
+    novedades: [],
+    contraloria: [],
+    meta: null,
+    docs: new Map(),       // id -> documento con artículos
+    seleccion: new Map(),  // clave -> fragmento
+    visitaAnterior: null,
+    filtroNov: 'todo',
+    textoNov: '',
+    limiteNov: 40,
+    importPendiente: null,
+  };
+  const CATS = {
+    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades'
+  };
+  const vista = document.getElementById('vista');
+  const LS = {
+    get(k, d) { try { const v = localStorage.getItem('ncp.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+    set(k, v) { try { localStorage.setItem('ncp.' + k, JSON.stringify(v)); } catch { /* sin almacenamiento */ } },
+  };
+
+  // ------------------------------------------------------------ utilidades
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  // Normaliza conservando la longitud (para resaltar coincidencias en el texto original).
+  const normLen = s => Array.from(String(s || '')).map(c => (c.normalize('NFD')[0] || c).toLowerCase()).join('');
+  const hoyISO = () => new Date().toISOString().slice(0, 10);
+  const MES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const fechaCorta = iso => { if (!iso) return ''; const [a, m, d] = iso.slice(0, 10).split('-'); return `${+d} ${MES[+m - 1]} ${a}`; };
+  const fechaLarga = iso => iso ? new Date(iso.length === 10 ? iso + 'T12:00:00' : iso).toLocaleDateString('es-EC', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const MESES_N = { enero: 1, febrero: 2, marzo: 3, abril: 4, mayo: 5, junio: 6, julio: 7, agosto: 8, septiembre: 9, setiembre: 9, octubre: 10, noviembre: 11, diciembre: 12 };
+  const fechaDeVigencia = s => {
+    const m = String(s || '').match(/(\d{1,2})\/([a-záéíóú]+)\/(\d{4})/i);
+    if (!m || !MESES_N[m[2].toLowerCase()]) return '';
+    return `${m[3]}-${String(MESES_N[m[2].toLowerCase()]).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  };
+  const icono = {
+    estrella: '<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>',
+    pdf: '<svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>',
+    img: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-9 8"/></svg>',
+    copiar: '<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>',
+    externo: '<svg viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>',
+    buscar: '<svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg>',
+    subir: '<svg viewBox="0 0 24 24"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>',
+    borrar: '<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+    doc: '<svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/></svg>',
+  };
+
+  let temporizadorAviso;
+  function aviso(msg, ms = 2800) {
+    const el = document.getElementById('aviso');
+    el.textContent = msg; el.classList.add('ver');
+    clearTimeout(temporizadorAviso);
+    temporizadorAviso = setTimeout(() => el.classList.remove('ver'), ms);
+  }
+
+  // ------------------------------------------------------------ IndexedDB (documentos importados)
+  const BD = {
+    abrir() {
+      if (this._p) return this._p;
+      this._p = new Promise((ok, mal) => {
+        if (!('indexedDB' in window)) return mal(new Error('sin IndexedDB'));
+        const r = indexedDB.open('normativa-cp', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('docs', { keyPath: 'id' });
+        r.onsuccess = () => ok(r.result);
+        r.onerror = () => mal(r.error);
+      });
+      return this._p;
+    },
+    async op(modo, fn) {
+      const db = await this.abrir();
+      return new Promise((ok, mal) => {
+        const tx = db.transaction('docs', modo);
+        const req = fn(tx.objectStore('docs'));
+        tx.oncomplete = () => ok(req && req.result);
+        tx.onerror = () => mal(tx.error);
+      });
+    },
+    todos() { return this.op('readonly', s => s.getAll()); },
+    guardar(doc) { return this.op('readwrite', s => s.put(doc)); },
+    borrar(id) { return this.op('readwrite', s => s.delete(id)); },
+  };
+
+  // ------------------------------------------------------------ carga de datos
+  async function json(url) {
+    const r = await fetch(url, { cache: 'no-cache' });
+    if (!r.ok) throw new Error(url + ': ' + r.status);
+    return r.json();
+  }
+
+  async function cargar() {
+    const [fuentes, nov, cge, meta] = await Promise.all([
+      json('data/fuentes.json'),
+      json('data/novedades.json').catch(() => ({ items: [] })),
+      json('data/contraloria.json').catch(() => ({ items: [] })),
+      json('data/meta.json').catch(() => null),
+    ]);
+    E.fuentes = fuentes; E.novedades = nov.items || []; E.contraloria = cge.items || []; E.meta = meta;
+    for (const f of fuentes.favoritos) {
+      if (f.modo === 'automatico' && f.archivo) {
+        try {
+          const d = await json(f.archivo);
+          d.sigla = f.sigla; d.origen = 'automatico';
+          d.version = ultimaFechaNCI(d);
+          E.docs.set(f.id, d);
+        } catch (e) { console.warn(e); }
+      }
+    }
+    try {
+      for (const d of await BD.todos()) E.docs.set(d.id, d);
+    } catch (e) { console.warn('IndexedDB', e); }
+  }
+
+  function ultimaFechaNCI(d) {
+    const fechas = [...(d.vigencia || []), ...(d.reformas || []).flatMap(r => r.vigencia || [])].map(fechaDeVigencia).filter(Boolean);
+    return fechas.sort().pop() || '';
+  }
+
+  function registrarVisita() {
+    let anterior = null;
+    try { anterior = sessionStorage.getItem('ncp.anterior'); } catch { /* */ }
+    if (anterior === null) {
+      anterior = LS.get('ultimaVisita', '');
+      try { sessionStorage.setItem('ncp.anterior', anterior); } catch { /* */ }
+      LS.set('ultimaVisita', new Date().toISOString());
+    }
+    E.visitaAnterior = anterior || null;
+  }
+
+  function esNueva(n) {
+    if (!E.visitaAnterior) {
+      const hace30 = new Date(Date.now() - 30 * 864e5).toISOString().slice(0, 10);
+      return n.fecha >= hace30;
+    }
+    return (n.detectado || '') > E.visitaAnterior || n.fecha > E.visitaAnterior.slice(0, 10);
+  }
+
+  // ------------------------------------------------------------ estado de favoritos
+  function alertasDe(fav, version) {
+    if (!fav.alertaReforma || !version) return [];
+    const re = new RegExp(fav.alertaReforma, 'i');
+    const ex = fav.excluirAlerta ? new RegExp(fav.excluirAlerta, 'i') : null;
+    return E.novedades.filter(n => n.fecha > version && re.test(n.texto) && !(ex && ex.test(n.texto))
+      && ['ley', 'sercop', 'cge', 'otros'].includes(n.categoria));
+  }
+
+  function estadoFav(fav) {
+    const d = E.docs.get(fav.id);
+    if (fav.modo === 'pronunciamientos') {
+      const ext = E.novedades.filter(n => n.categoria === 'pge');
+      const ult = ext[0];
+      return { clase: 'ok', texto: ult ? 'Último: ' + fechaCorta(ult.fecha) : 'Sin publicaciones', alertas: [], doc: null };
+    }
+    if (!d) {
+      return fav.modo === 'importar'
+        ? { clase: 'pend', texto: 'Falta importar el PDF oficial', alertas: [], doc: null }
+        : { clase: 'pend', texto: 'Sin datos todavía', alertas: [], doc: null };
+    }
+    const version = d.version || '';
+    const alertas = alertasDe(fav, version);
+    if (fav.ultimaReforma && version && version < fav.ultimaReforma) {
+      alertas.unshift({ fecha: fav.ultimaReforma, texto: fav.ultimaReformaTexto || 'Existe una versión más reciente', edicion: '', url: fav.pagina, interna: true });
+    }
+    if (alertas.length) return { clase: 'alerta', texto: 'Posible reforma posterior', alertas, doc: d };
+    return { clase: 'ok', texto: 'Vigente' + (version ? ' · reforma ' + fechaCorta(version) : ''), alertas, doc: d };
+  }
+
+  // ------------------------------------------------------------ navegación
+  function ruta() {
+    const h = location.hash.replace(/^#\/?/, '') || 'inicio';
+    const [camino, qs] = h.split('?');
+    const partes = camino.split('/').map(decodeURIComponent);
+    const params = new URLSearchParams(qs || '');
+    return { partes, params };
+  }
+
+  function marcarMenu(nombre) {
+    document.querySelectorAll('[data-ruta]').forEach(a => a.classList.toggle('activo', a.dataset.ruta === nombre));
+  }
+
+  function render() {
+    const { partes, params } = ruta();
+    const r = partes[0];
+    vista.scrollTop = 0;
+    if (r === 'doc') { marcarMenu('fav-' + partes[1]); vistaDoc(partes[1], partes[2], params.get('q') || ''); }
+    else if (r === 'buscar') { marcarMenu('buscar'); vistaBuscar(params.get('q') || ''); }
+    else if (r === 'guardados') { marcarMenu('guardados'); vistaGuardados(); }
+    else if (r === 'biblioteca') { marcarMenu('biblioteca'); vistaBiblioteca(); }
+    else if (r === 'importar') { marcarMenu('biblioteca'); vistaBiblioteca(partes[1] || 'otro'); }
+    else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
+    else { marcarMenu('inicio'); vistaInicio(); }
+    actualizarBarraSel();
+    if (partes[0] !== 'doc' || !partes[2]) window.scrollTo(0, 0);
+  }
+
+  function pintarMenu() {
+    const cont = document.getElementById('menu-favoritos');
+    cont.innerHTML = E.fuentes.favoritos.map(f => {
+      const st = estadoFav(f);
+      return `<a href="#/doc/${f.id}" data-ruta="fav-${f.id}"><span class="sigla">${esc(f.sigla)}</span>${esc(f.corto || f.sigla)}${st.clase !== 'ok' ? '<span class="punto" title="' + esc(st.texto) + '"></span>' : ''}</a>`;
+    }).join('');
+    const ed = document.getElementById('estado-datos');
+    const act = E.meta && E.meta.actualizado;
+    ed.innerHTML = act
+      ? `Datos oficiales al<br><b>${esc(new Date(act).toLocaleString('es-EC', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }))}</b>${navigator.onLine ? '' : '<br>Sin conexión: mostrando copia guardada'}`
+      : 'Sin datos descargados';
+  }
+
+  // ------------------------------------------------------------ Inicio
+  function tarjetasFavoritos() {
+    return `<div class="favoritos">${E.fuentes.favoritos.map(f => {
+      const st = estadoFav(f);
+      const d = st.doc;
+      const n = d ? (d.articulos || []).length : 0;
+      const detalle = f.modo === 'pronunciamientos'
+        ? `${E.novedades.filter(x => x.categoria === 'pge' && /extracto/i.test(x.tipo)).length} extractos mensuales publicados`
+        : d ? `${n} ${d.tipoUnidad === 'norma' ? 'normas' : 'artículos y disposiciones'}` : esc(f.emisor);
+      return `<a class="tarjeta fav" href="#/doc/${f.id}">
+        <span class="sigla">${esc(f.sigla)}</span>
+        <h3>${esc(f.titulo)}</h3>
+        <span class="meta">${detalle}</span>
+        <span class="etiqueta ${st.clase}">${st.clase === 'ok' ? '●' : st.clase === 'alerta' ? '▲' : '○'} ${esc(st.texto)}</span>
+      </a>`;
+    }).join('')}</div>`;
+  }
+
+  function vistaInicio() {
+    const nuevas = E.novedades.filter(esNueva);
+    const saludo = (() => { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; })();
+    const alertas = E.fuentes.favoritos.map(f => ({ f, st: estadoFav(f) })).filter(x => x.st.clase === 'alerta');
+    vista.innerHTML = `
+      <div class="encabezado">
+        <div><h1>${saludo}</h1>
+        <p>${nuevas.length ? `<b>${nuevas.length}</b> publicaciones ${E.visitaAnterior ? 'nuevas desde tu última visita (' + fechaCorta(E.visitaAnterior) + ')' : 'en los últimos 30 días'}` : 'No hay publicaciones nuevas desde tu última visita'}.</p></div>
+        <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
+      </div>
+      ${alertas.map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      <h2 class="seccion">Favoritos</h2>
+      ${tarjetasFavoritos()}
+      <h2 class="seccion">Novedades del Registro Oficial ${nuevas.length ? `<span class="cuenta">${nuevas.length} nuevas</span>` : ''}</h2>
+      <div class="chips" id="filtros-nov" style="margin-bottom:12px"></div>
+      <div class="buscador" style="margin-bottom:14px">${icono.buscar}<input id="txt-nov" type="search" placeholder="Filtrar novedades (código, tema, entidad…)" value="${esc(E.textoNov)}" autocomplete="off"></div>
+      <div class="tarjeta novedades" id="lista-nov"></div>`;
+    pintarFiltrosNov();
+    pintarNovedades();
+    document.getElementById('txt-nov').addEventListener('input', e => { E.textoNov = e.target.value; E.limiteNov = 40; pintarNovedades(); });
+  }
+
+  function novFiltradas() {
+    const q = norm(E.textoNov).split(/\s+/).filter(Boolean);
+    return E.novedades.filter(n => {
+      if (E.filtroNov === 'nuevas' && !esNueva(n)) return false;
+      if (E.filtroNov !== 'todo' && E.filtroNov !== 'nuevas' && n.categoria !== E.filtroNov) return false;
+      if (q.length) { const t = norm(`${n.texto} ${n.institucion} ${n.codigo} ${n.edicion} ${n.tipo}`); return q.every(w => t.includes(w)); }
+      return true;
+    });
+  }
+
+  function pintarFiltrosNov() {
+    const cuenta = c => E.novedades.filter(n => n.categoria === c).length;
+    const opciones = [['todo', 'Todo', E.novedades.length], ['nuevas', 'Solo nuevas', E.novedades.filter(esNueva).length], ...Object.entries(CATS).map(([k, v]) => [k, v, cuenta(k)])];
+    const cont = document.getElementById('filtros-nov');
+    cont.innerHTML = opciones.map(([k, t, n]) => `<button class="chip" data-filtro="${k}" aria-pressed="${E.filtroNov === k}">${esc(t)} <span class="n">${n}</span></button>`).join('');
+    cont.onclick = e => {
+      const b = e.target.closest('[data-filtro]'); if (!b) return;
+      E.filtroNov = b.dataset.filtro; E.limiteNov = 40; pintarFiltrosNov(); pintarNovedades();
+    };
+  }
+
+  function itemNovedad(n, resaltar) {
+    const [a, m, d] = n.fecha.split('-');
+    const texto = n.codigo && n.texto.startsWith(n.codigo) ? n.texto.slice(n.codigo.length).trim() : n.texto;
+    return `<div class="nov">
+      <div class="fecha"><b>${+d}</b>${MES[+m - 1]} ${a}</div>
+      <div class="cuerpo">
+        <div class="cab"><span class="cat cat-${n.categoria}">${esc(CATS[n.categoria] || n.categoria)}</span>${esNueva(n) ? '<span class="nuevo">NUEVO</span>' : ''}${n.tipo ? `<span class="cat" style="--c:var(--texto-2)">${esc(n.tipo)}</span>` : ''}</div>
+        ${n.codigo ? `<div class="codigo">${resaltar(n.codigo)}</div>` : ''}
+        <div class="texto">${resaltar(texto)}</div>
+        <div class="pie">${n.institucion ? `<span>${esc(n.institucion)}</span>` : ''}<span>${esc(n.edicion)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver en Registro Oficial ↗</a></div>
+      </div>
+      <div></div>
+    </div>`;
+  }
+
+  function pintarNovedades() {
+    const lista = novFiltradas();
+    const cont = document.getElementById('lista-nov');
+    if (!cont) return;
+    const terms = norm(E.textoNov).split(/\s+/).filter(Boolean);
+    const res = s => resaltar(s, terms);
+    if (!lista.length) { cont.innerHTML = `<div class="vacio">${icono.buscar}<div>No hay novedades con ese filtro.</div></div>`; return; }
+    cont.innerHTML = lista.slice(0, E.limiteNov).map(n => itemNovedad(n, res)).join('') +
+      (lista.length > E.limiteNov ? `<button class="mas" id="mas-nov">Ver más (${lista.length - E.limiteNov} restantes)</button>` : '');
+    const mas = document.getElementById('mas-nov');
+    if (mas) mas.onclick = () => { E.limiteNov += 60; pintarNovedades(); };
+  }
+
+  function vistaFavoritos() {
+    vista.innerHTML = `<div class="encabezado"><div><h1>Favoritos</h1><p>Los cuatro cuerpos normativos principales.</p></div></div>
+      ${tarjetasFavoritos()}
+      <h2 class="seccion">Accesos</h2>
+      <div class="chips"><a class="chip" href="#/guardados">Mis fragmentos guardados</a><a class="chip" href="#/biblioteca">Biblioteca e importación</a></div>`;
+  }
+
+  // ------------------------------------------------------------ resaltado
+  function resaltar(texto, terms) {
+    texto = String(texto || '');
+    if (!terms || !terms.length) return esc(texto);
+    const base = normLen(texto);
+    const rangos = [];
+    for (const t of terms) {
+      if (!t) continue;
+      let i = base.indexOf(t);
+      while (i !== -1) { rangos.push([i, i + t.length]); i = base.indexOf(t, i + t.length); }
+    }
+    if (!rangos.length) return esc(texto);
+    rangos.sort((a, b) => a[0] - b[0]);
+    const unidos = [];
+    for (const r of rangos) { const u = unidos[unidos.length - 1]; if (u && r[0] <= u[1]) u[1] = Math.max(u[1], r[1]); else unidos.push([...r]); }
+    const chars = Array.from(texto);
+    let out = '', pos = 0;
+    for (const [a, b] of unidos) { out += esc(chars.slice(pos, a).join('')) + '<mark>' + esc(chars.slice(a, b).join('')) + '</mark>'; pos = b; }
+    return out + esc(chars.slice(pos).join(''));
+  }
+
+  function terminos(q) {
+    const out = [];
+    String(q || '').replace(/"([^"]+)"|(\S+)/g, (_, frase, pal) => { const t = normLen(frase || pal).trim(); if (t.length > 1) out.push(t); return ''; });
+    return out;
+  }
+
+  // ------------------------------------------------------------ Lector de documentos
+  function favPorId(id) { return E.fuentes.favoritos.find(f => f.id === id); }
+
+  function fuenteTexto(d) {
+    return [d.titulo, d.instrumento, d.version ? 'última reforma ' + fechaLarga(d.version) : '', d.fuente].filter(Boolean).join(' · ');
+  }
+
+  function fragmento(d, a) {
+    const reforma = (a.reformas || []).filter(r => r.aplicada).map(r => 'Texto reformado por ' + r.acuerdo + '.').join(' ');
+    return {
+      clave: d.id + '::' + a.id, docId: d.id, sigla: d.sigla || '', docTitulo: d.titulo, num: a.num,
+      titulo: a.titulo || '', grupo: a.grupo || '', texto: a.texto, nota: reforma, fuente: fuenteTexto(d),
+    };
+  }
+
+  function vistaDoc(id, ancla, q) {
+    const fav = favPorId(id);
+    const d = E.docs.get(id);
+    if (fav && fav.modo === 'pronunciamientos') return vistaPGE(fav);
+    if (!d) return vistaDocPendiente(fav || { id, sigla: '', titulo: 'Documento no encontrado' });
+    const st = fav ? estadoFav(fav) : { alertas: [] };
+    const terms = terminos(q);
+    const arts = d.articulos || [];
+    const grupos = [];
+    for (const a of arts) { const g = grupos[grupos.length - 1]; if (!g || g.nombre !== (a.grupo || '')) grupos.push({ nombre: a.grupo || '', arts: [a] }); else g.arts.push(a); }
+    const guardados = new Set(LS.get('guardados', []).map(g => g.clave));
+    vista.innerHTML = `
+      <div class="tarjeta doc-cab">
+        <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
+        <h1>${esc(d.titulo)}</h1>
+        ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <div class="acciones">
+          ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
+          ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
+          ${d.origen === 'importado' ? `<a class="btn peq" href="#/importar/${esc(fav ? fav.id : 'otro')}">${icono.subir} Reemplazar con versión nueva</a>` : ''}
+          <button class="btn peq oro" data-accion="todo-pdf">${icono.pdf} Exportar documento</button>
+        </div>
+      </div>
+      ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
+      ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
+      <div class="lector">
+        <nav class="tarjeta indice" aria-label="Índice">
+          <div class="buscador" style="margin:2px 2px 10px">${icono.buscar}<input id="buscar-doc" type="search" placeholder="Buscar en este documento" value="${esc(q)}" style="font-size:15px;padding:10px 10px 10px 40px;box-shadow:none"></div>
+          ${grupos.map((g, i) => `<details ${grupos.length < 6 || i === 0 ? 'open' : ''}><summary>${esc(g.nombre || 'Disposiciones')}</summary>${g.arts.map(a => `<a href="#/doc/${esc(id)}/${esc(a.id)}${q ? '?q=' + encodeURIComponent(q) : ''}"><b>${esc(a.num)}</b>${esc(a.titulo)}</a>`).join('')}</details>`).join('')}
+        </nav>
+        <div id="articulos">
+          ${q ? `<div class="info-caja" id="resumen-busq"></div>` : ''}
+          ${grupos.map(g => `${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
+        </div>
+      </div>`;
+    const inp = document.getElementById('buscar-doc');
+    let t;
+    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => filtrarDoc(inp.value), 220); });
+    if (q) filtrarDoc(q);
+    if (ancla) requestAnimationFrame(() => { const el = document.getElementById('u-' + ancla); if (el) { el.scrollIntoView({ block: 'start' }); el.classList.add('sel'); setTimeout(() => { if (!E.seleccion.has(d.id + '::' + ancla)) el.classList.remove('sel'); }, 1600); } });
+  }
+
+  function articuloHTML(d, a, terms, guardados) {
+    const clave = d.id + '::' + a.id;
+    const sel = E.seleccion.has(clave);
+    const ref = (a.reformas || []).map(r => `<div class="reforma"><b>${r.aplicada ? 'Texto reformado' : 'Reforma'} por ${esc(r.acuerdo)}</b> · ${esc((r.vigencia || []).join(' · '))}${r.incisoAnterior ? `<br><i>Inciso anterior:</i> ${esc(r.incisoAnterior)}` : ''}${r.url ? ` <a href="${esc(r.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>`).join('');
+    return `<article class="tarjeta art${sel ? ' sel' : ''}" id="u-${esc(a.id)}" data-clave="${esc(clave)}" data-n="${esc(norm(a.num + ' ' + a.titulo + ' ' + a.texto))}">
+      <div class="art-cab">
+        <input type="checkbox" class="check" data-accion="sel" ${sel ? 'checked' : ''} aria-label="Seleccionar ${esc(a.num)}">
+        <h3><span class="num">${esc(a.num)}</span>${resaltar(a.titulo, terms)}</h3>
+        <div class="art-acc">
+          <button class="icono-btn ${guardados.has(clave) ? 'on' : ''}" data-accion="guardar" title="Guardar en Mis fragmentos">${icono.estrella}</button>
+          <button class="icono-btn" data-accion="copiar" title="Copiar texto">${icono.copiar}</button>
+          <button class="icono-btn" data-accion="pdf" title="Exportar PDF">${icono.pdf}</button>
+          <button class="icono-btn" data-accion="img" title="Exportar imagen">${icono.img}</button>
+        </div>
+      </div>
+      <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
+      ${ref}
+    </article>`;
+  }
+
+  function filtrarDoc(q) {
+    const terms = terminos(q);
+    const id = ruta().partes[1];
+    const d = E.docs.get(id);
+    if (!d) return;
+    let visibles = 0;
+    const guardados = new Set(LS.get('guardados', []).map(g => g.clave));
+    document.querySelectorAll('#articulos .art').forEach(el => {
+      const ok = !terms.length || terms.every(t => el.dataset.n.includes(t));
+      el.hidden = !ok;
+      if (ok) {
+        visibles++;
+        const a = d.articulos.find(x => d.id + '::' + x.id === el.dataset.clave);
+        if (a) el.outerHTML = articuloHTML(d, a, terms, guardados);
+      }
+    });
+    document.querySelectorAll('#articulos .grupo-titulo').forEach(g => {
+      let s = g.nextElementSibling, alguno = false;
+      while (s && !s.classList.contains('grupo-titulo')) { if (!s.hidden && s.classList.contains('art')) alguno = true; s = s.nextElementSibling; }
+      g.hidden = !alguno;
+    });
+    let res = document.getElementById('resumen-busq');
+    if (terms.length) {
+      if (!res) { res = document.createElement('div'); res.className = 'info-caja'; res.id = 'resumen-busq'; document.getElementById('articulos').prepend(res); }
+      res.innerHTML = visibles ? `<b>${visibles}</b> ${d.tipoUnidad === 'norma' ? 'normas' : 'artículos'} contienen “${esc(q)}”.` : `Ningún artículo contiene “${esc(q)}”.`;
+    } else if (res) res.remove();
+  }
+
+  function vistaDocPendiente(fav) {
+    vista.innerHTML = `
+      <div class="tarjeta doc-cab"><div class="sigla">${esc(fav.sigla)}</div><h1>${esc(fav.titulo)}</h1>
+        <p>${esc(fav.emisor || '')}</p>
+        ${fav.ultimaReformaTexto ? `<p>Versión oficial más reciente conocida: ${esc(fav.ultimaReformaTexto)}</p>` : ''}
+      </div>
+      <div class="tarjeta" style="padding:22px">
+        <h2 style="margin:0 0 6px;font:600 20px var(--serif)">Importa el texto oficial una sola vez</h2>
+        <p style="color:var(--texto-2);margin:0 0 12px">El portal del SERCOP solo permite descargas desde Ecuador, así que el PDF se obtiene desde tu iPad y la app lo divide en artículos para buscarlos y exportarlos. Si hay una reforma nueva, la app te avisará.</p>
+        <ol class="pasos">
+          <li>Toca <b>Obtener del SERCOP</b>. Si se abre el PDF, toca <b>Compartir → Guardar en Archivos</b>.</li>
+          <li>Vuelve aquí y toca <b>Importar PDF</b> para elegir el archivo.</li>
+        </ol>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+          ${fav.pdf ? `<button class="btn oro" data-accion="obtener" data-fav="${esc(fav.id)}">${icono.externo} Obtener del SERCOP</button>` : ''}
+          <a class="btn primario" href="#/importar/${esc(fav.id)}">${icono.subir} Importar PDF</a>
+          ${fav.pagina ? `<a class="btn" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Ver página oficial</a>` : ''}
+        </div>
+      </div>`;
+  }
+
+  function vistaPGE(fav) {
+    const pge = E.novedades.filter(n => n.categoria === 'pge');
+    const extractos = pge.filter(n => /extracto/i.test(n.tipo) || /pronunciamientos/i.test(n.texto));
+    const otros = pge.filter(n => !extractos.includes(n));
+    const importados = [...E.docs.values()].filter(d => d.tipo === 'pge');
+    vista.innerHTML = `
+      <div class="tarjeta doc-cab"><div class="sigla">PGE</div><h1>${esc(fav.titulo)}</h1>
+        <p>La Procuraduría publica cada mes en el Registro Oficial los extractos de sus pronunciamientos (absolución de consultas).</p>
+        <div class="acciones"><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Portal de la Procuraduría</a>
+        <a class="btn peq oro" href="#/importar/pge">${icono.subir} Importar extracto en PDF</a></div>
+      </div>
+      <div class="info-caja">Para buscar dentro del texto de los pronunciamientos, descarga la edición del Registro Oficial o el extracto desde el portal de la PGE e impórtalo. Quedará incluido en el buscador.</div>
+      ${importados.length ? `<h2 class="seccion">Extractos importados</h2><div class="tarjeta lista">${importados.map(d => `<a class="fila" href="#/doc/${esc(d.id)}" style="text-decoration:none"><div class="grow"><div class="t">${esc(d.titulo)}</div><div class="s">${(d.articulos || []).length} secciones · importado el ${fechaCorta(d.importado)}</div></div>${icono.doc}</a>`).join('')}</div>` : ''}
+      <h2 class="seccion">Extractos publicados en el Registro Oficial</h2>
+      <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
+      ${otros.length ? `<h2 class="seccion">Otras resoluciones de la Procuraduría</h2><div class="tarjeta novedades">${otros.slice(0, 30).map(n => itemNovedad(n, esc)).join('')}</div>` : ''}`;
+  }
+
+  // ------------------------------------------------------------ Buscador global
+  function vistaBuscar(q) {
+    const rapidas = E.fuentes.consultasRapidas || [];
+    vista.innerHTML = `
+      <div class="encabezado"><div><h1>Buscador</h1><p>Busca en la LOSNCP, el Reglamento, las NCI, los documentos importados y las novedades. Usa comillas para frases exactas.</p></div></div>
+      <div class="buscador">${icono.buscar}<input id="q" type="search" placeholder="Ej.: administrador del contrato, “términos de referencia”, multas…" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></div>
+      <div class="chips" style="margin:14px 0 6px">${rapidas.map(r => `<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+      <div id="resultados" style="margin-top:18px"></div>`;
+    const inp = document.getElementById('q');
+    let t;
+    const ir = v => { history.replaceState(null, '', '#/buscar?q=' + encodeURIComponent(v)); buscar(v); };
+    inp.addEventListener('input', () => { clearTimeout(t); t = setTimeout(() => ir(inp.value), 250); });
+    vista.querySelector('.chips').onclick = e => { const b = e.target.closest('[data-q]'); if (b) { inp.value = b.dataset.q; ir(b.dataset.q); } };
+    if (q) buscar(q); else inp.focus({ preventScroll: true });
+  }
+
+  function indiceDe(d) {
+    if (!d._idx) d._idx = (d.articulos || []).map(a => ({ a, t: normLen(a.titulo || ''), x: normLen(a.texto || ''), n: normLen(a.num || '') }));
+    return d._idx;
+  }
+
+  function fragmentoTexto(texto, base, terms, largo = 260) {
+    let pos = -1;
+    for (const t of terms) { const i = base.indexOf(t); if (i !== -1 && (pos === -1 || i < pos)) pos = i; }
+    const chars = Array.from(texto);
+    const ini = Math.max(0, pos - 80);
+    let s = chars.slice(ini, ini + largo).join('');
+    return (ini > 0 ? '…' : '') + s + (ini + largo < chars.length ? '…' : '');
+  }
+
+  function buscar(q) {
+    const cont = document.getElementById('resultados');
+    const terms = terminos(q);
+    if (!terms.length) { cont.innerHTML = ''; return; }
+    const orden = ['losncp', 'rglosncp', 'nci'];
+    const docs = [...E.docs.values()].sort((a, b) => (orden.indexOf(a.id) + 1 || 9) - (orden.indexOf(b.id) + 1 || 9));
+    let html = '', total = 0;
+    for (const d of docs) {
+      const hits = [];
+      for (const it of indiceDe(d)) {
+        const todo = it.n + ' ' + it.t + ' ' + it.x;
+        if (!terms.every(t => todo.includes(t))) continue;
+        let puntos = 0;
+        for (const t of terms) { if (it.t.includes(t)) puntos += 10; puntos += Math.min(8, it.x.split(t).length - 1); }
+        hits.push({ it, puntos });
+      }
+      if (!hits.length) continue;
+      hits.sort((a, b) => b.puntos - a.puntos);
+      total += hits.length;
+      html += `<section class="tarjeta res-grupo"><header><b>${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</b><span class="cat">${hits.length} resultado${hits.length > 1 ? 's' : ''}</span></header>
+        ${hits.slice(0, 25).map(({ it }) => `<a class="res" href="#/doc/${esc(d.id)}/${esc(it.a.id)}?q=${encodeURIComponent(q)}">
+          <div class="t"><span class="num">${esc(it.a.num)}</span> ${resaltar(it.a.titulo, terms)}</div>
+          <div class="s">${resaltar(fragmentoTexto(it.a.texto, it.x, terms), terms)}</div></a>`).join('')}
+        ${hits.length > 25 ? `<a class="res" href="#/doc/${esc(d.id)}?q=${encodeURIComponent(q)}"><div class="t">Ver los ${hits.length} resultados en el documento →</div></a>` : ''}
+      </section>`;
+    }
+    const nov = E.novedades.filter(n => { const t = normLen(`${n.codigo} ${n.texto} ${n.institucion}`); return terms.every(w => t.includes(w)); });
+    if (nov.length) {
+      total += nov.length;
+      html += `<section class="tarjeta res-grupo"><header><b>Novedades del Registro Oficial</b><span class="cat">${nov.length}</span></header>
+        <div class="novedades">${nov.slice(0, 20).map(n => itemNovedad(n, s => resaltar(s, terms))).join('')}</div></section>`;
+    }
+    const faltan = E.fuentes.favoritos.filter(f => f.modo === 'importar' && !E.docs.has(f.id));
+    const aviso = faltan.length ? `<div class="info-caja">Aún no se incluyen ${faltan.map(f => `<a href="#/doc/${f.id}">${esc(f.sigla)}</a>`).join(' y ')} en la búsqueda: impórtalos una vez para buscarlos aquí.</div>` : '';
+    cont.innerHTML = aviso + (total ? `<p style="color:var(--texto-2);margin:0 0 12px">${total} coincidencias</p>` + html
+      : `<div class="vacio">${icono.buscar}<div>No hay resultados para “${esc(q)}”.</div></div>`);
+  }
+
+  // ------------------------------------------------------------ Mis fragmentos
+  function vistaGuardados() {
+    const lista = LS.get('guardados', []);
+    const frags = lista.map(g => { const d = E.docs.get(g.docId); const a = d && d.articulos.find(x => x.id === g.id); return d && a ? { g, d, a } : null; }).filter(Boolean);
+    const guardados = new Set(lista.map(g => g.clave));
+    vista.innerHTML = `
+      <div class="encabezado"><div><h1>Mis fragmentos</h1><p>Artículos que guardaste con la estrella para tenerlos a mano.</p></div>
+      ${frags.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-accion="guard-pdf">${icono.pdf} Todo en PDF</button><button class="btn" data-accion="guard-img">${icono.img} Todo en imagen</button></div>` : ''}</div>
+      ${frags.length ? frags.map(({ d, a }) => `<div class="grupo-titulo">${esc(d.sigla || d.titulo)}</div>` + articuloHTML(d, a, [], guardados)).join('')
+        : `<div class="tarjeta vacio">${icono.estrella}<div>Todavía no guardaste fragmentos.<br>Toca la estrella de cualquier artículo para guardarlo aquí.</div></div>`}`;
+  }
+
+  // ------------------------------------------------------------ Biblioteca e importación
+  function vistaBiblioteca(tipoImport) {
+    const importados = [...E.docs.values()].filter(d => d.origen === 'importado');
+    const cge = E.contraloria.filter(c => c.contratacion);
+    vista.innerHTML = `
+      <div class="encabezado"><div><h1>Biblioteca</h1><p>Importa PDF oficiales, consulta la normativa vigente de la Contraloría y accede a las fuentes.</p></div></div>
+      <section class="tarjeta" style="padding:22px" id="importar">
+        <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Importar un PDF oficial</h2>
+        <p style="margin:0 0 14px;color:var(--texto-2)">El archivo se procesa en tu iPad y no se envía a ningún servidor. Se divide en artículos para buscarlo y exportarlo.</p>
+        <div class="rejilla-2">
+          <label class="campo">Documento
+            <select id="imp-tipo">
+              <option value="losncp">LOSNCP · Ley Orgánica del SNCP</option>
+              <option value="rglosncp">RGLOSNCP · Reglamento General</option>
+              <option value="pge">Pronunciamiento o extracto de la PGE</option>
+              <option value="otro">Otro (resolución SERCOP, modelo de pliego, etc.)</option>
+            </select></label>
+          <label class="campo" id="imp-nombre-campo">Nombre para mostrar
+            <input id="imp-nombre" type="text" placeholder="Ej.: Resolución R.E-SERCOP-2026-0006"></label>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+          <button class="btn primario" data-accion="elegir-pdf">${icono.subir} Elegir PDF</button>
+          <button class="btn oro" data-accion="obtener" id="imp-obtener">${icono.externo} Obtener del SERCOP</button>
+        </div>
+        <div id="imp-estado" style="margin-top:14px"></div>
+      </section>
+      ${importados.length ? `<h2 class="seccion">Documentos importados</h2><div class="tarjeta lista">${importados.map(d => `
+        <div class="fila"><div class="grow"><a class="t" href="#/doc/${esc(d.id)}" style="text-decoration:none">${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</a>
+        <div class="s">${(d.articulos || []).length} ${d.modo === 'paginas' ? 'páginas' : 'unidades'} · ${d.version ? 'última reforma ' + fechaCorta(d.version) + ' · ' : ''}importado el ${fechaCorta(d.importado)} · ${esc(d.archivo || '')}</div></div>
+        <button class="icono-btn" data-accion="borrar-doc" data-id="${esc(d.id)}" title="Eliminar">${icono.borrar}</button></div>`).join('')}</div>` : ''}
+      <h2 class="seccion">Fuentes oficiales</h2>
+      <div class="tarjeta lista">${(E.fuentes.enlaces || []).map(l => `<a class="fila" href="${esc(l.url)}" target="_blank" rel="noopener" style="text-decoration:none"><div class="grow"><div class="t">${esc(l.titulo)}</div><div class="s">${esc(new URL(l.url).hostname)}</div></div>${icono.externo}</a>`).join('')}</div>
+      <h2 class="seccion">Contraloría · normativa vigente relacionada <span class="cuenta">${cge.length}</span></h2>
+      <div class="buscador" style="margin-bottom:12px">${icono.buscar}<input id="txt-cge" type="search" placeholder="Filtrar acuerdos, reglamentos, instructivos…" autocomplete="off"></div>
+      <div class="tarjeta lista" id="lista-cge"></div>`;
+    const sel = document.getElementById('imp-tipo');
+    if (tipoImport && [...sel.options].some(o => o.value === tipoImport)) sel.value = tipoImport;
+    const ajustar = () => {
+      const f = favPorId(sel.value);
+      document.getElementById('imp-nombre-campo').style.display = ['otro', 'pge'].includes(sel.value) ? '' : 'none';
+      const ob = document.getElementById('imp-obtener');
+      ob.style.display = f && f.pdf ? '' : 'none'; ob.dataset.fav = sel.value;
+    };
+    sel.onchange = ajustar; ajustar();
+    const pintarCGE = (q) => {
+      const terms = terminos(q);
+      const l = cge.filter(c => !terms.length || terms.every(t => normLen(c.partes.map(p => p.acuerdo + ' ' + p.descripcion).join(' ')).includes(t)));
+      document.getElementById('lista-cge').innerHTML = l.map(c => `<div class="fila"><div class="grow">${c.partes.map((p, i) => `<div style="${i ? 'margin-top:8px;padding-top:8px;border-top:1px dashed var(--borde)' : ''}"><div class="t">${resaltar(p.acuerdo, terms)} <span class="cat" style="--c:var(--cat-cge)">${esc(p.tipo)} ${esc(p.anio)}</span></div><div class="s" style="color:var(--texto)">${resaltar(p.descripcion, terms)}</div><div class="s">${esc((p.vigencia || []).join(' · '))}</div></div>`).join('')}</div>
+        <div style="display:flex;flex-direction:column;gap:6px">${c.enlaces.slice(0, 3).map((u, i) => `<a class="btn peq" href="${esc(u)}" target="_blank" rel="noopener">${icono.pdf} PDF${c.enlaces.length > 1 ? ' ' + (i + 1) : ''}</a>`).join('')}</div></div>`).join('') || '<div class="vacio">Sin resultados</div>';
+    };
+    pintarCGE('');
+    document.getElementById('txt-cge').addEventListener('input', e => pintarCGE(e.target.value));
+    if (tipoImport) document.getElementById('importar').scrollIntoView({ block: 'start' });
+  }
+
+  async function procesarPDF(datos, nombreArchivo) {
+    const tipo = (document.getElementById('imp-tipo') || {}).value || E.importPendiente || 'otro';
+    const nombre = ((document.getElementById('imp-nombre') || {}).value || '').trim();
+    const est = document.getElementById('imp-estado');
+    const pintar = h => { if (est) est.innerHTML = h; };
+    pintar(`<div>Leyendo <b>${esc(nombreArchivo)}</b>…</div><div class="progreso"><div id="imp-barra"></div></div>`);
+    try {
+      const paginas = await Importador.leerPDF(datos, p => { const b = document.getElementById('imp-barra'); if (b) b.style.width = Math.round(p * 100) + '%'; });
+      const { unidades, modo } = Importador.dividir(paginas);
+      const ref = Importador.detectarReforma(paginas);
+      const fav = favPorId(tipo);
+      const id = fav && fav.modo === 'importar' ? fav.id : (tipo === 'pge' ? 'pge-' : 'imp-') + Date.now().toString(36);
+      const doc = {
+        id, tipo, origen: 'importado', modo,
+        sigla: fav && fav.modo === 'importar' ? fav.sigla : tipo === 'pge' ? 'PGE' : '',
+        titulo: fav && fav.modo === 'importar' ? fav.titulo : (nombre || nombreArchivo.replace(/\.pdf$/i, '')),
+        instrumento: fav && fav.modo === 'importar' ? fav.emisor : '',
+        version: ref.fecha || '', versionTexto: ref.fragmento,
+        fuente: fav && fav.pdf ? fav.pdf : '', archivo: nombreArchivo,
+        importado: hoyISO(), articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+      };
+      E.docPendiente = doc;
+      const advert = fav && fav.ultimaReforma && doc.version && doc.version < fav.ultimaReforma
+        ? `<div class="alerta-caja">Este PDF tiene última reforma ${fechaCorta(doc.version)}, pero existe una más reciente (${esc(fav.ultimaReformaTexto)}). Te recomendamos descargar la versión actualizada.</div>` : '';
+      pintar(`${advert}<div class="info-caja"><b>${esc(doc.titulo)}</b><br>
+        Se reconocieron <b>${unidades.length}</b> ${modo === 'paginas' ? 'páginas (no se detectaron artículos)' : 'artículos y disposiciones'} en ${paginas.length} páginas.<br>
+        <label class="campo" style="margin-top:10px;max-width:280px">Fecha de última reforma ${ref.fecha ? '(detectada)' : '(no detectada, indícala)'}
+        <input type="date" id="imp-fecha" value="${esc(doc.version)}"></label>
+        ${unidades.slice(0, 3).map(u => `<div style="margin-top:8px;font-size:14px"><b>${esc(u.num)}</b> ${esc(u.titulo)} — ${esc(u.texto.slice(0, 120))}…</div>`).join('')}
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap"><button class="btn primario" data-accion="confirmar-import">Guardar en la app</button><button class="btn" data-accion="cancelar-import">Cancelar</button></div></div>`);
+    } catch (e) {
+      console.error(e);
+      pintar(`<div class="alerta-caja">No se pudo leer el PDF: ${esc(e.message || e)}. Verifica que sea un PDF con texto (no escaneado).</div>`);
+    }
+  }
+
+  async function confirmarImport() {
+    const doc = E.docPendiente; if (!doc) return;
+    const f = document.getElementById('imp-fecha');
+    if (f) doc.version = f.value || '';
+    try { await BD.guardar(doc); } catch (e) { aviso('No se pudo guardar en el dispositivo: ' + e.message); return; }
+    delete doc._idx;
+    E.docs.set(doc.id, doc);
+    E.docPendiente = null;
+    pintarMenu();
+    aviso('Documento guardado: ' + doc.titulo);
+    location.hash = '#/doc/' + doc.id;
+  }
+
+  async function obtenerOficial(favId) {
+    const fav = favPorId(favId);
+    if (!fav || !fav.pdf) return;
+    aviso('Descargando del SERCOP…', 4000);
+    try {
+      const r = await fetch(fav.pdf, { mode: 'cors' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const datos = new Uint8Array(await r.arrayBuffer());
+      if (!location.hash.startsWith('#/importar')) { location.hash = '#/importar/' + favId; await new Promise(r2 => setTimeout(r2, 50)); }
+      await procesarPDF(datos, fav.pdf.split('/').pop());
+    } catch {
+      // El portal no permite la descarga directa desde otra página: se abre el PDF para guardarlo.
+      window.open(fav.pdf, '_blank', 'noopener');
+      aviso('Se abrió el PDF oficial. Guárdalo en Archivos y luego toca “Importar PDF”.', 6000);
+    }
+  }
+
+  // ------------------------------------------------------------ selección y exportación
+  function fragDeClave(clave) {
+    const [docId, id] = clave.split('::');
+    const d = E.docs.get(docId); const a = d && d.articulos.find(x => x.id === id);
+    return d && a ? fragmento(d, a) : null;
+  }
+
+  function actualizarBarraSel() {
+    const barra = document.getElementById('barra-seleccion');
+    const n = E.seleccion.size;
+    barra.hidden = n === 0;
+    document.getElementById('sel-cuenta').textContent = n === 1 ? '1 seleccionado' : n + ' seleccionados';
+  }
+
+  async function exportar(frags, formato) {
+    if (!frags.length) return;
+    try {
+      aviso(formato === 'pdf' ? 'Generando PDF…' : 'Generando imagen…', 1500);
+      const salida = formato === 'pdf' ? Exportar.pdf(frags) : await Exportar.imagen(frags);
+      const r = await Exportar.compartir(salida);
+      if (r === 'descargado') aviso('Archivo generado: ' + salida.nombre);
+    } catch (e) { aviso(e.message || String(e), 5000); }
+  }
+
+  // ------------------------------------------------------------ eventos globales
+  document.addEventListener('click', async e => {
+    const b = e.target.closest('[data-accion]');
+    if (!b) return;
+    const acc = b.dataset.accion;
+    const art = b.closest('.art');
+    const clave = art && art.dataset.clave;
+    if (acc === 'sel' && clave) {
+      if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
+      art.classList.toggle('sel', b.checked); actualizarBarraSel(); return;
+    }
+    if (acc === 'guardar' && clave) {
+      const lista = LS.get('guardados', []);
+      const i = lista.findIndex(g => g.clave === clave);
+      if (i >= 0) { lista.splice(i, 1); b.classList.remove('on'); aviso('Quitado de Mis fragmentos'); }
+      else { const [docId, id] = clave.split('::'); lista.unshift({ clave, docId, id, fecha: hoyISO() }); b.classList.add('on'); aviso('Guardado en Mis fragmentos'); }
+      LS.set('guardados', lista); return;
+    }
+    if (acc === 'copiar' && clave) {
+      const f = fragDeClave(clave);
+      const txt = `${f.docTitulo}\n${f.num}${f.titulo ? ' - ' + f.titulo : ''}\n\n${f.texto}\n\nFuente: ${f.fuente}`;
+      try { await navigator.clipboard.writeText(txt); aviso('Texto copiado'); } catch { aviso('No se pudo copiar'); }
+      return;
+    }
+    if ((acc === 'pdf' || acc === 'img') && clave) return exportar([fragDeClave(clave)], acc);
+    if (acc === 'sel-pdf') return exportar([...E.seleccion.values()], 'pdf');
+    if (acc === 'sel-img') return exportar([...E.seleccion.values()], 'img');
+    if (acc === 'sel-limpiar') {
+      E.seleccion.clear();
+      document.querySelectorAll('.art.sel').forEach(el => { el.classList.remove('sel'); const c = el.querySelector('.check'); if (c) c.checked = false; });
+      actualizarBarraSel(); return;
+    }
+    if (acc === 'todo-pdf') {
+      const d = E.docs.get(ruta().partes[1]); if (!d) return;
+      const visibles = [...document.querySelectorAll('#articulos .art')].filter(el => !el.hidden).map(el => fragDeClave(el.dataset.clave)).filter(Boolean);
+      return exportar(visibles, 'pdf');
+    }
+    if (acc === 'guard-pdf' || acc === 'guard-img') {
+      const frags = LS.get('guardados', []).map(g => fragDeClave(g.clave)).filter(Boolean);
+      return exportar(frags, acc === 'guard-pdf' ? 'pdf' : 'img');
+    }
+    if (acc === 'elegir-pdf') { document.getElementById('archivo-pdf').click(); return; }
+    if (acc === 'obtener') return obtenerOficial(b.dataset.fav);
+    if (acc === 'confirmar-import') return confirmarImport();
+    if (acc === 'cancelar-import') { E.docPendiente = null; document.getElementById('imp-estado').innerHTML = ''; return; }
+    if (acc === 'borrar-doc') {
+      const id = b.dataset.id; const d = E.docs.get(id);
+      if (!confirm(`¿Eliminar “${d ? d.titulo : id}” de este iPad?`)) return;
+      await BD.borrar(id); E.docs.delete(id); pintarMenu(); render(); aviso('Documento eliminado');
+    }
+  });
+
+  document.getElementById('archivo-pdf').addEventListener('change', async e => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!f) return;
+    await procesarPDF(new Uint8Array(await f.arrayBuffer()), f.name);
+  });
+
+  window.addEventListener('hashchange', render);
+  window.addEventListener('online', pintarMenu);
+  window.addEventListener('offline', pintarMenu);
+
+  // ------------------------------------------------------------ arranque
+  (async function iniciar() {
+    vista.innerHTML = '<div class="vacio">Cargando normativa…</div>';
+    registrarVisita();
+    try { await cargar(); }
+    catch (e) { vista.innerHTML = `<div class="alerta-caja">No se pudieron cargar los datos: ${esc(e.message)}</div>`; return; }
+    pintarMenu();
+    render();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+      navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW', err));
+    }
+  })();
+})();

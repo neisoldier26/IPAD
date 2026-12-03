@@ -1,0 +1,485 @@
+#!/usr/bin/env python3
+"""Recolector de normativa de contratación pública del Ecuador.
+
+Fuentes que se consultan automáticamente:
+  * Registro Oficial (RSS de búsqueda): resoluciones del SERCOP, extractos de
+    pronunciamientos de la Procuraduría General del Estado, acuerdos de la
+    Contraloría, leyes y decretos que mencionan la contratación pública.
+  * Contraloría General del Estado: normativa vigente y texto de las Normas de
+    Control Interno (NCI), dividido por norma.
+
+Genera los archivos JSON de la carpeta data/ que lee la aplicación web.
+Solo usa la biblioteca estándar de Python y el programa `pdftotext` (poppler).
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import time
+import unicodedata
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parent.parent
+DATA = RAIZ / "data"
+UA = "Mozilla/5.0 (compatible; NormativaCP/1.0; actualizacion diaria)"
+
+RO_BASE = "https://www.registroficial.gob.ec/"
+CGE_BASE = "https://www.contraloria.gob.ec/"
+
+# Búsquedas en el Registro Oficial. Cada consulta recorre varias páginas del RSS.
+RO_CONSULTAS = [
+    "SERCOP",
+    "Contratación Pública",
+    "Sistema Nacional de Contratación Pública",
+    "Procuraduría General del Estado",
+    "Contraloría General del Estado",
+    "Normas de Control Interno",
+]
+RO_PAGINAS_MAX = 12          # 20 ediciones por página
+RO_DESDE = "2024-01-01"      # historial mínimo en la primera carga
+
+LOG: list[str] = []
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+    LOG.append(msg)
+
+
+# ---------------------------------------------------------------- utilidades
+
+def descargar(url: str, datos: bytes | None = None, cabeceras: dict | None = None,
+              intentos: int = 3, timeout: int = 90) -> bytes:
+    ultimo = None
+    for n in range(intentos):
+        try:
+            req = urllib.request.Request(url, data=datos, headers={"User-Agent": UA, **(cabeceras or {})})
+            with urllib.request.urlopen(req, timeout=timeout) as r:
+                return r.read()
+        except Exception as e:  # noqa: BLE001
+            ultimo = e
+            time.sleep(2 + 3 * n)
+    raise RuntimeError(f"No se pudo descargar {url}: {ultimo}")
+
+
+def sin_tildes(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", s) if unicodedata.category(c) != "Mn").lower()
+
+
+def limpiar(s: str) -> str:
+    s = html.unescape(re.sub(r"<[^>]+>", " ", s))
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def guardar(nombre: str, obj) -> None:
+    ruta = DATA / nombre
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_text(json.dumps(obj, ensure_ascii=False, indent=1), encoding="utf-8")
+    log(f"  -> {ruta.relative_to(RAIZ)} ({ruta.stat().st_size // 1024} KB)")
+
+
+def leer(nombre: str, defecto):
+    ruta = DATA / nombre
+    if ruta.exists():
+        try:
+            return json.loads(ruta.read_text(encoding="utf-8"))
+        except Exception:  # noqa: BLE001
+            pass
+    return defecto
+
+
+def pdf_a_texto(contenido: bytes) -> str:
+    with tempfile.TemporaryDirectory() as tmp:
+        p = Path(tmp) / "doc.pdf"
+        p.write_bytes(contenido)
+        res = subprocess.run(["pdftotext", "-enc", "UTF-8", str(p), "-"], capture_output=True, check=True)
+        return res.stdout.decode("utf-8", errors="ignore")
+
+
+# ------------------------------------------------------- Registro Oficial
+
+RE_INSTITUCION = re.compile(r"^[A-ZÁÉÍÓÚÑÜ0-9 ,.;()\-–“”\"/&]+:$")
+RE_TIPO = re.compile(r"^(ACUERDOS?|RESOLUCI[OÓ]N(ES)?|DECRETOS?|EXTRACTOS?|LEY(ES)?|ORDENANZAS?.*|DICT[AÁ]MENES|"
+                     r"SENTENCIAS?|CIRCULAR(ES)?|OFICIOS?|REGLAMENTOS?|CONVENIOS?|FE DE ERRATAS?|AVISOS?|"
+                     r"INSTRUCTIVOS?|NORMAS?|OBJECIONES?)\s*:?$", re.I)
+RE_FUNCION = re.compile(r"^FUNCI[OÓ]N\b|^GOBIERNOS AUT[OÓ]NOMOS", re.I)
+
+CLAVES_CP = re.compile(
+    r"contrataci[oó]n p[uú]blica|sercop|losncp|rglosncp|sistema nacional de contrataci[oó]n|"
+    r"compras p[uú]blicas|cat[aá]logo electr[oó]nico|proveedores del estado|r[eé]gimen especial|"
+    r"contratos? de obra|fiscalizaci[oó]n de (obras|contratos)|administrador(es)? de(l)? contrato|"
+    r"pliegos|[ií]nfima cuant[ií]a|subasta inversa|precio referencial",
+    re.I,
+)
+
+
+def lineas_sumario(contenido_html: str) -> list[str]:
+    s = re.sub(r"<br\s*/?>", "\n", contenido_html, flags=re.I)
+    s = re.sub(r"</p\s*>", "\n\n", s, flags=re.I)
+    s = html.unescape(re.sub(r"<[^>]+>", "", s))
+    lineas = [re.sub(r"[ \t ]+", " ", l).strip() for l in s.split("\n")]
+    # Une líneas cortadas a mitad de frase (empiezan en minúscula).
+    salida: list[str] = []
+    for l in lineas:
+        if salida and l and salida[-1] and (l[0].islower() or salida[-1].endswith((",", " de", " la", " del", " y"))) \
+                and not RE_INSTITUCION.match(salida[-1]):
+            salida[-1] = salida[-1] + " " + l
+        else:
+            salida.append(l)
+    return salida
+
+
+def es_mayusculas(l: str) -> bool:
+    letras = [c for c in l if c.isalpha()]
+    return len(letras) >= 3 and sum(c.isupper() for c in letras) / len(letras) > 0.9
+
+
+def entradas_sumario(contenido_html: str) -> list[dict]:
+    """Convierte el sumario de una edición en entradas {institucion, tipo, texto}.
+
+    Formato habitual:  INSTITUCIÓN:  /  CÓDIGO Descripción
+    Formato alterno:   INSTITUCIÓN  /  DECRETO No. 461  /  TÍTULO EN MAYÚSCULAS
+    """
+    institucion, tipo, pendiente = "", "", ""
+    cab: dict | None = None  # entrada del formato alterno en construcción
+    entradas: list[dict] = []
+
+    def cerrar_cab():
+        nonlocal cab
+        if cab:
+            entradas.append({"institucion": cab["inst"], "tipo": cab["tipo"],
+                             "texto": (cab["codigo"] + " " + " ".join(cab["titulo"])).strip()})
+            cab = None
+
+    for l in lineas_sumario(contenido_html):
+        if not l:
+            cerrar_cab()
+            pendiente = ""
+            continue
+        mc = re.match(r"^(DECRETO|RESOLUCI[OÓ]N|ACUERDO|LEY)?\s*(?:EJECUTIVO\s*)?(No\.|Nro\.|N°)\s*([A-Za-z0-9.\-]+)\s*$", l, re.I)
+        if mc:
+            cerrar_cab()
+            t = (mc.group(1) or tipo or "").upper()
+            cab = {"inst": institucion or pendiente, "tipo": t, "codigo": mc.group(3), "titulo": []}
+            pendiente = ""
+            continue
+        if cab is not None:
+            cab["titulo"].append(l)
+            continue
+        if RE_FUNCION.match(l) and not l.endswith(":") and es_mayusculas(l):
+            institucion, tipo, pendiente = "", "", ""
+            continue
+        if RE_TIPO.match(l) and es_mayusculas(l.split(":")[0]):
+            tipo = l.rstrip(":").strip().upper()
+            pendiente = ""
+            continue
+        if es_mayusculas(l) and l.endswith(":"):
+            institucion = (pendiente + " " + l).strip().rstrip(":").strip() if pendiente else l.rstrip(":").strip()
+            pendiente = ""
+            continue
+        if es_mayusculas(l) and len(l) < 120 and not re.match(r"^[A-Z0-9.\-]+-\d{4}", l) and not re.search(r"\d{3,}", l):
+            # Encabezado partido en varias líneas (sin dos puntos todavía).
+            pendiente = (pendiente + " " + l).strip()
+            continue
+        if pendiente and not institucion:
+            institucion, pendiente = pendiente, ""
+        entradas.append({"institucion": institucion, "tipo": tipo, "texto": l})
+    cerrar_cab()
+    for e in entradas:
+        t = e["texto"]
+        cod = codigo_documento(t)
+        resto = t[len(cod):].strip() if cod and t.startswith(cod) else t
+        if resto.isupper() and len(resto) > 40:  # títulos en mayúsculas → tipo oración
+            resto = resto[:1] + resto[1:].lower()
+            e["texto"] = (cod + " " + resto).strip() if cod and t.startswith(cod) else resto
+    return entradas
+
+
+def categoria(inst: str, texto: str) -> str | None:
+    i, t = sin_tildes(inst), sin_tildes(texto)
+    if "contratacion publica" in i or "sercop" in t[:40] or (not i and "contratacion publica" in t and "resolucion" in t[:12]):
+        return "sercop"
+    if "procuraduria general" in i:
+        return "pge"
+    if "contraloria general" in i:
+        return "cge"
+    if CLAVES_CP.search(texto):
+        if re.search(r"asamblea|presidencia|decreto|ley ", i + " " + t[:60]):
+            return "ley"
+        return "otros"
+    return None
+
+
+def codigo_documento(texto: str) -> str:
+    m = re.match(r"^(No\.\s*)?([A-ZÁÉÍÓÚ0-9][A-Za-zÁÉÍÓÚ0-9.\-]*-\d{2,4}(-[A-Za-z0-9]+)*|\d{1,4}(-\d{2,4})?)\b", texto)
+    return m.group(2) if m else ""
+
+
+def actualizar_registro_oficial() -> list[dict]:
+    log("Registro Oficial: leyendo RSS de búsqueda…")
+    previas = {n["id"]: n for n in leer("novedades.json", {}).get("items", [])}
+    nuevas: dict[str, dict] = {}
+    primera_carga = not previas
+    for consulta in RO_CONSULTAS:
+        for pagina in range(1, RO_PAGINAS_MAX + 1):
+            q = urllib.parse.urlencode({"s": consulta, "feed": "rss2", **({"paged": pagina} if pagina > 1 else {})})
+            try:
+                xml = descargar(RO_BASE + "?" + q).decode("utf-8", errors="ignore")
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! {consulta} p{pagina}: {e}")
+                break
+            items = re.findall(r"<item>(.*?)</item>", xml, re.S)
+            if not items:
+                break
+            mas_antigua = "9999"
+            conocidas = 0
+            for it in items:
+                titulo = limpiar(re.search(r"<title>(.*?)</title>", it, re.S).group(1))
+                enlace = re.search(r"<link>(.*?)</link>", it).group(1).strip()
+                fecha = parsedate_to_datetime(re.search(r"<pubDate>(.*?)</pubDate>", it).group(1))
+                fecha_iso = fecha.astimezone(timezone.utc).date().isoformat()
+                mas_antigua = min(mas_antigua, fecha_iso)
+                m = re.search(r"<content:encoded><!\[CDATA\[(.*?)\]\]>", it, re.S)
+                contenido = m.group(1) if m else ""
+                for e in entradas_sumario(contenido):
+                    cat = categoria(e["institucion"], e["texto"])
+                    if not cat:
+                        continue
+                    ident = hashlib.sha1((enlace + "|" + e["texto"]).encode()).hexdigest()[:14]
+                    if ident in previas:
+                        conocidas += 1
+                    nuevas[ident] = {
+                        "id": ident,
+                        "fecha": fecha_iso,
+                        "edicion": titulo,
+                        "url": enlace,
+                        "categoria": cat,
+                        "institucion": e["institucion"].title() if e["institucion"] else "",
+                        "tipo": e["tipo"].capitalize(),
+                        "codigo": codigo_documento(e["texto"]),
+                        "texto": e["texto"],
+                    }
+            # Corta el recorrido cuando ya se alcanzó lo conocido o la fecha mínima.
+            if mas_antigua < RO_DESDE or (not primera_carga and conocidas and pagina >= 2):
+                break
+            time.sleep(1)
+        log(f"  {consulta}: {len(nuevas)} entradas acumuladas")
+    # Las ediciones leídas en esta ejecución reemplazan por completo sus entradas anteriores.
+    urls_vistas = {n["url"] for n in nuevas.values()}
+    combinado = {k: v for k, v in previas.items() if v["url"] not in urls_vistas}
+    combinado.update(nuevas)
+    ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    for ident, item in combinado.items():
+        item.setdefault("detectado", previas.get(ident, {}).get("detectado") or ahora)
+    lista = sorted(combinado.values(), key=lambda x: (x["fecha"], x["id"]), reverse=True)
+    return lista
+
+
+# ---------------------------------------------------------------- Contraloría
+
+def normativa_contraloria() -> list[dict]:
+    log("Contraloría: consultando normativa vigente…")
+    cuerpo = json.dumps({"bl": "0", "aa": "0", "cr": "", "vi": "V", "am": "1"}).encode()
+    crudo = descargar(CGE_BASE + "sistema/WFNormativa.aspx/ConsultaNormativa", datos=cuerpo,
+                      cabeceras={"Content-Type": "application/json; charset=utf-8"})
+    d = json.loads(crudo)["d"]
+    salida = []
+    for li in re.findall(r'<li style="padding:1em.*?</li>', d, re.S):
+        tags = [limpiar(x) for x in re.findall(r"<span style='display:inline-block[^']*'>(.*?)</span>", li)]
+        titulos = [limpiar(x) for x in re.findall(r"<div style='font-size:1.1em[^']*'>(.*?)</div>", li, re.S)]
+        descr = [limpiar(x) for x in re.findall(r"<div style='color:#555[^']*'>(.*?)</div>", li, re.S)]
+        info = [limpiar(x) for x in re.findall(r"<div><span style='color:#007936;'>.*?</span>(.*?)</div>", li)]
+        enlaces = [html.unescape(x) for x in re.findall(r'href="([^"]+)"', li)]
+        if not titulos:
+            continue
+        partes = []
+        for i, t in enumerate(titulos):
+            partes.append({
+                "acuerdo": t,
+                "descripcion": descr[i] if i < len(descr) else "",
+                "tipo": tags[2 * i] if 2 * i < len(tags) else "",
+                "anio": tags[2 * i + 1] if 2 * i + 1 < len(tags) else "",
+                "vigencia": [x for x in info[2 * i: 2 * i + 2]],
+            })
+        texto_total = sin_tildes(" ".join(titulos + descr))
+        salida.append({
+            "id": hashlib.sha1(titulos[0].encode()).hexdigest()[:10],
+            "partes": partes,
+            "enlaces": [urllib.parse.urljoin(CGE_BASE, e) for e in enlaces],
+            "contratacion": bool(re.search(r"contrat|control interno|bienes|obra|pertinencia|compensacion", texto_total)),
+        })
+    log(f"  {len(salida)} instrumentos vigentes")
+    return salida
+
+
+RE_PIE = re.compile(r"^(\s*Direcci[oó]n Nacional Jur[ií]dica.*|\s*P[aá]gina\s+\d+.*|\s*\d{1,3}\s*)$")
+RE_NORMA = re.compile(r"^(\d{3}-\d{2})\s+(.+)$")
+RE_GRUPO = re.compile(r"^(\d{3})\s+([A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ ,]+)$")
+
+
+def dividir_nci(texto: str) -> list[dict]:
+    lineas = [l.rstrip() for l in texto.replace("\f", "\n").split("\n")]
+    lineas = [l for l in lineas if not RE_PIE.match(l)]
+    # El índice repite los títulos con puntos suspensivos; el cuerpo empieza después.
+    inicio = 0
+    for i, l in enumerate(lineas):
+        if re.search(r"\.{5,}\s*\d+\s*$", l):
+            inicio = i + 1
+    normas: list[dict] = []
+    grupo = ""
+    actual = None
+    for l in lineas[inicio:]:
+        s = l.strip()
+        mg = RE_GRUPO.match(s)
+        if mg and len(s) < 90:
+            grupo = f"{mg.group(1)} {mg.group(2).strip().capitalize()}"
+            continue
+        mn = RE_NORMA.match(s)
+        if mn and len(s) < 160:
+            actual = {"num": mn.group(1), "titulo": mn.group(2).strip().rstrip("."), "grupo": grupo, "lineas": []}
+            normas.append(actual)
+            continue
+        if actual is not None:
+            actual["lineas"].append(s)
+    salida = []
+    for n in normas:
+        # Títulos largos que continúan en la línea siguiente (empieza en minúscula).
+        cuerpo = n["lineas"]
+        while cuerpo and cuerpo[0] and cuerpo[0][0].islower() and len(cuerpo[0]) < 90:
+            n["titulo"] += " " + cuerpo.pop(0)
+        salida.append({
+            "id": n["num"],
+            "num": n["num"],
+            "titulo": n["titulo"],
+            "grupo": n["grupo"],
+            "texto": unir_parrafos(cuerpo),
+        })
+    return salida
+
+
+def unir_parrafos(lineas: list[str]) -> str:
+    parrafos: list[str] = []
+    buf = ""
+    for l in lineas:
+        if not l:
+            if buf:
+                parrafos.append(buf)
+                buf = ""
+            continue
+        if buf and (re.match(r"^[-•]\s", l) or (buf.endswith((".", ":", ";")) and (l[0].isupper() or re.match(r"^[a-z0-9]{1,3}[\).]", l)))):
+            parrafos.append(buf)
+            buf = l
+        else:
+            buf = (buf + " " + l).strip() if buf else l
+    if buf:
+        parrafos.append(buf)
+    return "\n".join(re.sub(r"(\w)- (\w)", r"\1\2", p) for p in parrafos)
+
+
+def normas_control_interno(instrumentos: list[dict]) -> dict | None:
+    log("Contraloría: descargando Normas de Control Interno…")
+    base = None
+    reformas = []
+    for ins in instrumentos:
+        for i, p in enumerate(ins["partes"]):
+            d = sin_tildes(p["descripcion"])
+            if i == 0 and d.startswith("normas de control interno para las entidades"):
+                base = ins
+            elif "reformar las normas de control interno" in d or ("reforma" in d and "normas de control interno" in d and "instructivo" not in d):
+                reformas.append((p, ins["enlaces"][-1] if ins["enlaces"] else ""))
+    if not base:
+        log("  ! No se encontró el acuerdo base de las NCI")
+        return None
+    # El acuerdo base suele tener 2 PDF: el acuerdo y las normas; se usa el que más normas produzca.
+    mejor: list[dict] = []
+    fuente = ""
+    for url in base["enlaces"]:
+        try:
+            normas = dividir_nci(pdf_a_texto(descargar(url)))
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! {url}: {e}")
+            continue
+        if len(normas) > len(mejor):
+            mejor, fuente = normas, url
+    if not mejor:
+        return None
+    notas = []
+    # Reformas publicadas por acuerdo: se adjuntan a la norma afectada.
+    for p, url in reformas:
+        if p["acuerdo"] == base["partes"][0]["acuerdo"]:
+            continue
+        try:
+            txt = pdf_a_texto(descargar(url))
+        except Exception:  # noqa: BLE001
+            txt = ""
+        parte = txt.split("ACUERDA", 1)[-1] if txt else ""
+        operativo = unir_parrafos([l.strip() for l in parte.split("DISPOSICI")[0].splitlines()]).strip(": \n")
+        afectadas = sorted(set(re.findall(r"\b\d{3}-\d{2}\b", p["descripcion"] + " " + operativo)))
+        notas.append({"acuerdo": p["acuerdo"], "vigencia": p["vigencia"], "normas": afectadas,
+                      "texto": operativo[:4000], "url": url})
+        sustitucion = re.search(r"sustituyendo el contenido del inciso (?:último|final) por el siguiente texto:\s*[“\"](.+?)[”\"]",
+                                operativo, re.S)
+        for n in mejor:
+            if n["num"] in afectadas:
+                reforma = {"acuerdo": p["acuerdo"], "texto": operativo[:4000], "vigencia": p["vigencia"], "url": url}
+                if sustitucion and len(afectadas) == 1:
+                    parrafos = n["texto"].split("\n")
+                    reforma["incisoAnterior"] = parrafos[-1]
+                    parrafos[-1] = sustitucion.group(1).strip()
+                    n["texto"] = "\n".join(parrafos)
+                    reforma["aplicada"] = True
+                n.setdefault("reformas", []).append(reforma)
+    log(f"  {len(mejor)} normas, {len(notas)} reformas")
+    return {
+        "id": "nci",
+        "titulo": "Normas de Control Interno",
+        "subtitulo": base["partes"][0]["descripcion"].capitalize(),
+        "instrumento": base["partes"][0]["acuerdo"],
+        "vigencia": base["partes"][0]["vigencia"],
+        "reformas": notas,
+        "fuente": fuente,
+        "tipoUnidad": "norma",
+        "articulos": mejor,
+        "generado": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+
+
+# ---------------------------------------------------------------------- main
+
+def main() -> int:
+    DATA.mkdir(exist_ok=True)
+    estado = {}
+    try:
+        novedades = actualizar_registro_oficial()
+        guardar("novedades.json", {"items": novedades})
+        estado["registro_oficial"] = {"ok": True, "items": len(novedades)}
+    except Exception as e:  # noqa: BLE001
+        log(f"! Registro Oficial: {e}")
+        estado["registro_oficial"] = {"ok": False, "error": str(e)}
+    try:
+        cge = normativa_contraloria()
+        guardar("contraloria.json", {"items": cge})
+        estado["contraloria"] = {"ok": True, "items": len(cge)}
+        nci = normas_control_interno(cge)
+        if nci:
+            guardar("docs/nci.json", nci)
+            estado["nci"] = {"ok": True, "normas": len(nci["articulos"])}
+    except Exception as e:  # noqa: BLE001
+        log(f"! Contraloría: {e}")
+        estado["contraloria"] = {"ok": False, "error": str(e)}
+    guardar("meta.json", {"actualizado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "fuentes": estado})
+    return 0 if any(v.get("ok") for v in estado.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
