@@ -46,7 +46,7 @@ jobs:
       - name: Preparar sitio
         run: |
           mkdir -p _sitio
-          cp -r index.html sw.js manifest.webmanifest css js vendor icons data _sitio/
+          cp -r index.html sw.js manifest.webmanifest css js vendor icons data salud _sitio/
 
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

@@ -23,6 +23,8 @@ const ic = (n, s = 18) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" f
 const ST = { perfiles: [], registros: [], chats: [], informes: [], modo: 'cargando', db: null, assets: null, sample: null, dl: null, img: false, imgMax: 1, lento: false, stream: {}, ctl: {} };
 const V = { pid: null, tab: 'resumen', ind: 'wfa', lvl: 'todas', docCat: 'Todos' };
 const LKEY = 'salud-familiar-v1';
+const SL = () => ST.disp ? window.SALUD_LOCAL : null;
+const burl = id => SL() ? SL().url(id) : '/_blob/' + encodeURIComponent(id);
 const cargarLocal = () => { try { const d = JSON.parse(localStorage.getItem(LKEY) || '{}'); ['perfiles', 'registros', 'chats', 'informes'].forEach(k => ST[k] = Array.isArray(d[k]) ? d[k] : []); } catch (e) { } };
 const guardarLocal = () => { try { localStorage.setItem(LKEY, JSON.stringify({ perfiles: ST.perfiles, registros: ST.registros, chats: ST.chats, informes: ST.informes })); } catch (e) { toast('No se pudo guardar en este navegador.'); } };
 const colas = {};
@@ -56,7 +58,8 @@ function suscribir() {
   });
 }
 async function iniciar() {
-  const C = window.claude;
+  let C = window.claude;
+  if (!(C && typeof C.use === 'function') && window.SALUD_LOCAL) { C = window.SALUD_LOCAL; ST.disp = true; C.persistir(); }
   let db = null;
   if (C && typeof C.use === 'function') { try { db = await C.use('db'); } catch (e) { db = null; } }
   if (db) { ST.db = db; suscribir(); } else { ST.modo = 'local'; cargarLocal(); render(); }
@@ -82,7 +85,7 @@ const preguntar = (titulo, texto, ok = 'Confirmar', peligro = true) => new Promi
   abrirModal(`<header><h2>${esc(titulo)}</h2></header><p>${esc(texto)}</p><footer><button class="btn" data-r="0">Cancelar</button><button class="btn ${peligro ? 'danger' : 'p'}" data-r="1">${esc(ok)}</button></footer>`, () => res(false));
   $('#dlg').querySelectorAll('[data-r]').forEach(b => b.onclick = () => { modalCierre = null; cerrarModal(); res(b.dataset.r === '1'); });
 });
-const avatar = (p, cls = '') => p.foto ? `<span class="av ${cls}" style="background-image:url('/_blob/${esc(encodeURIComponent(p.foto))}')" aria-hidden="true"></span>` : `<span class="av ${cls}" style="background:${esc(p.color || COLORES[0])}" aria-hidden="true">${esc((p.nombre || '?').trim().charAt(0).toUpperCase())}</span>`;
+const avatar = (p, cls = '') => p.foto ? `<span class="av ${cls}" style="background-image:url('${esc(burl(p.foto))}')" aria-hidden="true"></span>` : `<span class="av ${cls}" style="background:${esc(p.color || COLORES[0])}" aria-hidden="true">${esc((p.nombre || '?').trim().charAt(0).toUpperCase())}</span>`;
 
 let rf = 0, AL = {};
 const render = () => { cancelAnimationFrame(rf); rf = requestAnimationFrame(dibujar); };
@@ -104,8 +107,8 @@ function dibujarLateral() {
     <div class="lbl">Perfiles</div>
     ${ps.map(p => `<a class="nv ${V.pid === p.id ? 'on' : ''}" href="#${esc(p.id)}">${avatar(p)}<span class="t">${esc(p.nombre)}<small>${esc(E.edadTexto(E.edadMeses(p.nacimiento)))}${p.tea && p.tea.dx ? ' · TEA' : ''}</small></span>${cuenta(p)}</a>`).join('')}
     <button class="nv add" data-a="nuevo-perfil">${ic('plus', 20)}<span class="t">Nuevo perfil</span></button>`;
-  $('#foot').innerHTML = `<div class="stat ${ST.modo === 'local' ? 'local' : ''}"><i></i><span>${ST.modo === 'local' ? 'Modo local: los datos se guardan solo en este navegador. Abra la página en Claude para guardarlos en la nube privada.' : 'Datos privados guardados en la nube de este artefacto. Solo usted y los editores que invite pueden verlos.'}</span></div>
-    <button data-a="exportar">${ic('down', 16)} Exportar respaldo</button><button data-a="importar">${ic('up', 16)} Importar respaldo</button>`;
+  $('#foot').innerHTML = `<div class="stat ${ST.modo === 'local' ? 'local' : ''}"><i></i><span>${ST.disp ? 'Datos guardados solo en este dispositivo (no se envían a ningún servidor). Exporte un respaldo con frecuencia.' : ST.modo === 'local' ? 'Modo local: los datos se guardan solo en este navegador. Abra la página en Claude para guardarlos en la nube privada.' : 'Datos privados guardados en la nube de este artefacto. Solo usted y los editores que invite pueden verlos.'}</span></div>
+    ${ST.disp ? `<button data-a="clave">${ic('ai', 16)} ${SL().tieneClave() ? 'Clave del asesor IA' : 'Activar asesor IA'}</button>` : ''}<button data-a="exportar">${ic('down', 16)} Exportar respaldo</button><button data-a="importar">${ic('up', 16)} Importar respaldo</button>`;
 }
 
 /* ================= Gráficos ================= */
@@ -438,10 +441,10 @@ const CATS = ['Vacunas', 'Receta', 'Laboratorio', 'Imagen / radiología', 'Infor
 function tabDocs(p, el) {
   const ds = ordDesc(recsDe(p.id).filter(r => r.tipo === 'documento')), vis = V.docCat === 'Todos' ? ds : ds.filter(d => d.categoria === V.docCat);
   const puede = !!ST.assets;
-  const th = d => (d.ctype || '').startsWith('image/') ? `<img src="/_blob/${esc(encodeURIComponent(d.asset))}" alt="" loading="lazy">` : `<span style="color:var(--mut);text-align:center">${ic('file', 40)}<br><span class="note">${(d.ctype || '').includes('pdf') ? 'PDF' : 'Archivo'}</span></span>`;
+  const th = d => (d.ctype || '').startsWith('image/') ? `<img src="${esc(burl(d.asset))}" alt="" loading="lazy">` : `<span style="color:var(--mut);text-align:center">${ic('file', 40)}<br><span class="note">${(d.ctype || '').includes('pdf') ? 'PDF' : 'Archivo'}</span></span>`;
   el.innerHTML = `${puede ? `<div class="drop" id="drop"><b style="color:var(--ink)">Arrastre aquí recetas, carnés, informes o resultados</b><br>Imágenes y PDF de hasta 20 MB<div style="margin-top:12px"><button class="btn p" data-a="subir">${ic('up')} Subir documentos</button></div></div>` : `<div class="banner">La carga de documentos está disponible al abrir esta aplicación en Claude como propietario o editor.</div>`}
   <section class="card"><header><div><h2>Documentos</h2><p>${ds.length} archivos${ST.img ? ' · el asesor IA puede leerlos y extraer vacunas, recetas y resultados' : ''}</p></div><div class="seg">${['Todos', ...CATS].filter(c => c === 'Todos' || ds.some(d => d.categoria === c)).map(c => `<button class="${V.docCat === c ? 'on' : ''}" data-a="doccat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div></header>
-  ${vis.length ? `<div class="docs">${vis.map(d => `<div class="doc"><button class="th" data-a="verdoc" data-v="${esc(d.id)}" aria-label="Ver ${esc(d.titulo)}">${th(d)}</button><div class="bd"><b>${esc(d.titulo)}</b><small>${esc(d.categoria || 'Otro')} · ${fF(d.fecha)}</small>${d.ia ? `<small>${esc(d.ia.slice(0, 120))}${d.ia.length > 120 ? '…' : ''}</small>` : ''}</div><div class="ft">${ST.sample && ST.img && /image|pdf/.test(d.ctype || '') ? `<button class="ib" data-a="leerdoc" data-v="${esc(d.id)}" title="Leer con IA" aria-label="Leer con IA">${ic('scan')}</button>` : ''}<a class="ib" href="/_blob/${esc(encodeURIComponent(d.asset))}" target="_blank" rel="noopener" aria-label="Abrir">${ic('eye')}</a><button class="ib" data-a="editar" data-v="${esc(d.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(d.id)}" aria-label="Eliminar">${ic('del')}</button></div></div>`).join('')}</div>` : '<div class="empty"><b>Sin documentos</b>Suba vacunas, recetas, informes, exámenes y cualquier papel médico.</div>'}</section>`;
+  ${vis.length ? `<div class="docs">${vis.map(d => `<div class="doc"><button class="th" data-a="verdoc" data-v="${esc(d.id)}" aria-label="Ver ${esc(d.titulo)}">${th(d)}</button><div class="bd"><b>${esc(d.titulo)}</b><small>${esc(d.categoria || 'Otro')} · ${fF(d.fecha)}</small>${d.ia ? `<small>${esc(d.ia.slice(0, 120))}${d.ia.length > 120 ? '…' : ''}</small>` : ''}</div><div class="ft">${ST.sample && ST.img && /image|pdf/.test(d.ctype || '') ? `<button class="ib" data-a="leerdoc" data-v="${esc(d.id)}" title="Leer con IA" aria-label="Leer con IA">${ic('scan')}</button>` : ''}<a class="ib" href="${esc(burl(d.asset))}" target="_blank" rel="noopener" aria-label="Abrir">${ic('eye')}</a><button class="ib" data-a="editar" data-v="${esc(d.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(d.id)}" aria-label="Eliminar">${ic('del')}</button></div></div>`).join('')}</div>` : '<div class="empty"><b>Sin documentos</b>Suba vacunas, recetas, informes, exámenes y cualquier papel médico.</div>'}</section>`;
   const dz = $('#drop');
   if (dz) { dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('over'); }); dz.addEventListener('dragleave', () => dz.classList.remove('over')); dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('over'); subirArchivos(p, e.dataTransfer.files); }); }
 }
@@ -521,7 +524,7 @@ function md(t) {
   });
   cierra(); return o.join('');
 }
-const errIA = e => ({ not_granted: 'El uso del asesor IA no fue autorizado en esta vista.', sampling_disabled: 'El asesor IA no está disponible para esta cuenta.', rate_limited: 'Se alcanzó el límite de uso por ahora. Intente más tarde.', session_expired: 'Su sesión expiró: vuelva a iniciar sesión en Claude.', refused: 'El asesor no pudo responder a esta consulta; reformúlela.', prompt_too_large: 'El expediente es demasiado grande para una sola consulta.', invalid_json: 'No se pudo interpretar la respuesta. Intente de nuevo.', image_rejected: 'La imagen no se pudo procesar; pruebe con otra foto.' }[e && e.code] || 'No se pudo completar la consulta. Intente de nuevo.');
+const errIA = e => ({ no_key: 'Configure su clave de API de Anthropic para usar el asesor IA.', bad_key: 'La clave de API no es válida o no tiene saldo. Revísela en «Clave del asesor IA».', overloaded: 'El servicio de IA está saturado. Intente en unos minutos.', network: 'Sin conexión a internet: el asesor IA necesita conexión.', not_granted: 'El uso del asesor IA no fue autorizado en esta vista.', sampling_disabled: 'El asesor IA no está disponible para esta cuenta.', rate_limited: 'Se alcanzó el límite de uso por ahora. Intente más tarde.', session_expired: 'Su sesión expiró: vuelva a iniciar sesión en Claude.', refused: 'El asesor no pudo responder a esta consulta; reformúlela.', prompt_too_large: 'El expediente es demasiado grande para una sola consulta.', invalid_json: 'No se pudo interpretar la respuesta. Intente de nuevo.', image_rejected: 'La imagen no se pudo procesar; pruebe con otra foto.' }[e && e.code] || 'No se pudo completar la consulta. Intente de nuevo.');
 const SUG = p => {
   const s = ['¿Cómo va su crecimiento según la OMS?', '¿Son correctas las dosis de sus medicamentos?', '¿Qué debo vigilar este mes?', 'Prepárame preguntas para el próximo control', '¿Qué vacunas le faltan y cuándo se aplican?'];
   if (p.tea && p.tea.dx) s.push('Plan de sueño adaptado para TEA', '¿Qué hacer ante una crisis o desregulación?', 'Cómo preparar una visita médica o al dentista');
@@ -529,6 +532,7 @@ const SUG = p => {
   return s;
 };
 function tabIA(p, el) {
+  if (ST.disp && !SL().tieneClave()) { el.innerHTML = `<section class="card"><div class="empty"><b>Active el asesor médico IA</b>El asesor usa Claude, el modelo de IA de Anthropic, con su propia clave de API. La clave se guarda solo en este dispositivo. Mientras tanto, el motor automático sigue revisando crecimiento, dosis, vacunas y alertas de TEA en la pestaña Resumen.<div style="margin-top:14px"><button class="btn p" data-a="clave">${ic('ai', 16)} Configurar clave</button></div></div></section>`; return; }
   if (!ST.sample) { el.innerHTML = `<section class="card"><div class="empty"><b>Asesor IA no disponible en esta vista</b>El asesor funciona al abrir esta aplicación dentro de Claude (claude.ai o la app de Claude). Mientras tanto, el motor automático sigue revisando crecimiento, dosis, vacunas y alertas de TEA en la pestaña Resumen.</div></section>`; return; }
   const ch = ST.chats.find(c => c.id === p.id), msgs = (ch && ch.msgs) || [], inf = ST.informes.find(x => x.id === p.id), sm = ST.stream[p.id], sr = ST.stream[p.id + ':inf'];
   el.innerHTML = `<div class="grid g2"><section class="card"><header><div><h2>Asesor médico 24/7</h2><p>Conoce todo el expediente de ${esc(p.nombre)} y responde con base en guías internacionales</p></div>${msgs.length ? `<button class="btn sm ghost" data-a="borrarchat">Nueva conversación</button>` : ''}</header>
@@ -605,7 +609,7 @@ async function leerDoc(p, d) {
   abrirModal(`<header><h2>Leyendo «${esc(d.titulo)}»</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><div id="lect"><div class="loading" style="min-height:160px"><div><div class="spin"></div>Preparando el documento…</div></div></div>`);
   const ctl = new AbortController(); modalCierre = () => ctl.abort();
   try {
-    const url = '/_blob/' + encodeURIComponent(d.asset);
+    const url = burl(d.asset);
     let imgs;
     if ((d.ctype || '').includes('pdf')) imgs = await paginasPdf(url, Math.min(ST.imgMax || 1, 5));
     else imgs = [await (await fetch(url)).blob()];
@@ -640,7 +644,7 @@ Para la dosis de un jarabe en mL, pon la concentración en "conc" (por ejemplo 1
   } catch (e) { if ($('#lect') && e.code !== 'cancelled') $('#lect').innerHTML = `<p>${esc(e.code ? errIA(e) : 'No se pudo leer el archivo.')}</p><footer><button class="btn" data-a="cerrar">Cerrar</button></footer>`; }
 }
 function verDoc(d) {
-  const url = '/_blob/' + encodeURIComponent(d.asset), img = (d.ctype || '').startsWith('image/');
+  const url = burl(d.asset), img = (d.ctype || '').startsWith('image/');
   abrirModal(`<header><h2>${esc(d.titulo)}</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><p class="note">${esc(d.categoria || '')} · ${fF(d.fecha)}${d.tam ? ' · ' + fN(d.tam / 1024 / 1024, 2) + ' MB' : ''}</p>${d.ia ? `<div class="md">${md(d.ia)}</div>` : ''}${d.notas ? `<p>${esc(d.notas)}</p>` : ''}<div id="prev" style="margin-top:12px;text-align:center">${img ? `<img src="${esc(url)}" alt="${esc(d.titulo)}" style="max-width:100%;border-radius:10px">` : '<div class="spin"></div>'}</div><footer><a class="btn p" href="${esc(url)}" target="_blank" rel="noopener">${ic('eye')} Abrir original</a></footer>`);
   if ((d.ctype || '').includes('pdf')) paginasPdf(url, 1).then(b => { const pv = $('#prev'); if (pv && b[0]) pv.innerHTML = `<img src="${URL.createObjectURL(b[0])}" alt="Primera página" style="max-width:100%;border:1px solid var(--line);border-radius:10px">`; }).catch(() => { const pv = $('#prev'); if (pv) pv.innerHTML = '<p class="note">Use «Abrir original» para ver el PDF.</p>'; });
   else if (!img) $('#prev').innerHTML = '';
@@ -749,6 +753,17 @@ function elegirTipo(p) {
   abrirModal(`<header><h2>¿Qué desea registrar para ${esc(p.nombre)}?</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><div class="grid g2e">${T.map(([k, l]) => `<button class="btn" style="justify-content:flex-start;min-height:56px" data-a="${k === 'documento' ? 'subir' : 'nuevo'}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`);
 }
 
+function formClave() {
+  const L = SL(); if (!L) return;
+  abrirModal(`<header><h2>Asesor médico IA</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
+  <form id="frmk"><p>El asesor usa Claude (Anthropic). Cree una clave en <b>console.anthropic.com</b> → <i>API Keys</i>, cargue saldo y péguela aquí.</p>
+  <div class="f" style="margin:12px 0"><label for="k_api">Clave de API</label><input id="k_api" type="password" autocomplete="off" placeholder="${L.tieneClave() ? 'Clave guardada · escriba otra para cambiarla' : 'sk-ant-…'}"></div>
+  <p class="note">La clave se guarda solo en este navegador y se envía únicamente a api.anthropic.com. Las consultas llevan el expediente de la niña a Anthropic para generar la respuesta.</p>
+  <footer>${L.tieneClave() ? '<button type="button" class="btn" id="k_del">Quitar clave</button>' : ''}<button type="button" class="btn" data-a="cerrar">Cancelar</button><button class="btn p" type="submit">Guardar</button></footer></form>`);
+  const del = $('#k_del'); if (del) del.onclick = () => { L.guardarClave(''); cerrarModal(); toast('Clave eliminada.'); render(); };
+  $('#frmk').addEventListener('submit', e => { e.preventDefault(); const k = $('#k_api').value.trim(); if (!k) { cerrarModal(); return; } if (!/^sk-ant-/.test(k)) { toast('La clave debe empezar con sk-ant-'); return; } L.guardarClave(k); cerrarModal(); toast('Asesor IA activado.'); render(); });
+}
+
 /* ================= Respaldo ================= */
 async function exportar() {
   if (!ST.dl) { toast('La descarga está disponible al abrir la aplicación en Claude.'); return; }
@@ -798,6 +813,7 @@ document.addEventListener('click', async e => {
     case 'foto': $('#photoIn').click(); break;
     case 'borrar-perfil': if (p && await preguntar('Eliminar perfil', `Se eliminará el perfil de ${p.nombre} y todos sus registros (${recsDe(p.id).length}). Esta acción no se puede deshacer. Le sugerimos exportar un respaldo antes.`, 'Eliminar todo')) { for (const r of recsDe(p.id)) await borrar('registros', r.id); await borrar('chats', p.id); await borrar('informes', p.id); await borrar('perfiles', p.id); location.hash = 'familia'; toast('Perfil eliminado.'); } break;
     case 'exportar': exportar(); break;
+    case 'clave': formClave(); break;
     case 'importar': $('#importIn').click(); break;
   }
 });
