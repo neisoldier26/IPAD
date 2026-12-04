@@ -32,12 +32,16 @@
   const db = {
     collection: col => ({
       doc: id => ({
-        set: async o => { await tx(col, 'readwrite', s => s.put(o, id)); emitir(col); },
-        delete: async () => { await tx(col, 'readwrite', s => s.delete(id)); emitir(col); },
+        set: async o => { await tx(col, 'readwrite', s => s.put(o, id)); emitir(col); drive.cambio(); },
+        delete: async () => { await tx(col, 'readwrite', s => s.delete(id)); lapida(col, id); emitir(col); drive.cambio(); },
       }),
       onSnapshot: (cb, onErr) => { (oyentes[col] = oyentes[col] || []).push(cb); emitir(col).catch(e => onErr && onErr(e)); return () => { oyentes[col] = oyentes[col].filter(f => f !== cb); }; },
     }),
   };
+
+  const LAP = 'salud.borrados';
+  const lapidas = () => { try { return JSON.parse(localStorage.getItem(LAP) || '{}'); } catch (e) { return {}; } };
+  const lapida = (col, id) => { const l = lapidas(); l[col + '/' + id] = Date.now(); try { localStorage.setItem(LAP, JSON.stringify(l)); } catch (e) { } };
 
   /* ---------- Archivos (documentos y fotos) ---------- */
   const urls = new Map();
@@ -50,7 +54,7 @@
       urls.set(id, URL.createObjectURL(blob));
       return { id, url: urls.get(id), contentType: f.type, sizeBytes: f.size };
     },
-    delete: async id => { await tx('blobs', 'readwrite', s => s.delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); } },
+    delete: async id => { lapida('blobs', id); await tx('blobs', 'readwrite', s => s.delete(id)); if (urls.has(id)) { URL.revokeObjectURL(urls.get(id)); urls.delete(id); } },
   };
 
   /* ---------- Descargas ---------- */
@@ -139,15 +143,134 @@
   };
   sample.limits = async () => ({ images: { maxCount: 5, mediaTypes: MEDIOS } });
 
+  /* ---------- Sincronización con Google Drive ----------
+     Carpeta visible «Salud Familiar» en el Drive del usuario: un archivo JSON con todos los
+     registros y un archivo por documento. Permiso drive.file: la app solo ve lo que ella creó.
+     Cada dispositivo descarga, combina (gana la versión más reciente de cada elemento, y los
+     borrados se respetan) y vuelve a subir. */
+  const GCID = 'salud.googleCliente', GCON = 'salud.drive', API = 'https://www.googleapis.com';
+  const drive = (() => {
+    let token = null, vence = 0, carpeta = null, timer = null, ocupado = null, pend = false;
+    const est = { estado: 'off', ultima: +localStorage.getItem('salud.driveUltima') || 0, error: '' };
+    const avisos = [];
+    const avisar = () => avisos.forEach(f => { try { f(est); } catch (e) { } });
+    const poner = (k, v) => { Object.assign(est, k, v); avisar(); };
+    const cid = () => (window.SALUD_GOOGLE_CLIENT_ID || localStorage.getItem(GCID) || '').trim();
+    const vivo = () => token && Date.now() < vence - 60000;
+    let gisP = null;
+    const gis = () => (window.google && google.accounts && google.accounts.oauth2) ? Promise.resolve() : gisP || (gisP = new Promise((res, rej) => { const sc = document.createElement('script'); sc.src = 'https://accounts.google.com/gsi/client'; sc.onload = res; sc.onerror = () => { gisP = null; rej(err('network')); }; document.head.appendChild(sc); }));
+    async function pedirToken(interactivo) {
+      await gis();
+      return new Promise((res, rej) => {
+        const c = google.accounts.oauth2.initTokenClient({
+          client_id: cid(), scope: 'https://www.googleapis.com/auth/drive.file',
+          callback: r => { if (r.error) return rej(err('google', r.error_description || r.error)); token = r.access_token; vence = Date.now() + (+r.expires_in || 3600) * 1000; res(); },
+          error_callback: e => rej(err('google', (e && (e.message || e.type)) || 'cancelado')),
+        });
+        c.requestAccessToken({ prompt: interactivo ? '' : 'none' });
+      });
+    }
+    const g = async (url, op = {}) => {
+      const r = await fetch(url.startsWith('http') ? url : API + url, { ...op, headers: { Authorization: 'Bearer ' + token, ...(op.headers || {}) } });
+      if (r.status === 401) { token = null; throw err('google_expirado'); }
+      if (!r.ok) throw err('google', 'Drive respondió ' + r.status);
+      return r;
+    };
+    const q = s => encodeURIComponent(s);
+    async function buscar(consulta, campos = 'files(id,name,appProperties,modifiedTime)') { const out = []; let pt = ''; do { const r = await (await g(`/drive/v3/files?q=${q(consulta)}&fields=nextPageToken,${campos}&pageSize=1000&spaces=drive${pt ? '&pageToken=' + pt : ''}`)).json(); out.push(...(r.files || [])); pt = r.nextPageToken; } while (pt); return out; }
+    async function obtenerCarpeta() {
+      if (carpeta) return carpeta;
+      const f = await buscar(`name='Salud Familiar' and mimeType='application/vnd.google-apps.folder' and trashed=false`);
+      if (f.length) return carpeta = f[0].id;
+      const r = await (await g('/drive/v3/files?fields=id', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name: 'Salud Familiar', mimeType: 'application/vnd.google-apps.folder' }) })).json();
+      return carpeta = r.id;
+    }
+    async function subir(meta, blob, id) {
+      const fd = new FormData();
+      fd.append('metadata', new Blob([JSON.stringify(meta)], { type: 'application/json' }));
+      fd.append('file', blob);
+      const url = id ? `https://www.googleapis.com/upload/drive/v3/files/${id}?uploadType=multipart&fields=id` : 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id';
+      return (await g(url, { method: id ? 'PATCH' : 'POST', body: fd })).json();
+    }
+    async function ciclo() {
+      const dir = await obtenerCarpeta();
+      const archivos = await buscar(`'${dir}' in parents and trashed=false`);
+      const datosF = archivos.find(f => f.name === 'salud-familiar-datos.json');
+      let remoto = { lapidas: {} };
+      if (datosF) { try { remoto = await (await g(`/drive/v3/files/${datosF.id}?alt=media`)).json(); } catch (e) { if (e.code === 'google_expirado') throw e; } }
+      // Lápidas combinadas: el borrado más reciente gana sobre versiones anteriores.
+      const lap = { ...(remoto.lapidas || {}) }; for (const [k, t] of Object.entries(lapidas())) lap[k] = Math.max(lap[k] || 0, t);
+      try { localStorage.setItem(LAP, JSON.stringify(lap)); } catch (e) { }
+      const salida = { app: 'salud-familiar', version: 1, actualizado: new Date().toISOString(), lapidas: lap };
+      for (const c of COLS) {
+        const loc = new Map((await todos(c)).map(([k, v]) => [String(k), v]));
+        const mapa = new Map(loc);
+        for (const o of (remoto[c] || [])) { if (!o || !o.id) continue; const l = mapa.get(o.id); if (!l || (+o.mod || 0) > (+l.mod || 0)) mapa.set(o.id, o); }
+        for (const [id, o] of [...mapa]) { const t = lap[c + '/' + id]; if (t && t >= (+o.mod || 0)) mapa.delete(id); }
+        const cambios = [...mapa].filter(([id, o]) => loc.get(id) !== o), borrar = [...loc.keys()].filter(id => !mapa.has(id));
+        if (cambios.length || borrar.length) { await tx(c, 'readwrite', s => { cambios.forEach(([id, o]) => s.put(o, id)); borrar.forEach(id => s.delete(id)); }); emitir(c); }
+        salida[c] = [...mapa.values()];
+      }
+      // Documentos: subir los que faltan en Drive, bajar los que faltan aquí, borrar los eliminados.
+      const enDrive = new Map(archivos.filter(f => f.appProperties && f.appProperties.asset).map(f => [f.appProperties.asset, f.id]));
+      const usados = new Set(salida.registros.flatMap(r => [r.asset]).concat(salida.perfiles.map(p => p.foto)).filter(Boolean));
+      const locales = new Map(await todos('blobs'));
+      for (const [aid, fid] of enDrive) if (lap['blobs/' + aid]) { await g(`/drive/v3/files/${fid}`, { method: 'DELETE' }).catch(() => { }); enDrive.delete(aid); }
+      for (const [aid, v] of locales) {
+        if (lap['blobs/' + aid]) { await tx('blobs', 'readwrite', s => s.delete(aid)); continue; }
+        if (!enDrive.has(aid) && v && v.blob) { poner({ estado: 'sync', detalle: 'Subiendo documentos…' }); await subir({ name: (v.name || aid), parents: [dir], appProperties: { asset: aid } }, v.blob); }
+      }
+      for (const aid of usados) if (!locales.has(aid) && enDrive.has(aid)) {
+        poner({ estado: 'sync', detalle: 'Descargando documentos…' });
+        const b = await (await g(`/drive/v3/files/${enDrive.get(aid)}?alt=media`)).blob();
+        await tx('blobs', 'readwrite', s => s.put({ blob: b, type: b.type, size: b.size, name: '' }, aid));
+        urls.set(aid, URL.createObjectURL(b));
+      }
+      const cuerpo = new Blob([JSON.stringify(salida)], { type: 'application/json' });
+      await subir(datosF ? {} : { name: 'salud-familiar-datos.json', parents: [dir], mimeType: 'application/json' }, cuerpo, datosF && datosF.id);
+      COLS.forEach(c => emitir(c));
+    }
+    async function sincronizar(interactivo) {
+      if (!cid()) { poner({ estado: 'sin_id' }); return; }
+      if (ocupado) { pend = true; return ocupado; }
+      ocupado = (async () => {
+        try {
+          if (!vivo()) { if (!interactivo) { poner({ estado: 'tocar' }); return; } await pedirToken(true); }
+          localStorage.setItem(GCON, '1');
+          poner({ estado: 'sync', detalle: 'Sincronizando…', error: '' });
+          await ciclo();
+          est.ultima = Date.now(); localStorage.setItem('salud.driveUltima', String(est.ultima));
+          poner({ estado: 'ok', detalle: '' });
+        } catch (e) {
+          if (e.code === 'google_expirado') poner({ estado: 'tocar' });
+          else poner({ estado: 'error', error: e.message || 'Error de conexión' });
+        } finally { ocupado = null; if (pend) { pend = false; setTimeout(() => sincronizar(false), 500); } }
+      })();
+      return ocupado;
+    }
+    return {
+      est, cid,
+      guardarId: v => { localStorage.setItem(GCID, (v || '').trim()); },
+      conectado: () => !!localStorage.getItem(GCON),
+      al: f => avisos.push(f),
+      sincronizar,
+      desconectar: () => { try { if (token && window.google) google.accounts.oauth2.revoke(token, () => { }); } catch (e) { } token = null; carpeta = null; localStorage.removeItem(GCON); poner({ estado: 'off' }); },
+      precargar: () => cid() ? gis().catch(() => { }) : Promise.resolve(),
+      iniciar: () => { if (cid()) gis().catch(() => { }); if (localStorage.getItem(GCON) && cid()) poner({ estado: 'tocar' }); window.addEventListener('focus', () => { if (vivo()) sincronizar(false); }); },
+      cambio: () => { if (!localStorage.getItem(GCON)) return; clearTimeout(timer); timer = setTimeout(() => sincronizar(false), 2500); },
+    };
+  })();
+
   /* ---------- Interfaz pública ---------- */
   window.SALUD_LOCAL = {
     activo: true,
+    drive,
     url: id => urls.get(id) || '',
     tieneClave: () => !!clave(),
     guardarClave: k => { try { if (k) localStorage.setItem(KEY, k); else localStorage.removeItem(KEY); } catch (e) { } },
     persistir: () => (navigator.storage && navigator.storage.persist ? navigator.storage.persist().catch(() => false) : Promise.resolve(false)),
     use: async nombre => {
-      if (nombre === 'db') { await abrir(); await migrar(); await cargarBlobs(); return db; }
+      if (nombre === 'db') { await abrir(); await migrar(); await cargarBlobs(); drive.iniciar(); return db; }
       if (nombre === 'assets') { await abrir(); return assets; }
       if (nombre === 'downloads') return downloads;
       if (nombre === 'sample') return sample;

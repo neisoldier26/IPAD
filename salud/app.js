@@ -59,7 +59,7 @@ function suscribir() {
 }
 async function iniciar() {
   let C = window.claude;
-  if (!(C && typeof C.use === 'function') && window.SALUD_LOCAL) { C = window.SALUD_LOCAL; ST.disp = true; C.persistir(); }
+  if (!(C && typeof C.use === 'function') && window.SALUD_LOCAL) { C = window.SALUD_LOCAL; ST.disp = true; C.persistir(); C.drive.al(() => render()); }
   let db = null;
   if (C && typeof C.use === 'function') { try { db = await C.use('db'); } catch (e) { db = null; } }
   if (db) { ST.db = db; suscribir(); } else { ST.modo = 'local'; cargarLocal(); render(); }
@@ -108,7 +108,7 @@ function dibujarLateral() {
     ${ps.map(p => `<a class="nv ${V.pid === p.id ? 'on' : ''}" href="#${esc(p.id)}">${avatar(p)}<span class="t">${esc(p.nombre)}<small>${esc(E.edadTexto(E.edadMeses(p.nacimiento)))}${p.tea && p.tea.dx ? ' · TEA' : ''}</small></span>${cuenta(p)}</a>`).join('')}
     <button class="nv add" data-a="nuevo-perfil">${ic('plus', 20)}<span class="t">Nuevo perfil</span></button>`;
   $('#foot').innerHTML = `<div class="stat ${ST.modo === 'local' ? 'local' : ''}"><i></i><span>${ST.disp ? 'Datos guardados solo en este dispositivo (no se envían a ningún servidor). Exporte un respaldo con frecuencia.' : ST.modo === 'local' ? 'Modo local: los datos se guardan solo en este navegador. Abra la página en Claude para guardarlos en la nube privada.' : 'Datos privados guardados en la nube de este artefacto. Solo usted y los editores que invite pueden verlos.'}</span></div>
-    ${ST.disp ? `<button data-a="clave">${ic('ai', 16)} ${SL().tieneClave() ? 'Clave del asesor IA' : 'Activar asesor IA'}</button>` : ''}<button data-a="exportar">${ic('down', 16)} Exportar respaldo</button><button data-a="importar">${ic('up', 16)} Importar respaldo</button>`;
+    ${ST.disp ? `<button data-a="drive">${ic('up', 16)} Google Drive · ${esc(estDrive())}</button>` : ''}${ST.disp ? `<button data-a="clave">${ic('ai', 16)} ${SL().tieneClave() ? 'Clave del asesor IA' : 'Activar asesor IA'}</button>` : ''}<button data-a="exportar">${ic('down', 16)} Exportar respaldo</button><button data-a="importar">${ic('up', 16)} Importar respaldo</button>`;
 }
 
 /* ================= Gráficos ================= */
@@ -259,7 +259,9 @@ function dibujarFamilia() {
   <div class="grid g2"><section class="card"><header><div><h2>Atención prioritaria</h2><p>Alertas urgentes y de atención de toda la familia</p></div></header>${todas.length ? `<div class="alist">${todas.slice(0, 12).map(a => alertaHTML(a, true)).join('')}</div>` : '<div class="empty"><b>Todo en orden</b>No hay alertas urgentes ni de atención.</div>'}</section>
   <section class="card"><header><div><h2>Próximos 60 días</h2><p>Vacunas, citas y fin de tratamientos</p></div></header>${agenda.length ? agenda.slice(0, 14).map(x => `<div class="vrow"><span style="display:flex;gap:10px;align-items:center">${avatar(x.p)}<span>${esc(x.t)}<br><span class="note">${esc(x.p.nombre)}</span></span></span><span class="num note" style="white-space:nowrap">${x.f.getDate()} ${MESES[x.f.getMonth()]}</span></div>`).join('') : '<div class="empty">Nada programado. Registre la próxima cita en cada consulta.</div>'}</section></div>`;
 }
-const bannerModo = () => (ST.modo === 'local' ? `<div class="banner"><b>Modo local.</b>&nbsp;Esta copia de la página se ejecuta fuera de Claude: los datos quedan solo en este navegador y el asesor IA no está disponible. Abra el enlace de la aplicación en claude.ai para usar la nube privada.</div>` : '') + (ST.err ? `<div class="banner">${esc(ST.err)}</div>` : '');
+const estDrive = () => { const d = SL().drive, e = d.est; return { off: 'conectar', sin_id: 'configurar', tocar: 'tocar para sincronizar', sync: 'sincronizando…', ok: 'al día' + (e.ultima ? ' ' + new Date(e.ultima).toLocaleTimeString('es', { hour: '2-digit', minute: '2-digit' }) : ''), error: 'error' }[e.estado] || 'conectar'; };
+const bannerDrive = () => { if (!ST.disp) return ''; const e = SL().drive.est; if (e.estado === 'tocar') return `<div class="banner" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span><b>Google Drive.</b> Toque para traer los cambios hechos en sus otros dispositivos.</span><button class="btn sm p" data-a="drive-sync">Sincronizar ahora</button></div>`; if (e.estado === 'error') return `<div class="banner"><b>No se pudo sincronizar con Google Drive:</b> ${esc(e.error)}. <button class="btn sm" data-a="drive-sync">Reintentar</button></div>`; if (e.estado === 'sync') return `<div class="banner">${esc(e.detalle || 'Sincronizando con Google Drive…')}</div>`; return ''; };
+const bannerModo = () => bannerDrive() + (ST.modo === 'local' ? `<div class="banner"><b>Modo local.</b>&nbsp;Esta copia de la página se ejecuta fuera de Claude: los datos quedan solo en este navegador y el asesor IA no está disponible. Abra el enlace de la aplicación en claude.ai para usar la nube privada.</div>` : '') + (ST.err ? `<div class="banner">${esc(ST.err)}</div>` : '');
 const alertaHTML = (a, conNombre) => `<div class="al ${a.lvl}"><span class="ic" aria-label="${LV[a.lvl][0]}">${LV[a.lvl][1]}</span><div>${conNombre && a.p ? `<div class="who2">${esc(a.p.nombre)} · ${esc(a.cat)}</div>` : `<div class="who2">${LV[a.lvl][0]} · ${esc(a.cat)}</div>`}<b>${esc(a.t)}</b>${a.d ? `<p>${esc(a.d)}</p>` : ''}${a.src ? `<div class="src">Referencia: ${esc(a.src)}</div>` : ''}</div></div>`;
 
 /* ================= Vista perfil ================= */
@@ -753,6 +755,22 @@ function elegirTipo(p) {
   abrirModal(`<header><h2>¿Qué desea registrar para ${esc(p.nombre)}?</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><div class="grid g2e">${T.map(([k, l]) => `<button class="btn" style="justify-content:flex-start;min-height:56px" data-a="${k === 'documento' ? 'subir' : 'nuevo'}" data-v="${k}">${esc(l)}</button>`).join('')}</div>`);
 }
 
+function formDrive() {
+  const d = SL().drive; d.precargar();
+  const e = d.est, con = d.conectado();
+  abrirModal(`<header><h2>Google Drive</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
+  <p>Guarda una copia de todos los perfiles, registros y documentos en la carpeta <b>Salud Familiar</b> de su Google Drive. Así puede abrir la aplicación en cualquier iPad, teléfono o computadora y ver los mismos datos.</p>
+  ${d.cid() ? '' : `<div class="f" style="margin:12px 0"><label for="g_id">ID de cliente OAuth de Google</label><input id="g_id" autocomplete="off" placeholder="…apps.googleusercontent.com"></div><p class="note">Se crea una sola vez en console.cloud.google.com (vea las instrucciones del README).</p>`}
+  ${con ? `<p class="note">Estado: ${esc(estDrive())}${e.error ? ' · ' + esc(e.error) : ''}</p>` : ''}
+  <p class="note">La aplicación solo puede ver los archivos que ella misma crea en su Drive. Los cambios se suben solos mientras la sesión de Google está activa (una hora); después, toque «Sincronizar ahora».</p>
+  <footer>${con ? '<button class="btn" id="g_off">Desconectar</button>' : ''}<button class="btn" data-a="cerrar">Cerrar</button><button class="btn p" id="g_go">${con ? 'Sincronizar ahora' : 'Conectar con Google Drive'}</button></footer>`);
+  const off = $('#g_off'); if (off) off.onclick = () => { d.desconectar(); cerrarModal(); toast('Google Drive desconectado. Los datos siguen en este dispositivo.'); };
+  $('#g_go').onclick = async () => {
+    const i = $('#g_id'); if (i) { const v = i.value.trim(); if (!/\.apps\.googleusercontent\.com$/.test(v)) { toast('Pegue el ID de cliente que termina en .apps.googleusercontent.com'); return; } d.guardarId(v); await d.precargar(); formDrive(); toast('ID guardado. Toque «Conectar con Google Drive».'); return; }
+    cerrarModal(); await d.sincronizar(true);
+    if (d.est.estado === 'ok') toast('Sincronizado con Google Drive.'); else if (d.est.estado === 'error') toast('Google Drive: ' + d.est.error);
+  };
+}
 function formClave() {
   const L = SL(); if (!L) return;
   abrirModal(`<header><h2>Asesor médico IA</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
@@ -814,6 +832,8 @@ document.addEventListener('click', async e => {
     case 'borrar-perfil': if (p && await preguntar('Eliminar perfil', `Se eliminará el perfil de ${p.nombre} y todos sus registros (${recsDe(p.id).length}). Esta acción no se puede deshacer. Le sugerimos exportar un respaldo antes.`, 'Eliminar todo')) { for (const r of recsDe(p.id)) await borrar('registros', r.id); await borrar('chats', p.id); await borrar('informes', p.id); await borrar('perfiles', p.id); location.hash = 'familia'; toast('Perfil eliminado.'); } break;
     case 'exportar': exportar(); break;
     case 'clave': formClave(); break;
+    case 'drive': formDrive(); break;
+    case 'drive-sync': if (ST.disp) { const d = SL().drive; if (!d.cid()) formDrive(); else d.sincronizar(true); } break;
     case 'importar': $('#importIn').click(); break;
   }
 });
