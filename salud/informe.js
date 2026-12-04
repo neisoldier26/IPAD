@@ -153,13 +153,14 @@ window.instalarPDF = function (S) {
     ['resumen', 'Resumen e indicadores', true], ['alertas', 'Alertas y estado clínico', true], ['crec', 'Gráficos de crecimiento (OMS)', true],
     ['medidas', 'Tabla de mediciones y signos vitales', true], ['meds', 'Medicación y verificación de dosis', true], ['vac', 'Vacunación', true],
     ['enf', 'Enfermedades recientes, síntomas y tomas', true], ['cond', 'Condiciones y alergias', true], ['cons', 'Consultas y atenciones', true], ['lab', 'Laboratorio (tabla y tendencias)', true],
-    ['diario', 'Registro diario: sueño y crisis (30 días)', true], ['des', 'Desarrollo, hitos y TEA', true], ['docs', 'Lista de documentos', true], ['ia', 'Última revisión del asesor IA', true],
+    ['diario', 'Registro diario: sueño y crisis (30 días)', true], ['ter', 'Terapias, conducta y evaluación de habilidades', true], ['des', 'Desarrollo, hitos y TEA', true], ['docs', 'Lista de documentos', true], ['ia', 'Última revisión del asesor IA', true],
   ];
   const PRESETS = {
     completo: SECC.map(s => s[0]),
     graficos: ['resumen', 'crec', 'lab', 'diario'],
     consulta: ['resumen', 'alertas', 'crec', 'meds', 'enf', 'vac', 'cond', 'cons', 'lab'],
-    tea: ['resumen', 'alertas', 'meds', 'diario', 'des', 'cond'],
+    tea: ['resumen', 'alertas', 'meds', 'diario', 'ter', 'des', 'cond'],
+    especialista: ['resumen', 'ter', 'des', 'diario', 'meds', 'cond', 'alertas'],
   };
 
   async function construir(p, sel, titulo) {
@@ -265,6 +266,32 @@ window.instalarPDF = function (S) {
         void num;
       }
     }
+    if (sel.includes('ter') && window.TERA) {
+      const X = window.TERA, ts = X.terapias(p.id), os = X.observaciones(p.id), ev = X.evaluaciones(p.id), ss = X.sesiones(p.id), cond = X.condiciones(p);
+      D.h2('Terapias y conducta', cond.length ? 'Condición: ' + cond.join(' · ') : null);
+      D.h3('Terapias');
+      D.tabla([['Terapia', 1.4], ['Terapeuta / centro', 1.4], ['Frecuencia', .8], ['Periodo', 1.2], ['Sesiones', .7], ['Asistencia', .7], ['Objetivos logrados', .9]], ts.map(t => { const s2 = X.sesiones(p.id, t.id), a2 = X.asistencia(s2), ob = t.objetivos || []; return [(X.DISC[t.disciplina] || t.disciplina) + (t.estado && t.estado !== 'activa' ? ' (' + t.estado + ')' : ''), [t.terapeuta, t.centro].filter(Boolean).join(' · '), t.frecuencia ? t.frecuencia + '/semana' + (t.duracion ? ', ' + t.duracion + ' min' : '') : '', fF(t.inicio) + (t.fin ? ' - ' + fF(t.fin) : ' - actual'), String(s2.filter(x => x.asistencia === 'asistio').length), a2 == null ? '—' : a2 + '%', ob.length ? ob.filter(o => o.e === 'logrado').length + ' de ' + ob.length : '—']; }), { vacio: 'Sin terapias registradas.' });
+      const conObj = ts.filter(t => (t.objetivos || []).length);
+      if (conObj.length) { D.h3('Objetivos terapéuticos'); D.tabla([['Terapia', 1.2], ['Objetivo', 3], ['Estado', .9]], conObj.flatMap(t => t.objetivos.map(o => [X.DISC[t.disciplina] || t.disciplina, o.t, X.OBJ[o.e || 'pendiente'][0] + (o.e === 'logrado' && o.f ? ' (' + fF(o.f) + ')' : '')])), { colorFila: (f, i) => i === 2 && /^Logrado/.test(f[2]) ? LIGHT.ok : null }); }
+      if (ev.length) {
+        D.h3('Evaluación de habilidades (1 no lo hace · 5 lo domina)');
+        const u = ev[ev.length - 1], a2 = ev.length > 1 ? ev[ev.length - 2] : null, pri = ev[0];
+        D.tabla([['Área', 2], ['Primera (' + fF(pri.fecha) + ')', 1.2], ...(a2 ? [['Anterior (' + fF(a2.fecha) + ')', 1.2]] : []), ['Última (' + fF(u.fecha) + ')', 1.2], ['Cambio', .9]], X.areasCon(ev).map(k => { const n = e => +((e.niveles || {})[k]) || 0, nu = n(u), na = a2 ? n(a2) : 0, np = n(pri), d = a2 && nu && na ? nu - na : null; return [X.AREAS[k], np ? np + ' · ' + X.NIVEL[np] : '—', ...(a2 ? [na ? na + ' · ' + X.NIVEL[na] : '—'] : []), nu ? nu + ' · ' + X.NIVEL[nu] : '—', d == null ? '' : d > 0 ? 'MEJORÓ' : d < 0 ? 'RETROCEDIÓ' : 'Igual']; }), { colorFila: (f, i) => i === f.length - 1 ? (f[i] === 'MEJORÓ' ? LIGHT.ok : f[i] === 'RETROCEDIÓ' ? LIGHT.urg : null) : null });
+        if (ev.length > 1) { const g = await grafico(el => X.grafEval(el, ev), 760, 300); D.espacio(95); D.h3('Evolución de las habilidades'); D.leyenda(X.areasCon(ev).map((k, i) => [X.COL[i % X.COL.length], X.AREAS[k]])); D.imagen(g); }
+      }
+      if (os.length) {
+        D.h3('Avances y retrocesos por mes');
+        D.leyenda([[LIGHT.ok, 'Avances y logros'], [LIGHT.urg, 'Retrocesos'], [LIGHT.att, 'Preocupaciones']]);
+        D.imagen(await grafico(el => X.grafMes(el, os), 760, 220));
+        D.h3('Bitácora de observaciones (últimos 6 meses)');
+        const COLT = { avance: LIGHT.ok, logro: LIGHT.ok, retroceso: LIGHT.urg, preocupacion: LIGHT.att, nuevo: LIGHT.inf };
+        D.tabla([['Fecha', .8], ['Tipo', .9], ['Área', 1.2], ['Qué pasó', 3], ['Contexto / desencadenante / qué ayudó', 2]], os.filter(o => E.dias(o.fecha, E.hoyISO()) <= 183).map(o => [fF(o.fecha), X.TIPO_O[o.clase][0], X.AREAS[o.area] || o.area || '', o.texto, [o.contexto, o.quien && 'por ' + o.quien, o.desencadenante && 'Antes: ' + o.desencadenante, o.ayudo && 'Ayudó: ' + o.ayudo].filter(Boolean).join(' · ')]), { tam: 7.8, colorFila: (f, i) => i === 1 ? COLT[Object.keys(X.TIPO_O).find(k => X.TIPO_O[k][0] === f[1])] : null });
+      }
+      if (ss.length) {
+        D.h3('Sesiones de terapia (más recientes)');
+        D.tabla([['Fecha', .8], ['Terapia', 1.1], ['Asistencia', .8], ['Qué se trabajó', 1.8], ['Logros', 1.6], ['Dificultades', 1.5], ['Para casa', 1.3]], ss.slice(0, 40).map(s2 => [fF(s2.fecha), X.DISC[s2.disciplina] || '', X.ASIS[s2.asistencia || 'asistio'][0] + (+s2.conducta && (s2.asistencia || 'asistio') === 'asistio' ? ' · conducta ' + X.CONDUCTA[+s2.conducta].toLowerCase() : ''), s2.actividades || '', s2.logros || '', s2.dificultades || '', s2.casa || '']), { tam: 7.5 });
+      }
+    }
     if (sel.includes('des')) {
       D.h2('Desarrollo', 'Hitos CDC "Aprenda los signos. Reaccione pronto" (2022). Tamizaje AAP a los 9, 18 y 30 meses; M-CHAT-R/F a los 18 y 24 meses.');
       const h = p.hitos || {}, filas = [];
@@ -291,12 +318,12 @@ window.instalarPDF = function (S) {
 
   /* ---------- Interfaz ---------- */
   const nombreArchivo = (p, tipo) => 'informe-' + tipo + '-' + E.norm(p.nombre).replace(/[^a-z0-9]+/g, '-') + '-' + E.hoyISO() + '.pdf';
-  const TIT = { completo: 'Historia clínica completa', graficos: 'Gráficos de seguimiento', consulta: 'Informe para consulta médica', tea: 'Informe de neurodesarrollo y TEA', personal: 'Informe clínico' };
+  const TIT = { completo: 'Historia clínica completa', graficos: 'Gráficos de seguimiento', consulta: 'Informe para consulta médica', tea: 'Informe de neurodesarrollo y TEA', especialista: 'Informe para el especialista', personal: 'Informe clínico' };
   window.formPDF = function (p, preset = 'completo') {
     const marcado = new Set(PRESETS[preset] || PRESETS.completo);
     abrirModal(`<header><h2>Exportar informe en PDF</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
     <p class="note">Informe de ${esc(p.nombre)} con gráficos y tablas, listo para imprimir o enviar al pediatra, neurólogo o terapeuta.</p>
-    <div class="seg" style="margin:10px 0 12px;flex-wrap:wrap" id="pdfPre">${[['completo', 'Completo'], ['consulta', 'Para consulta'], ['graficos', 'Solo gráficos'], ...(p.tea && p.tea.dx ? [['tea', 'Neurodesarrollo y TEA']] : [])].map(([k, l]) => `<button type="button" class="${k === preset ? 'on' : ''}" data-p="${k}">${l}</button>`).join('')}</div>
+    <div class="seg" style="margin:10px 0 12px;flex-wrap:wrap" id="pdfPre">${[['completo', 'Completo'], ['consulta', 'Para consulta'], ['especialista', 'Para especialista y terapeutas'], ['graficos', 'Solo gráficos'], ...(p.tea && p.tea.dx ? [['tea', 'Neurodesarrollo y TEA']] : [])].map(([k, l]) => `<button type="button" class="${k === preset ? 'on' : ''}" data-p="${k}">${l}</button>`).join('')}</div>
     <div class="grid g2e" id="pdfSec">${SECC.map(([k, l]) => `<label class="hito"><input type="checkbox" value="${k}" ${marcado.has(k) ? 'checked' : ''}><span>${esc(l)}</span></label>`).join('')}</div>
     <div id="pdfEst" class="note" style="margin-top:10px"></div>
     <footer><button class="btn" data-a="cerrar">Cancelar</button><button class="btn p" id="pdfGo">${ic('down', 16)} Generar PDF</button></footer>`);

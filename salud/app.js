@@ -12,6 +12,7 @@ const LV = { urg: ['Urgente', '!'], att: ['Atención', '!'], info: ['Seguimiento
 const IC = {
   home: '<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', del: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+  menu: '<path d="M4 7h16M4 12h16M4 17h16"/>',
   ai: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
   file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', up: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', down: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
@@ -77,7 +78,7 @@ const perfilesOrd = () => [...ST.perfiles].sort((a, b) => (a.nacimiento || '') <
 let tT;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display = 'block'; clearTimeout(tT); tT = setTimeout(() => t.style.display = 'none', 3600); };
 let modalCierre = null;
-function abrirModal(html, onClose) { $('#dlg').innerHTML = html; $('#modal').classList.add('on'); modalCierre = onClose || null; setTimeout(() => { const f = $('#dlg input:not([type=hidden]),#dlg select,#dlg textarea,#dlg button'); f && f.focus(); }, 30); }
+function abrirModal(html, onClose) { $('#dlg').innerHTML = html; $('#modal').classList.add('on'); modalCierre = onClose || null; setTimeout(() => { const tactil = matchMedia('(pointer:coarse)').matches; const f = tactil ? $('#dlg [data-a=cerrar]') || $('#dlg button') : $('#dlg input:not([type=hidden]),#dlg select,#dlg textarea,#dlg button'); f && f.focus({ preventScroll: true }); }, 30); }
 function cerrarModal() { $('#modal').classList.remove('on'); $('#dlg').innerHTML = ''; const c = modalCierre; modalCierre = null; c && c(); }
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) cerrarModal(); });
@@ -103,7 +104,7 @@ function dibujar() {
 function dibujarLateral() {
   const ps = perfilesOrd();
   const cuenta = p => { const a = AL[p.id] || []; const u = a.filter(x => x.lvl === 'urg').length, t = a.filter(x => x.lvl === 'att').length; return u ? `<span class="dot urg" title="${u} urgentes">${u}</span>` : t ? `<span class="dot att" title="${t} de atención">${t}</span>` : ''; };
-  $('#nav').innerHTML = `<a class="nv ${!V.pid ? 'on' : ''}" href="#familia">${ic('home', 20)}<span class="t">Familia<small>Panel general</small></span></a>
+  $('#nav').innerHTML = `<button class="nv mob" data-a="ajustes" aria-label="Ajustes, Google Drive y respaldos">${ic('menu', 20)}</button><a class="nv ${!V.pid ? 'on' : ''}" href="#familia">${ic('home', 20)}<span class="t">Familia<small>Panel general</small></span></a>
     <div class="lbl">Perfiles</div>
     ${ps.map(p => `<a class="nv ${V.pid === p.id ? 'on' : ''}" href="#${esc(p.id)}">${avatar(p)}<span class="t">${esc(p.nombre)}<small>${esc(E.edadTexto(E.edadMeses(p.nacimiento)))}${p.tea && p.tea.dx ? ' · TEA' : ''}</small></span>${cuenta(p)}</a>`).join('')}
     <button class="nv add" data-a="nuevo-perfil">${ic('plus', 20)}<span class="t">Nuevo perfil</span></button>`;
@@ -265,7 +266,7 @@ const bannerModo = () => bannerDrive() + (ST.modo === 'local' ? `<div class="ban
 const alertaHTML = (a, conNombre) => `<div class="al ${a.lvl}"><span class="ic" aria-label="${LV[a.lvl][0]}">${LV[a.lvl][1]}</span><div>${conNombre && a.p ? `<div class="who2">${esc(a.p.nombre)} · ${esc(a.cat)}</div>` : `<div class="who2">${LV[a.lvl][0]} · ${esc(a.cat)}</div>`}<b>${esc(a.t)}</b>${a.d ? `<p>${esc(a.d)}</p>` : ''}${a.src ? `<div class="src">Referencia: ${esc(a.src)}</div>` : ''}</div></div>`;
 
 /* ================= Vista perfil ================= */
-const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['enfermedad', 'Enfermedades'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor IA'], ['ficha', 'Ficha']];
+const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['enfermedad', 'Enfermedades'], ['terapias', 'Terapias y conducta'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor IA'], ['ficha', 'Ficha']];
 function dibujarPerfil(p) {
   limpiarObs();
   const m = E.edadMeses(p.nacimiento), mc = E.edadCrec(p), recs = recsDe(p.id);
@@ -277,7 +278,7 @@ function dibujarPerfil(p) {
     <div class="chips">${p.tea && p.tea.dx ? `<span class="chip pri">TEA${p.tea.nivel ? ' · nivel ' + esc(p.tea.nivel) : ''}${p.tea.comunicacion ? ' · ' + esc(p.tea.comunicacion) : ''}</span>` : ''}${alerg.map(a => `<span class="chip urg">Alergia: ${esc(a.nombre)}</span>`).join('')}${cron.slice(0, 4).map(c => `<span class="chip">${esc(c.nombre)}</span>`).join('')}</div></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pdf">${ic('down')} PDF</button><button class="btn" data-a="tab" data-v="ia">${ic('ai')} Asesor IA</button><button class="btn p" data-a="registrar">${ic('plus')} Registrar</button></div></div>
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab ${V.tab === k ? 'on' : ''}" role="tab" aria-selected="${V.tab === k}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</nav><div id="tabc"></div>`;
-  const T = { resumen: tabResumen, crecimiento: tabCrec, medicacion: tabMed, enfermedad: (p, el) => window.TRAT ? TRAT.tab(p, el) : '', vacunas: tabVac, consultas: tabCons, condiciones: tabCond, laboratorio: tabLab, documentos: tabDocs, diario: tabDiario, desarrollo: tabDes, ia: tabIA, ficha: tabFicha }[V.tab];
+  const T = { resumen: tabResumen, crecimiento: tabCrec, medicacion: tabMed, enfermedad: (p, el) => window.TRAT ? TRAT.tab(p, el) : '', terapias: (p, el) => window.TERA ? TERA.tab(p, el) : '', vacunas: tabVac, consultas: tabCons, condiciones: tabCond, laboratorio: tabLab, documentos: tabDocs, diario: tabDiario, desarrollo: tabDes, ia: tabIA, ficha: tabFicha }[V.tab];
   T(p, $('#tabc'));
 }
 const segInd = (p) => { const m = E.edadCrec(p); return `<div class="seg" role="group" aria-label="Indicador">${Object.entries(IND).filter(([k]) => !(k === 'hc' && m > 66) && !(k === 'wfa' && m > 126)).map(([k, v]) => `<button class="${V.ind === k ? 'on' : ''}" data-a="ind" data-v="${k}">${v[0].replace(' para la edad', '')}</button>`).join('')}</div>`; };
@@ -494,6 +495,7 @@ function expediente(p) {
   const docs = ordDesc(recs.filter(r => r.tipo === 'documento')).slice(0, 30);
   if (docs.length) { L.push('\nDOCUMENTOS:'); docs.forEach(r => L.push(`- ${r.fecha} [${r.categoria}] ${r.titulo}${r.ia ? ': ' + r.ia : ''}`)); }
   if (m < 72 && p.hitos) { const no = []; R.HITOS.forEach(([e, l]) => { if (e <= m) l.forEach((h, i) => { if (!p.hitos[e + '-' + i]) no.push(`${h} (${E.edadTexto(e)})`); }); }); L.push('\nHITOS NO MARCADOS PARA LA EDAD: ' + (no.join('; ') || 'ninguno')); }
+  if (window.TERA) { const tx = TERA.expediente(p); if (tx) L.push(tx); }
   L.push('\nALERTAS DEL MOTOR AUTOMÁTICO:'); (AL[p.id] || []).filter(a => a.lvl !== 'ok').forEach(a => L.push(`- [${LV[a.lvl][0]}] ${a.cat}: ${a.t} — ${a.d || ''}`));
   const her = ST.perfiles.filter(o => o.id !== p.id);
   if (her.length) L.push('\nHERMANAS/OS: ' + her.map(o => `${o.nombre} (${E.edadTexto(E.edadMeses(o.nacimiento))}${o.tea && o.tea.dx ? ', TEA' : ''})`).join('; '));
@@ -806,6 +808,7 @@ document.addEventListener('click', async e => {
   const a = b.dataset.a, v = b.dataset.v, p = perfil(V.pid);
   if (b.tagName === 'INPUT' && a !== 'hito') return;
   if (a.startsWith('t-') && window.TRAT) { await TRAT.accion(a, v, b, p); return; }
+  if (a.startsWith('x-') && window.TERA) { await TERA.accion(a, v, b, p); return; }
   switch (a) {
     case 'nuevo-perfil': formPerfil(); break;
     case 'editar-perfil': p && formPerfil(p); break;
@@ -836,6 +839,7 @@ document.addEventListener('click', async e => {
     case 'clave': formClave(); break;
     case 'pdf': if (p && window.formPDF) formPDF(p, v || 'completo'); break;
     case 'drive': formDrive(); break;
+    case 'ajustes': abrirModal(`<header><h2>Ajustes y respaldos</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><div class="ajm">${$('#foot').innerHTML}</div>`); break;
     case 'drive-sync': if (ST.disp) { const d = SL().drive; if (!d.cid()) formDrive(); else d.sincronizar(true); } break;
     case 'importar': $('#importIn').click(); break;
   }
@@ -848,6 +852,7 @@ const ruta = () => { const h = decodeURIComponent(location.hash.slice(1)); const
 window.addEventListener('hashchange', ruta);
 ruta();
 if (window.instalarPDF) window.instalarPDF({ E, R, ST, fF, fN, recsDe, IND, graficoCrec, graficoPct, grafLinea, grafCol, ordDesc, CLASE_K, CLASE_C, MESES, abrirModal, ic, esc, $, toast, AL: () => AL });
+if (window.instalarTera) window.instalarTera({ E, fF, fN, recsDe, grafLinea, abrirModal, cerrarModal, ic, esc, $, toast, guardar, borrar, uid, preguntar, formRegistro });
 if (window.instalarTrat) window.instalarTrat({ E, ST, V, fF, fN, recsDe, grafLinea, abrirModal, cerrarModal, ic, esc, $, toast, guardar, borrar, uid, preguntar, render, formRegistro });
 iniciar();
 }

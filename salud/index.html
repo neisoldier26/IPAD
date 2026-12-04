@@ -201,6 +201,8 @@ td .sub{font-size:13px;color:var(--mut)}
 @keyframes sp{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 .mob{display:none}
+.ajm{display:grid;gap:8px}.ajm .stat{display:flex;gap:8px;color:var(--mut);font-size:14px;margin-bottom:4px}.ajm .stat i{display:none}
+.ajm button{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--card2);border-radius:12px;padding:12px 14px;min-height:50px;text-align:left;cursor:pointer;font-size:16px}
 @media (max-width:1080px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){
   .app{grid-template-columns:minmax(0,1fr)}
@@ -212,6 +214,8 @@ td .sub{font-size:13px;color:var(--mut)}
   .nv{min-height:44px;padding:6px 10px;white-space:nowrap;width:auto}.nv .t small{display:none}
   .nv.add{margin-top:0}
   .mob{display:inline-flex}
+  .side{padding-top:max(10px,env(safe-area-inset-top));padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  .tabs{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);padding-right:40px}
 }
 @media (max-width:640px){
   .g2e,.form{grid-template-columns:minmax(0,1fr)}
@@ -219,6 +223,12 @@ td .sub{font-size:13px;color:var(--mut)}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
   .gr{grid-template-columns:minmax(0,1fr)}.gax{margin-left:0}
   .msg{max-width:100%}
+  input,select,textarea{font-size:16px}
+  select[data-s],select[data-ar]{min-height:42px;min-width:120px!important}
+  .modal{padding:max(8px,env(safe-area-inset-top)) 6px 8px}
+  .dlg{padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+  .btn{min-height:44px}
+  .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
   table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}.stack td.acts{text-align:start}
 }
 </style>
@@ -247,6 +257,7 @@ td .sub{font-size:13px;color:var(--mut)}
 <script>window.SALUD_GOOGLE_CLIENT_ID = '123283289186-cnr5h96o17vck49e765vfj12o97orcej.apps.googleusercontent.com';</script>
 <script src="standalone.js"></script>
 <script src="tratamiento.js"></script>
+<script src="terapias.js"></script>
 <script src="informe.js"></script>
 <script src="app.js"></script>
 </body>
