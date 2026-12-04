@@ -11,7 +11,7 @@ const COLORES = ['#257de0', '#f47230', '#00a888', '#e0568f', '#6a4ce2', '#0a8a2a
 const LV = { urg: ['Urgente', '!'], att: ['Atención', '!'], info: ['Seguimiento', 'i'], ok: ['Bien', '✓'] };
 const IC = {
   home: '<path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
-  plus: '<path d="M12 5v14M5 12h14"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', del: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M5 12.5l4.5 4.5L19 7"/>', cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>', pill: '<rect x="3" y="8.5" width="18" height="7" rx="3.5" transform="rotate(-45 12 12)"/><path d="M9.5 9.5l5 5"/>', edit: '<path d="M4 20h4L19 9l-4-4L4 16z"/>', del: '<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',
   ai: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M6 6l2 2M16 16l2 2M6 18l2-2M16 8l2-2"/><circle cx="12" cy="12" r="3"/>',
   file: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>', up: '<path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>', down: '<path d="M12 4v12M7 11l5 5 5-5M4 20h16"/>',
   eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V4H4v12h4"/>',
@@ -184,7 +184,7 @@ function grafLinea(el, o) {
     for (let v = Math.ceil(y0 / st) * st; v <= y1 + 1e-9; v += st) s += `<line x1="${pl}" x2="${pl + w}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${pl - 7}" y="${Y(v) + 4}" text-anchor="end" style="fill:var(--mut);font-size:12px">${fN(v, 1)}${o.ysuf || ''}</text>`;
     if (o.band) s += `<rect x="${pl}" width="${w}" y="${Y(o.band[1])}" height="${Math.max(0, Y(o.band[0]) - Y(o.band[1]))}" style="fill:var(--pri);opacity:.12"/>`;
     const n = W < 520 ? 3 : 5, larga = (tt1 - t0) > 400 * 864e5;
-    for (let i = 0; i <= n; i++) { const t = t0 + (tt1 - t0) * i / n, d = new Date(t); s += `<text x="${X(t)}" y="${pt + h + 18}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}" style="fill:var(--mut);font-size:12px">${larga ? MESES[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) : d.getDate() + ' ' + MESES[d.getMonth()]}</text>`; }
+    for (let i = 0; i <= n; i++) { const t = t0 + (tt1 - t0) * i / n, d = new Date(t); s += `<text x="${X(t)}" y="${pt + h + 18}" text-anchor="${i === 0 ? 'start' : i === n ? 'end' : 'middle'}" style="fill:var(--mut);font-size:12px">${larga ? MESES[d.getMonth()] + ' ' + String(d.getFullYear()).slice(2) : (tt1 - t0) < 6 * 864e5 ? d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + String(d.getHours()).padStart(2, '0') + 'h' : d.getDate() + ' ' + MESES[d.getMonth()]}</text>`; }
     series.forEach(se => {
       const pts = se.pts.slice().sort((a, b) => a[0] - b[0]);
       if (pts.length > 1) s += `<path d="${pts.map((p, i) => (i ? 'L' : 'M') + X(p[0]).toFixed(1) + ' ' + Y(p[1]).toFixed(1)).join('')}" style="fill:none;stroke:${se.c};stroke-width:2"/>`;
@@ -248,7 +248,7 @@ function dibujarFamilia() {
   agenda.sort((a, b) => a.f - b.f);
   const fecha = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   $('#main').innerHTML = `${bannerModo()}<div class="top"><div><h1>Familia</h1><div class="note" style="font-size:15px;margin-top:6px">${esc(fecha.charAt(0).toUpperCase() + fecha.slice(1))} · ${ps.length} ${ps.length === 1 ? 'perfil' : 'perfiles'}</div></div><button class="btn p" data-a="nuevo-perfil">${ic('plus')} Nuevo perfil</button></div>
-  <div class="fam">${ps.map(p => {
+  ${window.TRAT ? TRAT.familia(ps) : ''}<div class="fam">${ps.map(p => {
     const r = resumenNino(p), a = AL[p.id] || [], u = a.filter(x => x.lvl === 'urg').length, t = a.filter(x => x.lvl === 'att').length;
     const cb = r.uB ? E.clasif('bmi', r.uB.bmi, r.uB.m) : null;
     return `<a class="kid" href="#${esc(p.id)}" style="text-decoration:none;color:inherit"><div class="h">${avatar(p, 'lg')}<div><b>${esc(p.nombre)}</b><small>${esc(E.edadTexto(E.edadMeses(p.nacimiento)))}${p.sangre ? ' · ' + esc(p.sangre) : ''}</small><div class="chips">${p.tea && p.tea.dx ? `<span class="chip pri">TEA${p.tea.nivel ? ' nivel ' + esc(p.tea.nivel) : ''}</span>` : ''}${u ? `<span class="chip urg">${u} urgente${u > 1 ? 's' : ''}</span>` : ''}${t ? `<span class="chip att">${t} atención</span>` : ''}${!u && !t ? '<span class="chip ok">Sin alertas</span>' : ''}</div></div></div>
@@ -265,7 +265,7 @@ const bannerModo = () => bannerDrive() + (ST.modo === 'local' ? `<div class="ban
 const alertaHTML = (a, conNombre) => `<div class="al ${a.lvl}"><span class="ic" aria-label="${LV[a.lvl][0]}">${LV[a.lvl][1]}</span><div>${conNombre && a.p ? `<div class="who2">${esc(a.p.nombre)} · ${esc(a.cat)}</div>` : `<div class="who2">${LV[a.lvl][0]} · ${esc(a.cat)}</div>`}<b>${esc(a.t)}</b>${a.d ? `<p>${esc(a.d)}</p>` : ''}${a.src ? `<div class="src">Referencia: ${esc(a.src)}</div>` : ''}</div></div>`;
 
 /* ================= Vista perfil ================= */
-const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor IA'], ['ficha', 'Ficha']];
+const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['enfermedad', 'Enfermedades'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor IA'], ['ficha', 'Ficha']];
 function dibujarPerfil(p) {
   limpiarObs();
   const m = E.edadMeses(p.nacimiento), mc = E.edadCrec(p), recs = recsDe(p.id);
@@ -277,7 +277,7 @@ function dibujarPerfil(p) {
     <div class="chips">${p.tea && p.tea.dx ? `<span class="chip pri">TEA${p.tea.nivel ? ' · nivel ' + esc(p.tea.nivel) : ''}${p.tea.comunicacion ? ' · ' + esc(p.tea.comunicacion) : ''}</span>` : ''}${alerg.map(a => `<span class="chip urg">Alergia: ${esc(a.nombre)}</span>`).join('')}${cron.slice(0, 4).map(c => `<span class="chip">${esc(c.nombre)}</span>`).join('')}</div></div></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pdf">${ic('down')} PDF</button><button class="btn" data-a="tab" data-v="ia">${ic('ai')} Asesor IA</button><button class="btn p" data-a="registrar">${ic('plus')} Registrar</button></div></div>
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab ${V.tab === k ? 'on' : ''}" role="tab" aria-selected="${V.tab === k}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</nav><div id="tabc"></div>`;
-  const T = { resumen: tabResumen, crecimiento: tabCrec, medicacion: tabMed, vacunas: tabVac, consultas: tabCons, condiciones: tabCond, laboratorio: tabLab, documentos: tabDocs, diario: tabDiario, desarrollo: tabDes, ia: tabIA, ficha: tabFicha }[V.tab];
+  const T = { resumen: tabResumen, crecimiento: tabCrec, medicacion: tabMed, enfermedad: (p, el) => window.TRAT ? TRAT.tab(p, el) : '', vacunas: tabVac, consultas: tabCons, condiciones: tabCond, laboratorio: tabLab, documentos: tabDocs, diario: tabDiario, desarrollo: tabDes, ia: tabIA, ficha: tabFicha }[V.tab];
   T(p, $('#tabc'));
 }
 const segInd = (p) => { const m = E.edadCrec(p); return `<div class="seg" role="group" aria-label="Indicador">${Object.entries(IND).filter(([k]) => !(k === 'hc' && m > 66) && !(k === 'wfa' && m > 126)).map(([k, v]) => `<button class="${V.ind === k ? 'on' : ''}" data-a="ind" data-v="${k}">${v[0].replace(' para la edad', '')}</button>`).join('')}</div>`; };
@@ -291,7 +291,7 @@ function tabResumen(p, el) {
   const cb = r.uB ? E.clasif('bmi', r.uB.bmi, r.uB.m) : null;
   const u = a.filter(x => x.lvl === 'urg').length, t = a.filter(x => x.lvl === 'att').length;
   const lv = V.lvl === 'todas' ? a : a.filter(x => x.lvl === V.lvl);
-  el.innerHTML = `<div class="kpis">
+  el.innerHTML = `${window.TRAT ? TRAT.resumen(p) : ''}<div class="kpis">
     <div class="kpi"><div class="l">Edad</div><div class="v">${esc(E.edadTexto(m))}</div><div class="s">${fF(p.nacimiento)}</div></div>
     <div class="kpi"><div class="l">Peso</div><div class="v num">${r.uP ? fN(r.uP.r.peso, 2) + '<small>kg</small>' : '—'}</div><div class="s">${r.uP ? (r.uP.wfa != null && r.uP.m <= 120 ? '<b>' + E.pctTxt(r.uP.wfa) + '</b> · ' : '') + (dP != null ? `<span class="${dP >= 0 ? 'up' : 'dn'}">${dP >= 0 ? '+' : ''}${fN(dP, 2)} kg</span>` : fF(r.uP.fecha)) : 'Sin registro'}</div></div>
     <div class="kpi"><div class="l">Talla</div><div class="v num">${r.uT ? fN(r.uT.r.talla) + '<small>cm</small>' : '—'}</div><div class="s">${r.uT && r.uT.hfa != null ? '<b>' + E.pctTxt(r.uT.hfa) + '</b> · ' + fF(r.uT.fecha) : 'Sin registro'}</div></div>
@@ -690,7 +690,7 @@ function informeHTML(p) {
 /* ================= Formularios ================= */
 const FORMS = {
   medida: ['Medición y signos vitales', [['fecha', 'Fecha', 'date', 1], ['peso', 'Peso (kg)', 'num'], ['talla', 'Talla o longitud (cm)', 'num'], ['pc', 'Perímetro cefálico (cm)', 'num'], ['temp', 'Temperatura (°C)', 'num'], ['fc', 'Frecuencia cardíaca (lpm)', 'num'], ['spo2', 'Saturación de oxígeno (%)', 'num'], ['pas', 'Presión sistólica (mmHg)', 'num'], ['pad', 'Presión diastólica (mmHg)', 'num'], ['notas', 'Notas', 'area']]],
-  medicamento: ['Medicamento', [['nombre', 'Medicamento', 'list', 1, 'dlMed'], ['indicacion', 'Indicación o motivo', 'text'], ['dosis', 'Dosis por toma', 'num'], ['unidad', 'Unidad', 'sel', 0, [['mg', 'mg'], ['mL', 'mL (jarabe o suspensión)'], ['gotas', 'gotas'], ['UI', 'UI'], ['g', 'g'], ['mcg', 'mcg'], ['puff', 'inhalaciones'], ['tableta', 'tabletas']]], ['conc', 'Concentración (mg por mL o por gota)', 'num'], ['frecuencia', 'Veces al día', 'num'], ['via', 'Vía', 'sel', 0, [['oral', 'Oral'], ['inhalada', 'Inhalada'], ['topica', 'Tópica'], ['nasal', 'Nasal'], ['oftalmica', 'Oftálmica'], ['otica', 'Ótica'], ['rectal', 'Rectal'], ['IM', 'Intramuscular'], ['IV', 'Intravenosa'], ['SC', 'Subcutánea']]], ['prescriptor', 'Médico que la indicó', 'text'], ['inicio', 'Inicio', 'date', 1], ['fin', 'Fin (vacío si es continuo)', 'date'], ['notas', 'Notas', 'area']]],
+  medicamento: ['Medicamento', [['nombre', 'Medicamento', 'list', 1, 'dlMed'], ['indicacion', 'Indicación o motivo', 'text'], ['dosis', 'Dosis por toma', 'num'], ['unidad', 'Unidad', 'sel', 0, [['mg', 'mg'], ['mL', 'mL (jarabe o suspensión)'], ['gotas', 'gotas'], ['UI', 'UI'], ['g', 'g'], ['mcg', 'mcg'], ['puff', 'inhalaciones'], ['tableta', 'tabletas']]], ['conc', 'Concentración (mg por mL o por gota)', 'num'], ['frecuencia', 'Veces al día', 'num'], ['cadaH', 'Cada cuántas horas (receta)', 'num'], ['hora', 'Hora de la primera dosis', 'time'], ['dias', 'Duración del tratamiento (días)', 'num'], ['via', 'Vía', 'sel', 0, [['oral', 'Oral'], ['inhalada', 'Inhalada'], ['topica', 'Tópica'], ['nasal', 'Nasal'], ['oftalmica', 'Oftálmica'], ['otica', 'Ótica'], ['rectal', 'Rectal'], ['IM', 'Intramuscular'], ['IV', 'Intravenosa'], ['SC', 'Subcutánea']]], ['prescriptor', 'Médico que la indicó', 'text'], ['inicio', 'Inicio', 'date', 1], ['fin', 'Fin (vacío si es continuo)', 'date'], ['notas', 'Notas', 'area']]],
   vacuna: ['Vacuna', [['codigo', 'Vacuna', 'vac', 1], ['nombre', 'Nombre comercial o descripción', 'text'], ['dosisN', 'Número de dosis', 'num'], ['fecha', 'Fecha de aplicación', 'date', 1], ['lote', 'Lote', 'text'], ['lugar', 'Lugar de aplicación', 'text'], ['notas', 'Reacciones u observaciones', 'area']]],
   consulta: ['Consulta o atención', [['fecha', 'Fecha', 'date', 1], ['clase', 'Tipo', 'sel', 1, Object.entries(CLASE_C)], ['medico', 'Médico o profesional', 'text'], ['especialidad', 'Especialidad', 'text'], ['motivo', 'Motivo', 'text'], ['diagnostico', 'Diagnóstico', 'text'], ['tratamiento', 'Tratamiento indicado', 'area'], ['proxima', 'Próxima cita', 'date'], ['notas', 'Notas', 'area']]],
   condicion: ['Condición, diagnóstico o alergia', [['nombre', 'Nombre', 'text', 1], ['clase', 'Tipo', 'sel', 1, Object.entries(CLASE_K)], ['estado', 'Estado', 'sel', 0, [['activa', 'Activa'], ['controlada', 'Controlada'], ['resuelta', 'Resuelta']]], ['desde', 'Desde', 'date'], ['severidad', 'Gravedad o reacción', 'text'], ['notas', 'Notas', 'area']]],
@@ -709,7 +709,7 @@ function campo([k, l, t, req, op], val, p) {
   if (t === 'sel') return `<div class="f">${lb}<select id="${id}" name="${esc(k)}"${rq}>${op.map(([a, b]) => `<option value="${esc(a)}" ${String(v) === String(a) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>`;
   if (t === 'vac') { const esq = R.VAC[(p && p.esquema) || 'EC'] || R.VAC.EC, otros = Object.values(R.VAC).flatMap(e => e.lista).filter(x => !esq.lista.some(y => y.c === x.c)); const vistos = new Set(); return `<div class="f">${lb}<select id="${id}" name="${esc(k)}" required><optgroup label="${esc(esq.nombre)}">${esq.lista.map(x => `<option value="${x.c}" ${v === x.c ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</optgroup><optgroup label="Otras">${otros.filter(x => !vistos.has(x.c) && vistos.add(x.c)).map(x => `<option value="${x.c}" ${v === x.c ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}<option value="COVID" ${v === 'COVID' ? 'selected' : ''}>COVID-19</option><option value="OTRA" ${v === 'OTRA' ? 'selected' : ''}>Otra (escriba el nombre)</option></optgroup></select></div>`; }
   if (t === 'list') return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" list="${op}" value="${esc(v)}" autocomplete="off"${rq}></div>`;
-  return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" type="${t === 'num' ? 'number' : t === 'date' ? 'date' : 'text'}" ${t === 'num' ? 'step="any" inputmode="decimal"' : ''} value="${esc(v)}"${rq}></div>`;
+  return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" type="${t === 'num' ? 'number' : t === 'date' ? 'date' : t === 'time' ? 'time' : 'text'}" ${t === 'num' ? 'step="any" inputmode="decimal"' : ''} value="${esc(v)}"${rq}></div>`;
 }
 const leerForm = (form, defs, base) => { const o = base || {}; defs.forEach(([k, , t]) => { if (t === 'sect') return; const el = form.elements[k]; if (!el) return; setP(o, k, t === 'chk' ? el.checked : el.value.trim()); }); return o; };
 function formRegistro(p, tipo, rec, pre) {
@@ -726,7 +726,8 @@ function formRegistro(p, tipo, rec, pre) {
   if (tipo === 'vacuna') { const s = f.elements.codigo, n = f.elements.nombre; s.addEventListener('change', () => { if (!n.value || n.dataset.auto) { const o = s.options[s.selectedIndex]; n.value = s.value === 'OTRA' ? '' : o.text; n.dataset.auto = '1'; } }); if (!n.value && s.value !== 'OTRA') { n.value = s.options[s.selectedIndex].text; n.dataset.auto = '1'; } }
   f.addEventListener('submit', async e => {
     e.preventDefault();
-    const o = leerForm(f, defs, rec ? { ...rec } : { id: uid('r'), pid: p.id, tipo });
+    const o = leerForm(f, defs, rec ? { ...rec } : { ...(pre || {}), id: uid('r'), pid: p.id, tipo });
+    if (tipo === 'medicamento') { if (+o.cadaH > 0 && !o.frecuencia) o.frecuencia = String(Math.round(24 / +o.cadaH * 10) / 10); if (+o.frecuencia > 0 && !(+o.cadaH > 0) && +o.dias > 0) o.cadaH = String(Math.round(24 / +o.frecuencia * 10) / 10); if (+o.dias > 0 && o.inicio && (!o.fin || (rec && rec.dias !== o.dias))) { const d = E.parse(o.inicio); d.setDate(d.getDate() + Math.ceil(+o.dias) - 1); o.fin = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } if (+o.dias > 0 && !o.hora) o.hora = '08:00'; }
     if (tipo === 'medida' && !o.peso && !o.talla && !o.pc && !o.temp && !o.fc && !o.spo2 && !o.pas) { toast('Ingrese al menos un valor.'); return; }
     if (tipo === 'medida' && o.peso && +o.peso > 200) { toast('El peso va en kilogramos.'); return; }
     cerrarModal(); await guardar('registros', o).catch(() => { }); toast('Guardado.');
@@ -804,6 +805,7 @@ document.addEventListener('click', async e => {
   const b = e.target.closest('[data-a]'); if (!b) return;
   const a = b.dataset.a, v = b.dataset.v, p = perfil(V.pid);
   if (b.tagName === 'INPUT' && a !== 'hito') return;
+  if (a.startsWith('t-') && window.TRAT) { await TRAT.accion(a, v, b, p); return; }
   switch (a) {
     case 'nuevo-perfil': formPerfil(); break;
     case 'editar-perfil': p && formPerfil(p); break;
@@ -841,9 +843,11 @@ document.addEventListener('click', async e => {
 $('#fileIn').addEventListener('change', e => { const p = perfil(V.pid); if (p) subirArchivos(p, e.target.files); e.target.value = ''; });
 $('#importIn').addEventListener('change', e => { const f = e.target.files[0]; if (f) importar(f); e.target.value = ''; });
 $('#photoIn').addEventListener('change', async e => { const f = e.target.files[0], p = perfil(V.pid); e.target.value = ''; if (!f || !p || !ST.assets) return; try { toast('Subiendo foto…'); const a = await ST.assets.upload(f); await guardar('perfiles', { ...p, foto: a.id }); toast('Foto actualizada.'); } catch (er) { toast('No se pudo subir la foto.'); } });
-const ruta = () => { const h = decodeURIComponent(location.hash.slice(1)); const nuevo = h && h !== 'familia' ? h : null; if (nuevo !== V.pid) { V.pid = nuevo; V.tab = 'resumen'; V.lvl = 'todas'; V.docCat = 'Todos'; } render(); };
+document.addEventListener('click', e => { const g = e.target.closest('[data-tabgo]'); if (!g) return; if (g.getAttribute('href') === '#' + V.pid) { V.tab = g.dataset.tabgo; render(); } else V.irTab = g.dataset.tabgo; }, true);
+const ruta = () => { const h = decodeURIComponent(location.hash.slice(1)); const nuevo = h && h !== 'familia' ? h : null; if (nuevo !== V.pid) { V.pid = nuevo; V.tab = V.irTab || 'resumen'; V.irTab = null; V.lvl = 'todas'; V.docCat = 'Todos'; } render(); };
 window.addEventListener('hashchange', ruta);
 ruta();
 if (window.instalarPDF) window.instalarPDF({ E, R, ST, fF, fN, recsDe, IND, graficoCrec, graficoPct, grafLinea, grafCol, ordDesc, CLASE_K, CLASE_C, MESES, abrirModal, ic, esc, $, toast, AL: () => AL });
+if (window.instalarTrat) window.instalarTrat({ E, ST, V, fF, fN, recsDe, grafLinea, abrirModal, cerrarModal, ic, esc, $, toast, guardar, borrar, uid, preguntar, render, formRegistro });
 iniciar();
 }

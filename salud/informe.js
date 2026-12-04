@@ -134,7 +134,7 @@ window.instalarPDF = function (S) {
     }
     leyenda(items) {
       const d = this.d; let x = this.M; d.setFontSize(7.5); d.setFont('helvetica', 'normal');
-      items.forEach(([c, t]) => { this.color(c, 'fill'); d.rect(x, this.y - .2, 3, 3, 'F'); this.color(LIGHT.mut); d.text(T(t), x + 4.5, this.y + 2.4); x += d.getTextWidth(T(t)) + 10; });
+      items.forEach(([c, t]) => { const w = d.getTextWidth(T(t)) + 10; if (x + w > this.Wp - this.M) { x = this.M; this.y += 4.5; } this.color(c, 'fill'); d.rect(x, this.y - .2, 3, 3, 'F'); this.color(LIGHT.mut); d.text(T(t), x + 4.5, this.y + 2.4); x += w; });
       this.y += 4.5;
     }
     cerrar() {
@@ -152,13 +152,13 @@ window.instalarPDF = function (S) {
   const SECC = [
     ['resumen', 'Resumen e indicadores', true], ['alertas', 'Alertas y estado clínico', true], ['crec', 'Gráficos de crecimiento (OMS)', true],
     ['medidas', 'Tabla de mediciones y signos vitales', true], ['meds', 'Medicación y verificación de dosis', true], ['vac', 'Vacunación', true],
-    ['cond', 'Condiciones y alergias', true], ['cons', 'Consultas y atenciones', true], ['lab', 'Laboratorio (tabla y tendencias)', true],
+    ['enf', 'Enfermedades recientes, síntomas y tomas', true], ['cond', 'Condiciones y alergias', true], ['cons', 'Consultas y atenciones', true], ['lab', 'Laboratorio (tabla y tendencias)', true],
     ['diario', 'Registro diario: sueño y crisis (30 días)', true], ['des', 'Desarrollo, hitos y TEA', true], ['docs', 'Lista de documentos', true], ['ia', 'Última revisión del asesor IA', true],
   ];
   const PRESETS = {
     completo: SECC.map(s => s[0]),
     graficos: ['resumen', 'crec', 'lab', 'diario'],
-    consulta: ['resumen', 'alertas', 'crec', 'meds', 'vac', 'cond', 'cons', 'lab'],
+    consulta: ['resumen', 'alertas', 'crec', 'meds', 'enf', 'vac', 'cond', 'cons', 'lab'],
     tea: ['resumen', 'alertas', 'meds', 'diario', 'des', 'cond'],
   };
 
@@ -219,6 +219,11 @@ window.instalarPDF = function (S) {
       const est = { puesta: 'Aplicada', pendiente: 'SIN REGISTRO', proxima: 'Próxima', futura: 'Futura' };
       D.tabla([['Edad', 1], ['Vacuna', 2.2], ['Dosis', .7], ['Estado', 1], ['Aplicada', 1.4]], v.filas.filter(f => f.estado !== 'futura').map(f => [f.anual ? 'Anual desde ' + E.edadTexto(f.edad) : E.edadDosis(f.edad), f.v.n, f.anual ? 'Anual' : f.n + ' de ' + f.total, est[f.estado], f.rec ? fF(f.rec.fecha) + (f.rec.lote ? ' · lote ' + f.rec.lote : '') : '']), { colorFila: (f, i) => i === 3 && f[3] === 'SIN REGISTRO' ? LIGHT.att : null });
       if (v.otras.length) { D.h3('Otras vacunas registradas'); D.tabla([['Fecha', 1], ['Vacuna', 2.2], ['Dosis', .7], ['Lote / lugar', 1.6]], ordDesc(v.otras).map(r => [fF(r.fecha), r.nombre || r.codigo, r.dosisN || '', [r.lote, r.lugar].filter(Boolean).join(' · ')])); }
+    }
+    if (sel.includes('enf') && window.TRAT) {
+      const eps = TRAT.episodios(p.id).filter(e => e.estado !== 'resuelto' || E.dias(e.fin || e.inicio, E.hoyISO()) <= 90);
+      if (eps.length) for (const ep of eps) await seccionEpisodio(D, p, ep, true);
+      else { D.h2('Enfermedades recientes'); D.parrafo('Sin enfermedades registradas en los últimos 90 días.', { color: LIGHT.mut }); }
     }
     if (sel.includes('cond')) {
       D.h2('Condiciones, diagnósticos y alergias');
@@ -314,5 +319,71 @@ window.instalarPDF = function (S) {
       } catch (e) { console.error(e); $('#pdfEst').textContent = 'No se pudo generar el PDF: ' + (e.message || e); go.disabled = false; }
     };
   };
-  window.SALUD_PDF = { construir, grafico };
+  /* ---------- Enfermedades: síntomas y tomas ---------- */
+  async function seccionEpisodio(D, p, ep, compacto) {
+    const TR = window.TRAT; if (!TR) return;
+    const ss = TR.sintomasDe(p.id, ep.id), ev = TR.evolucion(ss), ms = TR.medsDe(p.id, ep.id);
+    const dias = E.dias(ep.inicio, ep.fin || E.hoyISO()) + 1;
+    D.h2((compacto ? 'Enfermedad: ' : '') + ep.titulo, (ep.estado === 'resuelto' ? 'Del ' + fF(ep.inicio) + ' al ' + fF(ep.fin) + ' (' + dias + ' días)' : 'En curso desde ' + fF(ep.inicio) + ' · día ' + dias) + (ep.diagnostico ? ' · Diagnóstico: ' + ep.diagnostico : '') + (ep.medico ? ' · ' + ep.medico : ''));
+    if (ep.notas) D.parrafo(ep.notas, { tam: 9 });
+    const ESTC = { Resuelto: LIGHT.ok, Mejorando: LIGHT.inf, Persistente: LIGHT.att, Empeorando: LIGHT.urg };
+    D.h3('Estado actual de los síntomas');
+    if (ev.length) {
+      D.tabla([['Síntoma', 1.6], ['Al inicio', 1.3], ['Máximo', .9], ['Último registro', 1.4], ['Evolución', 1]], ev.map(x => [x.n, TR.INT[x.prim.v] + ' (' + TR.fDT(x.prim.h) + ')', TR.INT[x.max], TR.INT[x.ult.v] + ' (' + TR.fDT(x.ult.h) + ')', x.est.toUpperCase()]), { colorFila: (f, i) => i === 4 ? ESTC[f[4].charAt(0) + f[4].slice(1).toLowerCase()] : null });
+      const pers = ev.filter(x => x.ult.v > 0), res = ev.filter(x => x.ult.v === 0);
+      D.parrafo('Persisten: ' + (pers.map(x => x.n + ' (' + TR.INT[x.ult.v].toLowerCase() + ')').join(', ') || 'ninguno') + '.   Desaparecieron: ' + (res.map(x => x.n).join(', ') || 'ninguno') + '.', { negrita: true, tam: 9 });
+      const g = await grafico(el => TR.grafSint(el, p, ep), 760, 260);
+      D.espacio(80); D.h3('Evolución de la intensidad de los síntomas'); D.leyenda(ev.filter(x => x.max > 0).slice(0, 8).map((x, i) => [TR.COL[i % TR.COL.length], x.n]));
+      D.imagen(g, null, 'Escala: 0 sin síntoma · 1 leve · 2 moderado · 3 intenso.');
+    } else D.parrafo('Sin síntomas registrados.', { color: LIGHT.mut });
+    const temps = ss.filter(x => x.temp && !isNaN(+x.temp)).map(x => [TR.pDT(x.hora).getTime(), +x.temp]);
+    if (temps.length >= 2) { const gt = await grafico(el => grafLinea(el, { titulo: 'Temperatura', band: [36, 37.9], series: [{ n: 'Temperatura', c: 'var(--s2)', pts: temps }] }), 760, 220); D.imagen(gt, 'Temperatura (°C)', 'Banda sombreada: 36,0 - 37,9 °C.'); }
+    if (ss.length && !compacto) {
+      D.h3('Bitácora de síntomas');
+      D.tabla([['Fecha y hora', 1.2], ['Temp.', .6], ['Síntomas', 2.6], ['General', .7], ['Observaciones', 2]], ss.map(x => [TR.fDT(x.hora), x.temp ? fN(x.temp, 1) + ' °C' : '', Object.entries(x.lista || {}).filter(([, v]) => +v > 0).map(([k, v]) => (k === 'otro' ? x.otro || 'Otro' : TR.SN[k]) + ': ' + TR.INT[v].toLowerCase()).join(', ') || 'Sin síntomas', { mejor: 'Mejor', igual: 'Igual', peor: 'Peor' }[x.evol] || '', x.notas || '']), { colorFila: (f, i) => i === 1 && parseFloat(String(f[1]).replace(',', '.')) >= 38 ? LIGHT.urg : null });
+    }
+    D.h3('Medicación administrada');
+    if (!ms.length) D.parrafo('Sin medicamentos registrados para esta enfermedad.', { color: LIGHT.mut });
+    for (const r of ms) {
+      const st = TR.estado(p, r), ih = TR.intervalo(r);
+      D.parrafo(r.nombre + ' · ' + [`${r.dosis || ''} ${r.unidad || ''}`.trim(), ih ? 'cada ' + fN(ih, 1) + ' h' : '', r.dias ? 'por ' + r.dias + ' días' : '', r.via, r.prescriptor ? 'indicado por ' + r.prescriptor : ''].filter(Boolean).join(' · '), { negrita: true, tam: 9.5 });
+      if (st.pl) {
+        const omit = st.tomas.filter(t => t.estado === 'omitida' || t.estado === 'rechazo').length;
+        D.kpis([['Dosis dadas', st.dadasProg + ' / ' + st.pl.n], ['Cumplimiento', st.adh + '%', 'de las dosis ya vencidas', st.adh < 80 ? LIGHT.att : LIGHT.ok], ['Omitidas o rechazadas', String(omit + st.atr.length), st.atr.length ? st.atr.length + ' sin registrar' : '', omit + st.atr.length ? LIGHT.att : LIGHT.ink], ['Días restantes', st.terminado ? 'Terminado' : String(st.diasRest), 'Última dosis: ' + TR.fDT(st.pl.slots[st.pl.slots.length - 1])]]);
+      }
+      const ahora = new Date();
+      const filas = st.pl ? st.filas.filter(f => f.t || f.d <= ahora).map(f => [TR.fDT(f.d), f.t ? TR.fDT(f.t.hora) : '', f.t ? TR.EST_T[f.t.estado][0] : 'NO REGISTRADA', f.t ? f.t.dosis || '' : '', f.t ? f.t.notas || '' : '']) : [];
+      st.tomas.filter(t => !t.prog || !st.pl).forEach(t => filas.push(['Fuera de horario', TR.fDT(t.hora), TR.EST_T[t.estado][0], t.dosis || '', t.notas || '']));
+      if (filas.length) D.tabla([['Programada', 1.1], ['Administrada', 1.1], ['Resultado', .9], ['Dosis', .8], ['Observación', 2.4]], filas, { tam: 7.8, colorFila: (f, i) => i === 2 && /NO REGISTRADA|Omitida|Rechaz|vomit/i.test(f[2]) ? LIGHT.att : null });
+      else D.parrafo('Todavía no hay tomas registradas.', { color: LIGHT.mut, tam: 8.5 });
+    }
+  }
+  async function construirEpisodio(p, ep) {
+    await cargar();
+    const D = new Doc(p, 'Informe de enfermedad'), recs = recsDe(p.id), ms = E.mediciones(p, recs), uP = E.ultimo(ms, 'peso');
+    D.h1(p.nombre, 'Informe de enfermedad para el médico · ' + fF(E.hoyISO()));
+    D.tabla([['Fecha de nacimiento', 1], ['Edad', 1], ['Peso', 1], ['Grupo sanguíneo', .8], ['Pediatra', 1.4]], [[fF(p.nacimiento), E.edadTexto(E.edadMeses(p.nacimiento)), uP ? fN(uP.r.peso, 2) + ' kg (' + fF(uP.fecha) + ')' : '—', p.sangre || '—', [p.pediatra, p.telPediatra].filter(Boolean).join(' · ') || '—']]);
+    const al = recs.filter(r => r.tipo === 'condicion' && r.clase === 'alergia' && r.estado !== 'resuelta');
+    D.parrafo('ALERGIAS: ' + (al.map(r => r.nombre).join(', ') || 'ninguna conocida'), { negrita: true, color: al.length ? LIGHT.urg : LIGHT.ink });
+    const cron = recs.filter(r => r.tipo === 'condicion' && r.clase !== 'alergia' && r.estado !== 'resuelta').map(r => r.nombre), otros = recs.filter(r => E.activo(r) && r.episodio !== ep.id).map(r => r.nombre);
+    if (cron.length || otros.length) D.parrafo((cron.length ? 'Condiciones: ' + cron.join(', ') + '.  ' : '') + (otros.length ? 'Otra medicación habitual: ' + otros.join(', ') + '.' : ''), { tam: 9 });
+    if (p.tea && p.tea.dx) D.parrafo(['TEA' + (p.tea.nivel ? ' nivel ' + p.tea.nivel : ''), p.tea.comunicacion && 'Comunicación: ' + p.tea.comunicacion, p.tea.sensorial && 'Sensibilidades: ' + p.tea.sensorial, p.tea.estrategias && 'Cómo calmarla: ' + p.tea.estrategias].filter(Boolean).join('. ') + '.', { tam: 9 });
+    await seccionEpisodio(D, p, ep, false);
+    return D.cerrar();
+  }
+  async function entregar(gen, fn, titulo, p, est, go) {
+    est.innerHTML = '<span class="spin" style="width:14px;height:14px;display:inline-block;vertical-align:-2px"></span> Generando informe…';
+    const blob = await gen();
+    const file = typeof File === 'function' ? new File([blob], fn, { type: 'application/pdf' }) : null;
+    const compartir = file && navigator.canShare && navigator.canShare({ files: [file] }), url = URL.createObjectURL(blob);
+    est.innerHTML = `<b>Informe listo</b> · ${fN(blob.size / 1024, 0)} KB`;
+    go.outerHTML = `${compartir ? `<button class="btn" id="pdfSh">${ic('send', 16)} Compartir</button>` : ''}<a class="btn" href="${url}" target="_blank" rel="noopener">${ic('eye', 16)} Ver</a><button class="btn p" id="pdfDl">${ic('down', 16)} Descargar</button>`;
+    $('#pdfDl').onclick = async () => { try { if (ST.dl) await ST.dl.save({ filename: fn, data: blob, mimeType: 'application/pdf' }); else { const l = document.createElement('a'); l.href = url; l.download = fn; l.click(); } toast('PDF descargado.'); } catch (er) { if (er.code !== 'declined') toast('No se pudo descargar.'); } };
+    const sh = $('#pdfSh'); if (sh) sh.onclick = () => navigator.share({ files: [file], title: titulo, text: titulo + ' · ' + p.nombre }).catch(() => { });
+  }
+  function episodio(p, ep) {
+    abrirModal(`<header><h2>Informe de «${esc(ep.titulo)}»</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header><p>Incluye la evolución de los síntomas (cuáles persisten y cuáles desaparecieron), la temperatura, y cada dosis administrada con su hora y observaciones.</p><div id="pdfEst" class="note" style="margin-top:10px"></div><footer><button class="btn" data-a="cerrar">Cerrar</button><button class="btn p" id="pdfGo">${ic('down', 16)} Generar PDF</button></footer>`);
+    $('#pdfGo').onclick = () => { const go = $('#pdfGo'); go.disabled = true; entregar(() => construirEpisodio(p, ep), 'enfermedad-' + E.norm(p.nombre).replace(/[^a-z0-9]+/g, '-') + '-' + E.norm(ep.titulo).replace(/[^a-z0-9]+/g, '-').slice(0, 30) + '-' + E.hoyISO() + '.pdf', 'Informe de enfermedad', p, $('#pdfEst'), go).catch(e => { console.error(e); $('#pdfEst').textContent = 'No se pudo generar: ' + (e.message || e); go.disabled = false; }); };
+  }
+  window.SALUD_PDF = { construir, grafico, episodio, construirEpisodio };
 };
