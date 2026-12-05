@@ -45,7 +45,17 @@ window.instalarTrat = function (S) {
     return { ih, n, slots, fin: new Date(ini.getTime() + n * ih * 36e5), ini };
   }
   function estado(p, r, ahora = new Date()) {
-    const pl = plan(r), tomas = tomasDe(p.id, r.id), porSlot = new Map(tomas.filter(t => t.prog).map(t => [t.prog, t]));
+    const pl = plan(r), tomas = tomasDe(p.id, r.id), porSlot = new Map();
+    if (pl) {
+      // Cada toma va a la dosis programada más cercana a la hora real en que se dio (dentro de medio intervalo).
+      const ms = pl.ih / 2 * 36e5, ks = pl.slots.map(d => [dtISO(d), d.getTime()]);
+      const cerca = t => { const th = pDT(t.hora), pd = pDT(t.prog); return th && pd ? Math.abs(th - pd) : 1e15; };
+      tomas.filter(t => t.prog).sort((a, b) => cerca(a) - cerca(b)).forEach(t => {
+        let k = t.prog; const th = pDT(t.hora);
+        if (th && (cerca(t) > ms || porSlot.has(k))) { const l = ks.filter(([kk]) => !porSlot.has(kk)).sort((a, b) => Math.abs(a[1] - th) - Math.abs(b[1] - th))[0]; if (l && Math.abs(l[1] - th) <= ms) k = l[0]; }
+        if (!porSlot.has(k)) porSlot.set(k, t);
+      });
+    } else tomas.filter(t => t.prog).forEach(t => porSlot.set(t.prog, t));
     const dadas = tomas.filter(t => t.estado === 'dada' || t.estado === 'vomito');
     if (!pl) return { pl, tomas, dadas, porSlot };
     const filas = pl.slots.map(d => { const k = dtISO(d), t = porSlot.get(k); let st = t ? t.estado : d.getTime() < ahora.getTime() - 60 * 6e4 ? (pl.continuo && d.getTime() < ahora.getTime() - 12 * 36e5 ? 'sinreg' : 'atrasada') : 'pendiente'; return { d, k, t, st }; });
@@ -182,10 +192,16 @@ window.instalarTrat = function (S) {
     toast('Revisando si ya se registró en el otro teléfono…');
     try { await L.drive.sincronizar(!L.drive.vivo()); await new Promise(r => setTimeout(r, 150)); } catch (e) { }
   }
+  // Dosis sin registrar más cercana a una hora dada (medio intervalo como máximo); si no hay, la siguiente pendiente.
+  function slotCercano(p, m, fecha, excluir) {
+    const s = estado(p, m); if (!s.pl) return '';
+    const ms = s.pl.ih / 2 * 36e5, l = s.filas.filter(f => !f.t || f.t.id === excluir).sort((a, b) => Math.abs(a.d - fecha) - Math.abs(b.d - fecha))[0];
+    return l && Math.abs(l.d - fecha) <= ms ? l.k : (s.sig || {}).k || '';
+  }
   async function dar(p, med, k) {
     await alDia();
     const m = recsDe(p.id).find(r => r.id === med.id) || med;
-    const ya = k ? tomasDe(p.id, m.id).find(x => x.prog === k) : null;
+    const ya = k ? estado(p, m).porSlot.get(k) : null;
     if (ya) {
       abrirModal(`<header><h2>Esta dosis ya fue registrada</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
       <div class="banner" style="margin:0 0 12px"><b>${esc(m.nombre)}</b> de las ${hhmm(pDT(k))}: ${descTomas([ya])}.${ya.notas ? '<br>' + esc(ya.notas) : ''}</div><p class="note">No la repita. Si hay que corregir el registro, toque «Ver o corregir».</p>
@@ -208,8 +224,11 @@ window.instalarTrat = function (S) {
     const del = $('#t_del'); if (del) del.onclick = async () => { cerrarModal(); await borrar('registros', rec.id); toast('Toma eliminada.'); };
     $('#fto').addEventListener('submit', async ev => {
       ev.preventDefault();
-      const ya = !rec && prog && tomasDe(p.id, med.id).find(x => x.prog === prog);
-      const o = { ...(rec || ya || { id: uid('r'), pid: p.id, tipo: 'toma', med: med.id, episodio: med.episodio || '', prog }), hora: $('#t_f').value + 'T' + $('#t_h').value, estado: $('#t_e').value, dosis: [$('#t_dn').value.trim(), $('#t_dn').value.trim() ? $('#t_du').value : ''].join(' ').trim(), notas: $('#t_n').value.trim(), quien: $('#t_q').value.trim(), nombre: med.nombre };
+      const th = pDT($('#t_f').value + 'T' + $('#t_h').value), pl = plan(med);
+      let progF = prog;
+      if (pl && th) { const ms = pl.ih / 2 * 36e5, l = estado(p, med).filas.filter(f => !f.t || (rec && f.t.id === rec.id)).sort((a, b) => Math.abs(a.d - th) - Math.abs(b.d - th))[0]; if (l && Math.abs(l.d - th) <= ms) progF = l.k; }
+      const ya = !rec && progF && estado(p, med).porSlot.get(progF);
+      const o = { ...(rec || ya || { id: uid('r'), pid: p.id, tipo: 'toma', med: med.id, episodio: med.episodio || '' }), prog: progF, hora: $('#t_f').value + 'T' + $('#t_h').value, estado: $('#t_e').value, dosis: [$('#t_dn').value.trim(), $('#t_dn').value.trim() ? $('#t_du').value : ''].join(' ').trim(), notas: $('#t_n').value.trim(), quien: $('#t_q').value.trim(), nombre: med.nombre };
       try { if (o.quien) localStorage.setItem('salud.quien', o.quien); } catch (e) { }
       o.fecha = o.hora.slice(0, 10);
       cerrarModal(); await guardar('registros', o).catch(() => { });
@@ -298,7 +317,7 @@ window.instalarTrat = function (S) {
       case 't-sint': { const e = rec(v); e && formSintomas(p, e); return true; }
       case 't-sint-edit': { const s = rec(v), e = s && rec(s.episodio); e && formSintomas(p, e, s); return true; }
       case 't-receta': { const e = rec(v); if (!e) return true; S.formRegistro(p, 'medicamento', null, { episodio: e.id, inicio: E.hoyISO(), hora: hhmm(new Date(Math.ceil(Date.now() / 18e5) * 18e5)), indicacion: e.titulo, prescriptor: e.medico || '' }); return true; }
-      case 't-dar': { const m = rec(v); m && await dar(p, m, b.dataset.k != null ? b.dataset.k : (estado(p, m).sig || {}).k); if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => { }); return true; }
+      case 't-dar': { const m = rec(v); m && await dar(p, m, b.dataset.k != null ? b.dataset.k : slotCercano(p, m, new Date())); if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => { }); return true; }
       case 't-toma-edit': { const t = rec(v), m = t && rec(t.med); m && formToma(p, m, t.prog, t); return true; }
       case 't-ep-cerrar': { const e = rec(v); if (!e) return true; const ev = evolucion(sintomasDe(p.id, e.id)).filter(x => x.ult.v > 0); if (ev.length && !(await preguntar('Cerrar episodio', 'Todavía hay síntomas registrados: ' + ev.map(x => x.n).join(', ') + '. Si ya desaparecieron, conviene registrar los síntomas una última vez marcándolos «Sin síntoma». ¿Cerrar de todos modos?', 'Cerrar', false))) return true; await guardar('registros', { ...e, estado: 'resuelto', fin: E.hoyISO() }); toast('Episodio cerrado. Sigue disponible en el historial.'); return true; }
       case 't-ep-ver': { const e = rec(v); if (e) abrirModal(`<header><h2>${esc(e.titulo)}</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>${tarjetaEpisodio(p, e, true)}<footer><button class="btn" id="t_reab">Reabrir</button><button class="btn" data-a="cerrar">Cerrar</button></footer>`); const ra = $('#t_reab'); if (ra) ra.onclick = async () => { cerrarModal(); await guardar('registros', { ...e, estado: 'activo', fin: '' }); }; const g = document.querySelector('#dlg [data-sg]'); if (g) grafSint(g, p, e); return true; }
