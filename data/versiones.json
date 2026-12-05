@@ -1,0 +1,95 @@
+{
+ "losncp": [
+  {
+   "sha256": "d7d99592f65c045e2c69fae9a6a1bfd79f682a35858a28e6fb75aef3c5c87a9d",
+   "archivo": "data/versiones/losncp/2026-12-05-d7d99592f6.pdf",
+   "bytes": 446569,
+   "nombre": "WFDescarga.aspx?id=968&tipo=nor",
+   "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=968&tipo=nor",
+   "origen": "Contraloría",
+   "consultado": "2026-12-03T06:29:14+00:00",
+   "detectado": "2026-12-05T22:18:58+00:00",
+   "reforma": "2025-10-07",
+   "vigencia": "Normativa: Vigente · Última Reforma: Cuarto Suplemento del Registro Oficial 140, 7-X-2025",
+   "estado": "vigente",
+   "verificado": "2026-12-03T06:29:14+00:00",
+   "ultima_consulta": "2026-12-05T22:21:25+00:00",
+   "ro": [
+    {
+     "fecha": "2025-10-08",
+     "edicion": "Séptimo Suplemento No. 141",
+     "texto": "A la publicación de la Ley Orgánica Reformatoria a la Ley Orgánica del Sistema Nacional de Contratación Pública, efectuada en el Cuarto Suplemento del Registro Oficial No. 140 de 7 de octubre de 2025.",
+     "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-141/",
+     "coincide": true
+    }
+   ]
+  }
+ ],
+ "rglosncp": [
+  {
+   "sha256": "9f1b3789e0e7c3a44e0533b1c66d4319ac7e1a3427e751cc18ac77a27ca945d1",
+   "archivo": "data/versiones/rglosncp/2026-12-05-9f1b3789e0.pdf",
+   "bytes": 1219226,
+   "nombre": "REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
+   "url": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
+   "origen": "Carga manual",
+   "consultado": "2026-12-05T21:48:22+00:00",
+   "detectado": "2026-12-05T22:21:25+00:00",
+   "reforma": "2026-07-30",
+   "vigencia": "ESTADO: Reformado · ÚLTIMA REFORMA: 2026-07-30",
+   "estado": "vigente",
+   "verificado": "2026-12-05T21:48:22+00:00",
+   "ro": [
+    {
+     "fecha": "2026-07-30",
+     "edicion": "Tercer Suplemento No. 337",
+     "texto": "461 Se expiden reformas al reglamento general de la ley orgánica del sistema nacional de contratación pública",
+     "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-337/",
+     "coincide": true
+    },
+    {
+     "fecha": "2026-04-08",
+     "edicion": "Tercer Suplemento No. 260",
+     "texto": "356 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
+     "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-260/",
+     "coincide": false
+    },
+    {
+     "fecha": "2026-01-30",
+     "edicion": "Segundo Suplemento No. 215",
+     "texto": "295 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
+     "url": "https://www.registroficial.gob.ec/segundo-suplemento-al-registro-oficial-no-215-7/",
+     "coincide": false
+    },
+    {
+     "fecha": "2026-01-19",
+     "edicion": "Tercer Suplemento No. 206",
+     "texto": "289 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública..",
+     "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-206/",
+     "coincide": false
+    },
+    {
+     "fecha": "2025-12-16",
+     "edicion": "Suplemento No. 185",
+     "texto": "243 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
+     "url": "https://www.registroficial.gob.ec/suplemento-no-185/",
+     "coincide": false
+    },
+    {
+     "fecha": "2025-10-28",
+     "edicion": "Noveno Suplemento No. 153",
+     "texto": "193 Se expide el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
+     "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-153/",
+     "coincide": false
+    },
+    {
+     "fecha": "2025-04-14",
+     "edicion": "Quinto Suplemento al Registro Oficial No. 19",
+     "texto": "595 Se expiden reformas al Reglamento General a la Ley Orgánica del Sistema Nacional de Contratación Pública",
+     "url": "https://www.registroficial.gob.ec/quinto-suplemento-al-registro-oficial-no-19-2/",
+     "coincide": false
+    }
+   ]
+  }
+ ]
+}
