@@ -132,7 +132,8 @@ window.instalarTrat = function (S) {
       ${soloLectura ? '' : `<button class="btn sm ghost" style="margin-top:8px" data-a="t-dar" data-v="${esc(r.id)}" data-k="">${ic('plus', 16)} Toma fuera de horario</button>`}
     </div>`;
   }
-  const listaTomas = (p, ts, soloLectura) => ts.length ? `<div style="margin-top:6px">${ts.slice().reverse().map(t => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div><span class="chip ${EST_T[t.estado][1]}">${EST_T[t.estado][0]}</span> <b>${fDT(t.hora)}</b>${t.dosis ? ' · ' + esc(t.dosis) : ''}${t.quien ? ' · <b>' + esc(t.quien) + '</b>' : ''}${t.prog && t.prog !== t.hora ? `<span class="note"> (programada ${hhmm(pDT(t.prog))})</span>` : ''}${t.notas ? `<div class="note">${esc(t.notas)}</div>` : ''}</div>${soloLectura ? '' : `<div style="display:flex"><button class="ib" data-a="t-toma-edit" data-v="${esc(t.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(t.id)}" aria-label="Eliminar">${ic('del')}</button></div>`}</div>`).join('')}</div>` : '';
+  const slotDe = (p, t) => { const m = recsDe(p.id).find(r => r.id === t.med); if (!m || !t.prog) return t.prog; for (const [k, x] of estado(p, m).porSlot) if (x.id === t.id) return k; return t.prog; };
+  const listaTomas = (p, ts, soloLectura) => ts.length ? `<div style="margin-top:6px">${ts.slice().reverse().map(t => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div><span class="chip ${EST_T[t.estado][1]}">${EST_T[t.estado][0]}</span> <b>${fDT(t.hora)}</b>${t.dosis ? ' · ' + esc(t.dosis) : ''}${t.quien ? ' · <b>' + esc(t.quien) + '</b>' : ''}${(() => { const k = slotDe(p, t); return k && k !== t.hora ? `<span class="note"> (programada ${hhmm(pDT(k))}${retraso(k, t.hora) ? ' · ' + retraso(k, t.hora) : ''})</span>` : ''; })()}${t.notas ? `<div class="note">${esc(t.notas)}</div>` : ''}</div>${soloLectura ? '' : `<div style="display:flex"><button class="ib" data-a="t-toma-edit" data-v="${esc(t.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(t.id)}" aria-label="Eliminar">${ic('del')}</button></div>`}</div>`).join('')}</div>` : '';
 
   function grafSint(el, p, ep, ancho) {
     const ss = sintomasDe(p.id, ep.id), ev = evolucion(ss).filter(x => x.max > 0).slice(0, 8);
@@ -177,6 +178,8 @@ window.instalarTrat = function (S) {
       toast('Síntomas guardados.');
     });
   }
+  // «3 h tarde», «45 min antes»: diferencia entre la hora programada y la real (desde 30 min).
+  const retraso = (prog, hora) => { const a = prog instanceof Date ? prog : pDT(prog), b = pDT(hora); if (!a || !b) return ''; const m = Math.round((b - a) / 6e4), x = Math.abs(m); if (x < 30) return ''; const t = x >= 60 ? (Math.round(x / 30) / 2).toLocaleString('es') + ' h' : x + ' min'; return t + (m > 0 ? ' tarde' : ' antes'); };
   const UNI = ['mg', 'mL', 'cc', 'gotas', 'tableta', 'UI', 'g', 'mcg', 'puff'];
   const yo = () => { try { return localStorage.getItem('salud.quien') || ''; } catch (e) { return ''; } };
   const quienes = () => [...new Set(ST.registros.filter(r => r.tipo === 'toma' && r.quien).map(r => r.quien))].slice(0, 12);
@@ -287,7 +290,7 @@ window.instalarTrat = function (S) {
     const fila = x => {
       const dosis = esc(`${x.r.dosis || ''} ${x.r.unidad || ''}`.trim());
       const chips = x.del.map(f => f.t
-        ? `<button class="chip ${f.t.estado === 'dada' ? 'ok' : f.t.estado === 'vomito' ? 'att' : 'urg'}" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(f.t.id)}" ${pid(x)} title="Ver o corregir">✓ ${hhmm(f.d)} · ${EST_T[f.t.estado][0].toLowerCase()} ${hhmm(pDT(f.t.hora))}${f.t.quien ? ' · ' + esc(f.t.quien) : ''}</button>`
+        ? `<button class="chip ${f.t.estado === 'dada' ? 'ok' : f.t.estado === 'vomito' ? 'att' : 'urg'}" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(f.t.id)}" ${pid(x)} title="Ver o corregir">✓ ${hhmm(f.d)} · ${EST_T[f.t.estado][0].toLowerCase()} ${hhmm(pDT(f.t.hora))}${retraso(f.d, f.t.hora) ? ' (' + retraso(f.d, f.t.hora) + ')' : ''}${f.t.quien ? ' · ' + esc(f.t.quien) : ''}</button>`
         : `<button class="btn sm ${f.st === 'atrasada' ? '' : 'p'}" ${f.st === 'atrasada' ? 'style="border-color:var(--att);color:var(--att)"' : ''} data-a="t-dar" data-v="${esc(x.r.id)}" data-k="${f.k}" ${pid(x)}>${f.st === 'atrasada' ? '! ' : ''}Dar ${hhmm(f.d)}</button>`).join('')
         + x.extra.map(t => `<button class="chip ok" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(t.id)}" ${pid(x)}>✓ ${hhmm(pDT(t.hora))}${t.quien ? ' · ' + esc(t.quien) : ''}</button>`).join('')
         + (x.libre ? `<button class="btn sm p" data-a="t-dar" data-v="${esc(x.r.id)}" data-k="" ${pid(x)}>${ic('check', 16)} Registrar toma</button>` : '');
