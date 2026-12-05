@@ -453,10 +453,10 @@ def dividir_pronunciamientos(texto: str) -> list[dict]:
             continue
         def campo(nombre: str) -> str:
             m = re.search(nombre + r"\s*:?\s*\n?(.{3,400}?)(?:\n[A-ZÁÉÍÓÚÑ ()]{5,40}:|\n\n|$)", t, re.I | re.S)
-            return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+            return re.sub(r"\s+", " ", m.group(m.lastindex or 1) or "").strip() if m else ""
         salida.append({
             "oficio": re.sub(r"\s+", " ", b[0])[:160],
-            "consultante": campo(r"(ENTIDAD\s+)?CONSULTANTE"),
+            "consultante": campo(r"(?:ENTIDAD\s+)?CONSULTANTE"),
             "materia": campo(r"MATERIA"),
             "submateria": campo(r"SUB\s*-?\s*MATERIA"),
             "texto": t[:6000],
@@ -492,7 +492,11 @@ def extractos_pge(novedades: list[dict]) -> int:
         ini = next((i for i, p in enumerate(paginas) if i > 0 and re.search(r"PROCURADUR[ÍI]A\s+GENERAL\s+DEL\s+ESTADO", p)
                     and re.search(r"pronunciamiento|consult", p, re.I)), 0)
         seccion = paginas[ini:]
-        pron = dividir_pronunciamientos("\n".join(seccion))
+        try:
+            pron = dividir_pronunciamientos("\n".join(seccion))
+        except Exception as e:  # noqa: BLE001
+            log(f"  ! Extracto PGE {n['edicion']}: no se pudo dividir ({e})")
+            pron = []
         destino.write_text(json.dumps({"id": n["id"], "edicion": n["edicion"], "fecha": n["fecha"], "titulo": n["texto"],
                                        "pdf": n["pdf"], "url": n.get("url", ""), "paginas": seccion[:120],
                                        "pronunciamientos": pron}, ensure_ascii=False, indent=1), encoding="utf-8")
