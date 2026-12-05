@@ -12,8 +12,30 @@
     "origen": "Contraloría",
     "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=968&tipo=nor",
     "reforma": "2025-10-07"
+   },
+   {
+    "origen": "Contraloría",
+    "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=968&tipo=nor",
+    "reforma": "2025-10-07"
    }
   ],
-  "verificado": "2026-12-05T21:31:08+00:00"
+  "verificado": "2026-12-05T21:45:57+00:00"
+ },
+ "rglosncp": {
+  "descargado": "2026-12-05T21:48:22+00:00",
+  "url": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
+  "sha256": "9f1b3789e0e7c3a44e0533b1c66d4319ac7e1a3427e751cc18ac77a27ca945d1",
+  "bytes": 1219226,
+  "archivo": "data/oficial/rglosncp.pdf",
+  "origen": "Carga manual",
+  "reforma": "2026-07-30",
+  "fuentes": [
+   {
+    "origen": "Carga manual",
+    "url": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
+    "reforma": "2026-07-30"
+   }
+  ],
+  "verificado": "2026-12-05T21:48:22+00:00"
  }
 }
