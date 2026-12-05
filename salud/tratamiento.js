@@ -241,7 +241,7 @@ window.instalarTrat = function (S) {
     recsDe(p.id).filter(r => r.tipo === 'medicamento').forEach(r => { const s = estado(p, r); if (s.pl && !s.terminado) out.push({ p, r, s }); });
     return out;
   }
-  const resumen = p => hoy([p], false) + banner(p);
+  const resumen = p => (hoy([p], false) || `<section class="card" style="margin-bottom:16px"><header><div><h2>Medicación de hoy</h2><p>${esc(p.nombre)} no tiene medicamentos activos. Agregue el que toma a diario (marque «Medicación permanente») para registrar cada dosis aquí.</p></div><button class="btn sm p" data-a="nuevo" data-v="medicamento">${ic('plus', 16)} Agregar medicamento</button></header></section>`) + banner(p);
   const banner = p => {
     const eps = episodios(p.id).filter(e => e.estado !== 'resuelto'), pend = pendientes(p).filter(x => !x.s.pl.continuo);
     if (!eps.length && !pend.length) return '';
