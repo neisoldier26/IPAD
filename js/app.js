@@ -114,14 +114,24 @@
       }
     }
     try {
-      for (const d of await BD.todos()) E.docs.set(d.id, d);
+      for (const d of await BD.todos()) {
+        // Si mejoró el importador, se vuelve a dividir con el texto guardado (sin reimportar).
+        if (d.paginas && d.formato !== Importador.FORMATO) {
+          try {
+            const { unidades, modo } = Importador.dividir(d.paginas);
+            Object.assign(d, { articulos: unidades, modo, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo', formato: Importador.FORMATO });
+            BD.guardar(d).catch(() => {});
+          } catch (e) { console.warn('redividir', d.id, e); }
+        } else if (!d.paginas && d.origen === 'importado') d.reimportar = true;
+        E.docs.set(d.id, d);
+      }
     } catch (e) { console.warn('IndexedDB', e); }
   }
 
   // LOSNCP y RGLOSNCP: la actualización automática deja el PDF oficial del SERCOP
   // en data/oficial/. La app lo divide en artículos en el iPad, sin intervención,
   // y lo vuelve a procesar cuando el SERCOP publica un PDF distinto.
-  const FORMATO_OFICIAL = 2; // subir si cambia el importador, para volver a procesar
+  const FORMATO_OFICIAL = Importador.FORMATO;
   async function sincronizarOficiales() {
     const pendientes = E.fuentes.favoritos.filter(f => {
       const o = (E.oficial || {})[f.id], d = E.docs.get(f.id);
@@ -148,7 +158,7 @@
           id: fav.id, tipo: fav.id, origen: 'oficial', modo, sigla: fav.sigla, titulo: fav.titulo,
           instrumento: fav.emisor, version, versionTexto: ref.fragmento, fuente: o.url,
           archivo: o.url.split('/').pop(), emisorDescarga: o.origen || 'SERCOP', importado: (o.descargado || hoyISO()).slice(0, 10),
-          oficialSha: o.sha256, formato: FORMATO_OFICIAL, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+          oficialSha: o.sha256, formato: FORMATO_OFICIAL, paginas, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
         };
         await BD.guardar(doc).catch(e => console.warn('IndexedDB', e));
         E.docs.set(fav.id, doc);
@@ -233,6 +243,7 @@
   }
 
   function render() {
+    document.body.classList.remove('indice-abierto');
     const { partes, params } = ruta();
     const r = partes[0];
     vista.scrollTop = 0;
@@ -417,7 +428,13 @@
     const terms = terminos(q);
     const arts = d.articulos || [];
     const grupos = [];
-    for (const a of arts) { const g = grupos[grupos.length - 1]; if (!g || g.nombre !== (a.grupo || '')) grupos.push({ nombre: a.grupo || '', arts: [a] }); else g.arts.push(a); }
+    for (const a of arts) { const g = grupos[grupos.length - 1]; if (!g || g.nombre !== (a.grupo || '') || (g.padre || '') !== (a.padre || '')) grupos.push({ nombre: a.grupo || '', padre: a.padre || '', capitulo: a.capitulo || '', arts: [a] }); else g.arts.push(a); }
+    const nombreGrupo = g => g.nombre || (g.arts[0].id === 'preambulo' ? 'Encabezado' : 'Articulado');
+    // Encabezado de Libro/Título cuando cambia (los capítulos quedan debajo).
+    // Capítulo que solo contiene secciones: se muestra como encabezado sobre ellas.
+    const capNuevo = (g, i) => g.capitulo && (i === 0 || (grupos[i - 1].capitulo !== g.capitulo && grupos[i - 1].nombre !== g.capitulo));
+    const conPadre = (g, i, html) => (g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="indice-padre">${esc(g.padre)}</div>` : '')
+      + (capNuevo(g, i) ? `<div class="indice-cap">${esc(g.capitulo)}</div>` : '') + html;
     const guardados = new Set(LS.get('guardados', []).map(g => g.clave));
     vista.innerHTML = `
       <div class="tarjeta doc-cab">
@@ -433,15 +450,19 @@
         </div>
       </div>
       ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
+      ${d.reimportar ? `<div class="info-caja"><b>Mejoramos el índice:</b> ahora se reconocen libros, títulos, capítulos y secciones. Vuelve a importar este PDF una vez para ver el índice completo. <a href="#/importar/${esc(fav ? fav.id : 'otro')}">Importar de nuevo</a></div>` : ''}
       ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
       <div class="lector">
+        <button class="boton-indice" data-accion="indice" aria-label="Abrir índice">${icono.menu || '☰'}<span>Índice</span></button>
+        <div class="velo-indice" data-accion="indice"></div>
         <nav class="tarjeta indice" aria-label="Índice">
+          <div class="indice-cab solo-movil"><b>Índice</b><button class="btn peq" data-accion="indice">Cerrar</button></div>
           <div class="buscador" style="margin:2px 2px 10px">${icono.buscar}<input id="buscar-doc" type="search" placeholder="Buscar en este documento" value="${esc(q)}" style="font-size:15px;padding:10px 10px 10px 40px;box-shadow:none"></div>
-          ${grupos.map((g, i) => `<details ${grupos.length < 6 || i === 0 ? 'open' : ''}><summary>${esc(g.nombre || 'Disposiciones')}</summary>${g.arts.map(a => `<a href="#/doc/${esc(id)}/${esc(a.id)}${q ? '?q=' + encodeURIComponent(q) : ''}"><b>${esc(a.num)}</b>${esc(a.titulo)}</a>`).join('')}</details>`).join('')}
+          ${grupos.map((g, i) => conPadre(g, i, `<details class="${/^(Secci|Subsecci|Par[áa]grafo)/.test(g.nombre) ? 'sub' : ''}" ${grupos.length < 6 || i === 0 ? 'open' : ''}><summary>${esc(nombreGrupo(g))}</summary>${g.arts.map(a => `<a href="#/doc/${esc(id)}/${esc(a.id)}${q ? '?q=' + encodeURIComponent(q) : ''}"><b>${esc(a.num)}</b>${esc(a.titulo)}</a>`).join('')}</details>`)).join('')}
         </nav>
         <div id="articulos">
           ${q ? `<div class="info-caja" id="resumen-busq"></div>` : ''}
-          ${grupos.map(g => `${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
+          ${grupos.map((g, i) => `${g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="grupo-padre">${esc(g.padre)}</div>` : ''}${capNuevo(g, i) ? `<div class="grupo-titulo">${esc(g.capitulo)}</div>` : ''}${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
         </div>
       </div>`;
     const inp = document.getElementById('buscar-doc');
@@ -693,7 +714,7 @@
         instrumento: fav && fav.modo === 'importar' ? fav.emisor : '',
         version: ref.fecha || '', versionTexto: ref.fragmento,
         fuente: fav && fav.pdf ? fav.pdf : '', archivo: nombreArchivo,
-        importado: hoyISO(), articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+        importado: hoyISO(), formato: Importador.FORMATO, paginas, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
       };
       E.docPendiente = doc;
       const advert = fav && fav.ultimaReforma && doc.version && doc.version < fav.ultimaReforma
@@ -751,6 +772,7 @@
     const barra = document.getElementById('barra-seleccion');
     const n = E.seleccion.size;
     barra.hidden = n === 0;
+    document.body.classList.toggle('con-seleccion', n > 0);
     document.getElementById('sel-cuenta').textContent = n === 1 ? '1 seleccionado' : n + ' seleccionados';
   }
 
@@ -766,11 +788,14 @@
 
   // ------------------------------------------------------------ eventos globales
   document.addEventListener('click', async e => {
+    // Índice en iPhone: hoja que se cierra al elegir un artículo.
+    if (e.target.closest('.indice a')) document.body.classList.remove('indice-abierto');
     const b = e.target.closest('[data-accion]');
     if (!b) return;
     const acc = b.dataset.accion;
     const art = b.closest('.art');
     const clave = art && art.dataset.clave;
+    if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }
     if (acc === 'sel' && clave) {
       if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
       art.classList.toggle('sel', b.checked); actualizarBarraSel(); return;
