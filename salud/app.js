@@ -80,6 +80,7 @@ const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display =
 let modalCierre = null;
 function abrirModal(html, onClose) { $('#dlg').innerHTML = html; $('#modal').classList.add('on'); modalCierre = onClose || null; setTimeout(() => { const tactil = matchMedia('(pointer:coarse)').matches; const f = tactil ? $('#dlg [data-a=cerrar]') || $('#dlg button') : $('#dlg input:not([type=hidden]),#dlg select,#dlg textarea,#dlg button'); f && f.focus({ preventScroll: true }); }, 30); }
 function cerrarModal() { $('#modal').classList.remove('on'); $('#dlg').innerHTML = ''; const c = modalCierre; modalCierre = null; c && c(); }
+document.addEventListener('input', e => { const el = e.target; if (!el.matches || !el.matches('input[inputmode=decimal]')) return; const v = el.value.replace(/,/g, '.').replace(/[^0-9.\-]/g, ''); if (v !== el.value) el.value = v; }, true);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) cerrarModal(); });
 const preguntar = (titulo, texto, ok = 'Confirmar', peligro = true) => new Promise(res => {
@@ -711,7 +712,7 @@ function campo([k, l, t, req, op], val, p) {
   if (t === 'sel') return `<div class="f">${lb}<select id="${id}" name="${esc(k)}"${rq}>${op.map(([a, b]) => `<option value="${esc(a)}" ${String(v) === String(a) ? 'selected' : ''}>${esc(b)}</option>`).join('')}</select></div>`;
   if (t === 'vac') { const esq = R.VAC[(p && p.esquema) || 'EC'] || R.VAC.EC, otros = Object.values(R.VAC).flatMap(e => e.lista).filter(x => !esq.lista.some(y => y.c === x.c)); const vistos = new Set(); return `<div class="f">${lb}<select id="${id}" name="${esc(k)}" required><optgroup label="${esc(esq.nombre)}">${esq.lista.map(x => `<option value="${x.c}" ${v === x.c ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}</optgroup><optgroup label="Otras">${otros.filter(x => !vistos.has(x.c) && vistos.add(x.c)).map(x => `<option value="${x.c}" ${v === x.c ? 'selected' : ''}>${esc(x.n)}</option>`).join('')}<option value="COVID" ${v === 'COVID' ? 'selected' : ''}>COVID-19</option><option value="OTRA" ${v === 'OTRA' ? 'selected' : ''}>Otra (escriba el nombre)</option></optgroup></select></div>`; }
   if (t === 'list') return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" list="${op}" value="${esc(v)}" autocomplete="off"${rq}></div>`;
-  return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" type="${t === 'num' ? 'number' : t === 'date' ? 'date' : t === 'time' ? 'time' : 'text'}" ${t === 'num' ? 'step="any" inputmode="decimal"' : ''} value="${esc(v)}"${rq}></div>`;
+  return `<div class="f">${lb}<input id="${id}" name="${esc(k)}" type="${t === 'num' ? 'text' : t === 'date' ? 'date' : t === 'time' ? 'time' : 'text'}" ${t === 'num' ? 'inputmode="decimal" autocomplete="off"' : ''} value="${esc(v)}"${rq}></div>`;
 }
 const leerForm = (form, defs, base) => { const o = base || {}; defs.forEach(([k, , t]) => { if (t === 'sect') return; const el = form.elements[k]; if (!el) return; setP(o, k, t === 'chk' ? el.checked : el.value.trim()); }); return o; };
 function formRegistro(p, tipo, rec, pre) {
