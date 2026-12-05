@@ -82,7 +82,10 @@ window.ENG = (() => {
     return null;
   };
   const activo = (r, hoy) => r.tipo === 'medicamento' && (!r.fin || r.fin >= (hoy || hoyISO())) && (!r.inicio || r.inicio <= (hoy || hoyISO()));
-  const comoML = r => r && r.unidad === 'cc' ? { ...r, unidad: 'mL' } : r;
+  // Horario con dosis distintas según la hora: [{h:'08:00', d:'10'}, …]
+  const horarioDe = r => Array.isArray(r && r.horario) ? r.horario.filter(x => x && /^\d{1,2}:\d{2}$/.test(x.h) && +String(x.d).replace(',', '.') > 0).map(x => ({ h: x.h.padStart(5, '0'), d: String(x.d).replace(',', '.') })).sort((a, b) => a.h < b.h ? -1 : 1) : [];
+  const dosisTxt = r => { const hz = horarioDe(r), u = r.unidad || ''; return hz.length ? hz.map(x => `${x.d} ${u}`.trim() + ' (' + x.h + ')').join(' · ') : `${r.dosis || ''} ${u}`.trim(); };
+  const comoML = r0 => { let r = r0; if (!r) return r; if (r.unidad === 'cc') r = { ...r, unidad: 'mL' }; const hz = horarioDe(r); if (hz.length) r = { ...r, dosis: String(Math.max(...hz.map(x => +x.d))), frecuencia: String(hz.length), _sumaH: hz.reduce((a, x) => a + +x.d, 0) }; return r; };
   const dosisMg = r0 => { const r = comoML(r0), d = +r.dosis; if (!(d > 0)) return null; if (r.unidad === 'mL' && +r.conc > 0) return d * +r.conc; if (r.unidad === 'mL' && !(+r.conc > 0)) return null; if (r.unidad === 'gotas' && +r.conc > 0) return d * +r.conc; return ['mg', 'UI', 'g', 'mcg', 'puff'].includes(r.unidad || 'mg') ? d : null; };
 
   /* Evalúa una prescripción: devuelve [{lvl, t}] */
@@ -95,7 +98,7 @@ window.ENG = (() => {
     const uDef = d.u || 'mg';
     if (mg == null) { if (+r.dosis > 0 && (d.dk || d.dd || d.ab)) out.push({ lvl: 'info', t: 'Para verificar la dosis de ' + d.n + ' indique la concentración (mg/mL o mg/gota) del producto.' }); return { d, res: out, mg }; }
     if ((r.unidad || 'mg') !== uDef && !(r.unidad === 'mL' && uDef === 'mg') && !(r.unidad === 'gotas')) return { d, res: out, mg };
-    const dia = f ? mg * f : null, fx = v => (Math.round(v * 100) / 100).toLocaleString('es');
+    const dia = r._sumaH ? mg / +r.dosis * r._sumaH : f ? mg * f : null, fx = v => (Math.round(v * 100) / 100).toLocaleString('es');
     if (d.md && mg > d.md * 1.02) out.push({ lvl: 'urg', t: 'Dosis por toma (' + fx(mg) + ' ' + uDef + ') supera el máximo habitual por dosis (' + fx(d.md) + ' ' + uDef + ').' });
     if (d.mday && dia && dia > d.mday * 1.02) out.push({ lvl: 'urg', t: 'Dosis diaria (' + fx(dia) + ' ' + uDef + ') supera el máximo diario habitual (' + fx(d.mday) + ' ' + uDef + ').' });
     if (pesoKg) {
@@ -291,5 +294,5 @@ window.ENG = (() => {
     return A;
   };
 
-  return { parse, hoyISO, dias, edadMeses, edadTexto, edadDosis, edadCrec, lms, valZ, zDe, pct, pctTxt, curva, rangoInd, clasif, mediciones, ultimo, buscarMed, activo, dosisMg, evalDosis, vacunas, alertas, norm, NIVEL };
+  return { parse, hoyISO, dias, edadMeses, edadTexto, edadDosis, edadCrec, lms, valZ, zDe, pct, pctTxt, curva, rangoInd, clasif, mediciones, ultimo, buscarMed, activo, dosisMg, evalDosis, horarioDe, dosisTxt, vacunas, alertas, norm, NIVEL };
 })();

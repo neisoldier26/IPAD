@@ -26,23 +26,35 @@ window.instalarTrat = function (S) {
   const medsDe = (pid, epId) => recsDe(pid).filter(r => r.tipo === 'medicamento' && r.episodio === epId);
   const tomasDe = (pid, medId) => recsDe(pid).filter(r => r.tipo === 'toma' && r.med === medId).sort((a, b) => (a.hora || '') < (b.hora || '') ? -1 : 1);
   const sintomasDe = (pid, epId) => recsDe(pid).filter(r => r.tipo === 'sintomas' && r.episodio === epId).sort((a, b) => (a.hora || '') < (b.hora || '') ? -1 : 1);
-  const intervalo = r => { const c = +r.cadaH; if (c > 0) return c; const f = +r.frecuencia; return f > 0 ? Math.round(24 / f * 10) / 10 : 0; };
+  const intervalo = r => { const hz = E.horarioDe(r); if (hz.length) { if (hz.length === 1) return 24; const m = hz.map(x => +x.h.slice(0, 2) * 60 + +x.h.slice(3)); return Math.min(...m.map((v, i) => ((m[(i + 1) % m.length] - v + 1440) % 1440) || 1440)) / 60; } const c = +r.cadaH; if (c > 0) return c; const f = +r.frecuencia; return f > 0 ? Math.round(24 / f * 10) / 10 : 0; };
   // Uso permanente: marcado en la receta, o medicamento sin fin ni duración y fuera de una enfermedad (registros antiguos).
   const esCont = r => !!r.continuo || (r.continuo == null && !r.fin && !(+r.dias > 0) && !r.episodio && intervalo(r) > 0);
   function plan(r) {
-    const ih = intervalo(r), ini = pDT((r.inicio || '') + 'T' + (r.hora || '08:00')), dias = +r.dias;
+    const ih = intervalo(r), ini = pDT((r.inicio || '') + 'T' + (r.hora || '08:00')), dias = +r.dias, hz = E.horarioDe(r);
+    const dosis = d => { const x = hz.find(y => y.h === hhmm(d)); return `${x ? x.d : r.dosis || ''} ${r.unidad || ''}`.trim(); };
+    if (hz.length) {
+      // Horario fijo con dosis por hora: se repite cada día.
+      const d0 = pDT(r.inicio || ''); if (!d0) return null;
+      const h0 = new Date(); h0.setHours(0, 0, 0, 0);
+      const cont = esCont(r), desde = cont ? Math.max(d0.getTime(), h0.getTime() - 864e5) : d0.getTime(), nd = cont ? Math.round((h0.getTime() + 2 * 864e5 - desde) / 864e5) : Math.max(1, Math.ceil(dias || 0));
+      if (!cont && !(dias > 0)) return null;
+      const slots = []; for (let i = 0; i < nd; i++) { const dia = new Date(desde); dia.setHours(0, 0, 0, 0); dia.setDate(dia.getDate() + i); hz.forEach(x => { const s2 = new Date(dia); s2.setHours(+x.h.slice(0, 2), +x.h.slice(3), 0, 0); if (s2 >= d0) slots.push(s2); }); }
+      if (!slots.length) return null;
+      const fin = new Date(slots[slots.length - 1]); fin.setHours(24, 0, 0, 0);
+      return { ih, n: slots.length, slots, fin: cont ? new Date(h0.getTime() + 2 * 864e5) : fin, ini: slots[0], continuo: cont, dosis };
+    }
     if (esCont(r)) {
       // Uso permanente: se muestra una ventana móvil de ayer, hoy y mañana.
       if (!ih || !ini) return null;
       const h0 = new Date(); h0.setHours(0, 0, 0, 0);
       const desde = Math.max(ini.getTime(), h0.getTime() - 864e5), hasta = h0.getTime() + 2 * 864e5, paso = ih * 36e5, slots = [];
       for (let t = ini.getTime() + Math.ceil((desde - ini.getTime()) / paso) * paso; t < hasta; t += paso) slots.push(new Date(t));
-      return { ih, n: slots.length, slots, fin: new Date(hasta), ini: slots[0] || ini, continuo: true };
+      return { ih, n: slots.length, slots, fin: new Date(hasta), ini: slots[0] || ini, continuo: true, dosis };
     }
     if (!ih || !ini || !(dias > 0)) return null;
     const n = Math.max(1, Math.round(dias * 24 / ih)), slots = [];
     for (let k = 0; k < n; k++) slots.push(new Date(ini.getTime() + k * ih * 36e5));
-    return { ih, n, slots, fin: new Date(ini.getTime() + n * ih * 36e5), ini };
+    return { ih, n, slots, fin: new Date(ini.getTime() + n * ih * 36e5), ini, dosis };
   }
   function estado(p, r, ahora = new Date()) {
     const pl = plan(r), tomas = tomasDe(p.id, r.id), porSlot = new Map();
@@ -107,8 +119,8 @@ window.instalarTrat = function (S) {
   }
   function bloqueMed(p, r, continuo, soloLectura) {
     const s = estado(p, r), ih = intervalo(r);
-    const dosis = `${r.dosis || ''} ${r.unidad || ''}`.trim();
-    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${esCont(r) ? ' · uso permanente' : r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
+    const dosis = E.dosisTxt(r);
+    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${E.horarioDe(r).length ? '' : ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${esCont(r) ? ' · uso permanente' : r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
       <div style="display:flex">${soloLectura ? '' : `<button class="ib" data-a="t-ics" data-v="${esc(r.id)}" title="Agregar al calendario" aria-label="Agregar al calendario">${ic('cal')}</button><button class="ib" data-a="editar" data-v="${esc(r.id)}" aria-label="Editar receta">${ic('edit')}</button>`}</div></div>`;
     if (!s.pl) {
       const ult = s.tomas[s.tomas.length - 1];
@@ -216,7 +228,7 @@ window.instalarTrat = function (S) {
   }
   function formToma(p, med, k, rec) {
     const ahora = new Date(), prog = rec ? rec.prog : k || '';
-    const t = rec || { hora: dtISO(ahora), estado: 'dada', dosis: `${med.dosis || ''} ${med.unidad || ''}`.trim(), quien: yo() };
+    const plm = plan(med), t = rec || { hora: dtISO(ahora), estado: 'dada', dosis: prog && plm ? plm.dosis(pDT(prog)) : `${med.dosis || ''} ${med.unidad || ''}`.trim(), quien: yo() };
     const cerca = rec ? [] : cercanas(p, med, prog ? pDT(prog) : ahora);
     const dm = String(t.dosis || '').trim().match(/^([\d.,]+)\s*(.*)$/), dz = dm ? [dm[1].replace(',', '.'), dm[2] || med.unidad || 'mg'] : [t.dosis || '', med.unidad || 'mg'];
     abrirModal(`<header><h2>Toma de ${esc(med.nombre)}</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
@@ -247,12 +259,12 @@ window.instalarTrat = function (S) {
     const now = new Date(), st = f(new Date(now.getTime() - now.getTimezoneOffset() * 6e4)).slice(0, 15) + 'Z';
     const txt = s => String(s || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
     if (pl.continuo) {
-      const porDia = Math.round(24 / pl.ih), exacto = Math.abs(24 / pl.ih - porDia) < 1e-6, h0 = new Date(); h0.setHours(0, 0, 0, 0);
+      const nh = E.horarioDe(r).length, porDia = nh || Math.round(24 / pl.ih), exacto = nh > 0 || Math.abs(24 / pl.ih - porDia) < 1e-6, h0 = new Date(); h0.setHours(0, 0, 0, 0);
       const base = pl.slots.filter(d => d >= h0).slice(0, exacto ? porDia : 1);
-      const evc = base.map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-c' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), exacto ? 'RRULE:FREQ=DAILY' : 'RRULE:FREQ=HOURLY;INTERVAL=' + Math.round(pl.ih), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + (r.dosis || '') + ' ' + (r.unidad || '')), 'DESCRIPTION:' + txt('Medicación de uso permanente' + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+      const evc = base.map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-c' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), exacto ? 'RRULE:FREQ=DAILY' : 'RRULE:FREQ=HOURLY;INTERVAL=' + Math.round(pl.ih), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + pl.dosis(d)), 'DESCRIPTION:' + txt('Medicación de uso permanente' + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
       return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Salud Familiar//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + txt('Medicación ' + p.nombre), ...evc, 'END:VCALENDAR'].join('\r\n');
     }
-    const ev = pl.slots.filter(d => d > new Date(now.getTime() - 36e5)).map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + (r.dosis || '') + ' ' + (r.unidad || '')), 'DESCRIPTION:' + txt('Dosis ' + (pl.slots.indexOf(d) + 1) + ' de ' + pl.n + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+    const ev = pl.slots.filter(d => d > new Date(now.getTime() - 36e5)).map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + pl.dosis(d)), 'DESCRIPTION:' + txt('Dosis ' + (pl.slots.indexOf(d) + 1) + ' de ' + pl.n + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
     if (!ev.length) { toast('Este tratamiento ya terminó.'); return null; }
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Salud Familiar//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + txt('Medicación ' + p.nombre), ...ev, 'END:VCALENDAR'].join('\r\n');
   }
@@ -288,10 +300,10 @@ window.instalarTrat = function (S) {
     if (!filas.length) return '';
     const pid = x => `data-pid="${esc(x.p.id)}"`;
     const fila = x => {
-      const dosis = esc(`${x.r.dosis || ''} ${x.r.unidad || ''}`.trim());
+      const dosis = esc(E.dosisTxt(x.r)), hzv = E.horarioDe(x.r).length;
       const chips = x.del.map(f => f.t
         ? `<button class="chip ${f.t.estado === 'dada' ? 'ok' : f.t.estado === 'vomito' ? 'att' : 'urg'}" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(f.t.id)}" ${pid(x)} title="Ver o corregir">✓ ${hhmm(f.d)} · ${EST_T[f.t.estado][0].toLowerCase()} ${hhmm(pDT(f.t.hora))}${retraso(f.d, f.t.hora) ? ' (' + retraso(f.d, f.t.hora) + ')' : ''}${f.t.quien ? ' · ' + esc(f.t.quien) : ''}</button>`
-        : `<button class="btn sm ${f.st === 'atrasada' ? '' : 'p'}" ${f.st === 'atrasada' ? 'style="border-color:var(--att);color:var(--att)"' : ''} data-a="t-dar" data-v="${esc(x.r.id)}" data-k="${f.k}" ${pid(x)}>${f.st === 'atrasada' ? '! ' : ''}Dar ${hhmm(f.d)}</button>`).join('')
+        : `<button class="btn sm ${f.st === 'atrasada' ? '' : 'p'}" ${f.st === 'atrasada' ? 'style="border-color:var(--att);color:var(--att)"' : ''} data-a="t-dar" data-v="${esc(x.r.id)}" data-k="${f.k}" ${pid(x)}>${f.st === 'atrasada' ? '! ' : ''}Dar ${hhmm(f.d)}${hzv ? ' · ' + esc(x.s.pl.dosis(f.d)) : ''}</button>`).join('')
         + x.extra.map(t => `<button class="chip ok" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(t.id)}" ${pid(x)}>✓ ${hhmm(pDT(t.hora))}${t.quien ? ' · ' + esc(t.quien) : ''}</button>`).join('')
         + (x.libre ? `<button class="btn sm p" data-a="t-dar" data-v="${esc(x.r.id)}" data-k="" ${pid(x)}>${ic('check', 16)} Registrar toma</button>` : '');
       const nota = x.libre ? 'Sin horario: edite el medicamento y ponga «cada cuántas horas» y la hora para ver cada dosis del día' : x.s.sig && x.s.sig.d >= h1 ? 'Dosis de hoy completas · próxima ' + fDT(x.s.sig.d) : '';
@@ -305,7 +317,7 @@ window.instalarTrat = function (S) {
   const avisadas = new Set();
   setInterval(() => {
     const ahora = Date.now();
-    ST.perfiles.forEach(p => pendientes(p).forEach(x => { const sg = x.s.sig; if (sg && sg.d.getTime() <= ahora + 6e4 && sg.d.getTime() > ahora - 30 * 6e4 && !avisadas.has(x.r.id + sg.k)) { avisadas.add(x.r.id + sg.k); toast('Hora de la dosis: ' + x.p.nombre + ' · ' + x.r.nombre); try { if (window.Notification && Notification.permission === 'granted') new Notification('Hora de la medicación', { body: x.p.nombre + ': ' + x.r.nombre + ' ' + (x.r.dosis || '') + ' ' + (x.r.unidad || ''), icon: 'icon-180.png' }); } catch (e) { } } }));
+    ST.perfiles.forEach(p => pendientes(p).forEach(x => { const sg = x.s.sig; if (sg && sg.d.getTime() <= ahora + 6e4 && sg.d.getTime() > ahora - 30 * 6e4 && !avisadas.has(x.r.id + sg.k)) { avisadas.add(x.r.id + sg.k); toast('Hora de la dosis: ' + x.p.nombre + ' · ' + x.r.nombre); try { if (window.Notification && Notification.permission === 'granted') new Notification('Hora de la medicación', { body: x.p.nombre + ': ' + x.r.nombre + ' ' + (sg ? x.s.pl.dosis(sg.d) : ''), icon: 'icon-180.png' }); } catch (e) { } } }));
     if (!document.querySelector('#modal.on') && (S.V.tab === 'enfermedad' || S.V.tab === 'resumen' || !S.V.pid) && !document.querySelector('details[open]')) render();
   }, 60000);
 

@@ -211,9 +211,9 @@ window.instalarPDF = function (S) {
       D.h2('Medicación', kg ? 'Dosis verificadas con el último peso: ' + fN(kg, 2) + ' kg (' + fF(uP.fecha) + ').' : 'Sin peso registrado: no se pudo verificar la dosis por kg.');
       const act = recs.filter(r => E.activo(r));
       D.h3('Activos');
-      D.tabla([['Medicamento', 1.3], ['Dosis', 1.4], ['Desde', .8], ['Indicación', 1.1], ['Verificación', 2.6]], act.map(r => { const ev = E.evalDosis(r, p, kg, m); return [r.nombre + (r.via ? ' (' + r.via + ')' : ''), `${r.dosis || ''} ${r.unidad || ''}${(r.unidad === 'mL' || r.unidad === 'cc') && r.conc && ev.mg ? ' = ' + fN(ev.mg, 1) + ' mg' : ''}${r.frecuencia ? ' x ' + r.frecuencia + '/día' : ''}`, fF(r.inicio), r.indicacion || '', ev.res.map(o => (NIV[o.lvl] ? NIV[o.lvl][0] + ': ' : '') + o.t).join(' | ') || (ev.d ? 'Sin rangos automáticos' : 'No está en la base local')]; }), { vacio: 'Sin medicamentos activos.' });
+      D.tabla([['Medicamento', 1.3], ['Dosis', 1.4], ['Desde', .8], ['Indicación', 1.1], ['Verificación', 2.6]], act.map(r => { const ev = E.evalDosis(r, p, kg, m); return [r.nombre + (r.via ? ' (' + r.via + ')' : ''), `${E.dosisTxt(r)}${(r.unidad === 'mL' || r.unidad === 'cc') && r.conc && ev.mg && !E.horarioDe(r).length ? ' = ' + fN(ev.mg, 1) + ' mg' : ''}${r.frecuencia ? ' x ' + r.frecuencia + '/día' : ''}`, fF(r.inicio), r.indicacion || '', ev.res.map(o => (NIV[o.lvl] ? NIV[o.lvl][0] + ': ' : '') + o.t).join(' | ') || (ev.d ? 'Sin rangos automáticos' : 'No está en la base local')]; }), { vacio: 'Sin medicamentos activos.' });
       const hist = ordDesc(recs.filter(r => r.tipo === 'medicamento' && !E.activo(r)), 'inicio');
-      if (hist.length) { D.h3('Historial'); D.tabla([['Medicamento', 1.4], ['Dosis', 1.3], ['Periodo', 1.4], ['Indicación', 1.5], ['Prescriptor', 1]], hist.map(r => [r.nombre, `${r.dosis || ''} ${r.unidad || ''}${r.frecuencia ? ' x ' + r.frecuencia + '/día' : ''}`, fF(r.inicio) + ' - ' + (r.fin ? fF(r.fin) : ''), r.indicacion || '', r.prescriptor || ''])); }
+      if (hist.length) { D.h3('Historial'); D.tabla([['Medicamento', 1.4], ['Dosis', 1.3], ['Periodo', 1.4], ['Indicación', 1.5], ['Prescriptor', 1]], hist.map(r => [r.nombre, `${E.dosisTxt(r)}${r.frecuencia && !E.horarioDe(r).length ? ' x ' + r.frecuencia + '/día' : ''}`, fF(r.inicio) + ' - ' + (r.fin ? fF(r.fin) : ''), r.indicacion || '', r.prescriptor || ''])); }
     }
     if (sel.includes('vac')) {
       D.h2('Vacunación · ' + v.esq.nombre, v.ok + ' de ' + v.debidas + ' dosis que corresponden a la edad están registradas (' + v.pct + '%). ' + (v.esq.nota || ''));
@@ -373,7 +373,7 @@ window.instalarPDF = function (S) {
     if (!ms.length) D.parrafo('Sin medicamentos registrados para esta enfermedad.', { color: LIGHT.mut });
     for (const r of ms) {
       const st = TR.estado(p, r), ih = TR.intervalo(r);
-      D.parrafo(r.nombre + ' · ' + [`${r.dosis || ''} ${r.unidad || ''}`.trim(), ih ? 'cada ' + fN(ih, 1) + ' h' : '', r.dias ? 'por ' + r.dias + ' días' : '', r.via, r.prescriptor ? 'indicado por ' + r.prescriptor : ''].filter(Boolean).join(' · '), { negrita: true, tam: 9.5 });
+      D.parrafo(r.nombre + ' · ' + [E.dosisTxt(r), ih ? 'cada ' + fN(ih, 1) + ' h' : '', r.dias ? 'por ' + r.dias + ' días' : '', r.via, r.prescriptor ? 'indicado por ' + r.prescriptor : ''].filter(Boolean).join(' · '), { negrita: true, tam: 9.5 });
       if (st.pl) {
         const omit = st.tomas.filter(t => t.estado === 'omitida' || t.estado === 'rechazo').length;
         D.kpis([['Dosis dadas', st.dadasProg + ' / ' + st.pl.n], ['Cumplimiento', st.adh + '%', 'de las dosis ya vencidas', st.adh < 80 ? LIGHT.att : LIGHT.ok], ['Omitidas o rechazadas', String(omit + st.atr.length), st.atr.length ? st.atr.length + ' sin registrar' : '', omit + st.atr.length ? LIGHT.att : LIGHT.ink], ['Días restantes', st.terminado ? 'Terminado' : String(st.diasRest), 'Última dosis: ' + TR.fDT(st.pl.slots[st.pl.slots.length - 1])]]);
