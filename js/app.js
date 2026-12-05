@@ -175,6 +175,31 @@
     }
   }
 
+  // Extractos de pronunciamientos de la PGE descargados del Registro Oficial: cada uno se carga
+  // como documento (un pronunciamiento por unidad) para leerlo, buscarlo y exportarlo.
+  async function cargarExtractosPGE() {
+    const lista = E.novedades.filter(n => n.categoria === 'pge' && n.pronunciamientos !== undefined && !E.docs.has('pge-ro-' + n.id));
+    if (!lista.length) return;
+    await Promise.all(lista.map(async n => {
+      try {
+        const x = await json('data/pge/' + n.id + '.json');
+        let arts = (x.pronunciamientos || []).map((p, i) => ({
+          id: 'p' + (i + 1), num: p.oficio || 'Pronunciamiento ' + (i + 1),
+          titulo: [p.consultante, p.materia].filter(Boolean).join(' — '), grupo: '', texto: p.texto,
+        }));
+        if (!arts.length) arts = (x.paginas || []).map((t, i) => ({ id: 'pag-' + (i + 1), num: 'Página ' + (i + 1), titulo: '', grupo: '', texto: t.trim() })).filter(a => a.texto);
+        E.docs.set('pge-ro-' + n.id, {
+          id: 'pge-ro-' + n.id, tipo: 'pge', origen: 'automatico', sigla: 'PGE',
+          titulo: 'Extracto de pronunciamientos · ' + fechaCorta(n.fecha), subtitulo: n.texto,
+          instrumento: 'Procuraduría General del Estado · ' + n.edicion, version: n.fecha, fuente: n.pdf || n.url,
+          articulos: arts, tipoUnidad: x.pronunciamientos && x.pronunciamientos.length ? 'pronunciamiento' : 'pagina',
+        });
+      } catch (e) { console.warn('Extracto PGE', n.id, e); }
+    }));
+    const r0 = ruta().partes[0];
+    if (['doc', 'buscar', 'inicio'].includes(r0) || !r0) render();
+  }
+
   function ultimaFechaNCI(d) {
     const fechas = [...(d.vigencia || []), ...(d.reformas || []).flatMap(r => r.vigencia || [])].map(fechaDeVigencia).filter(Boolean);
     return fechas.sort().pop() || '';
@@ -355,7 +380,7 @@
         <div class="cab"><span class="cat cat-${n.categoria}">${esc(CATS[n.categoria] || n.categoria)}</span>${esNueva(n) ? '<span class="nuevo">NUEVO</span>' : ''}${n.tipo ? `<span class="cat" style="--c:var(--texto-2)">${esc(n.tipo)}</span>` : ''}</div>
         ${n.codigo ? `<div class="codigo">${resaltar(n.codigo)}</div>` : ''}
         <div class="texto">${resaltar(texto)}</div>
-        <div class="pie">${n.institucion ? `<span>${esc(n.institucion)}</span>` : ''}<span>${esc(n.edicion)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver en Registro Oficial ↗</a></div>
+        <div class="pie">${n.institucion ? `<span>${esc(n.institucion)}</span>` : ''}<span>${esc(n.edicion)}</span>${E.docs.has('pge-ro-' + n.id) ? `<a href="#/doc/pge-ro-${esc(n.id)}">Leer pronunciamientos →</a>` : ''}${n.pdf ? `<a href="${esc(n.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a><a class="secundario" href="${esc(n.url)}" target="_blank" rel="noopener">Sumario ↗</a>` : `<a href="${esc(n.url)}" target="_blank" rel="noopener">Ver en Registro Oficial ↗</a>`}</div>
       </div>
       <div></div>
     </div>`;
@@ -567,21 +592,28 @@
       ${cajaPendientes(fav)}${historialVersiones(fav)}`;
   }
 
+  function resumenExtracto(n) {
+    const d = E.docs.get('pge-ro-' + n.id);
+    if (!d || d.tipoUnidad !== 'pronunciamiento') return '';
+    const arts = d.articulos;
+    return `<details class="resumen-extracto"><summary>${arts.length} pronunciamientos: entidades consultantes y materias</summary><ul>${arts.map(a => `<li><a href="#/doc/${esc(d.id)}/${esc(a.id)}"><b>${esc(a.titulo || a.num)}</b><span>${esc(a.num)}</span></a></li>`).join('')}</ul></details>`;
+  }
+
   function vistaPGE(fav) {
     const pge = E.novedades.filter(n => n.categoria === 'pge');
     const extractos = pge.filter(n => /extracto/i.test(n.tipo) || /pronunciamientos/i.test(n.texto));
     const otros = pge.filter(n => !extractos.includes(n));
-    const importados = [...E.docs.values()].filter(d => d.tipo === 'pge');
+    const importados = [...E.docs.values()].filter(d => d.tipo === 'pge' && d.origen === 'importado');
     vista.innerHTML = `
       <div class="tarjeta doc-cab"><div class="sigla">PGE</div><h1>${esc(fav.titulo)}</h1>
         <p>La Procuraduría publica cada mes en el Registro Oficial los extractos de sus pronunciamientos (absolución de consultas).</p>
         <div class="acciones"><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Portal de la Procuraduría</a>
         <a class="btn peq oro" href="#/importar/pge">${icono.subir} Importar extracto en PDF</a></div>
       </div>
-      <div class="info-caja">Para buscar dentro del texto de los pronunciamientos, descarga la edición del Registro Oficial o el extracto desde el portal de la PGE e impórtalo. Quedará incluido en el buscador.</div>
+      <div class="info-caja">Los extractos se descargan solos del Registro Oficial y se dividen en pronunciamientos: toca <b>Leer pronunciamientos</b> para ver la entidad consultante, la materia y el texto (también aparecen en el Buscador). <b>Abrir documento (PDF)</b> abre la edición oficial completa.</div>
       ${importados.length ? `<h2 class="seccion">Extractos importados</h2><div class="tarjeta lista">${importados.map(d => `<a class="fila" href="#/doc/${esc(d.id)}" style="text-decoration:none"><div class="grow"><div class="t">${esc(d.titulo)}</div><div class="s">${(d.articulos || []).length} secciones · importado el ${fechaCorta(d.importado)}</div></div>${icono.doc}</a>`).join('')}</div>` : ''}
       <h2 class="seccion">Extractos publicados en el Registro Oficial</h2>
-      <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
+      <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc) + resumenExtracto(n)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
       ${otros.length ? `<h2 class="seccion">Otras resoluciones de la Procuraduría</h2><div class="tarjeta novedades">${otros.slice(0, 30).map(n => itemNovedad(n, esc)).join('')}</div>` : ''}`;
   }
 
@@ -1238,6 +1270,7 @@
     render();
     sincronizarOficiales();
     sincronizarFragmentos();
+    cargarExtractosPGE();
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarFragmentos(); });
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW', err));

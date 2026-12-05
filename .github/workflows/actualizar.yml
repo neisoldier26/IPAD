@@ -29,7 +29,7 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
       - name: Descargar normativa oficial
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: python3 scripts/actualizar.py
 
       - name: Avisar al administrador si hay versión pendiente de revisión
