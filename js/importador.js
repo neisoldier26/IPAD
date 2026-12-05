@@ -8,8 +8,10 @@
     'UND[EÉ]CIM[AO]|DUOD[EÉ]CIM[AO]|' +
     '(?:VIG|TRIG|CUADRAG|QUINCUAG)[EÉ]SIM[AO](?:\\s+(?:PRIMER[AO]?|SEGUND[AO]|TERCER[AO]?|CUART[AO]|QUINT[AO]|SEXT[AO]|S[EÉ]PTIM[AO]|OCTAV[AO]|NOVEN[AO]))?|' +
     '[ÚU]NIC[AO])';
-  const RE_ART = /^(?:Art[íi]culo|ART[ÍI]CULO|Art\.|ART\.)\s*(\d+(?:\.\d+)*(?:\s*\.?\s*(?:bis|ter|qu[aá]ter|quinquies|sexies|septies|octies|nonies|decies)\b)?(?:\s*\(\d+\))?)\s*(?:\.\s*[-–—]|[-–—]|\.(?=\s+[A-ZÁÉÍÓÚÑ“"(])|:)\s*/;
-  const RE_GRUPO = /^(LIBRO|T[ÍI]TULO|CAP[ÍI]TULO|SECCI[ÓO]N|PAR[ÁA]GRAFO|SUBSECCI[ÓO]N)\s+([IVXLCDM]+|\d+|[ÚU]NIC[OA]|PRELIMINAR|PRIMER[OA]?|SEGUND[OA]|TERCER[OA]|CUART[OA]|QUINT[OA]|SEXT[OA]|S[EÉ]PTIM[OA]|OCTAV[OA]|NOVEN[OA]|D[EÉ]CIM[OA])\b\.?\s*(.*)$/i;
+  const RE_ART = /^(?:Art[íi]culo|ART[ÍI]CULO|Art\.|ART\.)\s*(\d+(?:\.\d+)*(?:\s*\.?\s*(?:bis|ter|qu[aá]ter|quinquies|sexies|septies|octies|nonies|decies)\b)?(?:\s*\(\d+\))?)\s*(?:\.\s*[-–—]|[-–—]|\.(?=\s+[A-ZÁÉÍÓÚÑ“"(])|:|\.?\s*$)\s*/;
+  const ORD_SIMPLE = 'PRIMER[OA]?|SEGUND[OA]|TERCER[OA]?|CUART[OA]|QUINT[OA]|SEXT[OA]|S[EÉ]PTIM[OA]|OCTAV[OA]|NOVEN[OA]';
+  const ORD_GRUPO = '(?:D[EÉ]CIM[OA]|VIG[EÉ]SIM[OA])(?:\\s+(?:' + ORD_SIMPLE + '))?|UND[EÉ]CIM[OA]|DUOD[EÉ]CIM[OA]|' + ORD_SIMPLE;
+  const RE_GRUPO = new RegExp('^(LIBRO|T[ÍI]TULO|CAP[ÍI]TULO|SECCI[ÓO]N|PAR[ÁA]GRAFO|SUBSECCI[ÓO]N)\\s+([IVXLCDM]+|\\d+|[ÚU]NIC[OA]|PRELIMINAR|' + ORD_GRUPO + ')(?![A-Za-zÁÉÍÓÚÑáéíóúñ])\\.?\\s*(.*)$', 'i');
   const RE_DISP = /^DISPOSICI[OÓ]N(?:ES)?\s+(GENERAL(?:ES)?|TRANSITORIA(?:S)?|DEROGATORIA(?:S)?|REFORMATORIA(?:S)?|FINAL(?:ES)?)\b/i;
   const RE_ORD = new RegExp('^' + ORDINAL + '\\s*\\.?\\s*[-–—.:]\\s*', 'i');
   const ABREV = { GENERAL: 'DG', TRANSITORIA: 'DT', DEROGATORIA: 'DD', REFORMATORIA: 'DR', FINAL: 'DF' };
@@ -79,14 +81,18 @@
     let buf = '';
     for (const l of lineas) {
       if (!l) { if (buf) { parrafos.push(buf); buf = ''; } continue; }
-      const nuevoParrafo = buf && /[.:;]$/.test(buf) && (/^[A-ZÁÉÍÓÚÑ¿¡“"]/.test(l) || /^([a-z]|\d{1,2})[).]\s/.test(l) || /^[-•]\s/.test(l));
+      const esNota = /^Nota:/i.test(l);
+      const tras = /^Nota:\s*$/i.test(buf); // "Nota:" sola: se une con su texto
+      const nuevoParrafo = buf && !tras && (esNota || (/[.:;]$/.test(buf) &&
+        (/^[A-ZÁÉÍÓÚÑ¿¡“"]/.test(l) || /^([a-z]|\d{1,2})[).]\s/.test(l) || /^[-•]\s/.test(l))));
       if (nuevoParrafo) { parrafos.push(buf); buf = l; }
       else if (buf.endsWith('-') && /^[a-záéíóúñ]/.test(l)) buf = buf.slice(0, -1) + l;
       else buf = buf ? buf + ' ' + l : l;
     }
     if (buf) parrafos.push(buf);
     // Guiones de corte de palabra que dejan algunos PDF ("de¬berá", guion blando).
-    return parrafos.join('\n').replace(/([A-Za-zÁÉÍÓÚÑáéíóúñü])[¬\u00AD]\s*(?=[a-záéíóúñü])/g, '$1').replace(/[¬\u00AD]/g, '');
+    return parrafos.join('\n').replace(/([A-Za-zÁÉÍÓÚÑáéíóúñü])[¬\u00AD]\s*(?=[a-záéíóúñü])/g, '$1').replace(/[¬\u00AD]/g, '')
+      .replace(/\s+([,;.])/g, '$1');
   }
 
   // Notas de codificación como "Disposición agregada por el Art. 3 del Decreto 461…" no son encabezados.
@@ -107,12 +113,16 @@
     const unidades = [];
     let grupo = '', disp = null, actual = null, previo = [];
     let padre = '', libro = '', padreDeGrupo = '', grupoEstructura = '', padreEstructura = '';
-    let capitulo = '', capDeGrupo = '', capEstructura = '';
+    let pendientes = [];
+    const tomarPendientes = () => { const n = pendientes; pendientes = []; return n; };
+    let capitulo = '', seccion = '', capDeGrupo = '', capEstructura = '';
     const vistos = new Set();
     const titulosGrupo = [];
 
     const cerrar = () => {
       if (actual) {
+        if (actual.notas && actual.notas.length) { actual.lineas.push('', ...actual.notas); }
+        delete actual.notas;
         actual.texto = unirParrafos(actual.lineas);
         delete actual.lineas;
         if (!actual.titulo) {
@@ -120,6 +130,13 @@
           if (m && !/\s(de|la|del|el|los|las|y|en)$/i.test(m[1])) {
             actual.titulo = m[1].trim();
             actual.texto = actual.texto.slice(m[0].length);
+          } else if (actual.num.startsWith('Art.')) {
+            // Variantes: "Integridad de la oferta - Una vez…" o "Errores no convalidables. Son…"
+            const m2 = actual.texto.match(/^([^\n]{3,90}?)(?:\s[-–—]\s+|\.\s+(?=[A-ZÁÉÍÓÚÑ]))/);
+            if (m2 && !/\s(de|la|del|el|los|las|y|en|art|No)$/i.test(m2[1]) && !/[,;:]/.test(m2[1])) {
+              actual.titulo = m2[1].trim();
+              actual.texto = actual.texto.slice(m2[0].length);
+            } else if (/^Nota:[^\n]*derogad/i.test(actual.texto)) actual.titulo = 'Derogado';
           }
         }
         unidades.push(actual);
@@ -140,7 +157,7 @@
       if (mg && l.length < 160 && (l === l.toUpperCase() || etiquetaSola || nombreConEtiqueta) && !esNotaReforma(l)) {
         cerrar();
         let nombre = resto;
-        if (!nombre && sigL && sigL.length < 160 && !RE_ART.test(sigL) && !RE_GRUPO.test(sigL) && !(RE_DISP.test(sigL) && sigL.split(/\s+/).length <= 2) && !esNotaReforma(sigL) && /^[A-ZÁÉÍÓÚÑ¿"“(]/.test(sigL)) {
+        if (!nombre && sigL && sigL.length < 160 && !RE_ART.test(sigL) && !RE_GRUPO.test(sigL) && !(RE_DISP.test(sigL) && RE_ORD.test(lineas[i + 2] ? lineas[i + 2].l : '')) && !esNotaReforma(sigL) && /^[A-ZÁÉÍÓÚÑ¿"“(]/.test(sigL)) {
           nombre = sigL; i++;
           // Nombre largo partido en dos líneas en mayúsculas.
           const sig2 = lineas[i + 1] ? lineas[i + 1].l : '';
@@ -150,10 +167,12 @@
         const num = /^[IVXLCDM\d]+$/i.test(mg[2]) ? mg[2].toUpperCase() : mg[2].toLowerCase();
         const etiqueta = (mg[1].charAt(0).toUpperCase() + mg[1].slice(1).toLowerCase() + ' ' + num + (nombre ? ' · ' + capitalizar(nombre.replace(/[.:]+$/, '')) : '')).trim();
         if (nivel === 'LIBRO' || nivel === 'TITULO') { padre = (nivel === 'TITULO' && libro ? libro + ' › ' : '') + etiqueta; if (nivel === 'LIBRO') libro = etiqueta; grupo = etiqueta; padreDeGrupo = nivel === 'TITULO' ? libro : ''; }
-        else if (nivel === 'CAPITULO') { grupo = etiqueta; padreDeGrupo = padre; capitulo = etiqueta; }
+        else if (nivel === 'CAPITULO') { grupo = etiqueta; padreDeGrupo = padre; capitulo = etiqueta; seccion = ''; }
         else { grupo = etiqueta; padreDeGrupo = padre; }
-        if (nivel === 'LIBRO' || nivel === 'TITULO') capitulo = '';
-        capDeGrupo = nivel === 'CAPITULO' ? '' : capitulo;
+        if (nivel === 'LIBRO' || nivel === 'TITULO') { capitulo = ''; seccion = ''; }
+        if (nivel === 'SECCION' || nivel === 'SUBSECCION') seccion = etiqueta;
+        // Un parágrafo cuelga de su sección (y esta de su capítulo).
+        capDeGrupo = nivel === 'CAPITULO' ? '' : nivel === 'PARAGRAFO' && seccion ? [capitulo, seccion].filter(Boolean).join(' › ') : capitulo;
         capEstructura = capDeGrupo;
         grupoEstructura = grupo; padreEstructura = padreDeGrupo;
         titulosGrupo.push(grupo);
@@ -179,7 +198,7 @@
         cerrar();
         if (disp) { grupo = grupoEstructura; padreDeGrupo = padreEstructura; capDeGrupo = capEstructura; }
         disp = null;
-        actual = { id, num: 'Art. ' + num, titulo: '', grupo, padre: padreDeGrupo, capitulo: capDeGrupo, pagina: p, lineas: [l.slice(ma[0].length)] };
+        actual = { id, num: 'Art. ' + num, titulo: '', grupo, padre: padreDeGrupo, capitulo: capDeGrupo, notas: tomarPendientes(), pagina: p, lineas: [l.slice(ma[0].length)] };
         continue;
       }
       if (disp) {
@@ -190,14 +209,17 @@
           let id = (disp + '-' + ord).toLowerCase().replace(/[^\wáéíóúñ]+/g, '-');
           if (vistos.has(id)) id += '-' + i;
           vistos.add(id);
-          actual = { id, num: disp + ' ' + ord, titulo: '', grupo, padre: '', pagina: p, lineas: [l.slice(mo[0].length)] };
+          actual = { id, num: disp + ' ' + ord, titulo: '', grupo, padre: '', notas: tomarPendientes(), pagina: p, lineas: [l.slice(mo[0].length)] };
           continue;
         }
       }
       if (actual) actual.lineas.push(l);
+      else if (unidades.length || titulosGrupo.length) pendientes.push(l); // notas tras un encabezado
       else previo.push(l);
     }
+    if (actual && pendientes.length) actual.lineas.push('', ...tomarPendientes());
     cerrar();
+    if (pendientes.length && unidades.length) unidades[unidades.length - 1].texto += '\n' + unirParrafos(pendientes);
 
     if (unidades.length >= 3) {
       const pre = unirParrafos(previo);
@@ -247,6 +269,6 @@
   }
 
   // Subir cuando cambie la forma de dividir: los documentos guardados se vuelven a dividir solos.
-  const FORMATO = 5;
+  const FORMATO = 8;
   window.Importador = { leerPDF, dividir, detectarReforma, interpretarFecha, unirParrafos, FORMATO };
 })();

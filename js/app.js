@@ -433,15 +433,21 @@
     // Encabezado de Libro/Título cuando cambia (los capítulos quedan debajo).
     // Capítulo que solo contiene secciones: se muestra como encabezado sobre ellas.
     const capNuevo = (g, i) => g.capitulo && (i === 0 || (grupos[i - 1].capitulo !== g.capitulo && grupos[i - 1].nombre !== g.capitulo));
+    // Partes del encabezado (capítulo › sección) que aún no se mostraron.
+    const capPartes = (g, i) => {
+      const prev = i > 0 ? grupos[i - 1] : null;
+      const vistos = prev ? [prev.nombre, ...(prev.capitulo || '').split(' › ')] : [];
+      return g.capitulo.split(' › ').filter(x => !vistos.includes(x));
+    };
     const conPadre = (g, i, html) => (g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="indice-padre">${esc(g.padre)}</div>` : '')
-      + (capNuevo(g, i) ? `<div class="indice-cap">${esc(g.capitulo)}</div>` : '') + html;
+      + (capNuevo(g, i) ? capPartes(g, i).map(x => `<div class="indice-cap">${esc(x)}</div>`).join('') : '') + html;
     const guardados = new Set(LS.get('guardados', []).map(g => g.clave));
     vista.innerHTML = `
       <div class="tarjeta doc-cab">
         <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
         <h1>${esc(d.titulo)}</h1>
         ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
-        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ' + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
@@ -462,7 +468,7 @@
         </nav>
         <div id="articulos">
           ${q ? `<div class="info-caja" id="resumen-busq"></div>` : ''}
-          ${grupos.map((g, i) => `${g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="grupo-padre">${esc(g.padre)}</div>` : ''}${capNuevo(g, i) ? `<div class="grupo-titulo">${esc(g.capitulo)}</div>` : ''}${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
+          ${grupos.map((g, i) => `${g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="grupo-padre">${esc(g.padre)}</div>` : ''}${capNuevo(g, i) ? capPartes(g, i).map(x => `<div class="grupo-titulo">${esc(x)}</div>`).join('') : ''}${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
         </div>
       </div>`;
     const inp = document.getElementById('buscar-doc');
@@ -487,7 +493,7 @@
           <button class="icono-btn" data-accion="img" title="Exportar imagen">${icono.img}</button>
         </div>
       </div>
-      <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
+      <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => /^Nota:/.test(x) ? `<p class="nota-reforma">${x}</p>` : `<p>${x}</p>`).join('')}</div>
       ${ref}
     </article>`;
   }
