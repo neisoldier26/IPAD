@@ -80,6 +80,36 @@ const toast = m => { const t = $('#toast'); t.textContent = m; t.style.display =
 let modalCierre = null;
 function abrirModal(html, onClose) { $('#dlg').innerHTML = html; $('#modal').classList.add('on'); modalCierre = onClose || null; setTimeout(() => { const tactil = matchMedia('(pointer:coarse)').matches; const f = tactil ? $('#dlg [data-a=cerrar]') || $('#dlg button') : $('#dlg input:not([type=hidden]),#dlg select,#dlg textarea,#dlg button'); f && f.focus({ preventScroll: true }); }, 30); }
 function cerrarModal() { $('#modal').classList.remove('on'); $('#dlg').innerHTML = ''; const c = modalCierre; modalCierre = null; c && c(); }
+/* Fechas: el calendario nativo de iPhone/iPad pierde el día o cambia el año al elegir.
+   Cada <input type=date|datetime-local> se acompaña de selectores Día / Mes / Año (y hora);
+   el input original queda oculto y sigue guardando el valor (AAAA-MM-DD o AAAA-MM-DDTHH:MM). */
+const MESES_L = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'];
+const VALOR = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+function mejorarFecha(inp) {
+  if (inp.dataset.fx) return; inp.dataset.fx = '1';
+  const conHora = inp.type === 'datetime-local', req = inp.required;
+  const w = document.createElement('div'); w.className = 'fx' + (conHora ? ' fxh' : '');
+  const sel = (cls, lab) => { const s = document.createElement('select'); s.className = cls; s.setAttribute('aria-label', lab); if (req) s.required = true; w.appendChild(s); return s; };
+  const sd = sel('fx-d', 'Día'), sm = sel('fx-m', 'Mes'), sa = sel('fx-a', 'Año');
+  let th = null; if (conHora) { th = document.createElement('input'); th.type = 'time'; th.className = 'fx-h'; th.setAttribute('aria-label', 'Hora'); if (req) th.required = true; w.appendChild(th); }
+  if (inp.id) { sd.id = inp.id + '__d'; const lb = document.querySelector(`label[for="${inp.id}"]`); if (lb) lb.htmlFor = sd.id; }
+  inp.required = false; inp.tabIndex = -1; inp.classList.add('fx-oculto'); inp.setAttribute('aria-hidden', 'true');
+  inp.after(w);
+  const y0 = new Date().getFullYear();
+  sm.innerHTML = '<option value="">Mes</option>' + MESES_L.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
+  const anios = extra => { const ys = new Set(); for (let y = y0 + 3; y >= y0 - 30; y--) ys.add(y); if (extra) ys.add(+extra); sa.innerHTML = '<option value="">Año</option>' + [...ys].sort((a, b) => b - a).map(y => `<option value="${y}">${y}</option>`).join(''); };
+  const dias = () => { const y = +sa.value || 2000, m = +sm.value || 1, n = new Date(y, m, 0).getDate(), v = sd.value; sd.innerHTML = '<option value="">Día</option>' + Array.from({ length: n }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}</option>`).join(''); sd.value = v && +v > n ? String(n).padStart(2, '0') : v; };
+  const pintar = v => { const m = String(v || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}:\d{2}))?/); anios(m && m[1]); sa.value = m ? m[1] : ''; sm.value = m ? m[2] : ''; dias(); sd.value = m ? m[3] : ''; if (th) th.value = m && m[4] ? m[4] : ''; };
+  const escribir = () => { dias(); const ok = sd.value && sm.value && sa.value; let v = ok ? `${sa.value}-${sm.value}-${sd.value}` : ''; if (ok && th) v += 'T' + (th.value || '00:00'); VALOR.set.call(inp, v); inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+  [sd, sm, sa].forEach(s => s.addEventListener('change', escribir)); if (th) th.addEventListener('change', escribir);
+  // Si el código o una prueba cambia el valor del input, los selectores lo reflejan.
+  Object.defineProperty(inp, 'value', { configurable: true, get() { return VALOR.get.call(this); }, set(v) { VALOR.set.call(this, v); pintar(v); } });
+  inp.addEventListener('input', e => { if (e.target === inp && !w.contains(document.activeElement)) pintar(VALOR.get.call(inp)); });
+  pintar(VALOR.get.call(inp));
+}
+const mejorarFechas = root => (root.querySelectorAll ? root.querySelectorAll('input[type=date]:not([data-fx]),input[type=datetime-local]:not([data-fx])') : []).forEach(mejorarFecha);
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.matches('input[type=date],input[type=datetime-local]')) mejorarFecha(n); else mejorarFechas(n); } }))).observe(document.body, { childList: true, subtree: true });
+mejorarFechas(document);
 document.addEventListener('input', e => { const el = e.target; if (!el.matches || !el.matches('input[inputmode=decimal]')) return; const v = el.value.replace(/,/g, '.').replace(/[^0-9.\-]/g, ''); if (v !== el.value) el.value = v; }, true);
 $('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('#modal').classList.contains('on')) cerrarModal(); });
@@ -764,6 +794,7 @@ function formRegistro(p, tipo, rec, pre) {
     if (tipo === 'medicamento') { const hz = E.horarioDe(o); o.horario = hz; if (hz.length) { o.frecuencia = String(hz.length); o.cadaH = ''; o.hora = hz[0].h; o.dosis = String(Math.max(...hz.map(x => +x.d))); } }
     if (tipo === 'medicamento' && o.continuo) { o.dias = ''; o.fin = ''; if (+o.frecuencia > 0 && !(+o.cadaH > 0)) o.cadaH = String(Math.round(24 / +o.frecuencia * 10) / 10); if (!o.hora && (+o.cadaH > 0 || +o.frecuencia > 0)) o.hora = '08:00'; }
     if (tipo === 'medicamento') { if (+o.cadaH > 0 && !o.frecuencia) o.frecuencia = String(Math.round(24 / +o.cadaH * 10) / 10); if (+o.frecuencia > 0 && !(+o.cadaH > 0) && +o.dias > 0) o.cadaH = String(Math.round(24 / +o.frecuencia * 10) / 10); if (+o.dias > 0 && o.inicio && (!o.fin || (rec && rec.dias !== o.dias))) { const d = E.parse(o.inicio); d.setDate(d.getDate() + Math.ceil(+o.dias) - 1); o.fin = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); } if (+o.dias > 0 && !o.hora) o.hora = '08:00'; }
+    if (tipo === 'vacuna' && !(+o.dosisN >= 1)) { const prev = recsDe(p.id).filter(r => r.tipo === 'vacuna' && r.codigo === o.codigo && r.id !== o.id && (r.fecha || '') <= (o.fecha || '')); o.dosisN = String(prev.length + 1); }
     if (tipo === 'medida' && !o.peso && !o.talla && !o.pc && !o.temp && !o.fc && !o.spo2 && !o.pas) { toast('Ingrese al menos un valor.'); return; }
     if (tipo === 'medida' && o.peso && +o.peso > 200) { toast('El peso va en kilogramos.'); return; }
     cerrarModal(); await guardar('registros', o).catch(() => { }); toast('Guardado.');

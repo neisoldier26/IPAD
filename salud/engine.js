@@ -124,8 +124,12 @@ window.ENG = (() => {
         filas.push({ v, n: 0, edad: v.anual, rec: ult, estado: !toca ? 'futura' : venc ? 'pendiente' : 'puesta', anual: true });
         continue;
       }
+      // Las dosis registradas sin número ocupan, por orden de fecha, las dosis que faltan.
+      const deV = puestas.filter(r => r.codigo === v.c), asig = new Map();
+      deV.filter(r => +r.dosisN >= 1).forEach(r => { if (!asig.has(+r.dosisN)) asig.set(+r.dosisN, r); });
+      deV.filter(r => !(+r.dosisN >= 1)).sort((a, b) => (a.fecha || '') < (b.fecha || '') ? -1 : 1).forEach(r => { for (let k = 1; k <= v.d.length; k++) if (!asig.has(k)) { asig.set(k, r); break; } });
       v.d.forEach((e, i) => {
-        const rec = puestas.find(r => r.codigo === v.c && +r.dosisN === i + 1);
+        const rec = asig.get(i + 1);
         const est = rec ? 'puesta' : m == null ? 'futura' : m >= e + 1 ? 'pendiente' : m >= e - 0.5 ? 'proxima' : 'futura';
         filas.push({ v, n: i + 1, total: v.d.length, edad: e, rec, estado: est });
       });
