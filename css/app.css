@@ -205,6 +205,7 @@ select { max-width: 100%; text-overflow: ellipsis; }
 .art-texto { font: 17px/1.65 var(--serif); overflow-wrap: anywhere; }
 .art-texto p { margin: 0 0 .75em; }
 .art-texto p:last-child { margin-bottom: 0; }
+.art-texto p.nota-reforma { font: italic 13.5px/1.5 var(--sans); color: var(--texto-2); border-left: 3px solid var(--borde); padding: 2px 0 2px 10px; margin: .4em 0 .6em; }
 .reforma { margin-top: 12px; padding: 12px 14px; background: var(--fondo); border-radius: 10px; font-size: 14px; color: var(--texto-2); }
 .reforma b { color: var(--texto); }
 mark { background: var(--marca-sel); color: inherit; border-radius: 3px; padding: 0 1px; }
@@ -327,7 +328,7 @@ a.cita:hover { outline: 1px solid var(--oro); }
   .art-texto { font-size: 17.5px; }
   .doc-cab h1 { font-size: 24px; }
   /* Avisos abajo, sobre la barra de navegación */
-  .aviso { top: auto; bottom: calc(env(safe-area-inset-bottom) + 84px); transform: translate(-50%, 160%); }
+  .aviso { top: auto; bottom: calc(env(safe-area-inset-bottom) + 146px); transform: translate(-50%, 160%); }
   .aviso.ver { transform: translate(-50%, 0); }
   main { padding: calc(env(safe-area-inset-top) + 16px) 16px calc(env(safe-area-inset-bottom) + 110px); }
   .barra-inferior {

@@ -540,9 +540,37 @@ def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
     return salida
 
 
+SUBIR = DATA / "subir"
+
+
+def pdfs_subidos() -> dict[str, list[tuple[Path, bytes]]]:
+    """PDF dejados en data/subir/ (desde GitHub, por ejemplo): se reconoce de qué documento se trata."""
+    salida: dict[str, list[tuple[Path, bytes]]] = {}
+    for ruta in sorted(SUBIR.glob("*.pdf")) + sorted(SUBIR.glob("*.PDF")):
+        datos = ruta.read_bytes()
+        try:
+            inicio = sin_tildes(re.sub(r"\s+", " ", pdf_a_texto(datos)[:4000]))
+        except Exception as e:  # noqa: BLE001
+            log(f"Subido {ruta.name}: no se pudo leer ({e})")
+            continue
+        if "contratacion publica" not in inicio:
+            log(f"Subido {ruta.name}: no se reconoce como LOSNCP ni RGLOSNCP; se deja sin usar")
+            continue
+        cabecera = inicio[:1500]
+        doc = "rglosncp" if "reglamento" in cabecera else "losncp" if "ley organica del sistema nacional" in cabecera else None
+        if not doc:
+            log(f"Subido {ruta.name}: no se reconoce como LOSNCP ni RGLOSNCP; se deja sin usar")
+            continue
+        log(f"Subido {ruta.name}: reconocido como {doc.upper()}")
+        salida.setdefault(doc, []).append((ruta, datos))
+    return salida
+
+
 def documentos_sercop(fuentes: dict) -> dict:
     """Descarga los PDF oficiales (LOSNCP, RGLOSNCP) para que la app los cargue sola."""
     registro = leer("oficial.json", {})
+    subidos = pdfs_subidos()
+    usados: list[Path] = []
     for fav in fuentes["favoritos"]:
         if fav.get("modo") != "importar":
             continue
@@ -561,6 +589,19 @@ def documentos_sercop(fuentes: dict) -> dict:
             reforma = fecha_ultima_reforma(datos)
             log(f"  ok, última reforma indicada en el texto: {reforma or 'no detectada'}")
             obtenidos.append((reforma, origen, url, datos))
+        # Copias cargadas a mano (data/subir/) y la que ya está publicada: compiten con las descargas.
+        for ruta_s, datos in subidos.get(fav["id"], []):
+            reforma = fecha_ultima_reforma(datos)
+            log(f"{fav['sigla']} (Carga manual {ruta_s.name}): última reforma {reforma or 'no detectada'}")
+            obtenidos.append((reforma, "Carga manual", fav.get("pdf", ""), datos))
+            usados.append(ruta_s)
+        actual = DATA / "oficial" / f"{fav['id']}.pdf"
+        previo_reg = registro.get(fav["id"], {})
+        if actual.exists():
+            datos = actual.read_bytes()
+            if hashlib.sha256(datos).hexdigest() == previo_reg.get("sha256"):
+                obtenidos.append((previo_reg.get("reforma", ""), previo_reg.get("origen", "Carga manual"),
+                                  previo_reg.get("url", fav.get("pdf", "")), datos))
         if not obtenidos:
             continue
         # Todas las fuentes cuentan: se queda la de reforma más reciente (en empate, la primera: SERCOP).
@@ -579,6 +620,8 @@ def documentos_sercop(fuentes: dict) -> dict:
                                "archivo": f"data/oficial/{fav['id']}.pdf", "origen": origen, "reforma": reforma,
                                "fuentes": [{"origen": o, "url": u, "reforma": r} for r, o, u, _ in obtenidos],
                                "verificado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+    for ruta_s in usados:
+        ruta_s.unlink(missing_ok=True)  # ya quedó publicado en data/oficial/
     if registro:
         guardar("oficial.json", registro)
     return registro
