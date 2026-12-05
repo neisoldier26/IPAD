@@ -249,14 +249,14 @@
       return ocupado;
     }
     return {
-      est, cid,
+      est, cid, vivo,
       guardarId: v => { localStorage.setItem(GCID, (v || '').trim()); },
       conectado: () => !!localStorage.getItem(GCON),
       al: f => avisos.push(f),
       sincronizar,
       desconectar: () => { try { if (token && window.google) google.accounts.oauth2.revoke(token, () => { }); } catch (e) { } token = null; carpeta = null; localStorage.removeItem(GCON); poner({ estado: 'off' }); },
       precargar: () => cid() ? gis().catch(() => { }) : Promise.resolve(),
-      iniciar: () => { if (cid()) gis().catch(() => { }); if (localStorage.getItem(GCON) && cid()) poner({ estado: 'tocar' }); window.addEventListener('focus', () => { if (vivo()) sincronizar(false); }); },
+      iniciar: () => { if (cid()) gis().catch(() => { }); if (localStorage.getItem(GCON) && cid()) poner({ estado: 'tocar' }); const traer = () => { if (vivo() && localStorage.getItem(GCON)) sincronizar(false); }; window.addEventListener('focus', traer); document.addEventListener('visibilitychange', () => { if (!document.hidden) traer(); }); setInterval(() => { if (!document.hidden) traer(); }, 90000); },
       cambio: () => { if (!localStorage.getItem(GCON)) return; clearTimeout(timer); timer = setTimeout(() => sincronizar(false), 2500); },
     };
   })();

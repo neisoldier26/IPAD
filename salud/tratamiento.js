@@ -27,9 +27,11 @@ window.instalarTrat = function (S) {
   const tomasDe = (pid, medId) => recsDe(pid).filter(r => r.tipo === 'toma' && r.med === medId).sort((a, b) => (a.hora || '') < (b.hora || '') ? -1 : 1);
   const sintomasDe = (pid, epId) => recsDe(pid).filter(r => r.tipo === 'sintomas' && r.episodio === epId).sort((a, b) => (a.hora || '') < (b.hora || '') ? -1 : 1);
   const intervalo = r => { const c = +r.cadaH; if (c > 0) return c; const f = +r.frecuencia; return f > 0 ? Math.round(24 / f * 10) / 10 : 0; };
+  // Uso permanente: marcado en la receta, o medicamento sin fin ni duración y fuera de una enfermedad (registros antiguos).
+  const esCont = r => !!r.continuo || (r.continuo == null && !r.fin && !(+r.dias > 0) && !r.episodio && intervalo(r) > 0);
   function plan(r) {
     const ih = intervalo(r), ini = pDT((r.inicio || '') + 'T' + (r.hora || '08:00')), dias = +r.dias;
-    if (r.continuo) {
+    if (esCont(r)) {
       // Uso permanente: se muestra una ventana móvil de ayer, hoy y mañana.
       if (!ih || !ini) return null;
       const h0 = new Date(); h0.setHours(0, 0, 0, 0);
@@ -96,7 +98,7 @@ window.instalarTrat = function (S) {
   function bloqueMed(p, r, continuo, soloLectura) {
     const s = estado(p, r), ih = intervalo(r);
     const dosis = `${r.dosis || ''} ${r.unidad || ''}`.trim();
-    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${r.continuo ? ' · uso permanente' : r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
+    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${esCont(r) ? ' · uso permanente' : r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
       <div style="display:flex">${soloLectura ? '' : `<button class="ib" data-a="t-ics" data-v="${esc(r.id)}" title="Agregar al calendario" aria-label="Agregar al calendario">${ic('cal')}</button><button class="ib" data-a="editar" data-v="${esc(r.id)}" aria-label="Editar receta">${ic('edit')}</button>`}</div></div>`;
     if (!s.pl) {
       const ult = s.tomas[s.tomas.length - 1];
@@ -120,7 +122,7 @@ window.instalarTrat = function (S) {
       ${soloLectura ? '' : `<button class="btn sm ghost" style="margin-top:8px" data-a="t-dar" data-v="${esc(r.id)}" data-k="">${ic('plus', 16)} Toma fuera de horario</button>`}
     </div>`;
   }
-  const listaTomas = (p, ts, soloLectura) => ts.length ? `<div style="margin-top:6px">${ts.slice().reverse().map(t => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div><span class="chip ${EST_T[t.estado][1]}">${EST_T[t.estado][0]}</span> <b>${fDT(t.hora)}</b>${t.dosis ? ' · ' + esc(t.dosis) : ''}${t.prog && t.prog !== t.hora ? `<span class="note"> (programada ${hhmm(pDT(t.prog))})</span>` : ''}${t.notas ? `<div class="note">${esc(t.notas)}</div>` : ''}</div>${soloLectura ? '' : `<div style="display:flex"><button class="ib" data-a="t-toma-edit" data-v="${esc(t.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(t.id)}" aria-label="Eliminar">${ic('del')}</button></div>`}</div>`).join('')}</div>` : '';
+  const listaTomas = (p, ts, soloLectura) => ts.length ? `<div style="margin-top:6px">${ts.slice().reverse().map(t => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><div><span class="chip ${EST_T[t.estado][1]}">${EST_T[t.estado][0]}</span> <b>${fDT(t.hora)}</b>${t.dosis ? ' · ' + esc(t.dosis) : ''}${t.quien ? ' · <b>' + esc(t.quien) + '</b>' : ''}${t.prog && t.prog !== t.hora ? `<span class="note"> (programada ${hhmm(pDT(t.prog))})</span>` : ''}${t.notas ? `<div class="note">${esc(t.notas)}</div>` : ''}</div>${soloLectura ? '' : `<div style="display:flex"><button class="ib" data-a="t-toma-edit" data-v="${esc(t.id)}" aria-label="Editar">${ic('edit')}</button><button class="ib" data-a="eliminar" data-v="${esc(t.id)}" aria-label="Eliminar">${ic('del')}</button></div>`}</div>`).join('')}</div>` : '';
 
   function grafSint(el, p, ep, ancho) {
     const ss = sintomasDe(p.id, ep.id), ev = evolucion(ss).filter(x => x.max > 0).slice(0, 8);
@@ -165,18 +167,50 @@ window.instalarTrat = function (S) {
       toast('Síntomas guardados.');
     });
   }
+  const UNI = ['mg', 'mL', 'cc', 'gotas', 'tableta', 'UI', 'g', 'mcg', 'puff'];
+  const yo = () => { try { return localStorage.getItem('salud.quien') || ''; } catch (e) { return ''; } };
+  const quienes = () => [...new Set(ST.registros.filter(r => r.tipo === 'toma' && r.quien).map(r => r.quien))].slice(0, 12);
+  // Tomas dadas cerca de una hora de referencia (la mitad del intervalo, o 3 h si no hay horario).
+  function cercanas(p, med, ref, excluir) {
+    const ih = intervalo(med) || 6, ms = ih / 2 * 36e5;
+    return tomasDe(p.id, med.id).filter(t => t.id !== excluir && (t.estado === 'dada' || t.estado === 'vomito') && Math.abs(pDT(t.hora) - ref) < ms);
+  }
+  const descTomas = ts => ts.map(t => `${EST_T[t.estado][0].toLowerCase()} el ${fDT(t.hora)}${t.quien ? ' por ' + esc(t.quien) : ''}`).join('; ');
+  // Antes de registrar, trae lo que el otro teléfono ya guardó en Google Drive.
+  async function alDia() {
+    const L = window.SALUD_LOCAL; if (!ST.disp || !L || !L.drive.conectado() || !L.drive.cid()) return;
+    toast('Revisando si ya se registró en el otro teléfono…');
+    try { await L.drive.sincronizar(!L.drive.vivo()); await new Promise(r => setTimeout(r, 150)); } catch (e) { }
+  }
+  async function dar(p, med, k) {
+    await alDia();
+    const m = recsDe(p.id).find(r => r.id === med.id) || med;
+    const ya = k ? tomasDe(p.id, m.id).find(x => x.prog === k) : null;
+    if (ya) {
+      abrirModal(`<header><h2>Esta dosis ya fue registrada</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
+      <div class="banner" style="margin:0 0 12px"><b>${esc(m.nombre)}</b> de las ${hhmm(pDT(k))}: ${descTomas([ya])}.${ya.notas ? '<br>' + esc(ya.notas) : ''}</div><p class="note">No la repita. Si hay que corregir el registro, toque «Ver o corregir».</p>
+      <footer><button class="btn" data-a="cerrar">Cerrar</button><button class="btn p" id="t_ver">Ver o corregir</button></footer>`);
+      $('#t_ver').onclick = () => formToma(p, m, k, ya);
+      return;
+    }
+    formToma(p, m, k);
+  }
   function formToma(p, med, k, rec) {
     const ahora = new Date(), prog = rec ? rec.prog : k || '';
-    const t = rec || { hora: dtISO(ahora), estado: 'dada', dosis: `${med.dosis || ''} ${med.unidad || ''}`.trim() };
+    const t = rec || { hora: dtISO(ahora), estado: 'dada', dosis: `${med.dosis || ''} ${med.unidad || ''}`.trim(), quien: yo() };
+    const cerca = rec ? [] : cercanas(p, med, prog ? pDT(prog) : ahora);
+    const dm = String(t.dosis || '').trim().match(/^([\d.,]+)\s*(.*)$/), dz = dm ? [dm[1].replace(',', '.'), dm[2] || med.unidad || 'mg'] : [t.dosis || '', med.unidad || 'mg'];
     abrirModal(`<header><h2>Toma de ${esc(med.nombre)}</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>
     <p class="note" style="margin:-6px 0 12px">${esc(p.nombre)}${prog ? ' · dosis programada para ' + fDT(prog) : ' · toma fuera del horario'}</p>
-    <form id="fto"><div class="form">${fld('t_h', 'Hora en que se dio', `<input id="t_h" type="datetime-local" value="${esc(t.hora)}" required>`)}${fld('t_e', 'Resultado', `<select id="t_e">${Object.entries(EST_T).map(([k2, v]) => `<option value="${k2}" ${t.estado === k2 ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>`)}${fld('t_d', 'Dosis dada', `<input id="t_d" value="${esc(t.dosis || '')}">`)}<div class="f w"><label for="t_n">Observación</label><textarea id="t_n" placeholder="Ej.: la tomó con jugo, tenía 38.7 °C, la escupió en parte…">${esc(t.notas || '')}</textarea></div></div>
+    ${cerca.length ? `<div class="banner" style="margin:0 0 12px;border-color:var(--att)"><b>Atención: posible dosis duplicada.</b> Ya se registró ${descTomas(cerca)}. Confirme antes de darle otra.</div>` : ''}
+    <form id="fto"><div class="form">${fld('t_q', 'Quién la dio', `<input id="t_q" list="dlQuien" value="${esc(t.quien || '')}" placeholder="Ej.: Papá, Mamá, abuela" autocomplete="off"><datalist id="dlQuien">${quienes().map(x => `<option value="${esc(x)}">`).join('')}</datalist>`)}${fld('t_f', 'Fecha en que se dio', `<input id="t_f" type="date" value="${esc((t.hora || '').slice(0, 10))}" required>`)}${fld('t_h', 'Hora en que se dio', `<input id="t_h" type="time" value="${esc((t.hora || '').slice(11, 16))}" required>`)}${fld('t_dn', 'Dosis dada (cantidad)', `<input id="t_dn" inputmode="decimal" autocomplete="off" value="${esc(dz[0])}" placeholder="Ej.: 6">`)}${fld('t_du', 'Unidad', `<select id="t_du">${UNI.concat(UNI.includes(dz[1]) || !dz[1] ? [] : [dz[1]]).map(u => `<option ${u === dz[1] ? 'selected' : ''}>${esc(u)}</option>`).join('')}</select>`)}${fld('t_e', 'Resultado', `<select id="t_e">${Object.entries(EST_T).map(([k2, v]) => `<option value="${k2}" ${t.estado === k2 ? 'selected' : ''}>${v[0]}</option>`).join('')}</select>`)}<div class="f w"><label for="t_n">Observación</label><textarea id="t_n" placeholder="Ej.: la tomó con jugo, tenía 38.7 °C, la escupió en parte…">${esc(t.notas || '')}</textarea></div></div>
     <footer>${rec ? '<button type="button" class="btn danger" id="t_del">Eliminar</button>' : ''}<button type="button" class="btn" data-a="cerrar">Cancelar</button><button class="btn p" type="submit">${ic('check', 16)} Guardar toma</button></footer></form>`);
     const del = $('#t_del'); if (del) del.onclick = async () => { cerrarModal(); await borrar('registros', rec.id); toast('Toma eliminada.'); };
     $('#fto').addEventListener('submit', async ev => {
       ev.preventDefault();
       const ya = !rec && prog && tomasDe(p.id, med.id).find(x => x.prog === prog);
-      const o = { ...(rec || ya || { id: uid('r'), pid: p.id, tipo: 'toma', med: med.id, episodio: med.episodio || '', prog }), hora: $('#t_h').value, estado: $('#t_e').value, dosis: $('#t_d').value.trim(), notas: $('#t_n').value.trim(), nombre: med.nombre };
+      const o = { ...(rec || ya || { id: uid('r'), pid: p.id, tipo: 'toma', med: med.id, episodio: med.episodio || '', prog }), hora: $('#t_f').value + 'T' + $('#t_h').value, estado: $('#t_e').value, dosis: [$('#t_dn').value.trim(), $('#t_dn').value.trim() ? $('#t_du').value : ''].join(' ').trim(), notas: $('#t_n').value.trim(), quien: $('#t_q').value.trim(), nombre: med.nombre };
+      try { if (o.quien) localStorage.setItem('salud.quien', o.quien); } catch (e) { }
       o.fecha = o.hora.slice(0, 10);
       cerrarModal(); await guardar('registros', o).catch(() => { });
       const s = estado(p, med);
@@ -207,26 +241,55 @@ window.instalarTrat = function (S) {
     recsDe(p.id).filter(r => r.tipo === 'medicamento').forEach(r => { const s = estado(p, r); if (s.pl && !s.terminado) out.push({ p, r, s }); });
     return out;
   }
-  const resumen = p => {
-    const eps = episodios(p.id).filter(e => e.estado !== 'resuelto'), pend = pendientes(p).filter(x => !x.s.pl.continuo || x.s.atr.length);
+  const resumen = p => hoy([p], false) + banner(p);
+  const banner = p => {
+    const eps = episodios(p.id).filter(e => e.estado !== 'resuelto'), pend = pendientes(p).filter(x => !x.s.pl.continuo);
     if (!eps.length && !pend.length) return '';
     return `<section class="card" style="margin-bottom:16px;border-left:4px solid var(--att)"><header><div><h2>${eps.length ? 'Enfermedad en curso: ' + esc(eps.map(e => e.titulo).join(', ')) : 'Tratamiento en curso'}</h2><p>${pend.map(x => esc(x.r.nombre) + ': ' + (x.s.pl.continuo ? 'uso permanente' : x.s.diasRest + ' d restantes') + (x.s.sig ? ', próxima ' + fDT(x.s.sig.d) : '') + (x.s.atr.length ? ' · ' + x.s.atr.length + ' atrasada(s)' : '')).join(' · ') || 'Registre síntomas y tomas'}</p></div><button class="btn sm p" data-a="tab" data-v="enfermedad">Ver tratamiento</button></header></section>`;
   };
-  const familia = ps => {
-    const fs = ps.flatMap(pendientes).filter(x => x.s.sig || x.s.atr.length).sort((a, b) => (a.s.sig ? a.s.sig.d : 0) - (b.s.sig ? b.s.sig.d : 0));
-    if (!fs.length) return '';
-    return `<section class="card" style="margin-bottom:16px"><header><div><h2>Próximas dosis</h2><p>Tratamientos en curso de la familia</p></div></header>${fs.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap"><div><b>${esc(x.p.nombre)}</b> · ${esc(x.r.nombre)} ${esc((x.r.dosis || '') + ' ' + (x.r.unidad || ''))}<div class="note">${x.s.sig ? fDT(x.s.sig.d) + ' (' + relativo(x.s.sig.d - new Date()) + ')' : ''}${x.s.atr.length ? ' · <b style="color:var(--att)">' + x.s.atr.length + ' atrasada(s)</b>' : ''} · ${x.s.pl.continuo ? 'uso permanente' : x.s.diasRest + ' d restantes'}</div></div><a class="btn sm p" href="#${esc(x.p.id)}" data-tabgo="enfermedad">Registrar</a></div>`).join('')}</section>`;
-  };
+  // Tarjeta «Medicación de hoy»: cada dosis del día con quién la dio, para no repetirla.
+  function hoy(ps, conNombre) {
+    const h0 = new Date(); h0.setHours(0, 0, 0, 0); const h1 = new Date(h0.getTime() + 864e5), ahora = new Date();
+    const filas = [];
+    ps.forEach(p => recsDe(p.id).filter(r => r.tipo === 'medicamento' && E.activo(r)).forEach(r => {
+      const s = estado(p, r);
+      if (s.pl) {
+        const del = s.filas.filter(f => f.d >= h0 && f.d < h1);
+        if (!del.length && s.terminado) return;
+        const extra = s.tomas.filter(t => !t.prog && pDT(t.hora) >= h0 && pDT(t.hora) < h1);
+        filas.push({ p, r, s, del, extra });
+      } else {
+        const extra = s.tomas.filter(t => pDT(t.hora) >= h0 && pDT(t.hora) < h1);
+        filas.push({ p, r, s, del: [], extra, libre: true });
+      }
+    }));
+    if (!filas.length) return '';
+    const pid = x => `data-pid="${esc(x.p.id)}"`;
+    const fila = x => {
+      const dosis = esc(`${x.r.dosis || ''} ${x.r.unidad || ''}`.trim());
+      const chips = x.del.map(f => f.t
+        ? `<button class="chip ${f.t.estado === 'dada' ? 'ok' : f.t.estado === 'vomito' ? 'att' : 'urg'}" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(f.t.id)}" ${pid(x)} title="Ver o corregir">✓ ${hhmm(f.d)} · ${EST_T[f.t.estado][0].toLowerCase()} ${hhmm(pDT(f.t.hora))}${f.t.quien ? ' · ' + esc(f.t.quien) : ''}</button>`
+        : `<button class="btn sm ${f.st === 'atrasada' ? '' : 'p'}" ${f.st === 'atrasada' ? 'style="border-color:var(--att);color:var(--att)"' : ''} data-a="t-dar" data-v="${esc(x.r.id)}" data-k="${f.k}" ${pid(x)}>${f.st === 'atrasada' ? '! ' : ''}Dar ${hhmm(f.d)}</button>`).join('')
+        + x.extra.map(t => `<button class="chip ok" style="cursor:pointer;min-height:40px" data-a="t-toma-edit" data-v="${esc(t.id)}" ${pid(x)}>✓ ${hhmm(pDT(t.hora))}${t.quien ? ' · ' + esc(t.quien) : ''}</button>`).join('')
+        + (x.libre ? `<button class="btn sm p" data-a="t-dar" data-v="${esc(x.r.id)}" data-k="" ${pid(x)}>${ic('check', 16)} Registrar toma</button>` : '');
+      const nota = x.libre ? 'Sin horario: edite el medicamento y ponga «cada cuántas horas» y la hora para ver cada dosis del día' : x.s.sig && x.s.sig.d >= h1 ? 'Dosis de hoy completas · próxima ' + fDT(x.s.sig.d) : '';
+      return `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);flex-wrap:wrap"><div style="min-width:0"><b>${conNombre ? esc(x.p.nombre) + ' · ' : ''}${esc(x.r.nombre)}</b> <span class="note">${dosis}</span>${nota ? `<div class="note">${nota}</div>` : ''}</div><div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div></div>`;
+    };
+    const faltan = filas.reduce((n, x) => n + x.del.filter(f => !f.t && f.d <= new Date(ahora.getTime() + 2 * 36e5)).length, 0);
+    return `<section class="card" style="margin-bottom:16px"><header><div><h2>Medicación de hoy</h2><p>Toque «Dar» al darle la dosis: queda registrada con la hora y quién la dio, y se ve en todos los teléfonos conectados a Google Drive.${faltan ? ` <b style="color:var(--att)">${faltan} por dar</b>` : ''}</p></div></header>${filas.map(fila).join('')}</section>`;
+  }
+  const familia = ps => hoy(ps, true);
   // Aviso en pantalla cuando llega la hora de una dosis (mientras la app está abierta).
   const avisadas = new Set();
   setInterval(() => {
     const ahora = Date.now();
     ST.perfiles.forEach(p => pendientes(p).forEach(x => { const sg = x.s.sig; if (sg && sg.d.getTime() <= ahora + 6e4 && sg.d.getTime() > ahora - 30 * 6e4 && !avisadas.has(x.r.id + sg.k)) { avisadas.add(x.r.id + sg.k); toast('Hora de la dosis: ' + x.p.nombre + ' · ' + x.r.nombre); try { if (window.Notification && Notification.permission === 'granted') new Notification('Hora de la medicación', { body: x.p.nombre + ': ' + x.r.nombre + ' ' + (x.r.dosis || '') + ' ' + (x.r.unidad || ''), icon: 'icon-180.png' }); } catch (e) { } } }));
-    if (!document.querySelector('#modal.on') && (S.V.tab === 'enfermedad' || !S.V.pid) && !document.querySelector('details[open]')) render();
+    if (!document.querySelector('#modal.on') && (S.V.tab === 'enfermedad' || S.V.tab === 'resumen' || !S.V.pid) && !document.querySelector('details[open]')) render();
   }, 60000);
 
   /* ---------- Acciones ---------- */
   async function accion(a, v, b, p) {
+    if (b && b.dataset.pid) p = ST.perfiles.find(x => x.id === b.dataset.pid) || p;
     if (!p && a !== 't-ics') return false;
     const rec = id => recsDe(p.id).find(r => r.id === id);
     switch (a) {
@@ -235,7 +298,7 @@ window.instalarTrat = function (S) {
       case 't-sint': { const e = rec(v); e && formSintomas(p, e); return true; }
       case 't-sint-edit': { const s = rec(v), e = s && rec(s.episodio); e && formSintomas(p, e, s); return true; }
       case 't-receta': { const e = rec(v); if (!e) return true; S.formRegistro(p, 'medicamento', null, { episodio: e.id, inicio: E.hoyISO(), hora: hhmm(new Date(Math.ceil(Date.now() / 18e5) * 18e5)), indicacion: e.titulo, prescriptor: e.medico || '' }); return true; }
-      case 't-dar': { const m = rec(v); m && formToma(p, m, b.dataset.k != null ? b.dataset.k : (estado(p, m).sig || {}).k); if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => { }); return true; }
+      case 't-dar': { const m = rec(v); m && await dar(p, m, b.dataset.k != null ? b.dataset.k : (estado(p, m).sig || {}).k); if (window.Notification && Notification.permission === 'default') Notification.requestPermission().catch(() => { }); return true; }
       case 't-toma-edit': { const t = rec(v), m = t && rec(t.med); m && formToma(p, m, t.prog, t); return true; }
       case 't-ep-cerrar': { const e = rec(v); if (!e) return true; const ev = evolucion(sintomasDe(p.id, e.id)).filter(x => x.ult.v > 0); if (ev.length && !(await preguntar('Cerrar episodio', 'Todavía hay síntomas registrados: ' + ev.map(x => x.n).join(', ') + '. Si ya desaparecieron, conviene registrar los síntomas una última vez marcándolos «Sin síntoma». ¿Cerrar de todos modos?', 'Cerrar', false))) return true; await guardar('registros', { ...e, estado: 'resuelto', fin: E.hoyISO() }); toast('Episodio cerrado. Sigue disponible en el historial.'); return true; }
       case 't-ep-ver': { const e = rec(v); if (e) abrirModal(`<header><h2>${esc(e.titulo)}</h2><button class="ib" data-a="cerrar" aria-label="Cerrar">${ic('x')}</button></header>${tarjetaEpisodio(p, e, true)}<footer><button class="btn" id="t_reab">Reabrir</button><button class="btn" data-a="cerrar">Cerrar</button></footer>`); const ra = $('#t_reab'); if (ra) ra.onclick = async () => { cerrarModal(); await guardar('registros', { ...e, estado: 'activo', fin: '' }); }; const g = document.querySelector('#dlg [data-sg]'); if (g) grafSint(g, p, e); return true; }
