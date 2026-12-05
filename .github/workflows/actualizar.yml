@@ -31,11 +31,16 @@ jobs:
         timeout-minutes: 20
         run: python3 scripts/actualizar.py
 
+      - name: Actualizar temas de salud del asesor (MedlinePlus en español)
+        timeout-minutes: 10
+        continue-on-error: true
+        run: python3 scripts/salud_conocimiento.py
+
       - name: Guardar cambios en el repositorio
         run: |
           git config user.name "actualizador-normativa"
           git config user.email "actions@users.noreply.github.com"
-          git add data
+          git add data salud/conocimiento 2>/dev/null || git add data
           if git diff --cached --quiet; then
             echo "Sin cambios en la normativa."
           else

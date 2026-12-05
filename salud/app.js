@@ -308,7 +308,7 @@ const bannerModo = () => bannerDrive() + (ST.modo === 'local' ? `<div class="ban
 const alertaHTML = (a, conNombre) => `<div class="al ${a.lvl}"><span class="ic" aria-label="${LV[a.lvl][0]}">${LV[a.lvl][1]}</span><div>${conNombre && a.p ? `<div class="who2">${esc(a.p.nombre)} · ${esc(a.cat)}</div>` : `<div class="who2">${LV[a.lvl][0]} · ${esc(a.cat)}</div>`}<b>${esc(a.t)}</b>${a.d ? `<p>${esc(a.d)}</p>` : ''}${a.src ? `<div class="src">Referencia: ${esc(a.src)}</div>` : ''}</div></div>`;
 
 /* ================= Vista perfil ================= */
-const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['enfermedad', 'Enfermedades'], ['terapias', 'Terapias y conducta'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor IA'], ['ficha', 'Ficha']];
+const TABS = [['resumen', 'Resumen'], ['crecimiento', 'Crecimiento'], ['medicacion', 'Medicación'], ['enfermedad', 'Enfermedades'], ['terapias', 'Terapias y conducta'], ['vacunas', 'Vacunas'], ['consultas', 'Consultas'], ['condiciones', 'Condiciones y alergias'], ['laboratorio', 'Laboratorio'], ['documentos', 'Documentos'], ['diario', 'Diario'], ['desarrollo', 'Desarrollo'], ['ia', 'Asesor'], ['ficha', 'Ficha']];
 function dibujarPerfil(p) {
   limpiarObs();
   const m = E.edadMeses(p.nacimiento), mc = E.edadCrec(p), recs = recsDe(p.id);
@@ -318,7 +318,7 @@ function dibujarPerfil(p) {
   if (!tabs.some(t => t[0] === V.tab)) V.tab = 'resumen';
   $('#main').innerHTML = `${bannerModo()}<div class="top"><div class="who">${avatar(p, 'lg')}<div><h1>${esc(p.nombre)}</h1><div class="meta"><span>${esc(E.edadTexto(m))}</span><span>Nació el ${fF(p.nacimiento)}</span><span>${p.sexo === 'M' ? 'Masculino' : 'Femenino'}</span>${p.sangre ? `<span>Grupo ${esc(p.sangre)}</span>` : ''}${mc != null && Math.abs(mc - m) > 0.2 ? `<span>Edad corregida ${esc(E.edadTexto(mc))}</span>` : ''}</div>
     <div class="chips">${p.tea && p.tea.dx ? `<span class="chip pri">TEA${p.tea.nivel ? ' · nivel ' + esc(p.tea.nivel) : ''}${p.tea.comunicacion ? ' · ' + esc(p.tea.comunicacion) : ''}</span>` : ''}${alerg.map(a => `<span class="chip urg">Alergia: ${esc(a.nombre)}</span>`).join('')}${cron.slice(0, 4).map(c => `<span class="chip">${esc(c.nombre)}</span>`).join('')}</div></div></div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pdf">${ic('down')} PDF</button><button class="btn" data-a="tab" data-v="ia">${ic('ai')} Asesor IA</button><button class="btn p" data-a="registrar">${ic('plus')} Registrar</button></div></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-a="pdf">${ic('down')} PDF</button><button class="btn" data-a="tab" data-v="ia">${ic('ai')} Asesor</button><button class="btn p" data-a="registrar">${ic('plus')} Registrar</button></div></div>
     <nav class="tabs" role="tablist">${tabs.map(([k, l]) => `<button class="tab ${V.tab === k ? 'on' : ''}" role="tab" aria-selected="${V.tab === k}" data-a="tab" data-v="${k}">${l}</button>`).join('')}</nav><div id="tabc"></div>`;
   const T = { resumen: tabResumen, crecimiento: tabCrec, medicacion: tabMed, enfermedad: (p, el) => window.TRAT ? TRAT.tab(p, el) : '', terapias: (p, el) => window.TERA ? TERA.tab(p, el) : '', vacunas: tabVac, consultas: tabCons, condiciones: tabCond, laboratorio: tabLab, documentos: tabDocs, diario: tabDiario, desarrollo: tabDes, ia: tabIA, ficha: tabFicha }[V.tab];
   T(p, $('#tabc'));
@@ -579,11 +579,12 @@ EXPEDIENTE DE ${p.nombre.toUpperCase()}:
 ${expediente(p)}`;
 function md(t) {
   const L = esc(t).split('\n'), o = []; let lista = null;
-  const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\[(BIEN|ATENCIÓN|URGENTE)\]/g, (x, k) => `<span class="chip ${k === 'BIEN' ? 'ok' : k === 'URGENTE' ? 'urg' : 'att'}">${k.charAt(0) + k.slice(1).toLowerCase()}</span>`);
+  const inl = s => s.replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|[\s(])\*([^*\s][^*]*?)\*(?=[\s).,]|$)/g, '$1<i>$2</i>').replace(/\[(BIEN|ATENCIÓN|URGENTE)\]/g, (x, k) => `<span class="chip ${k === 'BIEN' ? 'ok' : k === 'URGENTE' ? 'urg' : 'att'}">${k.charAt(0) + k.slice(1).toLowerCase()}</span>`);
   const cierra = () => { if (lista) { o.push(`</${lista}>`); lista = null; } };
   L.forEach(l => {
     const h = l.match(/^#{1,4}\s+(.*)/), li = l.match(/^\s*[-*•]\s+(.*)/), ol = l.match(/^\s*\d+[.)]\s+(.*)/);
-    if (h) { cierra(); o.push(`<h4>${inl(h[1])}</h4>`); }
+    if (/^-{3,}\s*$/.test(l)) { cierra(); o.push('<hr>'); }
+    else if (h) { cierra(); o.push(`<h4>${inl(h[1])}</h4>`); }
     else if (li) { if (lista !== 'ul') { cierra(); o.push('<ul>'); lista = 'ul'; } o.push(`<li>${inl(li[1])}</li>`); }
     else if (ol) { if (lista !== 'ol') { cierra(); o.push('<ol>'); lista = 'ol'; } o.push(`<li>${inl(ol[1])}</li>`); }
     else if (l.trim()) { cierra(); o.push(`<p>${inl(l)}</p>`); } else cierra();
@@ -598,10 +599,11 @@ const SUG = p => {
   return s;
 };
 function tabIA(p, el) {
+  if (window.ASESOR && (V.asesor !== 'ia' || !ST.sample || (ST.disp && !SL().tieneClave()))) return ASESOR.tab(p, el);
   if (ST.disp && !SL().tieneClave()) { el.innerHTML = `<section class="card"><div class="empty"><b>Active el asesor médico IA</b>El asesor usa Claude, el modelo de IA de Anthropic, con su propia clave de API. La clave se guarda solo en este dispositivo. Mientras tanto, el motor automático sigue revisando crecimiento, dosis, vacunas y alertas de TEA en la pestaña Resumen.<div style="margin-top:14px"><button class="btn p" data-a="clave">${ic('ai', 16)} Configurar clave</button></div></div></section>`; return; }
   if (!ST.sample) { el.innerHTML = `<section class="card"><div class="empty"><b>Asesor IA no disponible en esta vista</b>El asesor funciona al abrir esta aplicación dentro de Claude (claude.ai o la app de Claude). Mientras tanto, el motor automático sigue revisando crecimiento, dosis, vacunas y alertas de TEA en la pestaña Resumen.</div></section>`; return; }
   const ch = ST.chats.find(c => c.id === p.id), msgs = (ch && ch.msgs) || [], inf = ST.informes.find(x => x.id === p.id), sm = ST.stream[p.id], sr = ST.stream[p.id + ':inf'];
-  el.innerHTML = `<div class="grid g2"><section class="card"><header><div><h2>Asesor médico 24/7</h2><p>Conoce todo el expediente de ${esc(p.nombre)} y responde con base en guías internacionales</p></div>${msgs.length ? `<button class="btn sm ghost" data-a="borrarchat">Nueva conversación</button>` : ''}</header>
+  el.innerHTML = `<div class="grid g2"><section class="card"><header><div><h2>Asesor médico 24/7</h2><p>IA avanzada (Claude) con todo el expediente de ${esc(p.nombre)}</p></div><div style="display:flex;gap:6px">${msgs.length ? `<button class="btn sm ghost" data-a="borrarchat">Nueva</button>` : ''}${window.ASESOR ? '<button class="btn sm" data-a="as-modo" data-v="int">Asesor interno</button>' : ''}</div></header>
     <div class="chat" id="chat">${msgs.length ? '' : `<div class="sugs">${SUG(p).map(s => `<button data-a="sug">${esc(s)}</button>`).join('')}</div>`}${msgs.map(x => `<div class="msg ${x.r === 'u' ? 'u' : 'a md'}">${x.r === 'u' ? esc(x.c) : md(x.c)}</div>`).join('')}${sm ? `<div class="msg a md" id="strm">${sm.text ? md(sm.text) : '<span class="note">Analizando el expediente…</span>'}</div>` : ''}</div>
     <form class="ask" id="askf"><textarea id="q" placeholder="Escriba su consulta: síntomas, dudas de dosis, resultados, conducta…" rows="2" aria-label="Consulta"></textarea>${sm ? `<button type="button" class="btn" data-a="parar" data-v="${esc(p.id)}">${ic('stop')} Detener</button>` : `<button class="btn p" type="submit">${ic('send')} Enviar</button>`}</form>
     <p class="note" style="margin-top:10px">Orientación de apoyo basada en guías; no sustituye la valoración del pediatra. Ante una emergencia llame al ECU 911 o acuda a urgencias.</p></section>
@@ -854,7 +856,7 @@ function formClave() {
   <p class="note">La clave se guarda solo en este navegador y se envía únicamente a api.anthropic.com. Las consultas llevan el expediente de la niña a Anthropic para generar la respuesta.</p>
   <footer>${L.tieneClave() ? '<button type="button" class="btn" id="k_del">Quitar clave</button>' : ''}<button type="button" class="btn" data-a="cerrar">Cancelar</button><button class="btn p" type="submit">Guardar</button></footer></form>`);
   const del = $('#k_del'); if (del) del.onclick = () => { L.guardarClave(''); cerrarModal(); toast('Clave eliminada.'); render(); };
-  $('#frmk').addEventListener('submit', e => { e.preventDefault(); const k = $('#k_api').value.trim(); if (!k) { cerrarModal(); return; } if (!/^sk-ant-/.test(k)) { toast('La clave debe empezar con sk-ant-'); return; } L.guardarClave(k); cerrarModal(); toast('Asesor IA activado.'); render(); });
+  $('#frmk').addEventListener('submit', e => { e.preventDefault(); const k = $('#k_api').value.trim(); if (!k) { cerrarModal(); return; } if (!/^sk-ant-/.test(k)) { toast('La clave debe empezar con sk-ant-'); return; } L.guardarClave(k); cerrarModal(); toast('IA avanzada activada: está en la pestaña Asesor.'); render(); });
 }
 
 /* ================= Respaldo ================= */
@@ -881,6 +883,7 @@ document.addEventListener('click', async e => {
   if (b.tagName === 'INPUT' && a !== 'hito') return;
   if (a.startsWith('t-') && window.TRAT) { await TRAT.accion(a, v, b, p); return; }
   if (a.startsWith('x-') && window.TERA) { await TERA.accion(a, v, b, p); return; }
+  if (a.startsWith('as-') && window.ASESOR) { await ASESOR.accion(a, v, b, p); return; }
   switch (a) {
     case 'nuevo-perfil': formPerfil(); break;
     case 'editar-perfil': p && formPerfil(p); break;
@@ -925,6 +928,7 @@ window.addEventListener('hashchange', ruta);
 ruta();
 if (window.instalarPDF) window.instalarPDF({ E, R, ST, fF, fN, recsDe, IND, graficoCrec, graficoPct, grafLinea, grafCol, ordDesc, CLASE_K, CLASE_C, MESES, abrirModal, ic, esc, $, toast, AL: () => AL });
 if (window.instalarTera) window.instalarTera({ E, fF, fN, recsDe, grafLinea, abrirModal, cerrarModal, ic, esc, $, toast, guardar, borrar, uid, preguntar, formRegistro });
+if (window.instalarAsesor) window.instalarAsesor({ E, R, ST, V, AL: () => AL, fF, fN, recsDe, esc, ic, md, guardar, borrar, calcRef, toast, $, render });
 if (window.instalarTrat) window.instalarTrat({ E, ST, V, fF, fN, recsDe, grafLinea, abrirModal, cerrarModal, ic, esc, $, toast, guardar, borrar, uid, preguntar, render, formRegistro });
 iniciar();
 }
