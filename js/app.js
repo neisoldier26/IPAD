@@ -102,6 +102,7 @@
       json('data/meta.json').catch(() => null),
     ]);
     E.oficial = await json('data/oficial.json').catch(() => ({}));
+    E.versiones = await json('data/versiones.json').catch(() => ({}));
     E.fuentes = fuentes; E.novedades = nov.items || []; E.contraloria = cge.items || []; E.meta = meta;
     for (const f of fuentes.favoritos) {
       if (f.modo === 'automatico' && f.archivo) {
@@ -114,14 +115,24 @@
       }
     }
     try {
-      for (const d of await BD.todos()) E.docs.set(d.id, d);
+      for (const d of await BD.todos()) {
+        // Si mejoró el importador, se vuelve a dividir con el texto guardado (sin reimportar).
+        if (d.paginas && d.formato !== Importador.FORMATO) {
+          try {
+            const { unidades, modo } = Importador.dividir(d.paginas);
+            Object.assign(d, { articulos: unidades, modo, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo', formato: Importador.FORMATO });
+            BD.guardar(d).catch(() => {});
+          } catch (e) { console.warn('redividir', d.id, e); }
+        } else if (!d.paginas && d.origen === 'importado') d.reimportar = true;
+        E.docs.set(d.id, d);
+      }
     } catch (e) { console.warn('IndexedDB', e); }
   }
 
   // LOSNCP y RGLOSNCP: la actualización automática deja el PDF oficial del SERCOP
   // en data/oficial/. La app lo divide en artículos en el iPad, sin intervención,
   // y lo vuelve a procesar cuando el SERCOP publica un PDF distinto.
-  const FORMATO_OFICIAL = 2; // subir si cambia el importador, para volver a procesar
+  const FORMATO_OFICIAL = Importador.FORMATO;
   async function sincronizarOficiales() {
     const pendientes = E.fuentes.favoritos.filter(f => {
       const o = (E.oficial || {})[f.id], d = E.docs.get(f.id);
@@ -148,7 +159,7 @@
           id: fav.id, tipo: fav.id, origen: 'oficial', modo, sigla: fav.sigla, titulo: fav.titulo,
           instrumento: fav.emisor, version, versionTexto: ref.fragmento, fuente: o.url,
           archivo: o.url.split('/').pop(), emisorDescarga: o.origen || 'SERCOP', importado: (o.descargado || hoyISO()).slice(0, 10),
-          oficialSha: o.sha256, formato: FORMATO_OFICIAL, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+          oficialSha: o.sha256, formato: FORMATO_OFICIAL, paginas, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
         };
         await BD.guardar(doc).catch(e => console.warn('IndexedDB', e));
         E.docs.set(fav.id, doc);
@@ -162,6 +173,31 @@
       const r0 = ruta().partes[0];
       if (['inicio', 'favoritos', 'doc'].includes(r0) || !r0) render();
     }
+  }
+
+  // Extractos de pronunciamientos de la PGE descargados del Registro Oficial: cada uno se carga
+  // como documento (un pronunciamiento por unidad) para leerlo, buscarlo y exportarlo.
+  async function cargarExtractosPGE() {
+    const lista = E.novedades.filter(n => n.categoria === 'pge' && n.pronunciamientos !== undefined && !E.docs.has('pge-ro-' + n.id));
+    if (!lista.length) return;
+    await Promise.all(lista.map(async n => {
+      try {
+        const x = await json('data/pge/' + n.id + '.json');
+        let arts = (x.pronunciamientos || []).map((p, i) => ({
+          id: 'p' + (i + 1), num: p.oficio || 'Pronunciamiento ' + (i + 1),
+          titulo: [p.consultante, p.materia].filter(Boolean).join(' — '), grupo: '', texto: p.texto,
+        }));
+        if (!arts.length) arts = (x.paginas || []).map((t, i) => ({ id: 'pag-' + (i + 1), num: 'Página ' + (i + 1), titulo: '', grupo: '', texto: t.trim() })).filter(a => a.texto);
+        E.docs.set('pge-ro-' + n.id, {
+          id: 'pge-ro-' + n.id, tipo: 'pge', origen: 'automatico', sigla: 'PGE',
+          titulo: 'Extracto de pronunciamientos · ' + fechaCorta(n.fecha), subtitulo: n.texto,
+          instrumento: 'Procuraduría General del Estado · ' + n.edicion, version: n.fecha, fuente: n.pdf || n.url,
+          articulos: arts, tipoUnidad: x.pronunciamientos && x.pronunciamientos.length ? 'pronunciamiento' : 'pagina',
+        });
+      } catch (e) { console.warn('Extracto PGE', n.id, e); }
+    }));
+    const r0 = ruta().partes[0];
+    if (['doc', 'buscar', 'inicio'].includes(r0) || !r0) render();
   }
 
   function ultimaFechaNCI(d) {
@@ -215,7 +251,9 @@
     if (fav.ultimaReforma && version && version < fav.ultimaReforma) {
       alertas.unshift({ fecha: fav.ultimaReforma, texto: fav.ultimaReformaTexto || 'Existe una versión más reciente', edicion: '', url: fav.pagina, interna: true });
     }
-    if (alertas.length) return { clase: 'alerta', texto: 'Posible reforma posterior', alertas, doc: d };
+    const pendiente = versionesDe(fav.id).some(v => v.estado === 'pendiente' && !(E.decisiones || {})[v.sha256]);
+    if (alertas.length) return { clase: 'alerta', texto: 'Posible reforma posterior', alertas, doc: d, pendiente };
+    if (pendiente) return { clase: 'alerta', texto: 'Versión nueva por verificar', alertas, doc: d, pendiente };
     return { clase: 'ok', texto: 'Vigente' + (version ? ' · reforma ' + fechaCorta(version) : ''), alertas, doc: d };
   }
 
@@ -233,6 +271,7 @@
   }
 
   function render() {
+    document.body.classList.remove('indice-abierto');
     const { partes, params } = ruta();
     const r = partes[0];
     vista.scrollTop = 0;
@@ -289,7 +328,8 @@
         <p>${nuevas.length ? `<b>${nuevas.length}</b> publicaciones ${E.visitaAnterior ? 'nuevas desde tu última visita (' + fechaCorta(E.visitaAnterior) + ')' : 'en los últimos 30 días'}` : 'No hay publicaciones nuevas desde tu última visita'}.</p></div>
         <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
       </div>
-      ${alertas.map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${alertas.filter(x => x.st.pendiente).map(({ f }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> hay una versión nueva del documento pendiente de tu verificación. Se sigue usando la vigente hasta que la revises. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${alertas.filter(x => x.st.alertas.length).map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       <form class="tarjeta pregunta-inicio" id="form-pregunta">
         <div><b>Pregunta a la normativa</b><span>Respuestas fundamentadas con artículos de la LOSNCP, el Reglamento y las NCI.</span></div>
         <div class="fila-pregunta"><input id="pregunta-inicio" type="search" placeholder="Ej.: ¿Cómo se aplican las multas por incumplimiento del cronograma?" autocomplete="off" enterkeyhint="go"><button class="btn oro" type="submit">Preguntar</button></div>
@@ -340,7 +380,7 @@
         <div class="cab"><span class="cat cat-${n.categoria}">${esc(CATS[n.categoria] || n.categoria)}</span>${esNueva(n) ? '<span class="nuevo">NUEVO</span>' : ''}${n.tipo ? `<span class="cat" style="--c:var(--texto-2)">${esc(n.tipo)}</span>` : ''}</div>
         ${n.codigo ? `<div class="codigo">${resaltar(n.codigo)}</div>` : ''}
         <div class="texto">${resaltar(texto)}</div>
-        <div class="pie">${n.institucion ? `<span>${esc(n.institucion)}</span>` : ''}<span>${esc(n.edicion)}</span><a href="${esc(n.url)}" target="_blank" rel="noopener">Ver en Registro Oficial ↗</a></div>
+        <div class="pie">${n.institucion ? `<span>${esc(n.institucion)}</span>` : ''}<span>${esc(n.edicion)}</span>${E.docs.has('pge-ro-' + n.id) ? `<a href="#/doc/pge-ro-${esc(n.id)}">Leer pronunciamientos →</a>` : ''}${n.pdf ? `<a href="${esc(n.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a><a class="secundario" href="${esc(n.url)}" target="_blank" rel="noopener">Sumario ↗</a>` : `<a href="${esc(n.url)}" target="_blank" rel="noopener">Ver en Registro Oficial ↗</a>`}</div>
       </div>
       <div></div>
     </div>`;
@@ -362,6 +402,9 @@
   function vistaFavoritos() {
     vista.innerHTML = `<div class="encabezado"><div><h1>Favoritos</h1><p>Los cuatro cuerpos normativos principales.</p></div></div>
       ${tarjetasFavoritos()}
+      ${E.fuentes.favoritos.some(f => botonSercop(f)) ? `<h2 class="seccion">Comprobar versión en el SERCOP</h2>
+      <div class="tarjeta" style="padding:16px 18px"><p style="margin:0 0 10px;color:var(--texto-2)">Consulta desde este equipo la página oficial del SERCOP, descarga el PDF vigente y lo compara con el que tienes. Si es distinto, queda pendiente de tu verificación.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${E.fuentes.favoritos.map(f => botonSercop(f, f.sigla)).join('')}</div><div id="sercop-estado" style="margin-top:12px"></div></div>` : ''}
       <h2 class="seccion">Accesos</h2>
       <div class="chips"><a class="chip" href="#/guardados">Mis fragmentos guardados</a><a class="chip" href="#/biblioteca">Biblioteca e importación</a></div>`;
   }
@@ -408,6 +451,11 @@
     };
   }
 
+  function botonSercop(fav, texto) {
+    if (!fav || fav.modo !== 'importar' || !/compraspublicas/.test(fav.pagina || '')) return '';
+    return `<button class="btn peq" data-accion="sercop" data-fav="${esc(fav.id)}">${icono.buscar} ${esc(texto || 'Buscar versión nueva en el SERCOP')}</button>`;
+  }
+
   function vistaDoc(id, ancla, q) {
     const fav = favPorId(id);
     const d = E.docs.get(id);
@@ -417,31 +465,51 @@
     const terms = terminos(q);
     const arts = d.articulos || [];
     const grupos = [];
-    for (const a of arts) { const g = grupos[grupos.length - 1]; if (!g || g.nombre !== (a.grupo || '')) grupos.push({ nombre: a.grupo || '', arts: [a] }); else g.arts.push(a); }
+    for (const a of arts) { const g = grupos[grupos.length - 1]; if (!g || g.nombre !== (a.grupo || '') || (g.padre || '') !== (a.padre || '')) grupos.push({ nombre: a.grupo || '', padre: a.padre || '', capitulo: a.capitulo || '', arts: [a] }); else g.arts.push(a); }
+    const nombreGrupo = g => g.nombre || (g.arts[0].id === 'preambulo' ? 'Encabezado' : 'Articulado');
+    // Encabezado de Libro/Título cuando cambia (los capítulos quedan debajo).
+    // Capítulo que solo contiene secciones: se muestra como encabezado sobre ellas.
+    const capNuevo = (g, i) => g.capitulo && (i === 0 || (grupos[i - 1].capitulo !== g.capitulo && grupos[i - 1].nombre !== g.capitulo));
+    // Partes del encabezado (capítulo › sección) que aún no se mostraron.
+    const capPartes = (g, i) => {
+      const prev = i > 0 ? grupos[i - 1] : null;
+      const vistos = prev ? [prev.nombre, ...(prev.capitulo || '').split(' › ')] : [];
+      return g.capitulo.split(' › ').filter(x => !vistos.includes(x));
+    };
+    const conPadre = (g, i, html) => (g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="indice-padre">${esc(g.padre)}</div>` : '')
+      + (capNuevo(g, i) ? capPartes(g, i).map(x => `<div class="indice-cap">${esc(x)}</div>`).join('') : '') + html;
     const guardados = new Set(LS.get('guardados', []).map(g => g.clave));
     vista.innerHTML = `
       <div class="tarjeta doc-cab">
         <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
         <h1>${esc(d.titulo)}</h1>
         ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
-        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ' + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
+          ${botonSercop(fav)}
           ${d.origen === 'importado' ? `<a class="btn peq" href="#/importar/${esc(fav ? fav.id : 'otro')}">${icono.subir} Reemplazar con versión nueva</a>` : ''}
           <button class="btn peq oro" data-accion="todo-pdf">${icono.pdf} Exportar documento</button>
         </div>
       </div>
+      <div id="sercop-estado"></div>
+      ${fav ? cajaPendientes(fav) : ''}
+      ${fav ? historialVersiones(fav) : ''}
       ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
+      ${d.reimportar ? `<div class="info-caja"><b>Mejoramos el índice:</b> ahora se reconocen libros, títulos, capítulos y secciones. Vuelve a importar este PDF una vez para ver el índice completo. <a href="#/importar/${esc(fav ? fav.id : 'otro')}">Importar de nuevo</a></div>` : ''}
       ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
       <div class="lector">
+        <button class="boton-indice" data-accion="indice" aria-label="Abrir índice">${icono.menu || '☰'}<span>Índice</span></button>
+        <div class="velo-indice" data-accion="indice"></div>
         <nav class="tarjeta indice" aria-label="Índice">
+          <div class="indice-cab solo-movil"><b>Índice</b><button class="btn peq" data-accion="indice">Cerrar</button></div>
           <div class="buscador" style="margin:2px 2px 10px">${icono.buscar}<input id="buscar-doc" type="search" placeholder="Buscar en este documento" value="${esc(q)}" style="font-size:15px;padding:10px 10px 10px 40px;box-shadow:none"></div>
-          ${grupos.map((g, i) => `<details ${grupos.length < 6 || i === 0 ? 'open' : ''}><summary>${esc(g.nombre || 'Disposiciones')}</summary>${g.arts.map(a => `<a href="#/doc/${esc(id)}/${esc(a.id)}${q ? '?q=' + encodeURIComponent(q) : ''}"><b>${esc(a.num)}</b>${esc(a.titulo)}</a>`).join('')}</details>`).join('')}
+          ${grupos.map((g, i) => conPadre(g, i, `<details class="${/^(Secci|Subsecci|Par[áa]grafo)/.test(g.nombre) ? 'sub' : ''}" ${grupos.length < 6 || i === 0 ? 'open' : ''}><summary>${esc(nombreGrupo(g))}</summary>${g.arts.map(a => `<a href="#/doc/${esc(id)}/${esc(a.id)}${q ? '?q=' + encodeURIComponent(q) : ''}"><b>${esc(a.num)}</b>${esc(a.titulo)}</a>`).join('')}</details>`)).join('')}
         </nav>
         <div id="articulos">
           ${q ? `<div class="info-caja" id="resumen-busq"></div>` : ''}
-          ${grupos.map(g => `${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
+          ${grupos.map((g, i) => `${g.padre && (i === 0 || grupos[i - 1].padre !== g.padre) ? `<div class="grupo-padre">${esc(g.padre)}</div>` : ''}${capNuevo(g, i) ? capPartes(g, i).map(x => `<div class="grupo-titulo">${esc(x)}</div>`).join('') : ''}${g.nombre ? `<div class="grupo-titulo">${esc(g.nombre)}</div>` : ''}${g.arts.map(a => articuloHTML(d, a, terms, guardados)).join('')}`).join('')}
         </div>
       </div>`;
     const inp = document.getElementById('buscar-doc');
@@ -466,7 +534,7 @@
           <button class="icono-btn" data-accion="img" title="Exportar imagen">${icono.img}</button>
         </div>
       </div>
-      <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
+      <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => /^Nota:/.test(x) ? `<p class="nota-reforma">${x}</p>` : `<p>${x}</p>`).join('')}</div>
       ${ref}
     </article>`;
   }
@@ -515,27 +583,37 @@
         </ol>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           ${fav.pdf ? `<button class="btn oro" data-accion="obtener" data-fav="${esc(fav.id)}">${icono.externo} Obtener del SERCOP</button>` : ''}
+          ${botonSercop(fav)}
           <a class="btn primario" href="#/importar/${esc(fav.id)}">${icono.subir} Importar PDF</a>
           ${fav.pagina ? `<a class="btn" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Ver página oficial</a>` : ''}
         </div>
-      </div>`;
+        <div id="sercop-estado" style="margin-top:12px"></div>
+      </div>
+      ${cajaPendientes(fav)}${historialVersiones(fav)}`;
+  }
+
+  function resumenExtracto(n) {
+    const d = E.docs.get('pge-ro-' + n.id);
+    if (!d || d.tipoUnidad !== 'pronunciamiento') return '';
+    const arts = d.articulos;
+    return `<details class="resumen-extracto"><summary>${arts.length} pronunciamientos: entidades consultantes y materias</summary><ul>${arts.map(a => `<li><a href="#/doc/${esc(d.id)}/${esc(a.id)}"><b>${esc(a.titulo || a.num)}</b><span>${esc(a.num)}</span></a></li>`).join('')}</ul></details>`;
   }
 
   function vistaPGE(fav) {
     const pge = E.novedades.filter(n => n.categoria === 'pge');
     const extractos = pge.filter(n => /extracto/i.test(n.tipo) || /pronunciamientos/i.test(n.texto));
     const otros = pge.filter(n => !extractos.includes(n));
-    const importados = [...E.docs.values()].filter(d => d.tipo === 'pge');
+    const importados = [...E.docs.values()].filter(d => d.tipo === 'pge' && d.origen === 'importado');
     vista.innerHTML = `
       <div class="tarjeta doc-cab"><div class="sigla">PGE</div><h1>${esc(fav.titulo)}</h1>
         <p>La Procuraduría publica cada mes en el Registro Oficial los extractos de sus pronunciamientos (absolución de consultas).</p>
         <div class="acciones"><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Portal de la Procuraduría</a>
         <a class="btn peq oro" href="#/importar/pge">${icono.subir} Importar extracto en PDF</a></div>
       </div>
-      <div class="info-caja">Para buscar dentro del texto de los pronunciamientos, descarga la edición del Registro Oficial o el extracto desde el portal de la PGE e impórtalo. Quedará incluido en el buscador.</div>
+      <div class="info-caja">Los extractos se descargan solos del Registro Oficial y se dividen en pronunciamientos: toca <b>Leer pronunciamientos</b> para ver la entidad consultante, la materia y el texto (también aparecen en el Buscador). <b>Abrir documento (PDF)</b> abre la edición oficial completa.</div>
       ${importados.length ? `<h2 class="seccion">Extractos importados</h2><div class="tarjeta lista">${importados.map(d => `<a class="fila" href="#/doc/${esc(d.id)}" style="text-decoration:none"><div class="grow"><div class="t">${esc(d.titulo)}</div><div class="s">${(d.articulos || []).length} secciones · importado el ${fechaCorta(d.importado)}</div></div>${icono.doc}</a>`).join('')}</div>` : ''}
       <h2 class="seccion">Extractos publicados en el Registro Oficial</h2>
-      <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
+      <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc) + resumenExtracto(n)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
       ${otros.length ? `<h2 class="seccion">Otras resoluciones de la Procuraduría</h2><div class="tarjeta novedades">${otros.slice(0, 30).map(n => itemNovedad(n, esc)).join('')}</div>` : ''}`;
   }
 
@@ -613,7 +691,7 @@
     const frags = lista.map(g => { const d = E.docs.get(g.docId); const a = d && d.articulos.find(x => x.id === g.id); return d && a ? { g, d, a } : null; }).filter(Boolean);
     const guardados = new Set(lista.map(g => g.clave));
     vista.innerHTML = `
-      <div class="encabezado"><div><h1>Mis fragmentos</h1><p>Artículos que guardaste con la estrella para tenerlos a mano.</p></div>
+      <div class="encabezado"><div><h1>Mis fragmentos</h1><p>Artículos que guardaste con la estrella para tenerlos a mano.</p>${estadoSyncHTML()}</div>
       ${frags.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-accion="guard-pdf">${icono.pdf} Todo en PDF</button><button class="btn" data-accion="guard-img">${icono.img} Todo en imagen</button></div>` : ''}</div>
       ${frags.length ? frags.map(({ d, a }) => `<div class="grupo-titulo">${esc(d.sigla || d.titulo)}</div>` + articuloHTML(d, a, [], guardados)).join('')
         : `<div class="tarjeta vacio">${icono.estrella}<div>Todavía no guardaste fragmentos.<br>Toca la estrella de cualquier artículo para guardarlo aquí.</div></div>`}`;
@@ -627,7 +705,7 @@
       <div class="encabezado"><div><h1>Biblioteca</h1><p>Importa PDF oficiales, consulta la normativa vigente de la Contraloría y accede a las fuentes.</p></div></div>
       <section class="tarjeta" style="padding:22px" id="importar">
         <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Importar un PDF oficial</h2>
-        <p style="margin:0 0 14px;color:var(--texto-2)">El archivo se procesa en tu iPad y no se envía a ningún servidor. Se divide en artículos para buscarlo y exportarlo.</p>
+        <p style="margin:0 0 14px;color:var(--texto-2)">El archivo se procesa en tu equipo y se divide en artículos para buscarlo y exportarlo. Si activas <a href="#compartir" onclick="document.getElementById('compartir').scrollIntoView();return false">Compartir en todos tus equipos</a>, la LOSNCP y el Reglamento que importes aparecerán también en tus otros equipos.</p>
         <div class="rejilla-2">
           <label class="campo">Documento
             <select id="imp-tipo">
@@ -645,6 +723,7 @@
         </div>
         <div id="imp-estado" style="margin-top:14px"></div>
       </section>
+      ${tarjetaCompartir()}
       ${importados.length ? `<h2 class="seccion">Documentos importados</h2><div class="tarjeta lista">${importados.map(d => `
         <div class="fila"><div class="grow"><a class="t" href="#/doc/${esc(d.id)}" style="text-decoration:none">${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</a>
         <div class="s">${(d.articulos || []).length} ${d.modo === 'paginas' ? 'páginas' : 'unidades'} · ${d.version ? 'última reforma ' + fechaCorta(d.version) + ' · ' : ''}importado el ${fechaCorta(d.importado)} · ${esc(d.archivo || '')}</div></div>
@@ -675,6 +754,7 @@
   }
 
   async function procesarPDF(datos, nombreArchivo) {
+    E.pdfPendiente = datos.slice(); // pdf.js puede transferir el búfer original al worker
     const tipo = (document.getElementById('imp-tipo') || {}).value || E.importPendiente || 'otro';
     const nombre = ((document.getElementById('imp-nombre') || {}).value || '').trim();
     const est = document.getElementById('imp-estado');
@@ -693,7 +773,7 @@
         instrumento: fav && fav.modo === 'importar' ? fav.emisor : '',
         version: ref.fecha || '', versionTexto: ref.fragmento,
         fuente: fav && fav.pdf ? fav.pdf : '', archivo: nombreArchivo,
-        importado: hoyISO(), articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
+        importado: hoyISO(), formato: Importador.FORMATO, paginas, articulos: unidades, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo',
       };
       E.docPendiente = doc;
       const advert = fav && fav.ultimaReforma && doc.version && doc.version < fav.ultimaReforma
@@ -721,6 +801,92 @@
     pintarMenu();
     aviso('Documento guardado: ' + doc.titulo);
     location.hash = '#/doc/' + doc.id;
+    const bytes = E.pdfPendiente; E.pdfPendiente = null;
+    const fav = favPorId(doc.id);
+    if (fav && fav.modo === 'importar' && bytes) {
+      if (!LS.get('tokenGitHub', '')) {
+        setTimeout(() => aviso('Guardado solo en este equipo. Para tenerlo en todos tus equipos, activa “Compartir en todos tus equipos” en Biblioteca.', 7000), 2500);
+        return;
+      }
+      try {
+        const sha = await sha256(bytes);
+        const conocida = versionesDe(doc.id).find(v => v.sha256 === sha) || ((E.oficial || {})[doc.id] || {}).sha256 === sha;
+        if (conocida) { setTimeout(() => aviso('Este PDF ya está registrado en todos tus equipos.', 5000), 2500); return; }
+        aviso('Enviando a todos tus equipos…', 4000);
+        const desdeSercop = E.pdfSercop && E.pdfSercop.sha === sha;
+        await subirAlRepositorio(bytes, doc.id, desdeSercop
+          ? { origen: 'SERCOP (consulta desde el equipo)', url: E.pdfSercop.elegido.url, nombre: E.pdfSercop.elegido.nombre, sha256: sha }
+          : { origen: 'Carga manual', nombre: doc.archivo, url: '', sha256: sha });
+        aviso(versionesDe(doc.id).length ? 'Enviado a revisión: aparecerá como versión pendiente para que la verifiques.' : 'Listo: en unos minutos estará en todos tus equipos.', 7000);
+      } catch (e) { aviso('No se pudo compartir: ' + e.message, 8000); }
+    }
+  }
+
+  // ------------------------------------------------------------ compartir PDF entre equipos (GitHub)
+  // El PDF se guarda en data/subir/ del repositorio; la actualización automática lo reconoce,
+  // lo compara con las fuentes oficiales y publica la versión más reciente para todos los equipos.
+  function repositorio() {
+    if (E.fuentes.repositorio) return E.fuentes.repositorio;
+    const usuario = location.hostname.split('.')[0], repo = location.pathname.split('/').filter(Boolean)[0];
+    return usuario && repo ? usuario + '/' + repo : '';
+  }
+
+  async function llamarGitHub(ruta, opciones = {}) {
+    const token = LS.get('tokenGitHub', '');
+    const { permitir404, conflicto, ...resto } = opciones;
+    const r = await fetch('https://api.github.com/' + ruta, {
+      ...resto, cache: 'no-store',
+      headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', ...(opciones.headers || {}) },
+    });
+    if (r.status === 401) throw new Error('el permiso de GitHub no es válido o venció. Revísalo en Biblioteca.');
+    if (r.status === 404 && permitir404) return null;
+    if (conflicto && (r.status === 409 || r.status === 422)) throw Object.assign(new Error('conflicto de versiones'), { conflicto: true });
+    if (r.status === 403 || r.status === 404) throw new Error('el permiso de GitHub no tiene acceso de escritura a este repositorio.');
+    if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+    return r.json();
+  }
+
+  // Junto al PDF va un .json con los datos de la consulta (origen, URL, nombre, fecha),
+  // que la actualización automática guarda en el historial de versiones.
+  async function subirAlRepositorio(bytes, id, meta = {}) {
+    const base = `data/subir/${id}-${new Date().toISOString().replace(/[^\d]/g, '').slice(0, 14)}`;
+    const datos = { documento: id, origen: 'Carga manual', consultado: new Date().toISOString(), ...meta };
+    await llamarGitHub(`repos/${repositorio()}/contents/${base}.json`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Datos de consulta de ${id.toUpperCase()}`, content: await textoA64(JSON.stringify(datos, null, 1)) }),
+    });
+    return llamarGitHub(`repos/${repositorio()}/contents/${base}.pdf`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Subir ${id.toUpperCase()} desde la app (${datos.origen})`, content: await aBase64(bytes) }),
+    });
+  }
+
+  async function probarGitHub() {
+    const info = await llamarGitHub('repos/' + repositorio());
+    if (!info.permissions || !info.permissions.push) throw new Error('el permiso no permite subir archivos (Contents: Read and write).');
+    return info;
+  }
+
+  function tarjetaCompartir() {
+    const activo = !!LS.get('tokenGitHub', '');
+    return `<section class="tarjeta" style="padding:22px" id="compartir">
+      <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Compartir en todos tus equipos</h2>
+      ${activo
+        ? `<p style="margin:0 0 12px;color:var(--texto-2)"><span class="etiqueta ok">Activado en este equipo</span> Cuando importes la LOSNCP o el Reglamento, el PDF se publica solo y aparece en tu iPad, iPhone y computador en unos minutos. Mis fragmentos también se sincronizan.</p>
+           ${estadoSyncHTML()}
+           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-accion="gh-probar">Probar conexión</button><button class="btn" data-accion="gh-quitar">Desactivar en este equipo</button></div>`
+        : `<p style="margin:0 0 10px;color:var(--texto-2)">Para que la app pueda publicar los PDF que importes, dale un permiso de GitHub limitado a este repositorio. Se hace una sola vez por equipo:</p>
+           <ol class="pasos">
+             <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Nuevo token</a> (inicia sesión si te lo pide).</li>
+             <li><b>Token name:</b> Normativa CP. <b>Expiration:</b> la más larga que permita (puedes renovarlo cuando venza).</li>
+             <li><b>Repository access:</b> <i>Only select repositories</i> → elige <b>${esc(repositorio().split('/')[1] || 'IPAD')}</b>${E.fuentes.repositorioDatos ? ` y <b>${esc(E.fuentes.repositorioDatos.split('/')[1])}</b> (privado, para Mis fragmentos)` : ''}.</li>
+             <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>.</li>
+             <li>Toca <b>Generate token</b>, cópialo y pégalo aquí.</li>
+           </ol>
+           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--borde);background:var(--papel);font-size:16px"><button class="btn primario" data-accion="gh-guardar">Activar</button></div>
+           <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">El permiso se guarda solo en este equipo y únicamente puede modificar archivos de este repositorio.</p>`}
+      <div id="gh-estado" style="margin-top:10px"></div>
+    </section>`;
   }
 
   async function obtenerOficial(favId) {
@@ -740,6 +906,246 @@
     }
   }
 
+  // ------------------------------------------------------------ versión nueva desde el SERCOP (consulta desde el equipo)
+  // El portal del SERCOP solo responde a conexiones desde Ecuador: el servidor de actualización
+  // no llega, pero tu iPhone sí. Este botón consulta la página oficial desde el propio equipo,
+  // descarga el PDF marcado como vigente, calcula su SHA-256 y, si es nuevo, lo envía al
+  // repositorio como versión PENDIENTE de verificación (no reemplaza a la vigente).
+  const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  async function sha256(bytes) { return hex(await crypto.subtle.digest('SHA-256', bytes)); }
+
+  function versionesDe(id) { return ((E.versiones || {})[id] || []).slice(); }
+
+  function elegirPdfVigente(html, base, patron) {
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    const re = patron ? new RegExp(patron, 'i') : /\.pdf$/i;
+    const cands = [];
+    for (const a of dom.querySelectorAll('a[href]')) {
+      let url;
+      try { url = new URL(a.getAttribute('href'), base).href; } catch { continue; }
+      if (!/\.pdf(\?|$)/i.test(url)) continue;
+      const nombre = decodeURIComponent(url.split('?')[0].split('/').pop());
+      if (!re.test(nombre)) continue;
+      const bloque = a.closest('tr, li, article, .elementor-widget-container, div') || a;
+      const ctx = norm(bloque.textContent || '');
+      const fecha = (url.match(/\/uploads\/(\d{4})\/(\d{2})\//) || []).slice(1).join('-');
+      cands.push({ url, nombre, vigente: /vigente/.test(ctx) && !/derogad/.test(ctx), derogado: /derogad/.test(ctx), fecha });
+    }
+    if (!cands.length) return null;
+    cands.sort((x, y) => (y.vigente - x.vigente) || (x.derogado - y.derogado) || (y.fecha || '').localeCompare(x.fecha || ''));
+    return cands[0];
+  }
+
+  async function aBase64(bytes) {
+    return new Promise((ok, mal) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result).split(',')[1]);
+      fr.onerror = () => mal(fr.error);
+      fr.readAsDataURL(new Blob([bytes]));
+    });
+  }
+  const textoA64 = s => aBase64(new TextEncoder().encode(s));
+  const b64ATexto = b => new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+  async function buscarEnSercop(favId) {
+    const fav = favPorId(favId);
+    const est = document.getElementById('sercop-estado');
+    const pintar = h => { if (est) est.innerHTML = h; };
+    if (!fav) return;
+    pintar(`<div class="info-caja">Consultando la página oficial del SERCOP desde este equipo…</div>`);
+    let elegido = null, bytes = null, paso = 'página';
+    try {
+      try {
+        const r = await fetch(fav.pagina, { mode: 'cors', cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        elegido = elegirPdfVigente(await r.text(), fav.pagina, fav.patronPdf);
+      } catch (e) { console.warn('SERCOP página', e); }
+      if (!elegido && fav.pdf) elegido = { url: fav.pdf, nombre: fav.pdf.split('/').pop(), vigente: false, conocido: true };
+      if (!elegido) throw new Error('no se encontró el enlace al PDF');
+      paso = 'PDF';
+      pintar(`<div class="info-caja">Descargando <b>${esc(elegido.nombre)}</b>…</div>`);
+      const r2 = await fetch(elegido.url, { mode: 'cors', cache: 'no-store' });
+      if (!r2.ok) throw new Error('HTTP ' + r2.status);
+      bytes = new Uint8Array(await r2.arrayBuffer());
+      if (String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-') throw new Error('la respuesta no es un PDF');
+    } catch (e) {
+      console.warn('SERCOP', e);
+      pintar(`<div class="alerta-caja"><b>El navegador no permitió descargar el ${paso} automáticamente</b> (${esc(e.message || e)}). El portal del SERCOP bloquea las descargas hechas desde otra página.
+        <ol class="pasos"><li>Toca <b>Abrir el PDF del SERCOP</b> y guárdalo con <b>Compartir → Guardar en Archivos</b>.</li><li>Vuelve y toca <b>Importar PDF</b>: la app lo compara con la versión vigente y, si es distinto, lo envía a revisión.</li></ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn peq oro" href="${esc((elegido && elegido.url) || fav.pdf || fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Abrir el PDF del SERCOP</a><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Página oficial</a><a class="btn peq primario" href="#/importar/${esc(fav.id)}">${icono.subir} Importar PDF</a></div></div>`);
+      return;
+    }
+    const sha = await sha256(bytes);
+    const conocida = versionesDe(fav.id).find(v => v.sha256 === sha) || ((E.oficial || {})[fav.id] && E.oficial[fav.id].sha256 === sha ? { estado: 'vigente' } : null);
+    const cuando = new Date().toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' });
+    const det = `<div class="s" style="font-size:13px;color:var(--texto-2);margin-top:6px;word-break:break-all">${esc(elegido.nombre)} · ${(bytes.length / 1024).toFixed(0)} KB · SHA-256 ${sha.slice(0, 16)}… · consultado ${esc(cuando)}${elegido.vigente ? ' · marcado como vigente en el portal' : ''}</div>`;
+    if (conocida) {
+      const txt = { vigente: 'Es la misma versión que ya tienes como vigente. No hay cambios.', pendiente: 'Esta versión ya está registrada y pendiente de tu verificación (mira el aviso de arriba).', anterior: 'Es una versión anterior que ya fue reemplazada.', descartada: 'Esta versión fue descartada anteriormente.' }[conocida.estado] || 'Esta versión ya está registrada.';
+      pintar(`<div class="info-caja"><b>${esc(txt)}</b>${det}</div>`);
+      return;
+    }
+    E.pdfSercop = { bytes, fav: fav.id, sha, elegido };
+    if (!LS.get('tokenGitHub', '')) {
+      pintar(`<div class="alerta-caja"><b>El SERCOP publica un PDF distinto al vigente.</b>${det}
+        <p style="margin:8px 0 0">Para registrarlo en todos tus equipos activa <a href="#/biblioteca">Compartir en todos tus equipos</a>. También puedes verlo solo en este equipo.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn peq" data-accion="sercop-local">Ver en este equipo</button></div></div>`);
+      return;
+    }
+    try {
+      pintar(`<div class="info-caja">Versión nueva detectada. Enviándola a revisión…${det}</div>`);
+      await subirAlRepositorio(bytes, fav.id, { origen: 'SERCOP (consulta desde el equipo)', url: elegido.url, nombre: elegido.nombre, consultado: new Date().toISOString(), sha256: sha });
+      pintar(`<div class="alerta-caja"><b>Versión nueva enviada a revisión.</b> En unos minutos aparecerá aquí como <i>pendiente</i>, con su fecha de reforma, los datos de vigencia y las publicaciones del Registro Oficial relacionadas, para que la marques como verificada. Mientras tanto se sigue usando la versión vigente.${det}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn peq" href="${esc(elegido.url)}" target="_blank" rel="noopener">${icono.externo} Ver PDF oficial</a><button class="btn peq" data-accion="sercop-local">Ver ya en este equipo (sin verificar)</button></div></div>`);
+    } catch (e) {
+      pintar(`<div class="alerta-caja">Se descargó la versión nueva, pero no se pudo enviar: ${esc(e.message)}${det}<div style="margin-top:10px"><button class="btn peq" data-accion="sercop-local">Ver en este equipo</button></div></div>`);
+    }
+  }
+
+  // ------------------------------------------------------------ revisión de versiones (administrador)
+  async function leerJSONRepo(repo, ruta) {
+    const r = await llamarGitHub(`repos/${repo}/contents/${ruta}`, { permitir404: true });
+    if (!r) return { datos: null, sha: null };
+    return { datos: JSON.parse(b64ATexto(r.content || '') || 'null'), sha: r.sha };
+  }
+
+  async function escribirJSONRepo(repo, ruta, mezclar, mensaje) {
+    for (let intento = 0; intento < 3; intento++) {
+      const { datos, sha } = await leerJSONRepo(repo, ruta);
+      const nuevo = mezclar(datos);
+      if (nuevo === null) return datos;
+      try {
+        await llamarGitHub(`repos/${repo}/contents/${ruta}`, {
+          method: 'PUT', conflicto: true,
+          body: JSON.stringify({ message: mensaje, content: await textoA64(JSON.stringify(nuevo, null, 1) + '\n'), ...(sha ? { sha } : {}) }),
+        });
+        return nuevo;
+      } catch (e) { if (e.conflicto && intento < 2) continue; throw e; }
+    }
+  }
+
+  async function decidirVersion(favId, sha, accion) {
+    if (!LS.get('tokenGitHub', '')) { aviso('Activa “Compartir en todos tus equipos” en Biblioteca para poder verificar versiones.', 7000); location.hash = '#/biblioteca'; return; }
+    const v = versionesDe(favId).find(x => x.sha256 === sha);
+    const pregunta = accion === 'verificar'
+      ? '¿Confirmas que revisaste el documento oficial y que esta versión es la vigente? Pasará a usarse en todos tus equipos y la actual quedará como versión anterior.'
+      : '¿Descartar esta versión? La vigente se mantiene sin cambios.';
+    if (!confirm(pregunta)) return;
+    try {
+      await escribirJSONRepo(repositorio(), 'data/aprobaciones.json', d => ({ ...(d || {}), [sha]: { accion, fecha: new Date().toISOString(), documento: favId, archivo: v ? v.archivo : '' } }),
+        `${accion === 'verificar' ? 'Verificar' : 'Descartar'} versión ${sha.slice(0, 10)} de ${favId.toUpperCase()}`);
+      E.decisiones = { ...(E.decisiones || {}), [sha]: accion };
+      aviso(accion === 'verificar' ? 'Versión verificada. En unos minutos se aplicará en todos tus equipos.' : 'Versión descartada.', 6000);
+      render();
+    } catch (e) { aviso('No se pudo registrar: ' + e.message, 8000); }
+  }
+
+  function cajaPendientes(fav) {
+    const vs = versionesDe(fav.id);
+    const vig = vs.find(v => v.estado === 'vigente');
+    const pend = vs.filter(v => v.estado === 'pendiente');
+    if (!pend.length) return '';
+    return pend.map(p => {
+      const dec = (E.decisiones || {})[p.sha256];
+      const ro = (p.ro || []).slice(0, 5);
+      return `<div class="alerta-caja revision"><b>Versión nueva pendiente de verificación</b> · detectada el ${fechaCorta(p.detectado)} (${esc(p.origen || 'origen no indicado')})
+        <ul class="pasos">
+          <li><b>Archivo:</b> ${esc(p.nombre || p.archivo.split('/').pop())} · ${(p.bytes / 1024).toFixed(0)} KB</li>
+          <li><b>Última reforma que declara:</b> ${p.reforma ? fechaLarga(p.reforma) : 'no detectada'}${vig ? ` (vigente actual: ${vig.reforma ? fechaLarga(vig.reforma) : 'sin fecha'})` : ''}</li>
+          ${p.vigencia ? `<li><b>Datos de vigencia:</b> ${esc(p.vigencia)}</li>` : ''}
+          <li><b>SHA-256:</b> <code>${esc(p.sha256.slice(0, 20))}…</code>${vig ? ` · vigente <code>${esc(vig.sha256.slice(0, 20))}…</code>` : ''}</li>
+          ${p.url ? `<li><b>Fuente:</b> <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(new URL(p.url).hostname)} ↗</a> · consultado ${fechaCorta(p.consultado)}</li>` : ''}
+          <li><b>Registro Oficial:</b> ${ro.length ? ro.map(n => `${n.coincide ? '<span class="etiqueta ok">coincide</span> ' : ''}${fechaCorta(n.fecha)} · ${esc(n.edicion)} — ${esc(n.texto.slice(0, 120))} <a href="${esc(n.url)}" target="_blank" rel="noopener">ver ↗</a>`).join('<br>') : 'sin publicaciones relacionadas en las novedades recientes'}</li>
+        </ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn peq" href="${esc(p.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF nuevo</a>
+          ${vig ? `<a class="btn peq" href="${esc(vig.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF vigente</a>` : ''}
+          ${dec ? `<span class="etiqueta ok">${dec === 'verificar' ? 'Verificada: se aplicará en unos minutos' : 'Descartada'}</span>`
+            : `<button class="btn peq primario" data-accion="ver-verificar" data-fav="${esc(fav.id)}" data-sha="${esc(p.sha256)}">Marcar como verificada</button><button class="btn peq" data-accion="ver-descartar" data-fav="${esc(fav.id)}" data-sha="${esc(p.sha256)}">Descartar</button>`}
+        </div></div>`;
+    }).join('');
+  }
+
+  function historialVersiones(fav) {
+    const vs = versionesDe(fav.id).sort((a, b) => (b.detectado || '').localeCompare(a.detectado || ''));
+    if (!vs.length) return '';
+    const etq = { vigente: 'ok', pendiente: 'alerta', anterior: 'pend', descartada: 'pend' };
+    return `<details class="tarjeta historial"><summary>Historial de versiones (${vs.length})</summary>
+      <div class="lista">${vs.map(v => `<div class="fila"><div class="grow">
+        <div class="t"><span class="etiqueta ${etq[v.estado] || 'pend'}">${esc(v.estado)}</span> ${v.reforma ? 'Reforma ' + fechaCorta(v.reforma) : 'Sin fecha de reforma'}</div>
+        <div class="s">${esc(v.origen || '')} · consultado ${fechaCorta(v.consultado)} · detectado ${fechaCorta(v.detectado)}${v.ultima_consulta ? ' · última comprobación ' + fechaCorta(v.ultima_consulta) : ''}</div>
+        <div class="s" style="word-break:break-all">${esc(v.nombre || '')} · SHA-256 ${esc(v.sha256.slice(0, 16))}…${v.vigencia ? ' · ' + esc(v.vigencia) : ''}</div>
+      </div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn peq" href="${esc(v.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF</a>${v.url ? `<a class="btn peq" href="${esc(v.url)}" target="_blank" rel="noopener">Fuente</a>` : ''}</div></div>`).join('')}</div></details>`;
+  }
+
+  // ------------------------------------------------------------ Mis fragmentos en todos los equipos
+  // Se guardan en un repositorio PRIVADO aparte (fuentes.repositorioDatos), con el mismo permiso
+  // de GitHub. Fusión sin pérdidas: cada fragmento lleva su fecha de cambio y los borrados dejan
+  // una marca, así gana el cambio más reciente aunque hayas usado dos equipos sin conexión.
+  const RUTA_FRAGS = 'fragmentos.json';
+  E.sync = { estado: 'apagado', mensaje: '' };
+
+  function marcarCambioFragmentos(clave, borrado) {
+    const t = new Date().toISOString();
+    const borr = LS.get('guardadosBorrados', {});
+    if (borrado) borr[clave] = t; else delete borr[clave];
+    LS.set('guardadosBorrados', borr);
+    clearTimeout(E._tSync);
+    E._tSync = setTimeout(sincronizarFragmentos, 1500);
+    return t;
+  }
+
+  function fusionarFragmentos(a, b) {
+    const items = new Map(), borr = { ...(a.borrados || {}) };
+    for (const [k, t] of Object.entries(b.borrados || {})) if (!borr[k] || t > borr[k]) borr[k] = t;
+    for (const g of [...(a.guardados || []), ...(b.guardados || [])]) {
+      const t = g.t || g.fecha || '';
+      const prev = items.get(g.clave);
+      if (!prev || t > (prev.t || prev.fecha || '')) items.set(g.clave, { ...g, t });
+    }
+    const guardados = [...items.values()].filter(g => !(borr[g.clave] && borr[g.clave] >= g.t))
+      .sort((x, y) => (y.t || '').localeCompare(x.t || ''));
+    for (const k of Object.keys(borr)) if (items.has(k) && items.get(k).t > borr[k]) delete borr[k];
+    return { guardados, borrados: borr };
+  }
+
+  async function sincronizarFragmentos() {
+    const repo = E.fuentes.repositorioDatos;
+    if (!repo || !LS.get('tokenGitHub', '') || !navigator.onLine) { E.sync = { estado: 'apagado', mensaje: '' }; return; }
+    if (E._sincronizando) { E._otraVez = true; return; }
+    E._sincronizando = true;
+    try {
+      const local = { guardados: LS.get('guardados', []), borrados: LS.get('guardadosBorrados', {}) };
+      let resultado = null;
+      await escribirJSONRepo(repo, RUTA_FRAGS, remoto => {
+        resultado = fusionarFragmentos(local, remoto || {});
+        const igual = remoto && JSON.stringify(fusionarFragmentos(remoto, {})) === JSON.stringify(resultado);
+        return igual ? null : { ...resultado, actualizado: new Date().toISOString() };
+      }, 'Sincronizar Mis fragmentos');
+      // Solo se aplica lo remoto si no hubo cambios locales mientras tanto.
+      if (resultado && JSON.stringify(LS.get('guardados', [])) === JSON.stringify(local.guardados)) {
+        const antes = JSON.stringify(local.guardados);
+        LS.set('guardados', resultado.guardados); LS.set('guardadosBorrados', resultado.borrados);
+        if (antes !== JSON.stringify(resultado.guardados) && ['guardados', 'doc'].includes(ruta().partes[0])) render();
+      }
+      E.sync = { estado: 'ok', mensaje: 'Sincronizado ' + new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' }) };
+    } catch (e) {
+      console.warn('Sincronizar fragmentos', e);
+      E.sync = { estado: 'error', mensaje: /acceso|permiso/.test(e.message) ? `El permiso de GitHub no incluye el repositorio privado ${repo.split('/')[1]}. Edítalo en GitHub y agrégalo (Contents: Read and write).` : 'No se pudo sincronizar: ' + e.message };
+    } finally {
+      E._sincronizando = false;
+      const est = document.getElementById('sync-estado'); if (est) est.outerHTML = estadoSyncHTML();
+      if (E._otraVez) { E._otraVez = false; setTimeout(sincronizarFragmentos, 300); }
+    }
+  }
+
+  function estadoSyncHTML() {
+    const repo = E.fuentes.repositorioDatos;
+    if (!repo) return '<span id="sync-estado"></span>';
+    if (!LS.get('tokenGitHub', '')) return `<p id="sync-estado" class="sync-estado">Solo en este equipo. <a href="#/biblioteca">Activa “Compartir en todos tus equipos”</a> para verlos también en tu iPhone, iPad y computador.</p>`;
+    if (E.sync.estado === 'error') return `<p id="sync-estado" class="sync-estado error">${esc(E.sync.mensaje)}</p>`;
+    return `<p id="sync-estado" class="sync-estado">${E.sync.estado === 'ok' ? '✓ ' + esc(E.sync.mensaje) + ' · en todos tus equipos' : 'Sincronizando con tus equipos…'}</p>`;
+  }
+
   // ------------------------------------------------------------ selección y exportación
   function fragDeClave(clave) {
     const [docId, id] = clave.split('::');
@@ -751,6 +1157,7 @@
     const barra = document.getElementById('barra-seleccion');
     const n = E.seleccion.size;
     barra.hidden = n === 0;
+    document.body.classList.toggle('con-seleccion', n > 0);
     document.getElementById('sel-cuenta').textContent = n === 1 ? '1 seleccionado' : n + ' seleccionados';
   }
 
@@ -766,11 +1173,27 @@
 
   // ------------------------------------------------------------ eventos globales
   document.addEventListener('click', async e => {
+    // Índice en iPhone: hoja que se cierra al elegir un artículo.
+    if (e.target.closest('.indice a')) document.body.classList.remove('indice-abierto');
     const b = e.target.closest('[data-accion]');
     if (!b) return;
     const acc = b.dataset.accion;
     const art = b.closest('.art');
     const clave = art && art.dataset.clave;
+    if (acc === 'gh-guardar') {
+      const v = (document.getElementById('gh-token').value || '').trim();
+      if (!v) { aviso('Pega el token de GitHub'); return; }
+      LS.set('tokenGitHub', v);
+      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); sincronizarFragmentos(); }
+      catch (err) { LS.set('tokenGitHub', ''); aviso('No se activó: ' + err.message, 8000); }
+      render(); return;
+    }
+    if (acc === 'gh-probar') {
+      try { await probarGitHub(); aviso('Conexión correcta con GitHub'); } catch (err) { aviso('Falló: ' + err.message, 8000); }
+      return;
+    }
+    if (acc === 'gh-quitar') { LS.set('tokenGitHub', ''); aviso('Desactivado en este equipo'); render(); return; }
+    if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }
     if (acc === 'sel' && clave) {
       if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
       art.classList.toggle('sel', b.checked); actualizarBarraSel(); return;
@@ -779,8 +1202,8 @@
       const lista = LS.get('guardados', []);
       const i = lista.findIndex(g => g.clave === clave);
       if (i >= 0) { lista.splice(i, 1); b.classList.remove('on'); aviso('Quitado de Mis fragmentos'); }
-      else { const [docId, id] = clave.split('::'); lista.unshift({ clave, docId, id, fecha: hoyISO() }); b.classList.add('on'); aviso('Guardado en Mis fragmentos'); }
-      LS.set('guardados', lista); return;
+      else { const [docId, id] = clave.split('::'); lista.unshift({ clave, docId, id, fecha: hoyISO(), t: new Date().toISOString() }); b.classList.add('on'); aviso('Guardado en Mis fragmentos'); }
+      LS.set('guardados', lista); marcarCambioFragmentos(clave, i >= 0); return;
     }
     if (acc === 'copiar' && clave) {
       const f = fragDeClave(clave);
@@ -807,6 +1230,13 @@
     }
     if (acc === 'elegir-pdf') { document.getElementById('archivo-pdf').click(); return; }
     if (acc === 'obtener') return obtenerOficial(b.dataset.fav);
+    if (acc === 'sercop') return buscarEnSercop(b.dataset.fav);
+    if (acc === 'sercop-local' && E.pdfSercop) {
+      const { bytes, fav, elegido } = E.pdfSercop;
+      location.hash = '#/importar/' + fav; await new Promise(r2 => setTimeout(r2, 60));
+      return procesarPDF(bytes.slice(), elegido.nombre);
+    }
+    if (acc === 'ver-verificar' || acc === 'ver-descartar') return decidirVersion(b.dataset.fav, b.dataset.sha, acc === 'ver-verificar' ? 'verificar' : 'descartar');
     if (acc === 'confirmar-import') return confirmarImport();
     if (acc === 'cancelar-import') { E.docPendiente = null; document.getElementById('imp-estado').innerHTML = ''; return; }
     if (acc === 'borrar-doc') {
@@ -839,6 +1269,9 @@
     pintarMenu();
     render();
     sincronizarOficiales();
+    sincronizarFragmentos();
+    cargarExtractosPGE();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarFragmentos(); });
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW', err));
     }

@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
   pages: write
   id-token: write
 
@@ -28,8 +29,20 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
 
       - name: Descargar normativa oficial
-        timeout-minutes: 20
+        timeout-minutes: 35
         run: python3 scripts/actualizar.py
+
+      - name: Avisar al administrador si hay versión pendiente de revisión
+        if: hashFiles('aviso-revision.md') != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          titulo="Revisar nueva versión de normativa ($(date -u +%Y-%m-%d))"
+          cuerpo="$(cat aviso-revision.md)
+
+          @${{ github.repository_owner }} — ábrela en la app (Biblioteca › documento) para marcarla como verificada o descartarla."
+          gh api repos/${{ github.repository }}/issues -f title="$titulo" -f body="$cuerpo" >/dev/null && echo "Aviso creado."
 
       - name: Actualizar temas de salud del asesor (MedlinePlus en español)
         timeout-minutes: 10
