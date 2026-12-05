@@ -13,13 +13,14 @@
    "vigencia": "Normativa: Vigente · Última Reforma: Cuarto Suplemento del Registro Oficial 140, 7-X-2025",
    "estado": "vigente",
    "verificado": "2026-12-03T06:29:14+00:00",
-   "ultima_consulta": "2026-12-05T22:21:25+00:00",
+   "ultima_consulta": "2026-12-05T23:48:38+00:00",
    "ro": [
     {
      "fecha": "2025-10-08",
      "edicion": "Séptimo Suplemento No. 141",
      "texto": "A la publicación de la Ley Orgánica Reformatoria a la Ley Orgánica del Sistema Nacional de Contratación Pública, efectuada en el Cuarto Suplemento del Registro Oficial No. 140 de 7 de octubre de 2025.",
      "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-141/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTBiMmIyZjAtYThhOS00ZDY1LWE1ZDYtZDVjMjAwNjZkNTUyLnBkZiJ9",
      "coincide": true
     }
    ]
@@ -45,6 +46,7 @@
      "edicion": "Tercer Suplemento No. 337",
      "texto": "461 Se expiden reformas al reglamento general de la ley orgánica del sistema nacional de contratación pública",
      "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-337/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTRiYTBmM2UtODUzYy00NTczLWE3YmItZjBkOWM3NjMzYjBkLnBkZiJ9",
      "coincide": true
     },
     {
@@ -52,6 +54,7 @@
      "edicion": "Tercer Suplemento No. 260",
      "texto": "356 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
      "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-260/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNWU4ZDQ3MGQtODk2ZS00MWVmLWJkMTUtOWVkNDAyOThjYjJhLnBkZiJ9",
      "coincide": false
     },
     {
@@ -59,6 +62,7 @@
      "edicion": "Segundo Suplemento No. 215",
      "texto": "295 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
      "url": "https://www.registroficial.gob.ec/segundo-suplemento-al-registro-oficial-no-215-7/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2U0ZDY4MjQtNjM2MC00OWYwLTlmZDgtODgzMjM5MGZkY2FhLnBkZiJ9",
      "coincide": false
     },
     {
@@ -66,6 +70,7 @@
      "edicion": "Tercer Suplemento No. 206",
      "texto": "289 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública..",
      "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-206/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGI2MTI0M2EtMmZhZC00MGEwLWIxOGEtMTEyZjNkMzM2MzFkLnBkZiJ9",
      "coincide": false
     },
     {
@@ -73,6 +78,7 @@
      "edicion": "Suplemento No. 185",
      "texto": "243 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
      "url": "https://www.registroficial.gob.ec/suplemento-no-185/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzRjMzNiMmUtYWVmOS00MDY0LWJjMTAtYzA4ZTkyOGI4ZjA2LnBkZiJ9",
      "coincide": false
     },
     {
@@ -80,6 +86,7 @@
      "edicion": "Noveno Suplemento No. 153",
      "texto": "193 Se expide el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
      "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-153/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODE5ZTJkMTUtYmM4ZS00NWZhLWIyMTEtYmZmZjA5OTMxN2Y4LnBkZiJ9",
      "coincide": false
     },
     {
@@ -87,6 +94,7 @@
      "edicion": "Quinto Suplemento al Registro Oficial No. 19",
      "texto": "595 Se expiden reformas al Reglamento General a la Ley Orgánica del Sistema Nacional de Contratación Pública",
      "url": "https://www.registroficial.gob.ec/quinto-suplemento-al-registro-oficial-no-19-2/",
+     "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMjFjZTQxZTgtMmZiNy00NTAzLWE3MzgtZGFjODUyZWE4N2JjLnBkZiJ9",
      "coincide": false
     }
    ]
