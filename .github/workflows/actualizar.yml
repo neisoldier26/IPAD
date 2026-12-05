@@ -58,7 +58,11 @@ jobs:
             echo "Sin cambios en la normativa."
           else
             git commit -m "Actualización automática de normativa $(date -u +%Y-%m-%d)"
-            git push
+            # Otra publicación pudo llegar mientras corría la actualización: se integra y se reintenta.
+            for intento in 1 2 3 4; do
+              git pull --rebase -X theirs origin main && git push && break
+              sleep $((intento * 10))
+            done
           fi
 
       - name: Preparar sitio
