@@ -470,7 +470,7 @@ def extractos_pge(novedades: list[dict]) -> int:
     PGE_DIR.mkdir(parents=True, exist_ok=True)
     hechos = 0
     for n in novedades:
-        if n.get("categoria") != "pge" or not re.search(r"extracto|pronunciamiento", (n.get("tipo", "") + " " + n.get("texto", "")), re.I):
+        if n.get("categoria") != "pge" or not re.search(r"extracto|pronunciamiento", f"{n.get('tipo') or ''} {n.get('texto') or ''}", re.I):
             continue
         destino = PGE_DIR / f"{n['id']}.json"
         if not n.get("pdf"):
@@ -976,7 +976,8 @@ def main() -> int:
         try:
             extractos_pge(novedades)
         except Exception as e:  # noqa: BLE001
-            log(f"! Extractos PGE: {e}")
+            import traceback
+            log(f"! Extractos PGE: {e}\n{traceback.format_exc()}")
         guardar("novedades.json", {"items": novedades})
         estado["registro_oficial"] = {"ok": True, "items": len(novedades)}
     except Exception as e:  # noqa: BLE001
