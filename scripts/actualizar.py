@@ -40,6 +40,8 @@ CGE_BASE = "https://www.contraloria.gob.ec/"
 # Búsquedas en el Registro Oficial. Cada consulta recorre varias páginas del RSS.
 RO_CONSULTAS = [
     "SERCOP",
+    "Decreto Ejecutivo 193",
+    "Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública",
     "Contratación Pública",
     "Sistema Nacional de Contratación Pública",
     "Procuraduría General del Estado",
@@ -541,44 +543,134 @@ def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
 
 
 SUBIR = DATA / "subir"
+VERSIONES = DATA / "versiones"
+AVISO = RAIZ / "aviso-revision.md"   # lo usa el flujo de GitHub para avisar al administrador
 
 
-def pdfs_subidos() -> dict[str, list[tuple[Path, bytes]]]:
-    """PDF dejados en data/subir/ (desde GitHub, por ejemplo): se reconoce de qué documento se trata."""
-    salida: dict[str, list[tuple[Path, bytes]]] = {}
+def ahora_iso() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def pdfs_subidos() -> dict[str, list[tuple[Path, bytes, dict]]]:
+    """PDF dejados en data/subir/ (desde la app o desde GitHub). Si traen un .json al lado
+    con los datos de la consulta (URL, fecha, nombre), se conservan."""
+    salida: dict[str, list[tuple[Path, bytes, dict]]] = {}
     for ruta in sorted(SUBIR.glob("*.pdf")) + sorted(SUBIR.glob("*.PDF")):
         datos = ruta.read_bytes()
-        try:
-            inicio = sin_tildes(re.sub(r"\s+", " ", pdf_a_texto(datos)[:4000]))
-        except Exception as e:  # noqa: BLE001
-            log(f"Subido {ruta.name}: no se pudo leer ({e})")
-            continue
-        if "contratacion publica" not in inicio:
-            log(f"Subido {ruta.name}: no se reconoce como LOSNCP ni RGLOSNCP; se deja sin usar")
-            continue
-        cabecera = inicio[:1500]
-        doc = "rglosncp" if "reglamento" in cabecera else "losncp" if "ley organica del sistema nacional" in cabecera else None
+        meta = {}
+        lado = ruta.with_suffix(".json")
+        if lado.exists():
+            try:
+                meta = json.loads(lado.read_text(encoding="utf-8"))
+            except Exception:  # noqa: BLE001
+                meta = {}
+        doc = meta.get("documento")
+        if doc not in ("losncp", "rglosncp"):
+            try:
+                inicio = sin_tildes(re.sub(r"\s+", " ", pdf_a_texto(datos)[:4000]))
+            except Exception as e:  # noqa: BLE001
+                log(f"Subido {ruta.name}: no se pudo leer ({e})")
+                continue
+            cabecera = inicio[:1500]
+            doc = None
+            if "contratacion publica" in inicio:
+                doc = "rglosncp" if "reglamento" in cabecera else "losncp" if "ley organica del sistema nacional" in cabecera else None
         if not doc:
             log(f"Subido {ruta.name}: no se reconoce como LOSNCP ni RGLOSNCP; se deja sin usar")
             continue
         log(f"Subido {ruta.name}: reconocido como {doc.upper()}")
-        salida.setdefault(doc, []).append((ruta, datos))
+        salida.setdefault(doc, []).append((ruta, datos, meta))
     return salida
 
 
-def documentos_sercop(fuentes: dict) -> dict:
-    """Descarga los PDF oficiales (LOSNCP, RGLOSNCP) para que la app los cargue sola."""
-    registro = leer("oficial.json", {})
+RE_VIGENCIA = re.compile(r"^\s*((?:normativa|estado|vigencia|vigente desde|[úu]ltima\s+(?:reforma|modificaci[oó]n))\s*:\s*[^\n]{3,90})", re.I | re.M)
+
+
+def datos_vigencia(pdf: bytes) -> str:
+    """Datos de vigencia o última reforma que declara el propio documento (primeras líneas)."""
+    try:
+        texto = pdf_a_texto(pdf)[:5000]
+    except Exception:  # noqa: BLE001
+        return ""
+    vistos = []
+    for m in RE_VIGENCIA.finditer(texto):
+        t = re.sub(r"\s+", " ", m.group(1)).strip()
+        if t not in vistos:
+            vistos.append(t)
+    return " · ".join(vistos[:4])
+
+
+def evidencia_ro(fav: dict, reforma: str, novedades: list[dict]) -> list[dict]:
+    """Publicaciones del Registro Oficial sobre el documento (p. ej. Decreto 193 y sus reformas).
+    'coincide' indica que la fecha de la publicación está a 3 días o menos de la reforma declarada."""
+    patron = fav.get("controlRO") or fav.get("alertaReforma")
+    if not patron:
+        return []
+    re_ctl = re.compile(patron, re.I)
+    salida = []
+    for n in novedades:
+        if not re_ctl.search(n.get("texto", "")):
+            continue
+        coincide = False
+        if reforma and n.get("fecha"):
+            try:
+                coincide = abs((datetime.fromisoformat(n["fecha"]) - datetime.fromisoformat(reforma)).days) <= 3
+            except ValueError:
+                pass
+        salida.append({"fecha": n["fecha"], "edicion": n.get("edicion", ""), "texto": n["texto"][:220],
+                       "url": n.get("url", ""), "coincide": coincide})
+    salida.sort(key=lambda x: x["fecha"], reverse=True)
+    return salida[:12]
+
+
+def archivar(fav: dict, datos: bytes, meta: dict, estado: str) -> dict:
+    sha = hashlib.sha256(datos).hexdigest()
+    hoy = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    ruta = VERSIONES / fav["id"] / f"{hoy}-{sha[:10]}.pdf"
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    ruta.write_bytes(datos)
+    entrada = {
+        "sha256": sha, "archivo": str(ruta.relative_to(RAIZ)), "bytes": len(datos),
+        "nombre": meta.get("nombre") or "", "url": meta.get("url") or "", "origen": meta.get("origen") or "",
+        "consultado": meta.get("consultado") or ahora_iso(), "detectado": ahora_iso(),
+        "reforma": fecha_ultima_reforma(datos), "vigencia": datos_vigencia(datos), "estado": estado,
+    }
+    log(f"  -> versión {estado}: {entrada['archivo']} (reforma {entrada['reforma'] or '?'})")
+    return entrada
+
+
+def documentos_oficiales(fuentes: dict, novedades: list[dict]) -> dict:
+    """LOSNCP y RGLOSNCP con historial de versiones.
+
+    Cada PDF distinto (por SHA-256) se guarda en data/versiones/ con la fecha de consulta, la URL,
+    el nombre del archivo y la vigencia que declara. Una versión nueva NO reemplaza a la vigente:
+    queda 'pendiente' hasta que el administrador la verifique desde la app (data/aprobaciones.json).
+    """
+    versiones = leer("versiones.json", {})
+    oficial = leer("oficial.json", {})
+    aprobaciones = leer("aprobaciones.json", {})
     subidos = pdfs_subidos()
     usados: list[Path] = []
+    nuevas_pendientes = []
     for fav in fuentes["favoritos"]:
         if fav.get("modo") != "importar":
             continue
-        obtenidos = []
+        fid = fav["id"]
+        lista = versiones.setdefault(fid, [])
+        # Primera ejecución: la copia publicada hasta ahora pasa a ser la versión vigente.
+        actual = DATA / "oficial" / f"{fid}.pdf"
+        if not lista and fid in oficial and actual.exists():
+            o = oficial[fid]
+            e = archivar(fav, actual.read_bytes(), {"origen": o.get("origen"), "url": o.get("url"),
+                                                    "nombre": (o.get("url") or "").rsplit("/", 1)[-1],
+                                                    "consultado": o.get("descargado")}, "vigente")
+            e["verificado"] = o.get("descargado") or ahora_iso()
+            lista.append(e)
+
+        candidatos = []
         for origen, url in candidatos_pdf(fav):
             log(f"{fav['sigla']} ({origen}): {url}")
             try:
-                # El portal del SERCOP puede no responder fuera de Ecuador: un intento corto.
                 datos = descargar(url, intentos=1 if origen == "SERCOP" else 3, timeout=40 if origen == "SERCOP" else 120)
             except Exception as e:  # noqa: BLE001
                 log(f"  ! {e}")
@@ -586,45 +678,84 @@ def documentos_sercop(fuentes: dict) -> dict:
             if not datos.startswith(b"%PDF"):
                 log("  ! la respuesta no es un PDF")
                 continue
-            reforma = fecha_ultima_reforma(datos)
-            log(f"  ok, última reforma indicada en el texto: {reforma or 'no detectada'}")
-            obtenidos.append((reforma, origen, url, datos))
-        # Copias cargadas a mano (data/subir/) y la que ya está publicada: compiten con las descargas.
-        for ruta_s, datos in subidos.get(fav["id"], []):
-            reforma = fecha_ultima_reforma(datos)
-            log(f"{fav['sigla']} (Carga manual {ruta_s.name}): última reforma {reforma or 'no detectada'}")
-            obtenidos.append((reforma, "Carga manual", fav.get("pdf", ""), datos))
-            usados.append(ruta_s)
-        actual = DATA / "oficial" / f"{fav['id']}.pdf"
-        previo_reg = registro.get(fav["id"], {})
-        if actual.exists():
-            datos = actual.read_bytes()
-            if hashlib.sha256(datos).hexdigest() == previo_reg.get("sha256"):
-                obtenidos.append((previo_reg.get("reforma", ""), previo_reg.get("origen", "Carga manual"),
-                                  previo_reg.get("url", fav.get("pdf", "")), datos))
-        if not obtenidos:
-            continue
-        # Todas las fuentes cuentan: se queda la de reforma más reciente (en empate, la primera: SERCOP).
-        mejor = max(obtenidos, key=lambda x: x[0])
-        reforma, origen, url, contenido = mejor
-        log(f"  elegida: {origen} (reforma {reforma or '?'})")
-        sha = hashlib.sha256(contenido).hexdigest()
-        previo = registro.get(fav["id"], {})
-        ruta = DATA / "oficial" / f"{fav['id']}.pdf"
-        if previo.get("sha256") != sha or not ruta.exists():
-            ruta.parent.mkdir(parents=True, exist_ok=True)
-            ruta.write_bytes(contenido)
-            previo = {"descargado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
-            log(f"  -> nueva versión ({len(contenido) // 1024} KB)")
-        registro[fav["id"]] = {**previo, "url": url, "sha256": sha, "bytes": len(contenido),
-                               "archivo": f"data/oficial/{fav['id']}.pdf", "origen": origen, "reforma": reforma,
-                               "fuentes": [{"origen": o, "url": u, "reforma": r} for r, o, u, _ in obtenidos],
-                               "verificado": datetime.now(timezone.utc).isoformat(timespec="seconds")}
+            candidatos.append((datos, {"origen": origen, "url": url, "nombre": url.rsplit("/", 1)[-1].split("?")[0]}))
+        for ruta_s, datos, meta in subidos.get(fid, []):
+            candidatos.append((datos, {"origen": meta.get("origen") or "Carga manual", "url": meta.get("url") or "",
+                                       "nombre": meta.get("nombre") or ruta_s.name, "consultado": meta.get("consultado")}))
+            usados += [ruta_s, ruta_s.with_suffix(".json")]
+
+        for datos, meta in candidatos:
+            sha = hashlib.sha256(datos).hexdigest()
+            conocida = next((v for v in lista if v["sha256"] == sha), None)
+            if conocida:
+                conocida["ultima_consulta"] = meta.get("consultado") or ahora_iso()
+                log(f"  sin cambios ({meta['origen']}): coincide con la versión {conocida['estado']}")
+                continue
+            hay_vigente = any(v["estado"] == "vigente" for v in lista)
+            e = archivar(fav, datos, meta, "pendiente" if hay_vigente else "vigente")
+            if not hay_vigente:
+                e["verificado"] = ahora_iso()
+            lista.append(e)
+            if e["estado"] == "pendiente":
+                nuevas_pendientes.append((fav, e))
+
+        # Decisiones del administrador tomadas en la app.
+        for v in lista:
+            a = aprobaciones.get(v["sha256"])
+            if not a or v["estado"] != "pendiente":
+                continue
+            if a.get("accion") == "verificar":
+                for otra in lista:
+                    if otra["estado"] == "vigente":
+                        otra["estado"] = "anterior"
+                        otra["reemplazada"] = a.get("fecha") or ahora_iso()
+                v["estado"] = "vigente"
+                v["verificado"] = a.get("fecha") or ahora_iso()
+                log(f"{fav['sigla']}: versión {v['sha256'][:10]} verificada por el administrador")
+            elif a.get("accion") == "descartar":
+                v["estado"] = "descartada"
+                v["descartada"] = a.get("fecha") or ahora_iso()
+                log(f"{fav['sigla']}: versión {v['sha256'][:10]} descartada por el administrador")
+
+        for v in lista:
+            v["ro"] = evidencia_ro(fav, v.get("reforma", ""), novedades)
+
+        # Lo que cargan los equipos es siempre la versión vigente (verificada).
+        vig = [v for v in lista if v["estado"] == "vigente"]
+        if vig:
+            v = vig[-1]
+            datos = (RAIZ / v["archivo"]).read_bytes()
+            if not actual.exists() or hashlib.sha256(actual.read_bytes()).hexdigest() != v["sha256"]:
+                actual.parent.mkdir(parents=True, exist_ok=True)
+                actual.write_bytes(datos)
+            oficial[fid] = {"url": v["url"] or fav.get("pdf", ""), "sha256": v["sha256"], "bytes": v["bytes"],
+                            "archivo": f"data/oficial/{fid}.pdf", "origen": v["origen"], "reforma": v["reforma"],
+                            "descargado": v.get("consultado"), "verificado": v.get("verificado"),
+                            "pendientes": sum(1 for x in lista if x["estado"] == "pendiente")}
+
     for ruta_s in usados:
-        ruta_s.unlink(missing_ok=True)  # ya quedó publicado en data/oficial/
-    if registro:
-        guardar("oficial.json", registro)
-    return registro
+        ruta_s.unlink(missing_ok=True)
+    guardar("versiones.json", versiones)
+    if oficial:
+        guardar("oficial.json", oficial)
+    if nuevas_pendientes:
+        lineas = ["Se detectó una versión nueva que **no** se ha dado por válida. La app sigue usando la versión vigente hasta que la verifiques.", ""]
+        for fav, e in nuevas_pendientes:
+            anterior = next((v for v in reversed(versiones[fav["id"]]) if v["estado"] == "vigente"), {})
+            lineas += [f"### {fav['sigla']} · {fav['titulo']}",
+                       f"- Fuente: {e['origen']} — {e['url'] or 'sin URL'}",
+                       f"- Archivo: `{e['nombre']}` · consultado {e['consultado']}",
+                       f"- SHA-256 nuevo: `{e['sha256']}`",
+                       f"- SHA-256 vigente: `{anterior.get('sha256', '—')}`",
+                       f"- Última reforma que declara el documento: {e['reforma'] or 'no detectada'} (vigente: {anterior.get('reforma') or '—'})",
+                       f"- Datos de vigencia del documento: {e['vigencia'] or '—'}",
+                       f"- PDF nuevo: {e['archivo']} · PDF vigente: {anterior.get('archivo', '—')}"]
+            ro = [r for r in e.get("ro", []) if r["coincide"]] or e.get("ro", [])[:3]
+            lineas.append("- Registro Oficial: " + ("; ".join(f"{r['fecha']} {r['edicion']} — {r['texto'][:120]} ({r['url']})" for r in ro) if ro else "sin publicaciones relacionadas detectadas"))
+            lineas.append("")
+        lineas.append("Revisa el documento oficial y marca la versión como **verificada** o **descartada** en la app (Favoritos → documento → Versiones).")
+        AVISO.write_text("\n".join(lineas), encoding="utf-8")
+    return oficial
 
 
 # ---------------------------------------------------------------------- main
@@ -652,7 +783,7 @@ def main() -> int:
         estado["contraloria"] = {"ok": False, "error": str(e)}
     try:
         fuentes = json.loads((DATA / "fuentes.json").read_text(encoding="utf-8"))
-        oficial = documentos_sercop(fuentes)
+        oficial = documentos_oficiales(fuentes, leer("novedades.json", {}).get("items", []))
         estado["sercop"] = {"ok": bool(oficial), "documentos": sorted(oficial)}
     except Exception as e:  # noqa: BLE001
         log(f"! SERCOP: {e}")

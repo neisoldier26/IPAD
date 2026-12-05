@@ -28,13 +28,14 @@
    "emisor": "Presidencia de la República (Decreto Ejecutivo 193)",
    "modo": "importar",
    "pdf": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/REGLAMENTO-DE-LA-LEY-ORGANICA-SISTEMA-NACIONAL-CONTRATACION-PUBLICA.pdf",
-   "pagina": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/losncp",
+   "pagina": "https://portal.compraspublicas.gob.ec/sercop/cat_normativas/reglamento",
    "ultimaReforma": "2026-07-30",
    "ultimaReformaTexto": "Decreto Ejecutivo 461, Tercer Suplemento del R.O. 337 de 30-jul-2026",
    "alertaReforma": "reglamento general de la ley org[aá]nica del sistema nacional de contrataci[oó]n p[uú]blica",
    "excluirAlerta": "delega|designa",
    "corto": "Reglamento General",
-   "patronPdf": "REGLAMENTO.*CONTRATACION.*PUBLICA.*\\.pdf$"
+   "patronPdf": "REGLAMENTO.*CONTRATACION.*PUBLICA.*\\.pdf$",
+   "controlRO": "reglamento general (a|de) la ley org[aá]nica del sistema nacional de contrataci[oó]n p[uú]blica|decreto ejecutivo (n[oº°.]*\\s*)?193\\b"
   },
   {
    "id": "nci",
@@ -97,5 +98,6 @@
   "terminación unilateral",
   "liquidación"
  ],
- "repositorio": "neisoldier26/IPAD"
+ "repositorio": "neisoldier26/IPAD",
+ "repositorioDatos": "neisoldier26/IPAD-datos"
 }

@@ -102,6 +102,7 @@
       json('data/meta.json').catch(() => null),
     ]);
     E.oficial = await json('data/oficial.json').catch(() => ({}));
+    E.versiones = await json('data/versiones.json').catch(() => ({}));
     E.fuentes = fuentes; E.novedades = nov.items || []; E.contraloria = cge.items || []; E.meta = meta;
     for (const f of fuentes.favoritos) {
       if (f.modo === 'automatico' && f.archivo) {
@@ -225,7 +226,9 @@
     if (fav.ultimaReforma && version && version < fav.ultimaReforma) {
       alertas.unshift({ fecha: fav.ultimaReforma, texto: fav.ultimaReformaTexto || 'Existe una versión más reciente', edicion: '', url: fav.pagina, interna: true });
     }
-    if (alertas.length) return { clase: 'alerta', texto: 'Posible reforma posterior', alertas, doc: d };
+    const pendiente = versionesDe(fav.id).some(v => v.estado === 'pendiente' && !(E.decisiones || {})[v.sha256]);
+    if (alertas.length) return { clase: 'alerta', texto: 'Posible reforma posterior', alertas, doc: d, pendiente };
+    if (pendiente) return { clase: 'alerta', texto: 'Versión nueva por verificar', alertas, doc: d, pendiente };
     return { clase: 'ok', texto: 'Vigente' + (version ? ' · reforma ' + fechaCorta(version) : ''), alertas, doc: d };
   }
 
@@ -300,7 +303,8 @@
         <p>${nuevas.length ? `<b>${nuevas.length}</b> publicaciones ${E.visitaAnterior ? 'nuevas desde tu última visita (' + fechaCorta(E.visitaAnterior) + ')' : 'en los últimos 30 días'}` : 'No hay publicaciones nuevas desde tu última visita'}.</p></div>
         <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
       </div>
-      ${alertas.map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${alertas.filter(x => x.st.pendiente).map(({ f }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> hay una versión nueva del documento pendiente de tu verificación. Se sigue usando la vigente hasta que la revises. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${alertas.filter(x => x.st.alertas.length).map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       <form class="tarjeta pregunta-inicio" id="form-pregunta">
         <div><b>Pregunta a la normativa</b><span>Respuestas fundamentadas con artículos de la LOSNCP, el Reglamento y las NCI.</span></div>
         <div class="fila-pregunta"><input id="pregunta-inicio" type="search" placeholder="Ej.: ¿Cómo se aplican las multas por incumplimiento del cronograma?" autocomplete="off" enterkeyhint="go"><button class="btn oro" type="submit">Preguntar</button></div>
@@ -373,6 +377,9 @@
   function vistaFavoritos() {
     vista.innerHTML = `<div class="encabezado"><div><h1>Favoritos</h1><p>Los cuatro cuerpos normativos principales.</p></div></div>
       ${tarjetasFavoritos()}
+      ${E.fuentes.favoritos.some(f => botonSercop(f)) ? `<h2 class="seccion">Comprobar versión en el SERCOP</h2>
+      <div class="tarjeta" style="padding:16px 18px"><p style="margin:0 0 10px;color:var(--texto-2)">Consulta desde este equipo la página oficial del SERCOP, descarga el PDF vigente y lo compara con el que tienes. Si es distinto, queda pendiente de tu verificación.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">${E.fuentes.favoritos.map(f => botonSercop(f, f.sigla)).join('')}</div><div id="sercop-estado" style="margin-top:12px"></div></div>` : ''}
       <h2 class="seccion">Accesos</h2>
       <div class="chips"><a class="chip" href="#/guardados">Mis fragmentos guardados</a><a class="chip" href="#/biblioteca">Biblioteca e importación</a></div>`;
   }
@@ -419,6 +426,11 @@
     };
   }
 
+  function botonSercop(fav, texto) {
+    if (!fav || fav.modo !== 'importar' || !/compraspublicas/.test(fav.pagina || '')) return '';
+    return `<button class="btn peq" data-accion="sercop" data-fav="${esc(fav.id)}">${icono.buscar} ${esc(texto || 'Buscar versión nueva en el SERCOP')}</button>`;
+  }
+
   function vistaDoc(id, ancla, q) {
     const fav = favPorId(id);
     const d = E.docs.get(id);
@@ -451,10 +463,14 @@
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
+          ${botonSercop(fav)}
           ${d.origen === 'importado' ? `<a class="btn peq" href="#/importar/${esc(fav ? fav.id : 'otro')}">${icono.subir} Reemplazar con versión nueva</a>` : ''}
           <button class="btn peq oro" data-accion="todo-pdf">${icono.pdf} Exportar documento</button>
         </div>
       </div>
+      <div id="sercop-estado"></div>
+      ${fav ? cajaPendientes(fav) : ''}
+      ${fav ? historialVersiones(fav) : ''}
       ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
       ${d.reimportar ? `<div class="info-caja"><b>Mejoramos el índice:</b> ahora se reconocen libros, títulos, capítulos y secciones. Vuelve a importar este PDF una vez para ver el índice completo. <a href="#/importar/${esc(fav ? fav.id : 'otro')}">Importar de nuevo</a></div>` : ''}
       ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
@@ -542,10 +558,13 @@
         </ol>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
           ${fav.pdf ? `<button class="btn oro" data-accion="obtener" data-fav="${esc(fav.id)}">${icono.externo} Obtener del SERCOP</button>` : ''}
+          ${botonSercop(fav)}
           <a class="btn primario" href="#/importar/${esc(fav.id)}">${icono.subir} Importar PDF</a>
           ${fav.pagina ? `<a class="btn" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Ver página oficial</a>` : ''}
         </div>
-      </div>`;
+        <div id="sercop-estado" style="margin-top:12px"></div>
+      </div>
+      ${cajaPendientes(fav)}${historialVersiones(fav)}`;
   }
 
   function vistaPGE(fav) {
@@ -640,7 +659,7 @@
     const frags = lista.map(g => { const d = E.docs.get(g.docId); const a = d && d.articulos.find(x => x.id === g.id); return d && a ? { g, d, a } : null; }).filter(Boolean);
     const guardados = new Set(lista.map(g => g.clave));
     vista.innerHTML = `
-      <div class="encabezado"><div><h1>Mis fragmentos</h1><p>Artículos que guardaste con la estrella para tenerlos a mano.</p></div>
+      <div class="encabezado"><div><h1>Mis fragmentos</h1><p>Artículos que guardaste con la estrella para tenerlos a mano.</p>${estadoSyncHTML()}</div>
       ${frags.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-accion="guard-pdf">${icono.pdf} Todo en PDF</button><button class="btn" data-accion="guard-img">${icono.img} Todo en imagen</button></div>` : ''}</div>
       ${frags.length ? frags.map(({ d, a }) => `<div class="grupo-titulo">${esc(d.sigla || d.titulo)}</div>` + articuloHTML(d, a, [], guardados)).join('')
         : `<div class="tarjeta vacio">${icono.estrella}<div>Todavía no guardaste fragmentos.<br>Toca la estrella de cualquier artículo para guardarlo aquí.</div></div>`}`;
@@ -758,9 +777,15 @@
         return;
       }
       try {
-        aviso('Compartiendo en todos tus equipos…', 4000);
-        await subirAlRepositorio(bytes, doc.id);
-        aviso('Listo: en unos minutos estará en todos tus equipos.', 6000);
+        const sha = await sha256(bytes);
+        const conocida = versionesDe(doc.id).find(v => v.sha256 === sha) || ((E.oficial || {})[doc.id] || {}).sha256 === sha;
+        if (conocida) { setTimeout(() => aviso('Este PDF ya está registrado en todos tus equipos.', 5000), 2500); return; }
+        aviso('Enviando a todos tus equipos…', 4000);
+        const desdeSercop = E.pdfSercop && E.pdfSercop.sha === sha;
+        await subirAlRepositorio(bytes, doc.id, desdeSercop
+          ? { origen: 'SERCOP (consulta desde el equipo)', url: E.pdfSercop.elegido.url, nombre: E.pdfSercop.elegido.nombre, sha256: sha }
+          : { origen: 'Carga manual', nombre: doc.archivo, url: '', sha256: sha });
+        aviso(versionesDe(doc.id).length ? 'Enviado a revisión: aparecerá como versión pendiente para que la verifiques.' : 'Listo: en unos minutos estará en todos tus equipos.', 7000);
       } catch (e) { aviso('No se pudo compartir: ' + e.message, 8000); }
     }
   }
@@ -776,27 +801,31 @@
 
   async function llamarGitHub(ruta, opciones = {}) {
     const token = LS.get('tokenGitHub', '');
+    const { permitir404, conflicto, ...resto } = opciones;
     const r = await fetch('https://api.github.com/' + ruta, {
-      ...opciones,
+      ...resto, cache: 'no-store',
       headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', ...(opciones.headers || {}) },
     });
     if (r.status === 401) throw new Error('el permiso de GitHub no es válido o venció. Revísalo en Biblioteca.');
+    if (r.status === 404 && permitir404) return null;
+    if (conflicto && (r.status === 409 || r.status === 422)) throw Object.assign(new Error('conflicto de versiones'), { conflicto: true });
     if (r.status === 403 || r.status === 404) throw new Error('el permiso de GitHub no tiene acceso de escritura a este repositorio.');
     if (!r.ok) throw new Error('GitHub respondió ' + r.status);
     return r.json();
   }
 
-  async function subirAlRepositorio(bytes, id) {
-    const contenido = await new Promise((ok, mal) => {
-      const fr = new FileReader();
-      fr.onload = () => ok(String(fr.result).split(',')[1]);
-      fr.onerror = () => mal(fr.error);
-      fr.readAsDataURL(new Blob([bytes], { type: 'application/pdf' }));
-    });
-    const nombre = `${id}-${new Date().toISOString().replace(/[^\d]/g, '').slice(0, 14)}.pdf`;
-    return llamarGitHub(`repos/${repositorio()}/contents/data/subir/${nombre}`, {
+  // Junto al PDF va un .json con los datos de la consulta (origen, URL, nombre, fecha),
+  // que la actualización automática guarda en el historial de versiones.
+  async function subirAlRepositorio(bytes, id, meta = {}) {
+    const base = `data/subir/${id}-${new Date().toISOString().replace(/[^\d]/g, '').slice(0, 14)}`;
+    const datos = { documento: id, origen: 'Carga manual', consultado: new Date().toISOString(), ...meta };
+    await llamarGitHub(`repos/${repositorio()}/contents/${base}.json`, {
       method: 'PUT',
-      body: JSON.stringify({ message: `Subir ${id.toUpperCase()} desde la app`, content: contenido }),
+      body: JSON.stringify({ message: `Datos de consulta de ${id.toUpperCase()}`, content: await textoA64(JSON.stringify(datos, null, 1)) }),
+    });
+    return llamarGitHub(`repos/${repositorio()}/contents/${base}.pdf`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Subir ${id.toUpperCase()} desde la app (${datos.origen})`, content: await aBase64(bytes) }),
     });
   }
 
@@ -811,13 +840,14 @@
     return `<section class="tarjeta" style="padding:22px" id="compartir">
       <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Compartir en todos tus equipos</h2>
       ${activo
-        ? `<p style="margin:0 0 12px;color:var(--texto-2)"><span class="etiqueta ok">Activado en este equipo</span> Cuando importes la LOSNCP o el Reglamento, el PDF se publica solo y aparece en tu iPad, iPhone y computador en unos minutos.</p>
+        ? `<p style="margin:0 0 12px;color:var(--texto-2)"><span class="etiqueta ok">Activado en este equipo</span> Cuando importes la LOSNCP o el Reglamento, el PDF se publica solo y aparece en tu iPad, iPhone y computador en unos minutos. Mis fragmentos también se sincronizan.</p>
+           ${estadoSyncHTML()}
            <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-accion="gh-probar">Probar conexión</button><button class="btn" data-accion="gh-quitar">Desactivar en este equipo</button></div>`
         : `<p style="margin:0 0 10px;color:var(--texto-2)">Para que la app pueda publicar los PDF que importes, dale un permiso de GitHub limitado a este repositorio. Se hace una sola vez por equipo:</p>
            <ol class="pasos">
              <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Nuevo token</a> (inicia sesión si te lo pide).</li>
              <li><b>Token name:</b> Normativa CP. <b>Expiration:</b> la más larga que permita (puedes renovarlo cuando venza).</li>
-             <li><b>Repository access:</b> <i>Only select repositories</i> → elige <b>${esc(repositorio().split('/')[1] || 'IPAD')}</b>.</li>
+             <li><b>Repository access:</b> <i>Only select repositories</i> → elige <b>${esc(repositorio().split('/')[1] || 'IPAD')}</b>${E.fuentes.repositorioDatos ? ` y <b>${esc(E.fuentes.repositorioDatos.split('/')[1])}</b> (privado, para Mis fragmentos)` : ''}.</li>
              <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>.</li>
              <li>Toca <b>Generate token</b>, cópialo y pégalo aquí.</li>
            </ol>
@@ -842,6 +872,246 @@
       window.open(fav.pdf, '_blank', 'noopener');
       aviso('Se abrió el PDF oficial. Guárdalo en Archivos y luego toca “Importar PDF”.', 6000);
     }
+  }
+
+  // ------------------------------------------------------------ versión nueva desde el SERCOP (consulta desde el equipo)
+  // El portal del SERCOP solo responde a conexiones desde Ecuador: el servidor de actualización
+  // no llega, pero tu iPhone sí. Este botón consulta la página oficial desde el propio equipo,
+  // descarga el PDF marcado como vigente, calcula su SHA-256 y, si es nuevo, lo envía al
+  // repositorio como versión PENDIENTE de verificación (no reemplaza a la vigente).
+  const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+  async function sha256(bytes) { return hex(await crypto.subtle.digest('SHA-256', bytes)); }
+
+  function versionesDe(id) { return ((E.versiones || {})[id] || []).slice(); }
+
+  function elegirPdfVigente(html, base, patron) {
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    const re = patron ? new RegExp(patron, 'i') : /\.pdf$/i;
+    const cands = [];
+    for (const a of dom.querySelectorAll('a[href]')) {
+      let url;
+      try { url = new URL(a.getAttribute('href'), base).href; } catch { continue; }
+      if (!/\.pdf(\?|$)/i.test(url)) continue;
+      const nombre = decodeURIComponent(url.split('?')[0].split('/').pop());
+      if (!re.test(nombre)) continue;
+      const bloque = a.closest('tr, li, article, .elementor-widget-container, div') || a;
+      const ctx = norm(bloque.textContent || '');
+      const fecha = (url.match(/\/uploads\/(\d{4})\/(\d{2})\//) || []).slice(1).join('-');
+      cands.push({ url, nombre, vigente: /vigente/.test(ctx) && !/derogad/.test(ctx), derogado: /derogad/.test(ctx), fecha });
+    }
+    if (!cands.length) return null;
+    cands.sort((x, y) => (y.vigente - x.vigente) || (x.derogado - y.derogado) || (y.fecha || '').localeCompare(x.fecha || ''));
+    return cands[0];
+  }
+
+  async function aBase64(bytes) {
+    return new Promise((ok, mal) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result).split(',')[1]);
+      fr.onerror = () => mal(fr.error);
+      fr.readAsDataURL(new Blob([bytes]));
+    });
+  }
+  const textoA64 = s => aBase64(new TextEncoder().encode(s));
+  const b64ATexto = b => new TextDecoder().decode(Uint8Array.from(atob(String(b).replace(/\s/g, '')), c => c.charCodeAt(0)));
+
+  async function buscarEnSercop(favId) {
+    const fav = favPorId(favId);
+    const est = document.getElementById('sercop-estado');
+    const pintar = h => { if (est) est.innerHTML = h; };
+    if (!fav) return;
+    pintar(`<div class="info-caja">Consultando la página oficial del SERCOP desde este equipo…</div>`);
+    let elegido = null, bytes = null, paso = 'página';
+    try {
+      try {
+        const r = await fetch(fav.pagina, { mode: 'cors', cache: 'no-store' });
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        elegido = elegirPdfVigente(await r.text(), fav.pagina, fav.patronPdf);
+      } catch (e) { console.warn('SERCOP página', e); }
+      if (!elegido && fav.pdf) elegido = { url: fav.pdf, nombre: fav.pdf.split('/').pop(), vigente: false, conocido: true };
+      if (!elegido) throw new Error('no se encontró el enlace al PDF');
+      paso = 'PDF';
+      pintar(`<div class="info-caja">Descargando <b>${esc(elegido.nombre)}</b>…</div>`);
+      const r2 = await fetch(elegido.url, { mode: 'cors', cache: 'no-store' });
+      if (!r2.ok) throw new Error('HTTP ' + r2.status);
+      bytes = new Uint8Array(await r2.arrayBuffer());
+      if (String.fromCharCode(...bytes.slice(0, 5)) !== '%PDF-') throw new Error('la respuesta no es un PDF');
+    } catch (e) {
+      console.warn('SERCOP', e);
+      pintar(`<div class="alerta-caja"><b>El navegador no permitió descargar el ${paso} automáticamente</b> (${esc(e.message || e)}). El portal del SERCOP bloquea las descargas hechas desde otra página.
+        <ol class="pasos"><li>Toca <b>Abrir el PDF del SERCOP</b> y guárdalo con <b>Compartir → Guardar en Archivos</b>.</li><li>Vuelve y toca <b>Importar PDF</b>: la app lo compara con la versión vigente y, si es distinto, lo envía a revisión.</li></ol>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn peq oro" href="${esc((elegido && elegido.url) || fav.pdf || fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Abrir el PDF del SERCOP</a><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Página oficial</a><a class="btn peq primario" href="#/importar/${esc(fav.id)}">${icono.subir} Importar PDF</a></div></div>`);
+      return;
+    }
+    const sha = await sha256(bytes);
+    const conocida = versionesDe(fav.id).find(v => v.sha256 === sha) || ((E.oficial || {})[fav.id] && E.oficial[fav.id].sha256 === sha ? { estado: 'vigente' } : null);
+    const cuando = new Date().toLocaleString('es-EC', { dateStyle: 'medium', timeStyle: 'short' });
+    const det = `<div class="s" style="font-size:13px;color:var(--texto-2);margin-top:6px;word-break:break-all">${esc(elegido.nombre)} · ${(bytes.length / 1024).toFixed(0)} KB · SHA-256 ${sha.slice(0, 16)}… · consultado ${esc(cuando)}${elegido.vigente ? ' · marcado como vigente en el portal' : ''}</div>`;
+    if (conocida) {
+      const txt = { vigente: 'Es la misma versión que ya tienes como vigente. No hay cambios.', pendiente: 'Esta versión ya está registrada y pendiente de tu verificación (mira el aviso de arriba).', anterior: 'Es una versión anterior que ya fue reemplazada.', descartada: 'Esta versión fue descartada anteriormente.' }[conocida.estado] || 'Esta versión ya está registrada.';
+      pintar(`<div class="info-caja"><b>${esc(txt)}</b>${det}</div>`);
+      return;
+    }
+    E.pdfSercop = { bytes, fav: fav.id, sha, elegido };
+    if (!LS.get('tokenGitHub', '')) {
+      pintar(`<div class="alerta-caja"><b>El SERCOP publica un PDF distinto al vigente.</b>${det}
+        <p style="margin:8px 0 0">Para registrarlo en todos tus equipos activa <a href="#/biblioteca">Compartir en todos tus equipos</a>. También puedes verlo solo en este equipo.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn peq" data-accion="sercop-local">Ver en este equipo</button></div></div>`);
+      return;
+    }
+    try {
+      pintar(`<div class="info-caja">Versión nueva detectada. Enviándola a revisión…${det}</div>`);
+      await subirAlRepositorio(bytes, fav.id, { origen: 'SERCOP (consulta desde el equipo)', url: elegido.url, nombre: elegido.nombre, consultado: new Date().toISOString(), sha256: sha });
+      pintar(`<div class="alerta-caja"><b>Versión nueva enviada a revisión.</b> En unos minutos aparecerá aquí como <i>pendiente</i>, con su fecha de reforma, los datos de vigencia y las publicaciones del Registro Oficial relacionadas, para que la marques como verificada. Mientras tanto se sigue usando la versión vigente.${det}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><a class="btn peq" href="${esc(elegido.url)}" target="_blank" rel="noopener">${icono.externo} Ver PDF oficial</a><button class="btn peq" data-accion="sercop-local">Ver ya en este equipo (sin verificar)</button></div></div>`);
+    } catch (e) {
+      pintar(`<div class="alerta-caja">Se descargó la versión nueva, pero no se pudo enviar: ${esc(e.message)}${det}<div style="margin-top:10px"><button class="btn peq" data-accion="sercop-local">Ver en este equipo</button></div></div>`);
+    }
+  }
+
+  // ------------------------------------------------------------ revisión de versiones (administrador)
+  async function leerJSONRepo(repo, ruta) {
+    const r = await llamarGitHub(`repos/${repo}/contents/${ruta}`, { permitir404: true });
+    if (!r) return { datos: null, sha: null };
+    return { datos: JSON.parse(b64ATexto(r.content || '') || 'null'), sha: r.sha };
+  }
+
+  async function escribirJSONRepo(repo, ruta, mezclar, mensaje) {
+    for (let intento = 0; intento < 3; intento++) {
+      const { datos, sha } = await leerJSONRepo(repo, ruta);
+      const nuevo = mezclar(datos);
+      if (nuevo === null) return datos;
+      try {
+        await llamarGitHub(`repos/${repo}/contents/${ruta}`, {
+          method: 'PUT', conflicto: true,
+          body: JSON.stringify({ message: mensaje, content: await textoA64(JSON.stringify(nuevo, null, 1) + '\n'), ...(sha ? { sha } : {}) }),
+        });
+        return nuevo;
+      } catch (e) { if (e.conflicto && intento < 2) continue; throw e; }
+    }
+  }
+
+  async function decidirVersion(favId, sha, accion) {
+    if (!LS.get('tokenGitHub', '')) { aviso('Activa “Compartir en todos tus equipos” en Biblioteca para poder verificar versiones.', 7000); location.hash = '#/biblioteca'; return; }
+    const v = versionesDe(favId).find(x => x.sha256 === sha);
+    const pregunta = accion === 'verificar'
+      ? '¿Confirmas que revisaste el documento oficial y que esta versión es la vigente? Pasará a usarse en todos tus equipos y la actual quedará como versión anterior.'
+      : '¿Descartar esta versión? La vigente se mantiene sin cambios.';
+    if (!confirm(pregunta)) return;
+    try {
+      await escribirJSONRepo(repositorio(), 'data/aprobaciones.json', d => ({ ...(d || {}), [sha]: { accion, fecha: new Date().toISOString(), documento: favId, archivo: v ? v.archivo : '' } }),
+        `${accion === 'verificar' ? 'Verificar' : 'Descartar'} versión ${sha.slice(0, 10)} de ${favId.toUpperCase()}`);
+      E.decisiones = { ...(E.decisiones || {}), [sha]: accion };
+      aviso(accion === 'verificar' ? 'Versión verificada. En unos minutos se aplicará en todos tus equipos.' : 'Versión descartada.', 6000);
+      render();
+    } catch (e) { aviso('No se pudo registrar: ' + e.message, 8000); }
+  }
+
+  function cajaPendientes(fav) {
+    const vs = versionesDe(fav.id);
+    const vig = vs.find(v => v.estado === 'vigente');
+    const pend = vs.filter(v => v.estado === 'pendiente');
+    if (!pend.length) return '';
+    return pend.map(p => {
+      const dec = (E.decisiones || {})[p.sha256];
+      const ro = (p.ro || []).slice(0, 5);
+      return `<div class="alerta-caja revision"><b>Versión nueva pendiente de verificación</b> · detectada el ${fechaCorta(p.detectado)} (${esc(p.origen || 'origen no indicado')})
+        <ul class="pasos">
+          <li><b>Archivo:</b> ${esc(p.nombre || p.archivo.split('/').pop())} · ${(p.bytes / 1024).toFixed(0)} KB</li>
+          <li><b>Última reforma que declara:</b> ${p.reforma ? fechaLarga(p.reforma) : 'no detectada'}${vig ? ` (vigente actual: ${vig.reforma ? fechaLarga(vig.reforma) : 'sin fecha'})` : ''}</li>
+          ${p.vigencia ? `<li><b>Datos de vigencia:</b> ${esc(p.vigencia)}</li>` : ''}
+          <li><b>SHA-256:</b> <code>${esc(p.sha256.slice(0, 20))}…</code>${vig ? ` · vigente <code>${esc(vig.sha256.slice(0, 20))}…</code>` : ''}</li>
+          ${p.url ? `<li><b>Fuente:</b> <a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(new URL(p.url).hostname)} ↗</a> · consultado ${fechaCorta(p.consultado)}</li>` : ''}
+          <li><b>Registro Oficial:</b> ${ro.length ? ro.map(n => `${n.coincide ? '<span class="etiqueta ok">coincide</span> ' : ''}${fechaCorta(n.fecha)} · ${esc(n.edicion)} — ${esc(n.texto.slice(0, 120))} <a href="${esc(n.url)}" target="_blank" rel="noopener">ver ↗</a>`).join('<br>') : 'sin publicaciones relacionadas en las novedades recientes'}</li>
+        </ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="btn peq" href="${esc(p.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF nuevo</a>
+          ${vig ? `<a class="btn peq" href="${esc(vig.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF vigente</a>` : ''}
+          ${dec ? `<span class="etiqueta ok">${dec === 'verificar' ? 'Verificada: se aplicará en unos minutos' : 'Descartada'}</span>`
+            : `<button class="btn peq primario" data-accion="ver-verificar" data-fav="${esc(fav.id)}" data-sha="${esc(p.sha256)}">Marcar como verificada</button><button class="btn peq" data-accion="ver-descartar" data-fav="${esc(fav.id)}" data-sha="${esc(p.sha256)}">Descartar</button>`}
+        </div></div>`;
+    }).join('');
+  }
+
+  function historialVersiones(fav) {
+    const vs = versionesDe(fav.id).sort((a, b) => (b.detectado || '').localeCompare(a.detectado || ''));
+    if (!vs.length) return '';
+    const etq = { vigente: 'ok', pendiente: 'alerta', anterior: 'pend', descartada: 'pend' };
+    return `<details class="tarjeta historial"><summary>Historial de versiones (${vs.length})</summary>
+      <div class="lista">${vs.map(v => `<div class="fila"><div class="grow">
+        <div class="t"><span class="etiqueta ${etq[v.estado] || 'pend'}">${esc(v.estado)}</span> ${v.reforma ? 'Reforma ' + fechaCorta(v.reforma) : 'Sin fecha de reforma'}</div>
+        <div class="s">${esc(v.origen || '')} · consultado ${fechaCorta(v.consultado)} · detectado ${fechaCorta(v.detectado)}${v.ultima_consulta ? ' · última comprobación ' + fechaCorta(v.ultima_consulta) : ''}</div>
+        <div class="s" style="word-break:break-all">${esc(v.nombre || '')} · SHA-256 ${esc(v.sha256.slice(0, 16))}…${v.vigencia ? ' · ' + esc(v.vigencia) : ''}</div>
+      </div><div style="display:flex;flex-direction:column;gap:6px"><a class="btn peq" href="${esc(v.archivo)}" target="_blank" rel="noopener">${icono.pdf} PDF</a>${v.url ? `<a class="btn peq" href="${esc(v.url)}" target="_blank" rel="noopener">Fuente</a>` : ''}</div></div>`).join('')}</div></details>`;
+  }
+
+  // ------------------------------------------------------------ Mis fragmentos en todos los equipos
+  // Se guardan en un repositorio PRIVADO aparte (fuentes.repositorioDatos), con el mismo permiso
+  // de GitHub. Fusión sin pérdidas: cada fragmento lleva su fecha de cambio y los borrados dejan
+  // una marca, así gana el cambio más reciente aunque hayas usado dos equipos sin conexión.
+  const RUTA_FRAGS = 'fragmentos.json';
+  E.sync = { estado: 'apagado', mensaje: '' };
+
+  function marcarCambioFragmentos(clave, borrado) {
+    const t = new Date().toISOString();
+    const borr = LS.get('guardadosBorrados', {});
+    if (borrado) borr[clave] = t; else delete borr[clave];
+    LS.set('guardadosBorrados', borr);
+    clearTimeout(E._tSync);
+    E._tSync = setTimeout(sincronizarFragmentos, 1500);
+    return t;
+  }
+
+  function fusionarFragmentos(a, b) {
+    const items = new Map(), borr = { ...(a.borrados || {}) };
+    for (const [k, t] of Object.entries(b.borrados || {})) if (!borr[k] || t > borr[k]) borr[k] = t;
+    for (const g of [...(a.guardados || []), ...(b.guardados || [])]) {
+      const t = g.t || g.fecha || '';
+      const prev = items.get(g.clave);
+      if (!prev || t > (prev.t || prev.fecha || '')) items.set(g.clave, { ...g, t });
+    }
+    const guardados = [...items.values()].filter(g => !(borr[g.clave] && borr[g.clave] >= g.t))
+      .sort((x, y) => (y.t || '').localeCompare(x.t || ''));
+    for (const k of Object.keys(borr)) if (items.has(k) && items.get(k).t > borr[k]) delete borr[k];
+    return { guardados, borrados: borr };
+  }
+
+  async function sincronizarFragmentos() {
+    const repo = E.fuentes.repositorioDatos;
+    if (!repo || !LS.get('tokenGitHub', '') || !navigator.onLine) { E.sync = { estado: 'apagado', mensaje: '' }; return; }
+    if (E._sincronizando) { E._otraVez = true; return; }
+    E._sincronizando = true;
+    try {
+      const local = { guardados: LS.get('guardados', []), borrados: LS.get('guardadosBorrados', {}) };
+      let resultado = null;
+      await escribirJSONRepo(repo, RUTA_FRAGS, remoto => {
+        resultado = fusionarFragmentos(local, remoto || {});
+        const igual = remoto && JSON.stringify(fusionarFragmentos(remoto, {})) === JSON.stringify(resultado);
+        return igual ? null : { ...resultado, actualizado: new Date().toISOString() };
+      }, 'Sincronizar Mis fragmentos');
+      // Solo se aplica lo remoto si no hubo cambios locales mientras tanto.
+      if (resultado && JSON.stringify(LS.get('guardados', [])) === JSON.stringify(local.guardados)) {
+        const antes = JSON.stringify(local.guardados);
+        LS.set('guardados', resultado.guardados); LS.set('guardadosBorrados', resultado.borrados);
+        if (antes !== JSON.stringify(resultado.guardados) && ['guardados', 'doc'].includes(ruta().partes[0])) render();
+      }
+      E.sync = { estado: 'ok', mensaje: 'Sincronizado ' + new Date().toLocaleTimeString('es-EC', { hour: '2-digit', minute: '2-digit' }) };
+    } catch (e) {
+      console.warn('Sincronizar fragmentos', e);
+      E.sync = { estado: 'error', mensaje: /acceso|permiso/.test(e.message) ? `El permiso de GitHub no incluye el repositorio privado ${repo.split('/')[1]}. Edítalo en GitHub y agrégalo (Contents: Read and write).` : 'No se pudo sincronizar: ' + e.message };
+    } finally {
+      E._sincronizando = false;
+      const est = document.getElementById('sync-estado'); if (est) est.outerHTML = estadoSyncHTML();
+      if (E._otraVez) { E._otraVez = false; setTimeout(sincronizarFragmentos, 300); }
+    }
+  }
+
+  function estadoSyncHTML() {
+    const repo = E.fuentes.repositorioDatos;
+    if (!repo) return '<span id="sync-estado"></span>';
+    if (!LS.get('tokenGitHub', '')) return `<p id="sync-estado" class="sync-estado">Solo en este equipo. <a href="#/biblioteca">Activa “Compartir en todos tus equipos”</a> para verlos también en tu iPhone, iPad y computador.</p>`;
+    if (E.sync.estado === 'error') return `<p id="sync-estado" class="sync-estado error">${esc(E.sync.mensaje)}</p>`;
+    return `<p id="sync-estado" class="sync-estado">${E.sync.estado === 'ok' ? '✓ ' + esc(E.sync.mensaje) + ' · en todos tus equipos' : 'Sincronizando con tus equipos…'}</p>`;
   }
 
   // ------------------------------------------------------------ selección y exportación
@@ -882,7 +1152,7 @@
       const v = (document.getElementById('gh-token').value || '').trim();
       if (!v) { aviso('Pega el token de GitHub'); return; }
       LS.set('tokenGitHub', v);
-      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); }
+      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); sincronizarFragmentos(); }
       catch (err) { LS.set('tokenGitHub', ''); aviso('No se activó: ' + err.message, 8000); }
       render(); return;
     }
@@ -900,8 +1170,8 @@
       const lista = LS.get('guardados', []);
       const i = lista.findIndex(g => g.clave === clave);
       if (i >= 0) { lista.splice(i, 1); b.classList.remove('on'); aviso('Quitado de Mis fragmentos'); }
-      else { const [docId, id] = clave.split('::'); lista.unshift({ clave, docId, id, fecha: hoyISO() }); b.classList.add('on'); aviso('Guardado en Mis fragmentos'); }
-      LS.set('guardados', lista); return;
+      else { const [docId, id] = clave.split('::'); lista.unshift({ clave, docId, id, fecha: hoyISO(), t: new Date().toISOString() }); b.classList.add('on'); aviso('Guardado en Mis fragmentos'); }
+      LS.set('guardados', lista); marcarCambioFragmentos(clave, i >= 0); return;
     }
     if (acc === 'copiar' && clave) {
       const f = fragDeClave(clave);
@@ -928,6 +1198,13 @@
     }
     if (acc === 'elegir-pdf') { document.getElementById('archivo-pdf').click(); return; }
     if (acc === 'obtener') return obtenerOficial(b.dataset.fav);
+    if (acc === 'sercop') return buscarEnSercop(b.dataset.fav);
+    if (acc === 'sercop-local' && E.pdfSercop) {
+      const { bytes, fav, elegido } = E.pdfSercop;
+      location.hash = '#/importar/' + fav; await new Promise(r2 => setTimeout(r2, 60));
+      return procesarPDF(bytes.slice(), elegido.nombre);
+    }
+    if (acc === 'ver-verificar' || acc === 'ver-descartar') return decidirVersion(b.dataset.fav, b.dataset.sha, acc === 'ver-verificar' ? 'verificar' : 'descartar');
     if (acc === 'confirmar-import') return confirmarImport();
     if (acc === 'cancelar-import') { E.docPendiente = null; document.getElementById('imp-estado').innerHTML = ''; return; }
     if (acc === 'borrar-doc') {
@@ -960,6 +1237,8 @@
     pintarMenu();
     render();
     sincronizarOficiales();
+    sincronizarFragmentos();
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarFragmentos(); });
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW', err));
     }
