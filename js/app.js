@@ -654,7 +654,7 @@
       <div class="encabezado"><div><h1>Biblioteca</h1><p>Importa PDF oficiales, consulta la normativa vigente de la Contraloría y accede a las fuentes.</p></div></div>
       <section class="tarjeta" style="padding:22px" id="importar">
         <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Importar un PDF oficial</h2>
-        <p style="margin:0 0 14px;color:var(--texto-2)">El archivo se procesa en tu iPad y no se envía a ningún servidor. Se divide en artículos para buscarlo y exportarlo.</p>
+        <p style="margin:0 0 14px;color:var(--texto-2)">El archivo se procesa en tu equipo y se divide en artículos para buscarlo y exportarlo. Si activas <a href="#compartir" onclick="document.getElementById('compartir').scrollIntoView();return false">Compartir en todos tus equipos</a>, la LOSNCP y el Reglamento que importes aparecerán también en tus otros equipos.</p>
         <div class="rejilla-2">
           <label class="campo">Documento
             <select id="imp-tipo">
@@ -672,6 +672,7 @@
         </div>
         <div id="imp-estado" style="margin-top:14px"></div>
       </section>
+      ${tarjetaCompartir()}
       ${importados.length ? `<h2 class="seccion">Documentos importados</h2><div class="tarjeta lista">${importados.map(d => `
         <div class="fila"><div class="grow"><a class="t" href="#/doc/${esc(d.id)}" style="text-decoration:none">${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</a>
         <div class="s">${(d.articulos || []).length} ${d.modo === 'paginas' ? 'páginas' : 'unidades'} · ${d.version ? 'última reforma ' + fechaCorta(d.version) + ' · ' : ''}importado el ${fechaCorta(d.importado)} · ${esc(d.archivo || '')}</div></div>
@@ -702,6 +703,7 @@
   }
 
   async function procesarPDF(datos, nombreArchivo) {
+    E.pdfPendiente = datos.slice(); // pdf.js puede transferir el búfer original al worker
     const tipo = (document.getElementById('imp-tipo') || {}).value || E.importPendiente || 'otro';
     const nombre = ((document.getElementById('imp-nombre') || {}).value || '').trim();
     const est = document.getElementById('imp-estado');
@@ -748,6 +750,81 @@
     pintarMenu();
     aviso('Documento guardado: ' + doc.titulo);
     location.hash = '#/doc/' + doc.id;
+    const bytes = E.pdfPendiente; E.pdfPendiente = null;
+    const fav = favPorId(doc.id);
+    if (fav && fav.modo === 'importar' && bytes) {
+      if (!LS.get('tokenGitHub', '')) {
+        setTimeout(() => aviso('Guardado solo en este equipo. Para tenerlo en todos tus equipos, activa “Compartir en todos tus equipos” en Biblioteca.', 7000), 2500);
+        return;
+      }
+      try {
+        aviso('Compartiendo en todos tus equipos…', 4000);
+        await subirAlRepositorio(bytes, doc.id);
+        aviso('Listo: en unos minutos estará en todos tus equipos.', 6000);
+      } catch (e) { aviso('No se pudo compartir: ' + e.message, 8000); }
+    }
+  }
+
+  // ------------------------------------------------------------ compartir PDF entre equipos (GitHub)
+  // El PDF se guarda en data/subir/ del repositorio; la actualización automática lo reconoce,
+  // lo compara con las fuentes oficiales y publica la versión más reciente para todos los equipos.
+  function repositorio() {
+    if (E.fuentes.repositorio) return E.fuentes.repositorio;
+    const usuario = location.hostname.split('.')[0], repo = location.pathname.split('/').filter(Boolean)[0];
+    return usuario && repo ? usuario + '/' + repo : '';
+  }
+
+  async function llamarGitHub(ruta, opciones = {}) {
+    const token = LS.get('tokenGitHub', '');
+    const r = await fetch('https://api.github.com/' + ruta, {
+      ...opciones,
+      headers: { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + token, 'X-GitHub-Api-Version': '2022-11-28', ...(opciones.headers || {}) },
+    });
+    if (r.status === 401) throw new Error('el permiso de GitHub no es válido o venció. Revísalo en Biblioteca.');
+    if (r.status === 403 || r.status === 404) throw new Error('el permiso de GitHub no tiene acceso de escritura a este repositorio.');
+    if (!r.ok) throw new Error('GitHub respondió ' + r.status);
+    return r.json();
+  }
+
+  async function subirAlRepositorio(bytes, id) {
+    const contenido = await new Promise((ok, mal) => {
+      const fr = new FileReader();
+      fr.onload = () => ok(String(fr.result).split(',')[1]);
+      fr.onerror = () => mal(fr.error);
+      fr.readAsDataURL(new Blob([bytes], { type: 'application/pdf' }));
+    });
+    const nombre = `${id}-${new Date().toISOString().replace(/[^\d]/g, '').slice(0, 14)}.pdf`;
+    return llamarGitHub(`repos/${repositorio()}/contents/data/subir/${nombre}`, {
+      method: 'PUT',
+      body: JSON.stringify({ message: `Subir ${id.toUpperCase()} desde la app`, content: contenido }),
+    });
+  }
+
+  async function probarGitHub() {
+    const info = await llamarGitHub('repos/' + repositorio());
+    if (!info.permissions || !info.permissions.push) throw new Error('el permiso no permite subir archivos (Contents: Read and write).');
+    return info;
+  }
+
+  function tarjetaCompartir() {
+    const activo = !!LS.get('tokenGitHub', '');
+    return `<section class="tarjeta" style="padding:22px" id="compartir">
+      <h2 style="margin:0 0 4px;font:600 20px var(--serif)">Compartir en todos tus equipos</h2>
+      ${activo
+        ? `<p style="margin:0 0 12px;color:var(--texto-2)"><span class="etiqueta ok">Activado en este equipo</span> Cuando importes la LOSNCP o el Reglamento, el PDF se publica solo y aparece en tu iPad, iPhone y computador en unos minutos.</p>
+           <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" data-accion="gh-probar">Probar conexión</button><button class="btn" data-accion="gh-quitar">Desactivar en este equipo</button></div>`
+        : `<p style="margin:0 0 10px;color:var(--texto-2)">Para que la app pueda publicar los PDF que importes, dale un permiso de GitHub limitado a este repositorio. Se hace una sola vez por equipo:</p>
+           <ol class="pasos">
+             <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Nuevo token</a> (inicia sesión si te lo pide).</li>
+             <li><b>Token name:</b> Normativa CP. <b>Expiration:</b> la más larga que permita (puedes renovarlo cuando venza).</li>
+             <li><b>Repository access:</b> <i>Only select repositories</i> → elige <b>${esc(repositorio().split('/')[1] || 'IPAD')}</b>.</li>
+             <li><b>Permissions → Repository permissions → Contents:</b> <i>Read and write</i>.</li>
+             <li>Toca <b>Generate token</b>, cópialo y pégalo aquí.</li>
+           </ol>
+           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><input id="gh-token" type="password" autocomplete="off" placeholder="github_pat_…" style="flex:1;min-width:220px;padding:10px 12px;border-radius:10px;border:1px solid var(--borde);background:var(--papel);font-size:16px"><button class="btn primario" data-accion="gh-guardar">Activar</button></div>
+           <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">El permiso se guarda solo en este equipo y únicamente puede modificar archivos de este repositorio.</p>`}
+      <div id="gh-estado" style="margin-top:10px"></div>
+    </section>`;
   }
 
   async function obtenerOficial(favId) {
@@ -801,6 +878,19 @@
     const acc = b.dataset.accion;
     const art = b.closest('.art');
     const clave = art && art.dataset.clave;
+    if (acc === 'gh-guardar') {
+      const v = (document.getElementById('gh-token').value || '').trim();
+      if (!v) { aviso('Pega el token de GitHub'); return; }
+      LS.set('tokenGitHub', v);
+      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); }
+      catch (err) { LS.set('tokenGitHub', ''); aviso('No se activó: ' + err.message, 8000); }
+      render(); return;
+    }
+    if (acc === 'gh-probar') {
+      try { await probarGitHub(); aviso('Conexión correcta con GitHub'); } catch (err) { aviso('Falló: ' + err.message, 8000); }
+      return;
+    }
+    if (acc === 'gh-quitar') { LS.set('tokenGitHub', ''); aviso('Desactivado en este equipo'); render(); return; }
     if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }
     if (acc === 'sel' && clave) {
       if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
