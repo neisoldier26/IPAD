@@ -82,11 +82,12 @@ window.ENG = (() => {
     return null;
   };
   const activo = (r, hoy) => r.tipo === 'medicamento' && (!r.fin || r.fin >= (hoy || hoyISO())) && (!r.inicio || r.inicio <= (hoy || hoyISO()));
-  const dosisMg = r => { const d = +r.dosis; if (!(d > 0)) return null; if (r.unidad === 'mL' && +r.conc > 0) return d * +r.conc; if (r.unidad === 'mL' && !(+r.conc > 0)) return null; if (r.unidad === 'gotas' && +r.conc > 0) return d * +r.conc; return ['mg', 'UI', 'g', 'mcg', 'puff'].includes(r.unidad || 'mg') ? d : null; };
+  const comoML = r => r && r.unidad === 'cc' ? { ...r, unidad: 'mL' } : r;
+  const dosisMg = r0 => { const r = comoML(r0), d = +r.dosis; if (!(d > 0)) return null; if (r.unidad === 'mL' && +r.conc > 0) return d * +r.conc; if (r.unidad === 'mL' && !(+r.conc > 0)) return null; if (r.unidad === 'gotas' && +r.conc > 0) return d * +r.conc; return ['mg', 'UI', 'g', 'mcg', 'puff'].includes(r.unidad || 'mg') ? d : null; };
 
   /* Evalúa una prescripción: devuelve [{lvl, t}] */
-  const evalDosis = (r, p, pesoKg, m) => {
-    const d = buscarMed(r.nombre), out = [];
+  const evalDosis = (r0, p, pesoKg, m) => {
+    const r = comoML(r0), d = buscarMed(r.nombre), out = [];
     if (!d) return { d: null, res: out };
     if (d.prohibe && m != null && m < d.prohibe[0]) out.push({ lvl: d.prohibe[1], t: d.prohibe[2] });
     if (d.minA && m != null && m < d.minA && !d.prohibe) out.push({ lvl: 'att', t: d.n + ': uso habitual a partir de los ' + edadTexto(d.minA) + '. Confirmar indicación con el pediatra.' });

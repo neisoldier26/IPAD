@@ -29,6 +29,14 @@ window.instalarTrat = function (S) {
   const intervalo = r => { const c = +r.cadaH; if (c > 0) return c; const f = +r.frecuencia; return f > 0 ? Math.round(24 / f * 10) / 10 : 0; };
   function plan(r) {
     const ih = intervalo(r), ini = pDT((r.inicio || '') + 'T' + (r.hora || '08:00')), dias = +r.dias;
+    if (r.continuo) {
+      // Uso permanente: se muestra una ventana móvil de ayer, hoy y mañana.
+      if (!ih || !ini) return null;
+      const h0 = new Date(); h0.setHours(0, 0, 0, 0);
+      const desde = Math.max(ini.getTime(), h0.getTime() - 864e5), hasta = h0.getTime() + 2 * 864e5, paso = ih * 36e5, slots = [];
+      for (let t = ini.getTime() + Math.ceil((desde - ini.getTime()) / paso) * paso; t < hasta; t += paso) slots.push(new Date(t));
+      return { ih, n: slots.length, slots, fin: new Date(hasta), ini: slots[0] || ini, continuo: true };
+    }
     if (!ih || !ini || !(dias > 0)) return null;
     const n = Math.max(1, Math.round(dias * 24 / ih)), slots = [];
     for (let k = 0; k < n; k++) slots.push(new Date(ini.getTime() + k * ih * 36e5));
@@ -38,12 +46,12 @@ window.instalarTrat = function (S) {
     const pl = plan(r), tomas = tomasDe(p.id, r.id), porSlot = new Map(tomas.filter(t => t.prog).map(t => [t.prog, t]));
     const dadas = tomas.filter(t => t.estado === 'dada' || t.estado === 'vomito');
     if (!pl) return { pl, tomas, dadas, porSlot };
-    const filas = pl.slots.map(d => { const k = dtISO(d), t = porSlot.get(k); let st = t ? t.estado : d.getTime() < ahora.getTime() - 60 * 6e4 ? 'atrasada' : 'pendiente'; return { d, k, t, st }; });
-    const sig = filas.find(f => !f.t && f.st !== 'atrasada') || null, atr = filas.filter(f => f.st === 'atrasada');
+    const filas = pl.slots.map(d => { const k = dtISO(d), t = porSlot.get(k); let st = t ? t.estado : d.getTime() < ahora.getTime() - 60 * 6e4 ? (pl.continuo && d.getTime() < ahora.getTime() - 12 * 36e5 ? 'sinreg' : 'atrasada') : 'pendiente'; return { d, k, t, st }; });
+    const sig = filas.find(f => !f.t && f.st === 'pendiente') || null, atr = filas.filter(f => f.st === 'atrasada');
     const dadasProg = filas.filter(f => f.t && (f.t.estado === 'dada' || f.t.estado === 'vomito')).length;
     const restMs = pl.fin.getTime() - ahora.getTime();
-    const diasRest = restMs <= 0 ? 0 : Math.ceil(restMs / 864e5);
-    const terminado = !filas.some(f => !f.t && f.st === 'pendiente');
+    const diasRest = pl.continuo ? null : restMs <= 0 ? 0 : Math.ceil(restMs / 864e5);
+    const terminado = pl.continuo ? false : !filas.some(f => !f.t && f.st === 'pendiente');
     return { pl, tomas, dadas, porSlot, filas, sig, atr, dadasProg, diasRest, terminado, adh: filas.filter(f => f.d <= ahora || f.t).length ? Math.round(dadasProg / Math.max(1, filas.filter(f => f.d <= ahora || f.t).length) * 100) : 100 };
   }
   function evolucion(lista) {
@@ -63,8 +71,9 @@ window.instalarTrat = function (S) {
     const eps = episodios(p.id), act = eps.filter(e => e.estado !== 'resuelto'), res = eps.filter(e => e.estado === 'resuelto');
     const sueltos = recsDe(p.id).filter(r => r.tipo === 'medicamento' && !r.episodio && E.activo(r));
     el.innerHTML = `<div class="top" style="margin:0 0 14px"><div><h2 style="margin:0">Enfermedades y tratamientos</h2><p class="note">Registre cuando ${esc(p.nombre)} se enferma: síntomas, receta con horario y cada dosis que recibe.</p></div><button class="btn p" data-a="t-ep-nuevo">${ic('plus', 16)} Nueva enfermedad</button></div>
-    ${act.length ? act.map(e => tarjetaEpisodio(p, e)).join('') : `<section class="card"><div class="empty"><b>Sin enfermedades en curso</b>Cuando ${esc(p.nombre)} se enferme, toque «Nueva enfermedad» para registrar los síntomas y la receta.</div></section>`}
-    ${sueltos.length ? `<section class="card" style="margin-top:16px"><header><div><h2>Medicamentos de uso continuo</h2><p>Puede registrar cada toma también aquí</p></div></header>${sueltos.map(r => bloqueMed(p, r, true)).join('')}</section>` : ''}
+    ${(() => { const ep = act.length ? act.map(e => tarjetaEpisodio(p, e)).join('') : `<section class="card"><div class="empty"><b>Sin enfermedades en curso</b>Cuando ${esc(p.nombre)} se enferme, toque «Nueva enfermedad» para registrar los síntomas y la receta.</div></section>`;
+      const co = sueltos.length ? `<section class="card" style="margin-${act.length ? 'top' : 'bottom'}:16px"><header><div><h2>Medicamentos de uso continuo</h2><p>Registre aquí cada toma de la medicación diaria</p></div></header>${sueltos.map(r => bloqueMed(p, r, true)).join('')}</section>` : '';
+      return act.length ? ep + co : co + ep; })()}
     ${res.length ? `<section class="card" style="margin-top:16px"><header><div><h2>Historial de enfermedades</h2><p>${res.length} episodios cerrados</p></div></header><div class="scroll"><table class="stack"><thead><tr><th>Enfermedad</th><th>Periodo</th><th>Diagnóstico</th><th>Medicamentos</th><th></th></tr></thead><tbody>${res.map(e => `<tr><td><b>${esc(e.titulo)}</b></td><td>${fF(e.inicio)} – ${fF(e.fin)}</td><td>${esc(e.diagnostico || '')}</td><td>${esc(medsDe(p.id, e.id).map(m => m.nombre).join(', '))}</td><td class="acts"><button class="ib" data-a="t-ep-pdf" data-v="${esc(e.id)}" title="Informe PDF" aria-label="Informe PDF">${ic('down')}</button><button class="ib" data-a="t-ep-ver" data-v="${esc(e.id)}" aria-label="Ver">${ic('eye')}</button></td></tr>`).join('')}</tbody></table></div></section>` : ''}`;
     el.querySelectorAll('[data-sg]').forEach(f => { const ep = recsDe(p.id).find(r => r.id === f.dataset.sg); if (ep) grafSint(f, p, ep); });
   }
@@ -87,24 +96,26 @@ window.instalarTrat = function (S) {
   function bloqueMed(p, r, continuo, soloLectura) {
     const s = estado(p, r), ih = intervalo(r);
     const dosis = `${r.dosis || ''} ${r.unidad || ''}`.trim();
-    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
+    let cab = `<div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b>${esc(r.nombre)}</b><div class="note">${esc(dosis)}${ih ? ' cada ' + fN(ih, 1) + ' h' : r.frecuencia ? ' × ' + r.frecuencia + '/día' : ''}${r.continuo ? ' · uso permanente' : r.dias ? ' por ' + r.dias + ' días' : ''}${r.via ? ' · ' + esc(r.via) : ''}${r.indicacion ? ' · ' + esc(r.indicacion) : ''}</div></div>
       <div style="display:flex">${soloLectura ? '' : `<button class="ib" data-a="t-ics" data-v="${esc(r.id)}" title="Agregar al calendario" aria-label="Agregar al calendario">${ic('cal')}</button><button class="ib" data-a="editar" data-v="${esc(r.id)}" aria-label="Editar receta">${ic('edit')}</button>`}</div></div>`;
     if (!s.pl) {
       const ult = s.tomas[s.tomas.length - 1];
       return `<div class="card" style="box-shadow:none;padding:12px 14px;margin-bottom:10px">${cab}<div class="note" style="margin:6px 0">${s.dadas.length} ${s.dadas.length === 1 ? 'toma registrada' : 'tomas registradas'}${ult ? ' · última ' + fDT(ult.hora) : ''}${continuo ? '' : ' · agregue hora de inicio, «cada cuántas horas» y duración para programar el calendario'}</div>${soloLectura ? '' : `<button class="btn sm p" data-a="t-dar" data-v="${esc(r.id)}">${ic('check', 16)} Registrar toma</button>`}${listaTomas(p, s.tomas.slice(-5), soloLectura)}</div>`;
     }
-    const pct = Math.round(s.dadasProg / s.pl.n * 100);
+    const venc = s.filas.filter(f => f.t || f.d <= new Date()).length;
+    const pct = s.pl.continuo ? Math.round(s.dadasProg / Math.max(1, venc) * 100) : Math.round(s.dadasProg / s.pl.n * 100);
     const sig = s.sig;
-    const estadoTxt = s.terminado ? (s.atr.length ? `<span class="chip att">Tratamiento terminado · ${s.atr.length} dosis sin registrar</span>` : '<span class="chip ok">Tratamiento completo</span>') : `<span class="chip pri">${s.diasRest} ${s.diasRest === 1 ? 'día restante' : 'días restantes'}</span>`;
+    const estadoTxt = s.pl.continuo ? '<span class="chip pri">Uso permanente</span>' : s.terminado ? (s.atr.length ? `<span class="chip att">Tratamiento terminado · ${s.atr.length} dosis sin registrar</span>` : '<span class="chip ok">Tratamiento completo</span>') : `<span class="chip pri">${s.diasRest} ${s.diasRest === 1 ? 'día restante' : 'días restantes'}</span>`;
     const porDia = new Map(); s.filas.forEach(f => { const k = dISO(f.d); if (!porDia.has(k)) porDia.set(k, []); porDia.get(k).push(f); });
-    const CHIPC = { dada: 'ok', vomito: 'att', rechazo: 'urg', omitida: 'urg', atrasada: 'att', pendiente: '' };
+    const CHIPC = { dada: 'ok', vomito: 'att', rechazo: 'urg', omitida: 'urg', atrasada: 'att', pendiente: '', sinreg: '' };
     return `<div class="card" style="box-shadow:none;padding:12px 14px;margin-bottom:10px">${cab}
-      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0">${estadoTxt}<span class="chip">${s.dadasProg} de ${s.pl.n} dosis dadas</span>${s.atr.length && !s.terminado ? `<span class="chip urg">${s.atr.length} atrasada${s.atr.length > 1 ? 's' : ''}</span>` : ''}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0">${estadoTxt}<span class="chip">${s.pl.continuo ? `Ayer y hoy: ${s.dadasProg} de ${venc} dosis dadas` : `${s.dadasProg} de ${s.pl.n} dosis dadas`}</span>${s.atr.length && !s.terminado ? `<span class="chip urg">${s.atr.length} atrasada${s.atr.length > 1 ? 's' : ''}</span>` : ''}</div>
       <div class="meter" style="margin-bottom:10px"><i style="width:${pct}%"></i></div>
       ${sig && !soloLectura ? `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--pris);border-radius:10px;padding:10px 12px;margin-bottom:10px"><div><b>${sig.d < new Date() ? 'Dosis pendiente:' : 'Próxima dosis:'}</b> ${fDT(sig.d)} <span class="note">(${relativo(sig.d - new Date())})</span></div><button class="btn sm p" data-a="t-dar" data-v="${esc(r.id)}" data-k="${sig.k}">${ic('check', 16)} Dar ahora</button></div>` : ''}
-      <details ${soloLectura ? 'open' : ''}><summary class="note" style="cursor:pointer">Calendario de tomas · del ${fDia(s.pl.ini)} al ${fDia(new Date(s.pl.fin - 1))}</summary>
-      <div style="margin-top:8px">${[...porDia].map(([k, fs]) => `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)"><span class="note" style="width:76px;flex:none">${fDia(fs[0].d)}</span><div style="display:flex;flex-wrap:wrap;gap:5px">${fs.map(f => `<button class="chip ${CHIPC[f.st]}" ${soloLectura ? 'disabled' : `data-a="t-dar" data-v="${esc(r.id)}" data-k="${f.k}"`} title="${esc(f.t ? EST_T[f.t.estado][0] + ' ' + fDT(f.t.hora) + (f.t.notas ? ' · ' + f.t.notas : '') : f.st === 'atrasada' ? 'Atrasada' : 'Pendiente')}" style="cursor:pointer">${f.t ? '✓ ' : f.st === 'atrasada' ? '! ' : ''}${hhmm(f.d)}${f.t && f.t.notas ? ' ✎' : ''}</button>`).join('')}</div></div>`).join('')}</div></details>
-      ${s.tomas.filter(t => !t.prog).length ? `<p class="note" style="margin-top:8px">Tomas adicionales fuera del horario:</p>${listaTomas(p, s.tomas.filter(t => !t.prog), soloLectura)}` : ''}
+      <details ${soloLectura ? 'open' : ''}><summary class="note" style="cursor:pointer">${s.pl.continuo ? 'Tomas de ayer, hoy y mañana' : `Calendario de tomas · del ${fDia(s.pl.ini)} al ${fDia(new Date(s.pl.fin - 1))}`}</summary>
+      <div style="margin-top:8px">${[...porDia].map(([k, fs]) => `<div style="display:flex;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)"><span class="note" style="width:76px;flex:none">${fDia(fs[0].d)}</span><div style="display:flex;flex-wrap:wrap;gap:5px">${fs.map(f => `<button class="chip ${CHIPC[f.st]}" ${soloLectura ? 'disabled' : `data-a="t-dar" data-v="${esc(r.id)}" data-k="${f.k}"`} title="${esc(f.t ? EST_T[f.t.estado][0] + ' ' + fDT(f.t.hora) + (f.t.notas ? ' · ' + f.t.notas : '') : f.st === 'atrasada' ? 'Atrasada' : f.st === 'sinreg' ? 'Sin registro' : 'Pendiente')}" style="cursor:pointer">${f.t ? '✓ ' : f.st === 'atrasada' ? '! ' : ''}${hhmm(f.d)}${f.t && f.t.notas ? ' ✎' : ''}</button>`).join('')}</div></div>`).join('')}</div></details>
+      ${s.pl.continuo && s.tomas.length ? `<details style="margin-top:6px"><summary class="note" style="cursor:pointer">Historial de tomas (${s.tomas.length})</summary>${listaTomas(p, s.tomas.slice(-60), soloLectura)}</details>` : ''}
+      ${!s.pl.continuo && s.tomas.filter(t => !t.prog).length ? `<p class="note" style="margin-top:8px">Tomas adicionales fuera del horario:</p>${listaTomas(p, s.tomas.filter(t => !t.prog), soloLectura)}` : ''}
       ${!soloLectura && s.tomas.some(t => t.notas) ? `<details style="margin-top:6px"><summary class="note" style="cursor:pointer">Observaciones de las tomas</summary>${listaTomas(p, s.tomas.filter(t => t.notas), soloLectura)}</details>` : ''}
       ${soloLectura ? '' : `<button class="btn sm ghost" style="margin-top:8px" data-a="t-dar" data-v="${esc(r.id)}" data-k="">${ic('plus', 16)} Toma fuera de horario</button>`}
     </div>`;
@@ -179,6 +190,12 @@ window.instalarTrat = function (S) {
     const f = d => d.getFullYear() + p2(d.getMonth() + 1) + p2(d.getDate()) + 'T' + p2(d.getHours()) + p2(d.getMinutes()) + '00';
     const now = new Date(), st = f(new Date(now.getTime() - now.getTimezoneOffset() * 6e4)).slice(0, 15) + 'Z';
     const txt = s => String(s || '').replace(/[\\;,]/g, m => '\\' + m).replace(/\n/g, '\\n');
+    if (pl.continuo) {
+      const porDia = Math.round(24 / pl.ih), exacto = Math.abs(24 / pl.ih - porDia) < 1e-6, h0 = new Date(); h0.setHours(0, 0, 0, 0);
+      const base = pl.slots.filter(d => d >= h0).slice(0, exacto ? porDia : 1);
+      const evc = base.map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-c' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), exacto ? 'RRULE:FREQ=DAILY' : 'RRULE:FREQ=HOURLY;INTERVAL=' + Math.round(pl.ih), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + (r.dosis || '') + ' ' + (r.unidad || '')), 'DESCRIPTION:' + txt('Medicación de uso permanente' + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
+      return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Salud Familiar//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + txt('Medicación ' + p.nombre), ...evc, 'END:VCALENDAR'].join('\r\n');
+    }
     const ev = pl.slots.filter(d => d > new Date(now.getTime() - 36e5)).map((d, i) => ['BEGIN:VEVENT', 'UID:' + r.id + '-' + i + '@salud-familiar', 'DTSTAMP:' + st, 'DTSTART:' + f(d), 'DTEND:' + f(new Date(d.getTime() + 15 * 6e4)), 'SUMMARY:' + txt('💊 ' + p.nombre + ': ' + r.nombre + ' ' + (r.dosis || '') + ' ' + (r.unidad || '')), 'DESCRIPTION:' + txt('Dosis ' + (pl.slots.indexOf(d) + 1) + ' de ' + pl.n + (r.indicacion ? '. ' + r.indicacion : '') + '. Registre la toma en Salud Familiar.'), 'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + txt(r.nombre + ' para ' + p.nombre), 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT'].join('\r\n'));
     if (!ev.length) { toast('Este tratamiento ya terminó.'); return null; }
     return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Salud Familiar//ES', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH', 'X-WR-CALNAME:' + txt('Medicación ' + p.nombre), ...ev, 'END:VCALENDAR'].join('\r\n');
@@ -191,14 +208,14 @@ window.instalarTrat = function (S) {
     return out;
   }
   const resumen = p => {
-    const eps = episodios(p.id).filter(e => e.estado !== 'resuelto'), pend = pendientes(p);
+    const eps = episodios(p.id).filter(e => e.estado !== 'resuelto'), pend = pendientes(p).filter(x => !x.s.pl.continuo || x.s.atr.length);
     if (!eps.length && !pend.length) return '';
-    return `<section class="card" style="margin-bottom:16px;border-left:4px solid var(--att)"><header><div><h2>${eps.length ? 'Enfermedad en curso: ' + esc(eps.map(e => e.titulo).join(', ')) : 'Tratamiento en curso'}</h2><p>${pend.map(x => esc(x.r.nombre) + ': ' + x.s.diasRest + ' d restantes' + (x.s.sig ? ', próxima ' + fDT(x.s.sig.d) : '') + (x.s.atr.length ? ' · ' + x.s.atr.length + ' atrasada(s)' : '')).join(' · ') || 'Registre síntomas y tomas'}</p></div><button class="btn sm p" data-a="tab" data-v="enfermedad">Ver tratamiento</button></header></section>`;
+    return `<section class="card" style="margin-bottom:16px;border-left:4px solid var(--att)"><header><div><h2>${eps.length ? 'Enfermedad en curso: ' + esc(eps.map(e => e.titulo).join(', ')) : 'Tratamiento en curso'}</h2><p>${pend.map(x => esc(x.r.nombre) + ': ' + (x.s.pl.continuo ? 'uso permanente' : x.s.diasRest + ' d restantes') + (x.s.sig ? ', próxima ' + fDT(x.s.sig.d) : '') + (x.s.atr.length ? ' · ' + x.s.atr.length + ' atrasada(s)' : '')).join(' · ') || 'Registre síntomas y tomas'}</p></div><button class="btn sm p" data-a="tab" data-v="enfermedad">Ver tratamiento</button></header></section>`;
   };
   const familia = ps => {
     const fs = ps.flatMap(pendientes).filter(x => x.s.sig || x.s.atr.length).sort((a, b) => (a.s.sig ? a.s.sig.d : 0) - (b.s.sig ? b.s.sig.d : 0));
     if (!fs.length) return '';
-    return `<section class="card" style="margin-bottom:16px"><header><div><h2>Próximas dosis</h2><p>Tratamientos en curso de la familia</p></div></header>${fs.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap"><div><b>${esc(x.p.nombre)}</b> · ${esc(x.r.nombre)} ${esc((x.r.dosis || '') + ' ' + (x.r.unidad || ''))}<div class="note">${x.s.sig ? fDT(x.s.sig.d) + ' (' + relativo(x.s.sig.d - new Date()) + ')' : ''}${x.s.atr.length ? ' · <b style="color:var(--att)">' + x.s.atr.length + ' atrasada(s)</b>' : ''} · ${x.s.diasRest} d restantes</div></div><a class="btn sm p" href="#${esc(x.p.id)}" data-tabgo="enfermedad">Registrar</a></div>`).join('')}</section>`;
+    return `<section class="card" style="margin-bottom:16px"><header><div><h2>Próximas dosis</h2><p>Tratamientos en curso de la familia</p></div></header>${fs.map(x => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line);flex-wrap:wrap"><div><b>${esc(x.p.nombre)}</b> · ${esc(x.r.nombre)} ${esc((x.r.dosis || '') + ' ' + (x.r.unidad || ''))}<div class="note">${x.s.sig ? fDT(x.s.sig.d) + ' (' + relativo(x.s.sig.d - new Date()) + ')' : ''}${x.s.atr.length ? ' · <b style="color:var(--att)">' + x.s.atr.length + ' atrasada(s)</b>' : ''} · ${x.s.pl.continuo ? 'uso permanente' : x.s.diasRest + ' d restantes'}</div></div><a class="btn sm p" href="#${esc(x.p.id)}" data-tabgo="enfermedad">Registrar</a></div>`).join('')}</section>`;
   };
   // Aviso en pantalla cuando llega la hora de una dosis (mientras la app está abierta).
   const avisadas = new Set();
