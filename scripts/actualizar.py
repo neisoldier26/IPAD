@@ -26,7 +26,7 @@ import time
 import unicodedata
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 
@@ -296,6 +296,210 @@ def actualizar_registro_oficial() -> list[dict]:
         item.setdefault("detectado", previas.get(ident, {}).get("detectado") or ahora)
     lista = sorted(combinado.values(), key=lambda x: (x["fecha"], x["id"]), reverse=True)
     return lista
+
+
+# ---------------------------------------------------------------- PDF de cada edición del Registro Oficial
+# Las páginas de cada edición solo muestran el sumario. El PDF está en las listas mensuales
+# de «Productos» (Registro Oficial, Suplemento, Edición Especial…), que se cargan por AJAX.
+RO_PRODUCTOS = ["245427-2", "255776-2", "261974-2", "267099-2", "266381-2"]
+RO_AJAX = RO_BASE + "wp-admin/admin-ajax.php"
+RO_TIEMPO_MAX = 480  # segundos por ejecución dedicados a buscar PDF de ediciones
+MESES_RO = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+ORDINALES = ["primer", "segundo", "tercer", "cuarto", "quinto", "sexto", "septimo", "octavo", "noveno", "decimo"]
+
+
+def clave_edicion(titulo: str, numero: str) -> str:
+    t = sin_tildes(titulo).lower()
+    t = re.sub(r"\bal registro oficial\b|\bduplemento\b", lambda m: "suplemento" if "dupl" in m.group(0) else "", t)
+    t = re.sub(r"[^a-z ]", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    if t == "suplemento":
+        t = "primer suplemento"
+    if t.startswith("primero "):
+        t = "primer " + t[8:]
+    n = re.sub(r"\D", "", numero or "")
+    return f"{t}|{int(n) if n else ''}"
+
+
+def clave_novedad(edicion: str) -> str:
+    m = re.match(r"(.*?)\s*N[oº°]\.?\s*(\d+)", edicion or "", re.I)
+    return clave_edicion(m.group(1), m.group(2)) if m else ""
+
+
+def buscar_pdf(cache: dict, n: dict) -> str:
+    base = clave_novedad(n.get("edicion", ""))
+    if not base or not n.get("fecha"):
+        return ""
+    f = datetime.fromisoformat(n["fecha"])
+    for delta in (0, -1, 1):
+        url = cache.get(f"{base}|{(f + timedelta(days=delta)).date().isoformat()}")
+        if url:
+            return url
+    return ""
+
+
+def arbol_producto(slug: str) -> dict[tuple[int, int], dict]:
+    html_ = descargar(RO_BASE + slug + "/").decode("utf-8", "ignore")
+    arbol = {}
+    tree = html_[html_.find("id='tree2'"):html_.find("child-post-imagen")]
+    for bloque in re.split(r'<li class="kilur-primer-li">', tree):
+        m = re.match(r"\s*(\d{4})\s*<ul>", bloque)
+        if not m:
+            continue
+        anio = int(m.group(1))
+        for a in re.finditer(r'data-year-id="(\d+)" data-mes-id="(\d+)" data-id-carpeta="(\d+)" data-name="([^"]+)"', bloque):
+            mes = sin_tildes(a.group(4)).lower().strip()
+            if mes in MESES_RO:
+                arbol[(anio, MESES_RO.index(mes) + 1)] = {"year_id": a.group(1), "mes_id": a.group(2),
+                                                       "id_carpeta": a.group(3), "name_folder": a.group(4)}
+    return arbol
+
+
+def tarjetas_mes(datos: dict) -> dict[str, str]:
+    salida: dict[str, str] = {}
+    for pagina in range(1, 30):
+        cuerpo = urllib.parse.urlencode({"action": "get_term_post_kilur_con_imagen", "page": pagina, **datos}).encode()
+        r = json.loads(descargar(RO_AJAX, cuerpo, {"Content-Type": "application/x-www-form-urlencoded"}).decode("utf-8", "ignore"))
+        h = r.get("data") or ""
+        cards = re.findall(r"card__title_post_imagen'>([^<]+)</h4>\s*<h4 class='card__title_numero_imagen'>([^<]+)</h4>"
+                           r"\s*<p class='txt_fecha_post_imagen'>([^<]+)</p>.*?href='([^']+)'", h, re.S)
+        nuevas = 0
+        for titulo, numero, fecha, url in cards:
+            # La numeración se reinicia en cada período: la clave incluye la fecha de publicación.
+            mf = re.search(r"(\d{1,2})\s+([a-záéíóú]+)\s+(\d{4})", sin_tildes(html.unescape(fecha)))
+            if not mf or mf.group(2) not in MESES_RO:
+                continue
+            dia = f"{mf.group(3)}-{MESES_RO.index(mf.group(2)) + 1:02d}-{int(mf.group(1)):02d}"
+            k = clave_edicion(html.unescape(titulo), re.sub(r".*N[ºo°]", "", html.unescape(numero))) + "|" + dia
+            if k not in salida:
+                salida[k] = url
+                nuevas += 1
+        if len(cards) < 12 or not nuevas:
+            break
+        time.sleep(0.5)
+    return salida
+
+
+def pdfs_ediciones(novedades: list[dict]) -> int:
+    """Agrega a cada novedad el enlace directo al PDF de su edición (campo 'pdf')."""
+    cache: dict = leer("ro-pdf.json", {})
+    faltan = [n for n in novedades if clave_novedad(n.get("edicion", "")) and not buscar_pdf(cache, n)]
+    hoy = datetime.now(timezone.utc)
+    meses = {(int(n["fecha"][:4]), int(n["fecha"][5:7])) for n in faltan}
+    meses = sorted(meses, reverse=True)
+    inicio = time.time()
+    revisados = set(tuple(x) for x in cache.get("_meses_revisados", []))
+    arboles: dict[str, dict] = {}
+    for anio, mes in meses:
+        if time.time() - inicio > RO_TIEMPO_MAX:
+            log("  PDF de ediciones: se continúa en la próxima ejecución")
+            break
+        reciente = (hoy.year, hoy.month) == (anio, mes) or (hoy.year * 12 + hoy.month) - (anio * 12 + mes) <= 1
+        if (anio, mes) in revisados and not reciente:
+            continue
+        ok = True
+        for slug in RO_PRODUCTOS:
+            try:
+                if slug not in arboles:
+                    arboles[slug] = arbol_producto(slug)
+                datos = arboles[slug].get((anio, mes))
+                if datos:
+                    cache.update(tarjetas_mes(datos))
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! PDF ediciones {slug} {anio}-{mes:02d}: {e}")
+                arboles.setdefault(slug, {})
+                ok = False
+        if ok:
+            revisados.add((anio, mes))
+    cache["_meses_revisados"] = sorted(revisados)
+    guardar("ro-pdf.json", cache)
+    con = 0
+    for n in novedades:
+        url = buscar_pdf(cache, n)
+        if url:
+            n["pdf"] = url
+            con += 1
+    log(f"PDF de ediciones: {con}/{len(novedades)} novedades con enlace directo")
+    return con
+
+
+# ---------------------------------------------------------------- Extractos de pronunciamientos de la PGE
+PGE_DIR = DATA / "pge"
+
+
+def paginas_pdf(contenido: bytes) -> list[str]:
+    return [p for p in pdf_a_texto(contenido).split("\f")]
+
+
+def dividir_pronunciamientos(texto: str) -> list[dict]:
+    """Divide el texto del extracto en pronunciamientos. Cada uno empieza con el número de
+    oficio de la Procuraduría y trae, normalmente, la entidad consultante y la materia."""
+    lineas = [l.strip() for l in texto.split("\n")]
+    inicio = re.compile(r"^(OF(ICIO)?\.?\s*(N[oº°.]*\s*)?:?\s*PGE|OF\.\s*PGE|OFICIO\s+PGE)", re.I)
+    bloques, actual = [], []
+    for l in lineas:
+        if inicio.match(l) and actual:
+            bloques.append(actual)
+            actual = []
+        if l:
+            actual.append(l)
+    if actual:
+        bloques.append(actual)
+    salida = []
+    for b in bloques:
+        t = "\n".join(b)
+        if not inicio.match(b[0]):
+            continue
+        def campo(nombre: str) -> str:
+            m = re.search(nombre + r"\s*:?\s*\n?(.{3,400}?)(?:\n[A-ZÁÉÍÓÚÑ ()]{5,40}:|\n\n|$)", t, re.I | re.S)
+            return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+        salida.append({
+            "oficio": re.sub(r"\s+", " ", b[0])[:160],
+            "consultante": campo(r"(ENTIDAD\s+)?CONSULTANTE"),
+            "materia": campo(r"MATERIA"),
+            "submateria": campo(r"SUB\s*-?\s*MATERIA"),
+            "texto": t[:6000],
+        })
+    return salida
+
+
+def extractos_pge(novedades: list[dict]) -> int:
+    """Descarga el PDF de cada edición con extractos de pronunciamientos de la PGE y guarda su
+    texto en data/pge/{id}.json, dividido en pronunciamientos cuando es posible."""
+    PGE_DIR.mkdir(parents=True, exist_ok=True)
+    hechos = 0
+    for n in novedades:
+        if n.get("categoria") != "pge" or not re.search(r"extracto|pronunciamiento", (n.get("tipo", "") + " " + n.get("texto", "")), re.I):
+            continue
+        destino = PGE_DIR / f"{n['id']}.json"
+        if not n.get("pdf"):
+            continue
+        if destino.exists():
+            try:
+                previo = json.loads(destino.read_text(encoding="utf-8"))
+                n["pronunciamientos"] = len(previo.get("pronunciamientos", []))
+                continue
+            except Exception:  # noqa: BLE001
+                pass
+        try:
+            paginas = paginas_pdf(descargar(n["pdf"], intentos=2, timeout=60))
+        except Exception as e:  # noqa: BLE001
+            # Si el servidor de PDF no responde, no se insiste con el resto en esta ejecución.
+            log(f"  ! Extracto PGE {n['edicion']}: {e}")
+            break
+        # Sección de la Procuraduría: desde la primera página (tras el sumario) que la menciona.
+        ini = next((i for i, p in enumerate(paginas) if i > 0 and re.search(r"PROCURADUR[ÍI]A\s+GENERAL\s+DEL\s+ESTADO", p)
+                    and re.search(r"pronunciamiento|consult", p, re.I)), 0)
+        seccion = paginas[ini:]
+        pron = dividir_pronunciamientos("\n".join(seccion))
+        destino.write_text(json.dumps({"id": n["id"], "edicion": n["edicion"], "fecha": n["fecha"], "titulo": n["texto"],
+                                       "pdf": n["pdf"], "url": n.get("url", ""), "paginas": seccion[:120],
+                                       "pronunciamientos": pron}, ensure_ascii=False, indent=1), encoding="utf-8")
+        n["pronunciamientos"] = len(pron)
+        log(f"  Extracto PGE {n['edicion']}: {len(seccion)} páginas, {len(pron)} pronunciamientos")
+        hechos += 1
+    return hechos
 
 
 # ---------------------------------------------------------------- Contraloría
@@ -618,7 +822,7 @@ def evidencia_ro(fav: dict, reforma: str, novedades: list[dict]) -> list[dict]:
             except ValueError:
                 pass
         salida.append({"fecha": n["fecha"], "edicion": n.get("edicion", ""), "texto": n["texto"][:220],
-                       "url": n.get("url", ""), "coincide": coincide})
+                       "url": n.get("url", ""), "pdf": n.get("pdf", ""), "coincide": coincide})
     salida.sort(key=lambda x: x["fecha"], reverse=True)
     return salida[:12]
 
@@ -765,6 +969,14 @@ def main() -> int:
     estado = {}
     try:
         novedades = actualizar_registro_oficial()
+        try:
+            pdfs_ediciones(novedades)
+        except Exception as e:  # noqa: BLE001
+            log(f"! PDF de ediciones: {e}")
+        try:
+            extractos_pge(novedades)
+        except Exception as e:  # noqa: BLE001
+            log(f"! Extractos PGE: {e}")
         guardar("novedades.json", {"items": novedades})
         estado["registro_oficial"] = {"ok": True, "items": len(novedades)}
     except Exception as e:  # noqa: BLE001
