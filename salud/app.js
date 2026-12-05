@@ -188,16 +188,21 @@ function graficoCrec(el, p, ind) {
     if (ms.length) {
       s += `<path d="${ms.map((x, i) => (i ? 'L' : 'M') + X(x.m).toFixed(1) + ' ' + Y(val(x)).toFixed(1)).join('')}" style="fill:none;stroke:var(--ink);stroke-width:2"/>`;
       s += ms.map(x => `<circle cx="${X(x.m)}" cy="${Y(val(x))}" r="4.5" style="fill:var(--ink);stroke:var(--card);stroke-width:2"/>`).join('');
+      // Percentil escrito junto a cada punto (se omiten los que se encimarían; el último siempre se muestra).
+      let ultX = -1e9; const etq = [];
+      for (let i = ms.length - 1; i >= 0; i--) { const x = ms[i], cx = X(x.m); if (i === ms.length - 1 || ultX - cx >= 38) { etq.push(x); ultX = cx; } }
+      s += etq.map(x => { const cx = X(x.m), cy = Y(val(x)), arriba = cy > pt + 22, t = E.pctTxt(x[ind]); return `<text x="${Math.min(cx, pl + w - 4)}" y="${arriba ? cy - 10 : cy + 20}" text-anchor="middle" style="fill:var(--ink);font-size:12px;font-weight:700;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round">${t}</text>`; }).join('');
     }
     s += `<circle id="hov" r="7" style="fill:none;stroke:var(--ink);stroke-width:2;display:none"/><rect x="${pl}" y="${pt}" width="${w}" height="${h}" fill="transparent" id="cap"/>`;
     el.innerHTML = `<svg role="img" aria-label="${esc(IND[ind][0])} con percentiles OMS">${s}</svg>` + (ms.length ? '' : '<div class="empty" style="position:absolute;inset:auto 0 40% 0;pointer-events:none"><b>Sin mediciones todavía</b>Registre peso y talla para ver su curva.</div>');
     const cap = el.querySelector('#cap'), hov = el.querySelector('#hov');
-    cap.addEventListener('pointermove', e => {
+    const verPunto = e => {
       if (!ms.length) return; const r = el.getBoundingClientRect(), mx = e.clientX - r.left;
       const x = ms.reduce((b, c) => Math.abs(X(c.m) - mx) < Math.abs(X(b.m) - mx) ? c : b);
       hov.setAttribute('cx', X(x.m)); hov.setAttribute('cy', Y(val(x))); hov.style.display = '';
       tip(el, X(x.m), Y(val(x)), `<b>${fN(val(x), 2)} ${IND[ind][1]}</b> · ${E.pctTxt(x[ind])} (z ${x[ind].toFixed(2)})<br>${fF(x.fecha)} · ${esc(E.edadTexto(x.m))}`);
-    });
+    };
+    cap.addEventListener('pointermove', verPunto); cap.addEventListener('pointerdown', verPunto);
     cap.addEventListener('pointerleave', () => { hov.style.display = 'none'; tip(el); });
   });
 }
@@ -210,7 +215,7 @@ function grafLinea(el, o) {
   let ys = series.flatMap(s => s.pts.map(p => p[1])); if (o.band) ys = ys.concat(o.band);
   let y0 = o.y ? o.y[0] : Math.min(...ys), y1 = o.y ? o.y[1] : Math.max(...ys); if (y1 === y0) { y0 -= 1; y1 += 1; } if (!o.y) { const pd = (y1 - y0) * .1; y0 -= pd; y1 += pd; if (o.min0) y0 = Math.max(0, y0); }
   figura(el, (W, H) => {
-    const pl = 40, pr = o.dl ? 58 : 14, pt = 10, pb = 26, w = W - pl - pr, h = H - pt - pb;
+    const pl = 40, pr = o.dl ? 84 : 14, pt = 10, pb = 26, w = W - pl - pr, h = H - pt - pb;
     const X = t => pl + (t - t0) / (tt1 - t0) * w, Y = v => pt + h - (v - y0) / (y1 - y0) * h;
     let s = ''; const st = o.step || niceStep(y1 - y0);
     for (let v = Math.ceil(y0 / st) * st; v <= y1 + 1e-9; v += st) s += `<line x1="${pl}" x2="${pl + w}" y1="${Y(v)}" y2="${Y(v)}" style="stroke:var(--grid)"/><text x="${pl - 7}" y="${Y(v) + 4}" text-anchor="end" style="fill:var(--mut);font-size:12px">${fN(v, 1)}${o.ysuf || ''}</text>`;
@@ -231,12 +236,13 @@ function grafLinea(el, o) {
     s += `<line id="xh" y1="${pt}" y2="${pt + h}" style="stroke:var(--mut);display:none"/><rect x="${pl}" y="${pt}" width="${w}" height="${h}" fill="transparent" id="cap"/>`;
     el.innerHTML = `<svg role="img" aria-label="${esc(o.titulo || '')}">${s}</svg>`;
     const cap = el.querySelector('#cap'), xh = el.querySelector('#xh'), todos = [...new Set(ts)].sort((a, b) => a - b);
-    cap.addEventListener('pointermove', e => {
+    const verT = e => {
       const r = el.getBoundingClientRect(), mx = e.clientX - r.left, t = todos.reduce((b, c) => Math.abs(X(c) - mx) < Math.abs(X(b) - mx) ? c : b);
       xh.setAttribute('x1', X(t)); xh.setAttribute('x2', X(t)); xh.style.display = '';
       const filas = series.map(se => { const p = se.pts.find(q => q[0] === t); return p ? `<br><span style="color:${se.c}">●</span> ${esc(se.n)}: <b>${o.fmt ? o.fmt(p[1], p) : fN(p[1], 1)}</b>` : ''; }).join('');
       const d = new Date(t); tip(el, X(t), pt + 20, d.getDate() + ' ' + MESES[d.getMonth()] + ' ' + d.getFullYear() + filas);
-    });
+    };
+    cap.addEventListener('pointermove', verT); cap.addEventListener('pointerdown', verT);
     cap.addEventListener('pointerleave', () => { xh.style.display = 'none'; tip(el); });
   });
 }
@@ -352,10 +358,11 @@ function tabResumen(p, el) {
 }
 function graficoPct(el, ms, m) {
   const t = x => E.parse(x.fecha).getTime();
+  const ult = (f, k) => { const v = ms.filter(f); return v.length ? ' ' + E.pctTxt(v[v.length - 1][k]) : ''; };
   grafLinea(el, { titulo: 'Evolución de percentiles', y: [0, 100], step: 25, band: [15, 85], dl: true, vacio: 'Se necesitan mediciones de peso y talla.', fmt: v => 'P' + Math.round(v), ysuf: '', series: [
-    { n: 'Peso', corto: 'Peso', c: 'var(--s1)', pts: ms.filter(x => x.wfa != null && x.m <= 120).map(x => [t(x), E.pct(x.wfa)]) },
-    { n: 'Talla', corto: 'Talla', c: 'var(--s2)', pts: ms.filter(x => x.hfa != null).map(x => [t(x), E.pct(x.hfa)]) },
-    { n: 'IMC', corto: 'IMC', c: 'var(--s3)', pts: ms.filter(x => x.bmi != null).map(x => [t(x), E.pct(x.bmi)]) }] });
+    { n: 'Peso', corto: 'Peso' + ult(x => x.wfa != null && x.m <= 120, 'wfa'), c: 'var(--s1)', pts: ms.filter(x => x.wfa != null && x.m <= 120).map(x => [t(x), E.pct(x.wfa)]) },
+    { n: 'Talla', corto: 'Talla' + ult(x => x.hfa != null, 'hfa'), c: 'var(--s2)', pts: ms.filter(x => x.hfa != null).map(x => [t(x), E.pct(x.hfa)]) },
+    { n: 'IMC', corto: 'IMC' + ult(x => x.bmi != null, 'bmi'), c: 'var(--s3)', pts: ms.filter(x => x.bmi != null).map(x => [t(x), E.pct(x.bmi)]) }] });
 }
 function gantt(p) {
   const meds = recsDe(p.id).filter(r => r.tipo === 'medicamento').sort((a, b) => (a.inicio || '') < (b.inicio || '') ? 1 : -1);
