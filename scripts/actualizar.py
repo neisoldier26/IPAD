@@ -47,6 +47,10 @@ RO_CONSULTAS = [
     "Procuraduría General del Estado",
     "Contraloría General del Estado",
     "Normas de Control Interno",
+    # Módulo de discapacidad (Ley Orgánica de las Personas con Discapacidad, sustitutos, cuidadores)
+    "Personas con Discapacidad",
+    "sustitutos",
+    "discapacidad",
 ]
 RO_PAGINAS_MAX = 12          # 20 ediciones por página
 RO_DESDE = "2024-01-01"      # historial mínimo en la primera carga
@@ -218,6 +222,18 @@ def entradas_sumario(contenido_html: str) -> list[dict]:
     return entradas
 
 
+# Publicaciones sobre discapacidad: leyes, decretos, acuerdos, resoluciones, sentencias y ordenanzas.
+# Se dejan fuera las de clubes y federaciones deportivas (son numerosas y no tratan derechos).
+RE_DISC = re.compile(r"discapacidad|\bsustitut[oa]s?\s+(direct|de (las )?personas|por solidaridad)|cuidador(es|as)? de personas|"
+                     r"joaqu[ií]n gallegos lara|conadis|igualdad de discapacidades", re.I)
+RE_DISC_FUERA = re.compile(r"deport|\bclub\b|federaci[oó]n|paral[ií]mpic|\bliga\b|ol[ií]mpic|disuelt|liquidad[ao]|se convoca", re.I)
+
+
+def es_discapacidad(inst: str, texto: str) -> bool:
+    t = (inst or "") + " " + (texto or "")
+    return bool(RE_DISC.search(t)) and not RE_DISC_FUERA.search(t)
+
+
 def categoria(inst: str, texto: str) -> str | None:
     i, t = sin_tildes(inst), sin_tildes(texto)
     if "contratacion publica" in i or "sercop" in t[:40] or (not i and "contratacion publica" in t and "resolucion" in t[:12]):
@@ -230,6 +246,8 @@ def categoria(inst: str, texto: str) -> str | None:
         if re.search(r"asamblea|presidencia|decreto|ley ", i + " " + t[:60]):
             return "ley"
         return "otros"
+    if es_discapacidad(inst, texto):
+        return "disc"
     return None
 
 
@@ -316,6 +334,8 @@ def clave_edicion(titulo: str, numero: str) -> str:
     t = re.sub(r"\s+", " ", t).strip()
     if t == "suplemento":
         t = "primer suplemento"
+    if t in ("edicion constitucional", "ediciones constitucional", "edicion constitucionales"):
+        t = "ediciones constitucionales"  # así se llama en la lista de productos
     if t.startswith("primero "):
         t = "primer " + t[8:]
     n = re.sub(r"\D", "", numero or "")
@@ -788,19 +808,56 @@ def fecha_ultima_reforma(pdf: bytes) -> str:
         return ""
 
 
+_CGE_CACHE: dict[tuple[str, str], list[dict]] = {}
+
+
+def normativa_contraloria_cache(ambito: str, criterio: str) -> list[dict]:
+    clave = (ambito, criterio)
+    if clave not in _CGE_CACHE:
+        _CGE_CACHE[clave] = normativa_contraloria(ambito, criterio)
+    return _CGE_CACHE[clave]
+
+
+def pdf_edicion_ro(ro: dict) -> str:
+    """Enlace directo al PDF de una edición del Registro Oficial ({'edicion': 'Cuarto Suplemento No. 73', 'fecha': 'AAAA-MM-DD'})."""
+    n = {"edicion": ro["edicion"], "fecha": ro["fecha"]}
+    url = buscar_pdf(leer("ro-pdf.json", {}), n)
+    if not url:
+        pdfs_ediciones([n])
+        url = n.get("pdf", "")
+    return url
+
+
 def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
-    """Fuentes oficiales del PDF en orden: portal del SERCOP y, si está, la base legal de la Contraloría."""
+    """Fuentes oficiales del PDF en orden: portal del SERCOP, la base legal de la Contraloría
+    y la edición del Registro Oficial donde se publicó (normas sin texto consolidado)."""
     salida = [("SERCOP", pdf_mas_reciente(fav))] if fav.get("pdf") else []
     cge = fav.get("contraloria")
     if cge:
         try:
-            for it in normativa_contraloria(cge.get("ambito", "2"), cge.get("criterio", "")):
-                titulos = " ".join(p["descripcion"] + " " + p["acuerdo"] for p in it["partes"])
-                if sin_tildes(cge["titulo"]) in sin_tildes(titulos) and it["enlaces"]:
+            objetivo = sin_tildes(cge["titulo"]).strip()
+            for it in normativa_contraloria_cache(cge.get("ambito", "2"), cge.get("criterio", "")):
+                if cge.get("exacto"):
+                    ok = any(sin_tildes(p["descripcion"]).strip() == objetivo or sin_tildes(p["acuerdo"]).strip() == objetivo for p in it["partes"])
+                else:
+                    ok = objetivo in sin_tildes(" ".join(p["descripcion"] + " " + p["acuerdo"] for p in it["partes"]))
+                if ok and it["enlaces"]:
                     salida.append(("Contraloría", it["enlaces"][0]))
                     break
+            else:
+                log(f"  Contraloría: no se encontró «{cge['titulo']}» en la normativa vigente")
         except Exception as e:  # noqa: BLE001
             log(f"  Contraloría: {e}")
+    ro = fav.get("fuenteRO")
+    if ro:
+        try:
+            url = pdf_edicion_ro(ro)
+            if url:
+                salida.append(("Registro Oficial", url))
+            else:
+                log(f"  Registro Oficial: sin enlace al PDF de {ro['edicion']} ({ro['fecha']})")
+        except Exception as e:  # noqa: BLE001
+            log(f"  Registro Oficial: {e}")
     return salida
 
 
@@ -813,7 +870,7 @@ def ahora_iso() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def pdfs_subidos() -> dict[str, list[tuple[Path, bytes, dict]]]:
+def pdfs_subidos(ids: set[str] | None = None) -> dict[str, list[tuple[Path, bytes, dict]]]:
     """PDF dejados en data/subir/ (desde la app o desde GitHub). Si traen un .json al lado
     con los datos de la consulta (URL, fecha, nombre), se conservan."""
     salida: dict[str, list[tuple[Path, bytes, dict]]] = {}
@@ -827,7 +884,7 @@ def pdfs_subidos() -> dict[str, list[tuple[Path, bytes, dict]]]:
             except Exception:  # noqa: BLE001
                 meta = {}
         doc = meta.get("documento")
-        if doc not in ("losncp", "rglosncp"):
+        if doc not in (ids or {"losncp", "rglosncp"}):
             try:
                 inicio = sin_tildes(re.sub(r"\s+", " ", pdf_a_texto(datos)[:4000]))
             except Exception as e:  # noqa: BLE001
@@ -895,7 +952,7 @@ def archivar(fav: dict, datos: bytes, meta: dict, estado: str) -> dict:
         "sha256": sha, "archivo": str(ruta.relative_to(RAIZ)), "bytes": len(datos),
         "nombre": meta.get("nombre") or "", "url": meta.get("url") or "", "origen": meta.get("origen") or "",
         "consultado": meta.get("consultado") or ahora_iso(), "detectado": ahora_iso(),
-        "reforma": fecha_ultima_reforma(datos), "vigencia": datos_vigencia(datos), "estado": estado,
+        "reforma": fecha_ultima_reforma(datos) or meta.get("reforma") or "", "vigencia": datos_vigencia(datos), "estado": estado,
     }
     log(f"  -> versión {estado}: {entrada['archivo']} (reforma {entrada['reforma'] or '?'})")
     return entrada
@@ -911,7 +968,7 @@ def documentos_oficiales(fuentes: dict, novedades: list[dict]) -> dict:
     versiones = leer("versiones.json", {})
     oficial = leer("oficial.json", {})
     aprobaciones = leer("aprobaciones.json", {})
-    subidos = pdfs_subidos()
+    subidos = pdfs_subidos({f["id"] for f in fuentes["favoritos"] if f.get("modo") == "importar"})
     usados: list[Path] = []
     nuevas_pendientes = []
     for fav in fuentes["favoritos"]:
@@ -940,7 +997,11 @@ def documentos_oficiales(fuentes: dict, novedades: list[dict]) -> dict:
             if not datos.startswith(b"%PDF"):
                 log("  ! la respuesta no es un PDF")
                 continue
-            candidatos.append((datos, {"origen": origen, "url": url, "nombre": url.rsplit("/", 1)[-1].split("?")[0]}))
+            meta = {"origen": origen, "url": url, "nombre": url.rsplit("/", 1)[-1].split("?")[0]}
+            if origen == "Registro Oficial":
+                meta["reforma"] = fav.get("ultimaReforma") or fav["fuenteRO"]["fecha"]
+                meta["nombre"] = f"{fav['fuenteRO']['edicion']} ({fav['fuenteRO']['fecha']}).pdf"
+            candidatos.append((datos, meta))
         for ruta_s, datos, meta in subidos.get(fid, []):
             candidatos.append((datos, {"origen": meta.get("origen") or "Carga manual", "url": meta.get("url") or "",
                                        "nombre": meta.get("nombre") or ruta_s.name, "consultado": meta.get("consultado")}))

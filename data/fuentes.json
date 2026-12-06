@@ -57,6 +57,132 @@
    "modo": "pronunciamientos",
    "pagina": "https://www.pge.gob.ec/",
    "corto": "Pronunciamientos"
+  },
+  {
+   "id": "constitucion",
+   "sigla": "CRE",
+   "titulo": "Constitución de la República del Ecuador",
+   "emisor": "Asamblea Constituyente (R.O. 449, 20-oct-2008)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "pagina": "https://www.contraloria.gob.ec/Normatividad/BaseLegal",
+   "corto": "Constitución",
+   "contraloria": {
+    "ambito": "2",
+    "titulo": "Constitución de la República del Ecuador",
+    "exacto": true
+   },
+   "alertaReforma": "enmienda constitucional|enmienda (a|de) la constituci[oó]n|reforma parcial (a|de) la constituci[oó]n",
+   "excluirAlerta": "dictamen|consulta popular"
+  },
+  {
+   "id": "lopd",
+   "sigla": "LOPD",
+   "titulo": "Ley Orgánica de las Personas con Discapacidad",
+   "emisor": "Asamblea Nacional (Cuarto Suplemento del R.O. 73, 03-jul-2025)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "pagina": "https://www.registroficial.gob.ec/cuarto-suplemento-no-73/",
+   "corto": "Ley de Discapacidad",
+   "fuenteRO": {
+    "edicion": "Cuarto Suplemento No. 73",
+    "fecha": "2025-07-03"
+   },
+   "ultimaReforma": "2025-07-03",
+   "ultimaReformaTexto": "Texto original publicado en el Cuarto Suplemento del R.O. 73 de 03-jul-2025 (fe de erratas en el Cuarto Suplemento del R.O. 85 de 21-jul-2025). Derogó la Ley Orgánica de Discapacidades de 2012.",
+   "alertaReforma": "(reforma|reformatoria|interpretativa|deroga)[^.]{0,160}(ley org[aá]nica de (las )?personas con discapacidad)|ley org[aá]nica de (las )?personas con discapacidad[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "ordenanza|cant[oó]n|gobierno aut[oó]nomo",
+   "notas": {
+    "art-82": {
+     "titulo": "Fe de erratas · Cuarto Suplemento del R.O. 85, 21-jul-2025",
+     "texto": "En el penúltimo inciso, donde dice «artículo 99 de esta ley» debe decir «artículo 96 de esta ley».",
+     "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIzNmUyMmYtYjIzNS00NGFkLTg0YmItNjgyZTUzOTRlNzFlLnBkZiJ9"
+    },
+    "art-93": {
+     "titulo": "Fe de erratas · Cuarto Suplemento del R.O. 85, 21-jul-2025",
+     "texto": "En el numeral 1, donde dice «artículo 98 de esta Ley» debe decir «artículo 95 de esta Ley».",
+     "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIzNmUyMmYtYjIzNS00NGFkLTg0YmItNjgyZTUzOTRlNzFlLnBkZiJ9"
+    }
+   }
+  },
+  {
+   "id": "lrdl",
+   "sigla": "LRDL",
+   "titulo": "Ley Orgánica Reformatoria para garantizar los derechos laborales de las personas con discapacidad, enfermedades catastróficas y sus sustitutos",
+   "emisor": "Asamblea Nacional (Quinto Suplemento del R.O. 64, 20-jun-2025)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "pagina": "https://www.registroficial.gob.ec/quinto-suplemento-no-64/",
+   "corto": "Reforma laboral 2025",
+   "fuenteRO": {
+    "edicion": "Quinto Suplemento No. 64",
+    "fecha": "2025-06-20"
+   },
+   "ultimaReforma": "2025-06-20",
+   "ultimaReformaTexto": "Quinto Suplemento del R.O. 64 de 20-jun-2025. Reformó la LOSEP, la Ley Orgánica de Empresas Públicas, el Código del Trabajo y otras leyes."
+  },
+  {
+   "id": "ctrabajo",
+   "sigla": "CT",
+   "titulo": "Código del Trabajo",
+   "emisor": "Codificación 2005-017 (R.O. Supl. 167, 16-dic-2005)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "pagina": "https://www.contraloria.gob.ec/Normatividad/BaseLegal",
+   "corto": "Código del Trabajo",
+   "contraloria": {
+    "ambito": "2",
+    "titulo": "Código del Trabajo",
+    "exacto": true
+   },
+   "alertaReforma": "(reforma|reformatoria)[^.]{0,160}c[oó]digo del trabajo|c[oó]digo del trabajo[^.]{0,100}(reforma|reformatoria)"
+  },
+  {
+   "id": "losep",
+   "sigla": "LOSEP",
+   "titulo": "Ley Orgánica del Servicio Público",
+   "emisor": "Asamblea Nacional (R.O. Supl. 294, 06-oct-2010)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "pagina": "https://www.contraloria.gob.ec/Normatividad/BaseLegal",
+   "corto": "LOSEP",
+   "contraloria": {
+    "ambito": "1",
+    "titulo": "Ley Orgánica del Servicio Público",
+    "exacto": true
+   },
+   "alertaReforma": "(reforma|reformatoria)[^.]{0,160}ley org[aá]nica del servicio p[uú]blico|ley org[aá]nica del servicio p[uú]blico[^.]{0,100}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento"
+  },
+  {
+   "id": "mdt-2025-105",
+   "sigla": "MDT",
+   "titulo": "Norma para la certificación de sustitutos directos de personas con discapacidad",
+   "emisor": "Ministerio del Trabajo · Acuerdo MDT-2025-105 (Tercer Suplemento del R.O. 110, 26-ago-2025)",
+   "modo": "automatico",
+   "modulo": "discapacidad",
+   "archivo": "data/docs/mdt-2025-105.json",
+   "pagina": "https://www.registroficial.gob.ec/tercer-suplemento-al-registro-oficial-no-110-2/",
+   "corto": "Sustitutos (MDT)",
+   "alertaReforma": "(reforma|deroga|expide)[^.]{0,140}sustitutos? direct|mdt-2025-105",
+   "excluirAlerta": "^MDT-2025-105\\b"
+  },
+  {
+   "id": "scc-1937-19-jp",
+   "sigla": "SCC",
+   "titulo": "Sentencia 1937-19-JP/25: protección laboral reforzada de personas con discapacidad, sustitutos y cuidadores",
+   "emisor": "Corte Constitucional del Ecuador (Edición Constitucional del R.O. 184, 25-mar-2026)",
+   "modo": "importar",
+   "modulo": "discapacidad",
+   "division": "paginas",
+   "pagina": "https://www.registroficial.gob.ec/edicion-constitucional-no-184-4/",
+   "corto": "Sentencia CC",
+   "fuenteRO": {
+    "edicion": "Edición Constitucional No. 184",
+    "fecha": "2026-03-25"
+   },
+   "ultimaReforma": "2026-03-25",
+   "ultimaReformaTexto": "Edición Constitucional del R.O. 184 de 25-mar-2026 (sentencia de 11-dic-2025 y auto de aclaración)."
   }
  ],
  "enlaces": [
@@ -100,5 +226,371 @@
  ],
  "repositorio": "neisoldier26/IPAD",
  "repositorioDatos": "neisoldier26/IPAD-datos",
- "direccion": "https://normativa-cp.lf-7f74d2b057.workers.dev"
+ "direccion": "https://normativa-cp.lf-7f74d2b057.workers.dev",
+ "modulos": [
+  {
+   "id": "discapacidad",
+   "sigla": "DIS",
+   "titulo": "Discapacidad y sustitutos",
+   "corto": "Discapacidad",
+   "descripcion": "Derechos de las personas con discapacidad y de quienes las tienen a su cargo como sustitutos: Constitución, Ley Orgánica de las Personas con Discapacidad, normas laborales del sector público y privado, certificación de sustitutos y jurisprudencia.",
+   "documentos": [
+    "constitucion",
+    "lopd",
+    "mdt-2025-105",
+    "lrdl",
+    "losep",
+    "ctrabajo",
+    "scc-1937-19-jp"
+   ],
+   "patronNovedades": "discapacidad|\\bsustitut[oa]s?\\s+(direct|de (las )?personas|por solidaridad)|cuidador(es|as)? de personas|joaqu[ií]n gallegos lara|conadis|igualdad de discapacidades",
+   "excluirNovedades": "deport|\\bclub\\b|federaci[oó]n|paral[ií]mpic|\\bliga\\b|ol[ií]mpic|disuelt|liquidad[ao]|se convoca",
+   "pendientes": [
+    {
+     "patron": "reglamento general (de|para la aplicaci[oó]n de) la ley org[aá]nica de (las )?personas con discapacidad",
+     "titulo": "Reglamento General de la Ley Orgánica de las Personas con Discapacidad",
+     "texto": "La ley ordenó al Presidente de la República expedirlo en 90 días (Disposición Transitoria Segunda). Aún no aparece publicado en el Registro Oficial; la app lo detectará y lo mostrará aquí en cuanto se publique.",
+     "ref": "lopd:DT Segunda"
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "Tu condición de sustituto",
+     "icono": "persona",
+     "temas": [
+      {
+       "titulo": "¿Quién es sustituto directo?",
+       "resumen": "Los padres y madres o representantes legales de niñas, niños y adolescentes con discapacidad son sustitutos directos, sin importar el tipo o porcentaje de discapacidad. Para personas mayores de edad se exige discapacidad grave, muy grave o completa. El beneficio no se traslada a más de una persona por cada persona con discapacidad, ni puede tenerlo quien adeude pensiones alimenticias o reciba una prestación económica del Estado.",
+       "refs": [
+        "lopd:7",
+        "lopd:2",
+        "lopd:5"
+       ]
+      },
+      {
+       "titulo": "Cómo obtener el certificado de sustituto",
+       "resumen": "Se solicita de forma presencial en la Dirección Regional de Trabajo y Servicio Público o Delegación Provincial con la cédula de la niña o niño (con el porcentaje de discapacidad) y la del padre o madre; hay requisitos adicionales para padres divorciados o solteros. El certificado dura dos años y luego puede renovarse.",
+       "refs": [
+        "mdt-2025-105:3",
+        "mdt-2025-105:4",
+        "mdt-2025-105:5"
+       ]
+      },
+      {
+       "titulo": "Cuándo se pierde la calidad de sustituto",
+       "resumen": "Entre otras causas: cuando la niña o niño cumple la mayoría de edad si su discapacidad no es grave, muy grave o completa; cuando la persona con discapacidad empieza a trabajar en relación de dependencia; por terminar la vigencia del certificado; o por adeudar pensiones alimenticias. La afiliación voluntaria al IESS de la persona con discapacidad no hace perder la calidad.",
+       "refs": [
+        "mdt-2025-105:6",
+        "mdt-2025-105:7"
+       ]
+      },
+      {
+       "titulo": "Registrar el certificado en tu trabajo",
+       "resumen": "Debes entregar el certificado a Talento Humano (sector público) o a tu empleador (privado). Ellos tienen 30 días para registrarlo en el sistema del Ministerio del Trabajo; si no lo hacen, en el sector público se notifica a la autoridad nominadora y a la Contraloría.",
+       "refs": [
+        "mdt-2025-105:9",
+        "mdt-2025-105:10",
+        "mdt-2025-105:13"
+       ]
+      },
+      {
+       "titulo": "Sustituto por solidaridad y persona cuidadora",
+       "resumen": "La ley reconoce también al sustituto por solidaridad humana (quien cuida sin ser pariente) y a la persona cuidadora (madre, padre, representante o curador de una persona con discapacidad grave, muy grave o completa), con programas de apoyo y certificación.",
+       "refs": [
+        "lopd:8",
+        "lopd:9",
+        "lopd:10",
+        "lopd:11"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Tus derechos en el trabajo",
+     "icono": "maletin",
+     "temas": [
+      {
+       "titulo": "Estabilidad laboral reforzada",
+       "resumen": "Quien tiene a su cargo la manutención de una persona con discapacidad goza de estabilidad especial: si es despedido sin causa justa debe ser indemnizado con 18 meses de su mejor remuneración, además de la indemnización legal, y puede pedir el reintegro. En supresión de puestos o compra de renuncias no se consideran los puestos de quienes tienen a su cuidado a un hijo con discapacidad. La Corte Constitucional ratificó esta protección para sustitutos (Sentencia 1937-19-JP/25).",
+       "refs": [
+        "lopd:56",
+        "losep:60",
+        "scc-1937-19-jp"
+       ]
+      },
+      {
+       "titulo": "Permiso de dos horas diarias para su cuidado",
+       "resumen": "Servidores públicos y empleados privados con jornada de ocho horas que tengan bajo su responsabilidad a una persona con discapacidad grave, muy grave o completa, debidamente certificada, tienen derecho a dos horas diarias para su cuidado, previo informe de Talento Humano. Sin cargo a vacaciones ni reducción de remuneración (LOSEP).",
+       "refs": [
+        "lopd:58",
+        "lopd:57",
+        "losep:33"
+       ]
+      },
+      {
+       "titulo": "Permisos médicos de tu hija",
+       "resumen": "El permiso médico otorgado a la niña, niño o adolescente con discapacidad se traslada a la persona sustituta que la tiene bajo su cuidado, cuando requiera cuidados especiales.",
+       "refs": [
+        "lopd:58"
+       ]
+      },
+      {
+       "titulo": "Licencias por nacimiento y tratamiento",
+       "resumen": "La licencia por paternidad se extiende a 25 días si la hija o hijo nace con discapacidad severa; la de maternidad se amplía tres meses por nacimiento de niñas o niños con discapacidad. En el sector público, las licencias por tratamiento de servidores con discapacidad no se descuentan de la remuneración ni de las vacaciones.",
+       "refs": [
+        "ctrabajo:152",
+        "lopd:57",
+        "losep:27"
+       ]
+      },
+      {
+       "titulo": "Sector público: nombramientos provisionales y contratos ocasionales",
+       "resumen": "Desde la reforma de 2025, los nombramientos provisionales otorgados a personas con discapacidad o a sus sustitutos no pueden ser cesados salvo por causas de ley, y duran hasta que se incorpore el titular. Los sustitutos están exceptuados del límite de contratos ocasionales.",
+       "refs": [
+        "losep:17",
+        "losep:58",
+        "lrdl:1",
+        "lrdl:4"
+       ]
+      },
+      {
+       "titulo": "Cuota de inclusión laboral del 4 %",
+       "resumen": "Los empleadores públicos y privados con 25 o más trabajadores deben contratar al menos un 4 % de personas con discapacidad; los sustitutos pueden formar parte de esa cuota (hasta el 25 % de ella).",
+       "refs": [
+        "lopd:52",
+        "lopd:53",
+        "losep:64",
+        "ctrabajo:42"
+       ]
+      },
+      {
+       "titulo": "Acoso laboral por discapacidad",
+       "resumen": "Está prohibido el acoso laboral motivado por discapacidad o enfermedad catastrófica (hostigamiento, intimidación, humillación o amenazas) para que la persona deje su puesto o por recibir tratamientos médicos.",
+       "refs": [
+        "losep:24",
+        "lrdl:2"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Beneficios tributarios y económicos",
+     "icono": "moneda",
+     "temas": [
+      {
+       "titulo": "Impuesto a la renta",
+       "resumen": "Los ingresos de la persona con discapacidad están exonerados hasta el doble de la fracción básica desgravada; el sustituto acreditado puede usar ese beneficio (una sola persona) siempre que la persona con discapacidad no lo ejerza.",
+       "refs": [
+        "lopd:81"
+       ]
+      },
+      {
+       "titulo": "Devolución del IVA",
+       "resumen": "La persona con discapacidad, o su sustituto (un solo beneficiario), puede pedir la devolución del IVA pagado en bienes y servicios de primera necesidad de uso personal, con una base mensual de hasta dos salarios básicos; el SRI debe devolverlo en 90 días.",
+       "refs": [
+        "lopd:82"
+       ]
+      },
+      {
+       "titulo": "Rebajas en servicios básicos",
+       "resumen": "50 % de rebaja en agua potable y alcantarillado, energía eléctrica, telefonía móvil, internet y televisión pagada (una cuenta por servicio, en el domicilio permanente de la persona con discapacidad).",
+       "refs": [
+        "lopd:97"
+       ]
+      },
+      {
+       "titulo": "Predial, trámites, transporte y espectáculos",
+       "resumen": "50 % del predio urbano (un inmueble, hasta 500 salarios básicos de avalúo) también para quien la tiene bajo su cuidado; exención de tasas notariales, de Registro Civil y pasaporte; 50 % en transporte y en espectáculos.",
+       "refs": [
+        "lopd:83",
+        "lopd:85",
+        "lopd:86",
+        "lopd:87"
+       ]
+      },
+      {
+       "titulo": "Vehículos e importación de bienes",
+       "resumen": "Exoneración de tributos para importar o comprar vehículos destinados a personas con discapacidad (también a solicitud de quien la tiene bajo su cuidado), y para importar prótesis, órtesis, equipos y medicamentos.",
+       "refs": [
+        "lopd:88",
+        "lopd:89",
+        "lopd:90",
+        "lopd:92",
+        "lopd:93",
+        "lopd:95",
+        "lopd:96"
+       ]
+      },
+      {
+       "titulo": "Deducción para el empleador",
+       "resumen": "Los empleadores pueden deducir un 150 % adicional en el impuesto a la renta por las remuneraciones de trabajadores sustitutos o que tengan hijos con discapacidad.",
+       "refs": [
+        "lopd:54"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Derechos de tu hija",
+     "icono": "corazon",
+     "temas": [
+      {
+       "titulo": "Salud y medicamentos",
+       "resumen": "Atención de salud integral, medicamentos, insumos y ayudas técnicas; los seguros y la medicina prepagada no pueden negar cobertura por discapacidad.",
+       "refs": [
+        "lopd:17",
+        "lopd:19",
+        "lopd:21",
+        "lopd:22"
+       ]
+      },
+      {
+       "titulo": "Educación inclusiva y becas",
+       "resumen": "Derecho a educación inclusiva con apoyos, adaptaciones y servicio especializado cuando se requiera; becas y cuotas en educación.",
+       "refs": [
+        "lopd:26",
+        "lopd:27",
+        "lopd:28",
+        "lopd:29",
+        "lopd:39",
+        "lopd:40"
+       ]
+      },
+      {
+       "titulo": "Calificación de la discapacidad y cédula",
+       "resumen": "El Ministerio de Salud califica y recalifica la discapacidad; la cédula que registra la condición es el único documento necesario para acceder a los derechos de la ley.",
+       "refs": [
+        "lopd:107",
+        "lopd:108",
+        "lopd:110",
+        "lopd:111"
+       ]
+      },
+      {
+       "titulo": "Accesibilidad y transporte",
+       "resumen": "Accesibilidad al entorno construido, estacionamientos exclusivos, transporte accesible y tarifa preferencial.",
+       "refs": [
+        "lopd:64",
+        "lopd:65",
+        "lopd:68",
+        "lopd:87"
+       ]
+      },
+      {
+       "titulo": "Protección social y vida independiente",
+       "resumen": "Derecho a la protección y promoción social, a la vida independiente e inclusión en la comunidad.",
+       "refs": [
+        "lopd:104",
+        "lopd:105",
+        "lopd:106"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Seguridad social",
+     "icono": "escudo",
+     "temas": [
+      {
+       "titulo": "Afiliación, pensión y jubilación especial",
+       "resumen": "Afiliación voluntaria al IESS sin examen médico; pensión por discapacidad permanente sin aportes mínimos; jubilación especial de la persona con discapacidad con 300 aportaciones sin límite de edad (240 si es discapacidad intelectual).",
+       "refs": [
+        "lopd:100",
+        "lopd:101",
+        "lopd:102",
+        "lopd:103"
+       ]
+      },
+      {
+       "titulo": "La Constitución: familias que cuidan",
+       "resumen": "Las personas y familias que cuidan a personas con discapacidad que requieren atención permanente serán cubiertas por la Seguridad Social y recibirán capacitación periódica.",
+       "refs": [
+        "constitucion:49",
+        "constitucion:34"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "La Constitución",
+     "icono": "libro",
+     "temas": [
+      {
+       "titulo": "Atención prioritaria",
+       "resumen": "Las personas con discapacidad y las niñas, niños y adolescentes reciben atención prioritaria y especializada en los ámbitos público y privado.",
+       "refs": [
+        "constitucion:35"
+       ]
+      },
+      {
+       "titulo": "Igualdad y no discriminación",
+       "resumen": "Nadie puede ser discriminado por razón de discapacidad; el Estado adopta medidas de acción afirmativa.",
+       "refs": [
+        "constitucion:11"
+       ]
+      },
+      {
+       "titulo": "Derechos de las personas con discapacidad",
+       "resumen": "Derechos a la atención especializada, rehabilitación, rebajas, exenciones, trabajo en igualdad, vivienda, educación y accesibilidad, y las medidas que el Estado debe adoptar.",
+       "refs": [
+        "constitucion:47",
+        "constitucion:48",
+        "constitucion:49"
+       ]
+      },
+      {
+       "titulo": "Trabajo y cuidado",
+       "resumen": "Se garantiza la inserción laboral de las personas con discapacidad y se reconoce como labor productiva el trabajo de cuidado humano en el hogar.",
+       "refs": [
+        "constitucion:330",
+        "constitucion:333"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Cómo reclamar tus derechos",
+     "icono": "balanza",
+     "temas": [
+      {
+       "titulo": "Reclamo administrativo",
+       "resumen": "Ante la vulneración de derechos se puede presentar un reclamo ante la institución rectora competente; pueden presentarlo la persona afectada, sus parientes o quien la tenga a su cuidado. Se resuelve en audiencia y se ordena reparación integral.",
+       "refs": [
+        "lopd:131",
+        "lopd:132",
+        "lopd:136",
+        "lopd:137",
+        "lopd:143"
+       ]
+      },
+      {
+       "titulo": "Infracciones y sanciones",
+       "resumen": "Multas de 1 a 15 salarios básicos según la gravedad (leves, graves, muy graves) por incumplir la ley.",
+       "refs": [
+        "lopd:126",
+        "lopd:127",
+        "lopd:128"
+       ]
+      },
+      {
+       "titulo": "Defensoría del Pueblo y medidas de protección",
+       "resumen": "La Defensoría del Pueblo atiende con prioridad estas peticiones; las Juntas Cantonales de Protección de Derechos dictan medidas de protección inmediatas.",
+       "refs": [
+        "lopd:119",
+        "lopd:122",
+        "lopd:124"
+       ]
+      },
+      {
+       "titulo": "Jurisprudencia de la Corte Constitucional",
+       "resumen": "La Sentencia 1937-19-JP/25 reconoce el derecho a la protección laboral reforzada de personas con discapacidad, trabajadores sustitutos y cuidadores, y ordenó indemnizar a una sustituta a quien se terminó su contrato ocasional.",
+       "refs": [
+        "scc-1937-19-jp"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
 }

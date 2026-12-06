@@ -101,6 +101,7 @@ Reglas:
 - Si la información no es suficiente, usa las herramientas buscar_normativa y leer_articulo antes de responder (normalmente la LOSNCP, su Reglamento General y las Normas de Control Interno se complementan). Busca con términos jurídicos variados.
 - Si después de buscar algo no consta en los textos cargados, dilo con claridad e indica qué norma o instancia convendría revisar (por ejemplo, el pliego, el contrato, resoluciones del SERCOP o pronunciamientos de la Procuraduría). No inventes contenido.
 - Interpreta la norma de forma práctica y aplicada al trabajo del administrador o fiscalizador del contrato.
+- La app también contiene un módulo de discapacidad: Constitución [CRE], Ley Orgánica de las Personas con Discapacidad de 2025 [LOPD], LOSEP [LOSEP], Código del Trabajo [CT], la reforma laboral de 2025 [LRDL], la norma de certificación de sustitutos MDT-2025-105 [MDT] y la sentencia 1937-19-JP/25 [SCC]. Si la pregunta trata de discapacidad, sustitutos, cuidadores, permisos o estabilidad laboral, responde con esas normas, distinguiendo sector público (LOSEP) y privado (Código del Trabajo). La Ley Orgánica de Discapacidades de 2012 está derogada: no la cites como vigente.
 
 Formato de la respuesta (en español, Markdown sencillo):
 ## Respuesta
@@ -259,7 +260,7 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     const historial = LS.get('consultas', []);
     v.innerHTML = `
       <div class="encabezado"><div><h1>Consulta legal</h1>
-        <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI y los documentos cargados, citando cada artículo.</p></div>
+        <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI, el módulo de discapacidad y los documentos cargados, citando cada artículo.</p></div>
         <span class="firma">by Hernando Mendoza</span></div>
       ${faltan.length ? `<div class="info-caja">Para respuestas completas importa ${faltan.map(f => `<a href="#/doc/${f.id}">${esc(f.sigla)}</a>`).join(' y ')}. Por ahora solo se consultarán los textos cargados.</div>` : ''}
       <section class="tarjeta" style="padding:18px">
