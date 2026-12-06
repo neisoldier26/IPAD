@@ -400,7 +400,13 @@
       if (!r.d) return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b></div><p class="ref-nota">Cargando el texto oficial en este equipo…</p></div>`;
       if (!r.a) return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b></div><p class="ref-nota">No se encontró en la versión cargada. <a href="#/doc/${esc(r.docId)}">Abrir el documento</a></p></div>`;
       const nota = notaDe(r.docId, r.a.id);
-      return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b>${r.a.titulo ? ' · ' + esc(r.a.titulo) : ''}<span class="ref-doc">${esc((r.fav && r.fav.corto) || r.d.titulo)}</span></div>
+      return `<div class="ref-art" data-clave="${esc(r.d.id + '::' + r.a.id)}"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b>${r.a.titulo ? ' · ' + esc(r.a.titulo) : ''}<span class="ref-doc">${esc((r.fav && r.fav.corto) || r.d.titulo)}</span></div>
+        <div class="ref-acc">
+          <button class="icono-btn ${LS.get('guardados', []).some(g => g.clave === r.d.id + '::' + r.a.id) ? 'on' : ''}" data-accion="guardar" title="Guardar en Mis fragmentos">${icono.estrella}</button>
+          <button class="icono-btn" data-accion="copiar" title="Copiar texto">${icono.copiar}</button>
+          <button class="icono-btn" data-accion="pdf" title="Exportar PDF">${icono.pdf}</button>
+          <button class="icono-btn" data-accion="img" title="Exportar imagen">${icono.img}</button>
+        </div>
         <div class="ref-texto">${esc(r.a.texto).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
         ${nota ? `<div class="reforma"><b>${esc(nota.titulo)}</b> · ${esc(nota.texto)}${nota.url ? ` <a href="${esc(nota.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>` : ''}
         <a class="ref-ir" href="#/doc/${esc(r.docId)}/${esc(r.a.id)}">Ver en el documento →</a></div>`;
@@ -408,6 +414,7 @@
     return `<details class="tema" id="tema-${clave}" data-clave="${clave}">
       <summary><span class="tema-t">${esc(t.titulo)}</span><span class="tema-n">${refs.length}</span></summary>
       <div class="tema-cuerpo"><p class="tema-resumen">${esc(t.resumen)}</p><div class="chips">${chips}</div>${cuerpo}
+      ${refs.some(r => r.a) ? `<div class="tema-compartir"><button class="btn peq" data-accion="tema-pdf">${icono.pdf} Todo el tema en PDF</button><button class="btn peq" data-accion="tema-img">${icono.img} Todo el tema en imagen</button></div>` : ''}
       <p class="tema-aviso">Resumen orientativo. Lo que rige es el texto oficial de cada artículo, mostrado arriba.</p></div>
     </details>`;
   }
@@ -602,11 +609,17 @@
     return [d.titulo, d.instrumento, d.version ? 'última reforma ' + fechaLarga(d.version) : '', d.fuente].filter(Boolean).join(' · ');
   }
 
+  function materiaDoc(id) {
+    const f = E.fuentes && E.fuentes.favoritos.find(x => x.id === id);
+    const m = f && f.modulo && moduloPorId(f.modulo);
+    return m ? m.titulo : 'Contratación Pública';
+  }
+
   function fragmento(d, a) {
     const reforma = (a.reformas || []).filter(r => r.aplicada).map(r => 'Texto reformado por ' + r.acuerdo + '.').join(' ');
     return {
       clave: d.id + '::' + a.id, docId: d.id, sigla: d.sigla || '', docTitulo: d.titulo, num: a.num,
-      titulo: a.titulo || '', grupo: a.grupo || '', texto: a.texto, nota: reforma, fuente: fuenteTexto(d),
+      titulo: a.titulo || '', grupo: a.grupo || '', texto: a.texto, nota: reforma, fuente: fuenteTexto(d), materia: materiaDoc(d.id),
     };
   }
 
@@ -1485,7 +1498,7 @@
     const b = e.target.closest('[data-accion]');
     if (!b) return;
     const acc = b.dataset.accion;
-    const art = b.closest('.art');
+    const art = b.closest('.art, .ref-art');
     const clave = art && art.dataset.clave;
     if (acc === 'gh-guardar') {
       const v = (document.getElementById('gh-token').value || '').trim();
@@ -1530,6 +1543,10 @@
       return;
     }
     if ((acc === 'pdf' || acc === 'img') && clave) return exportar([fragDeClave(clave)], acc);
+    if (acc === 'tema-pdf' || acc === 'tema-img') {
+      const frags = [...b.closest('.tema').querySelectorAll('.ref-art[data-clave]')].map(x => fragDeClave(x.dataset.clave)).filter(Boolean);
+      return exportar(frags, acc === 'tema-pdf' ? 'pdf' : 'img');
+    }
     if (acc === 'sel-pdf') return exportar([...E.seleccion.values()], 'pdf');
     if (acc === 'sel-img') return exportar([...E.seleccion.values()], 'img');
     if (acc === 'sel-limpiar') {
