@@ -432,34 +432,84 @@ def paginas_pdf(contenido: bytes) -> list[str]:
     return [p for p in pdf_a_texto(contenido).split("\f")]
 
 
+PGE_FORMATO = 2
+RE_OF_PGE = re.compile(r"^OF(ICIO)?\.?\s*PGE\.?\s*N", re.I)
+RE_CABECERA = re.compile(r"^(Registro Oficial\b.*N[º°o]\s*\d+.*|.*N[º°o]\s*\d+\s*[–-]\s*Registro Oficial|"
+                         r"(\d+\s*[–-]\s*)?(Lunes|Martes|Mi[ée]rcoles|Jueves|Viernes|S[áa]bado|Domingo)\s+\d{1,2}\s+de\s+\w+\s+de(l)?\s+\d{4}.*|"
+                         r"\d{1,3}|\d+/\d+|--)$", re.I)
+RE_ETIQUETA = re.compile(r"^(CONSULTANTE|CONSULTAS?|PRONUNCIAMIENTOS?|OFICIO\s*N[º°o]?)\s*:", re.I)
+
+
+def _mayusculas(l: str) -> bool:
+    letras = [c for c in l if c.isalpha()]
+    return len(letras) >= 3 and sum(c.isupper() for c in letras) / len(letras) > 0.8
+
+
 def dividir_pronunciamientos(texto: str) -> list[dict]:
-    """Divide el texto del extracto en pronunciamientos. Cada uno empieza con el número de
-    oficio de la Procuraduría y trae, normalmente, la entidad consultante y la materia."""
+    """Divide el extracto en pronunciamientos. Cada uno empieza con un tema (1-3 líneas), sigue
+    «OF. PGE No.: número de fecha», el consultante, la consulta y el pronunciamiento, y termina
+    con la cláusula «El presente pronunciamiento… »."""
     lineas = [l.strip() for l in texto.split("\n")]
-    inicio = re.compile(r"^(OF(ICIO)?\.?\s*(N[oº°.]*\s*)?:?\s*PGE|OF\.\s*PGE|OFICIO\s+PGE)", re.I)
-    bloques, actual = [], []
-    for l in lineas:
-        if inicio.match(l) and actual:
-            bloques.append(actual)
-            actual = []
-        if l:
-            actual.append(l)
-    if actual:
-        bloques.append(actual)
+    lineas = [l for l in lineas if l and not RE_CABECERA.match(l)]
+    of = [i for i, l in enumerate(lineas) if RE_OF_PGE.match(l)]
+    if not of:
+        return []
+    # Cierres: línea que termina en punto dentro de la cláusula final «El presente pronunciamiento…».
+    cierres = []
+    for i, l in enumerate(lineas):
+        if re.search(r"(el|este)\s+presente\s+pronunciamiento|^el presente pronunciamiento", l, re.I) or "presente pronunciamiento" in l.lower():
+            j = next((j for j in range(i, min(len(lineas), i + 6)) if lineas[j].endswith(".")), None)
+            if j is not None and (not cierres or cierres[-1] < i):
+                cierres.append(j)
+    ini_seccion = next((i + 1 for i, l in enumerate(lineas[:of[0]]) if re.search(r"extractos? de (pronunciamientos|consultas)", l, re.I)), None)
+
+    def inicio_tema(k: int) -> int:
+        """Primera línea del tema que precede al oficio k."""
+        o = of[k]
+        limite = of[k - 1] + 1 if k else (ini_seccion if ini_seccion is not None else max(0, o - 6))
+        previos = [c for c in cierres if limite <= c < o]
+        if previos and o - previos[-1] - 1 <= 4:
+            return previos[-1] + 1
+        if k == 0 and ini_seccion is not None and o - ini_seccion <= 4:
+            # Encabezado del extracto (mes) puede ir antes del primer tema.
+            t = ini_seccion
+            while t < o and re.match(r"^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\b", lineas[t], re.I):
+                t += 1
+            return t
+        t = o
+        while t - 1 >= limite and o - t < 4 and _mayusculas(lineas[t - 1]) and not RE_ETIQUETA.match(lineas[t - 1]):
+            t -= 1
+        return t
+
+    temas = [inicio_tema(k) for k in range(len(of))]
     salida = []
-    for b in bloques:
-        t = "\n".join(b)
-        if not inicio.match(b[0]):
-            continue
-        def campo(nombre: str) -> str:
-            m = re.search(nombre + r"\s*:?\s*\n?(.{3,400}?)(?:\n[A-ZÁÉÍÓÚÑ ()]{5,40}:|\n\n|$)", t, re.I | re.S)
-            return re.sub(r"\s+", " ", m.group(m.lastindex or 1) or "").strip() if m else ""
+    for k, o in enumerate(of):
+        if k + 1 < len(of):
+            fin = temas[k + 1]
+        else:
+            despues = [c for c in cierres if c > o]
+            fin = despues[0] + 1 if despues else min(len(lineas), o + 120)
+        # Si el bloque contiene la cláusula de cierre, se corta allí (evita arrastrar otros documentos).
+        propios = [c for c in cierres if o < c < fin]
+        if propios and k + 1 == len(of):
+            fin = propios[0] + 1
+        tema = " ".join(lineas[temas[k]:o])
+        cuerpo = lineas[o:fin]
+        t = "\n".join(cuerpo)
+        m_of = re.search(r"N[º°o.]*\s*:?\s*([\d.\-]+)\s*,?\s*(de\s*)?([\d]{1,2}[-–/][\d]{1,2}[-–/][\d]{2,4})?", cuerpo[0], re.I)
+
+        def parte(etiqueta: str, hasta: str) -> str:
+            m = re.search(r"(?im)^" + etiqueta + r"\s*[:.]\s*(.*?)(?=^(?:" + hasta + r")\s*[:.]|\Z)", t, re.S)
+            return re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+
         salida.append({
-            "oficio": re.sub(r"\s+", " ", b[0])[:160],
-            "consultante": campo(r"(?:ENTIDAD\s+)?CONSULTANTE"),
-            "materia": campo(r"MATERIA"),
-            "submateria": campo(r"SUB\s*-?\s*MATERIA"),
-            "texto": t[:6000],
+            "oficio": (m_of.group(1).strip(".-") if m_of else ""),
+            "fecha": (m_of.group(3) or "") if m_of else "",
+            "tema": re.sub(r"\s+", " ", tema).strip()[:300],
+            "consultante": parte("CONSULTANTE", r"CONSULTAS?|OFICIO\s*N[º°o]?|PRONUNCIAMIENTOS?")[:250],
+            "consulta": parte(r"CONSULTAS?", r"PRONUNCIAMIENTOS?")[:3000],
+            "pronunciamiento": parte(r"PRONUNCIAMIENTOS?", r"(?!)")[:6000],
+            "texto": t[:9000],
         })
     return salida
 
@@ -478,10 +528,14 @@ def extractos_pge(novedades: list[dict]) -> int:
         if destino.exists():
             try:
                 previo = json.loads(destino.read_text(encoding="utf-8"))
+                if previo.get("formato") != PGE_FORMATO:
+                    previo["pronunciamientos"] = dividir_pronunciamientos("\n".join(previo.get("paginas", [])))
+                    previo["formato"] = PGE_FORMATO
+                    destino.write_text(json.dumps(previo, ensure_ascii=False, indent=1), encoding="utf-8")
                 n["pronunciamientos"] = len(previo.get("pronunciamientos", []))
                 continue
-            except Exception:  # noqa: BLE001
-                pass
+            except Exception as e:  # noqa: BLE001
+                log(f"  ! Extracto PGE {n['edicion']}: {e}")
         try:
             paginas = paginas_pdf(descargar(n["pdf"], intentos=2, timeout=60))
         except Exception as e:  # noqa: BLE001
@@ -498,7 +552,7 @@ def extractos_pge(novedades: list[dict]) -> int:
             log(f"  ! Extracto PGE {n['edicion']}: no se pudo dividir ({e})")
             pron = []
         destino.write_text(json.dumps({"id": n["id"], "edicion": n["edicion"], "fecha": n["fecha"], "titulo": n["texto"],
-                                       "pdf": n["pdf"], "url": n.get("url", ""), "paginas": seccion[:120],
+                                       "pdf": n["pdf"], "url": n.get("url", ""), "paginas": seccion[:120], "formato": PGE_FORMATO,
                                        "pronunciamientos": pron}, ensure_ascii=False, indent=1), encoding="utf-8")
         n["pronunciamientos"] = len(pron)
         log(f"  Extracto PGE {n['edicion']}: {len(seccion)} páginas, {len(pron)} pronunciamientos")

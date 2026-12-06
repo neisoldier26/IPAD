@@ -184,8 +184,11 @@
       try {
         const x = await json('data/pge/' + n.id + '.json');
         let arts = (x.pronunciamientos || []).map((p, i) => ({
-          id: 'p' + (i + 1), num: p.oficio || 'Pronunciamiento ' + (i + 1),
-          titulo: [p.consultante, p.materia].filter(Boolean).join(' — '), grupo: '', texto: p.texto,
+          id: 'p' + (i + 1), num: p.oficio ? 'Oficio ' + p.oficio : 'Pronunciamiento ' + (i + 1),
+          titulo: (p.tema || p.consultante || '').replace(/\.$/, ''), consultante: p.consultante || '', fechaOficio: p.fecha || '', grupo: '',
+          texto: p.consulta || p.pronunciamiento
+            ? [p.consultante && 'Consultante: ' + p.consultante, p.fecha && 'Fecha del oficio: ' + p.fecha, p.consulta && 'Consulta: ' + p.consulta, p.pronunciamiento && 'Pronunciamiento: ' + p.pronunciamiento].filter(Boolean).join('\n')
+            : p.texto,
         }));
         if (!arts.length) arts = (x.paginas || []).map((t, i) => ({ id: 'pag-' + (i + 1), num: 'Página ' + (i + 1), titulo: '', grupo: '', texto: t.trim() })).filter(a => a.texto);
         E.docs.set('pge-ro-' + n.id, {
@@ -596,7 +599,7 @@
     const d = E.docs.get('pge-ro-' + n.id);
     if (!d || d.tipoUnidad !== 'pronunciamiento') return '';
     const arts = d.articulos;
-    return `<details class="resumen-extracto"><summary>${arts.length} pronunciamientos: entidades consultantes y materias</summary><ul>${arts.map(a => `<li><a href="#/doc/${esc(d.id)}/${esc(a.id)}"><b>${esc(a.titulo || a.num)}</b><span>${esc(a.num)}</span></a></li>`).join('')}</ul></details>`;
+    return `<details class="resumen-extracto" open><summary>Ver los ${arts.length} temas consultados</summary><ul>${arts.map(a => `<li><a href="#/doc/${esc(d.id)}/${esc(a.id)}"><b>${esc(a.titulo || a.num)}</b><span>${esc([a.consultante, a.num, a.fechaOficio].filter(Boolean).join(' · '))}</span></a></li>`).join('')}</ul></details>`;
   }
 
   function vistaPGE(fav) {
@@ -610,7 +613,7 @@
         <div class="acciones"><a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Portal de la Procuraduría</a>
         <a class="btn peq oro" href="#/importar/pge">${icono.subir} Importar extracto en PDF</a></div>
       </div>
-      <div class="info-caja">Los extractos se descargan solos del Registro Oficial y se dividen en pronunciamientos: toca <b>Leer pronunciamientos</b> para ver la entidad consultante, la materia y el texto (también aparecen en el Buscador). <b>Abrir documento (PDF)</b> abre la edición oficial completa.</div>
+      <div class="info-caja">Los extractos se descargan solos del Registro Oficial y se dividen en pronunciamientos: toca <b>Leer pronunciamientos</b> para ver el tema, la entidad consultante, la consulta y el pronunciamiento completo (también aparecen en el Buscador). <b>Abrir documento (PDF)</b> abre la edición oficial completa.</div>
       ${importados.length ? `<h2 class="seccion">Extractos importados</h2><div class="tarjeta lista">${importados.map(d => `<a class="fila" href="#/doc/${esc(d.id)}" style="text-decoration:none"><div class="grow"><div class="t">${esc(d.titulo)}</div><div class="s">${(d.articulos || []).length} secciones · importado el ${fechaCorta(d.importado)}</div></div>${icono.doc}</a>`).join('')}</div>` : ''}
       <h2 class="seccion">Extractos publicados en el Registro Oficial</h2>
       <div class="tarjeta novedades">${extractos.length ? extractos.map(n => itemNovedad(n, esc) + resumenExtracto(n)).join('') : '<div class="vacio">Sin extractos registrados todavía.</div>'}</div>
