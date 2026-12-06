@@ -20,5 +20,71 @@
   "descargado": "2026-12-05T21:48:22+00:00",
   "verificado": "2026-12-05T21:48:22+00:00",
   "pendientes": 0
+ },
+ "constitucion": {
+  "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=961&tipo=nor",
+  "sha256": "37cbc518b8e5987039aadb9c04182fb8e8c6b0f4ca0b5549f465ad83a9a562dd",
+  "bytes": 811407,
+  "archivo": "data/oficial/constitucion.pdf",
+  "origen": "Contraloría",
+  "reforma": "2024-05-30",
+  "descargado": "2026-12-06T21:41:35+00:00",
+  "verificado": "2026-12-06T21:41:35+00:00",
+  "pendientes": 0
+ },
+ "lopd": {
+  "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTNlMjZkMzEtNzFkOS00MWMzLWE5N2QtZDEzYzBlYmQzNTRmLnBkZiJ9",
+  "sha256": "69a281c715b2439c587695d4058d1bda472678c1eaa360e922d37a6ae5e7e5d2",
+  "bytes": 1090100,
+  "archivo": "data/oficial/lopd.pdf",
+  "origen": "Registro Oficial",
+  "reforma": "2025-07-03",
+  "descargado": "2026-12-06T21:41:36+00:00",
+  "verificado": "2026-12-06T21:41:36+00:00",
+  "pendientes": 0
+ },
+ "lrdl": {
+  "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWMxY2Q4ZjktYTIzOS00Nzc1LTg2YTAtNTJhN2FkMGU0NGFjLnBkZiJ9",
+  "sha256": "71d038bf22c5b0b6db2f9f0c5d7a55792daa78fea176569584744a7de2668208",
+  "bytes": 649258,
+  "archivo": "data/oficial/lrdl.pdf",
+  "origen": "Registro Oficial",
+  "reforma": "2025-06-20",
+  "descargado": "2026-12-06T21:41:37+00:00",
+  "verificado": "2026-12-06T21:41:37+00:00",
+  "pendientes": 0
+ },
+ "ctrabajo": {
+  "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=964&tipo=nor",
+  "sha256": "72ba00e2d73286ad812d5fb20db7344f61ed53f32f17eb4a02a0dce4295f3d5f",
+  "bytes": 935932,
+  "archivo": "data/oficial/ctrabajo.pdf",
+  "origen": "Contraloría",
+  "reforma": "2025-11-07",
+  "descargado": "2026-12-06T21:41:38+00:00",
+  "verificado": "2026-12-06T21:41:39+00:00",
+  "pendientes": 0
+ },
+ "losep": {
+  "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=966&tipo=nor",
+  "sha256": "b7df8ccf2661d39b18caeb472150c173e3fc9e031c43cfcc466e5b941e44f3a0",
+  "bytes": 525760,
+  "archivo": "data/oficial/losep.pdf",
+  "origen": "Contraloría",
+  "reforma": "2025-10-03",
+  "descargado": "2026-12-06T21:41:51+00:00",
+  "verificado": "2026-12-06T21:41:51+00:00",
+  "pendientes": 0
+ },
+ "scc-1937-19-jp": {
+  "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzdjNjRhMGMtMTYzNS00NTdjLTliNTgtNjIzZGM3OTg1YzQ0LnBkZiJ9",
+  "sha256": "1451f9d2236b3dce4f9796412d36ce5686647b98104e6ab699d754d5b9334085",
+  "bytes": 1487910,
+  "archivo": "data/oficial/scc-1937-19-jp.pdf",
+  "origen": "Registro Oficial",
+  "reforma": "2026-03-25",
+  "descargado": "2026-12-06T21:41:52+00:00",
+  "verificado": "2026-12-06T21:41:52+00:00",
+  "pendientes": 0
  }
 }

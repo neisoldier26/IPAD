@@ -1,6 +1,19 @@
 {
  "items": [
   {
+   "id": "8d4f11ce35f9d0",
+   "fecha": "2026-12-04",
+   "edicion": "Edición Especial No. 1769",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1769-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanza municipal",
+   "codigo": "",
+   "texto": "Cantón Paute: Para la garantía, protección, promoción, inclusión, accesibilidad universal y ejercicio efectivo de los derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWU1ZjJjYzUtMDk3Zi00NTI1LTg1MDEtZTgzZDBiNjAxNmI5LnBkZiJ9"
+  },
+  {
    "id": "20f33b8d8c9651",
    "fecha": "2026-11-27",
    "edicion": "Tercer Suplemento No. 418",
@@ -39,6 +52,45 @@
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9",
    "pronunciamientos": 13
+  },
+  {
+   "id": "1fdfe22e0ae12b",
+   "fecha": "2026-11-09",
+   "edicion": "Segundo Suplemento No. 405",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-405/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "002-PLENO-CONADIS-2026",
+   "texto": "002-PLENO-CONADIS-2026 Se expide el Reglamento para el Funcionamiento del Consejo Consultivo Nacional de Discapacidades",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2FmNDBlYTgtYzFmOC00MDE3LTg0ZDctNjQ5NjY1MDcwYTA1LnBkZiJ9"
+  },
+  {
+   "id": "5f5cf2e9daa838",
+   "fecha": "2026-11-05",
+   "edicion": "Sexto Suplemento No. 403",
+   "url": "https://www.registroficial.gob.ec/sexto-suplemento-no-403/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades Resolución No.",
+   "tipo": "",
+   "codigo": "001-PLENO-CONADIS-2026",
+   "texto": "001-PLENO-CONADIS-2026",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2FhNGM5YWMtZDA5MS00OGU5LTg5NjItYmVjZmIzYTdlMzQ4LnBkZiJ9"
+  },
+  {
+   "id": "069c0fc95c2704",
+   "fecha": "2026-11-05",
+   "edicion": "Sexto Suplemento No. 403",
+   "url": "https://www.registroficial.gob.ec/sexto-suplemento-no-403/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades Resolución No.",
+   "tipo": "",
+   "codigo": "",
+   "texto": "Se aprueba la agenda nacional para la igualdad de discapacidades (aniid) 2025 – 2029",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2FhNGM5YWMtZDA5MS00OGU5LTg5NjItYmVjZmIzYTdlMzQ4LnBkZiJ9"
   },
   {
    "id": "26060719fe120d",
@@ -92,6 +144,19 @@
    "texto": "125 Se reforma la Resolución No. 20 de 15 de abril de 2019",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGMwYjcwYTAtZGUzZi00YzUxLWIxYzktMjRiMWExNjM1NmFkLnBkZiJ9"
+  },
+  {
+   "id": "06dfbd67d6bbfa",
+   "fecha": "2026-10-21",
+   "edicion": "Edición Especial No. 1707",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1707-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Isidro Ayora: Que expide la nueva Ordenanza que regula la exoneración en el pago de impuestos, de tarifas y servicios preferenciales, para las personas adultas mayores, con discapacidad y con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzc3Y2E1ZWEtNjUwYi00ZGU5LWFiMjYtNWJlZmE0NWYwZWVkLnBkZiJ9"
   },
   {
    "id": "760ca76147f18b",
@@ -185,6 +250,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDA3NjE5ZGMtNWU4NS00YzRmLTg0NWMtOTIyYTIxYmE1MzNkLnBkZiJ9"
   },
   {
+   "id": "f469e6cf8f19ee",
+   "fecha": "2026-09-25",
+   "edicion": "Edición Especial No. 1663",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1663-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Esmeraldas: Sustitutiva para garantizar la protección integral de los derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTI3Nzc4ZDMtOTBkNC00YzgwLTg5NTYtNzA0ZGZjYzZlOGIxLnBkZiJ9"
+  },
+  {
    "id": "9bb4906fd7a243",
    "fecha": "2026-09-24",
    "edicion": "Suplemento No. 376",
@@ -210,6 +288,19 @@
    "texto": "MD-DM-2025-0436-R Se adjudica el procedimiento de contratación de Régimen Especial para la Contratación entre entidades públicas o sus subsidiarias signado con código Nro. RE-CEP-MINDEP-2025-001",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDJmYTE1NGUtNTUyOS00NjUwLTlhNjUtNzc4OGVhZTA2ZTI4LnBkZiJ9"
+  },
+  {
+   "id": "70526093424466",
+   "fecha": "2026-09-11",
+   "edicion": "Edición Especial No. 1634",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1634-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Huaquillas: Que norma y regula la exoneración en el pago de impuestos, aranceles, tasas, contribución especial de mejoras para las personas adultas mayores, con discapacidad y con enfermedades catastróficas o de alta complejidad en la jurisdicción del cantón",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzYyM2QzOTUtZGU2OS00ZjIwLWE4YzYtMzI1YTJhMDVmOTQxLnBkZiJ9"
   },
   {
    "id": "6b9ef3526e5de9",
@@ -277,6 +368,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmJiZDQ3NDUtMzA5OC00NmU3LWEyOGItYWVhNWY4NWEzMzBiLnBkZiJ9"
   },
   {
+   "id": "57c836f8d9bbda",
+   "fecha": "2026-08-25",
+   "edicion": "Suplemento al Registro Oficial No. 354",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-354-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Acuerdo",
+   "codigo": "00006-2026",
+   "texto": "00006-2026 Se aprueba y se autoriza la publicación del manual “apoyos y ajustes razonables en la aplicación del consentimiento informado a personas con discapacidad”",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmM4NTBiZWEtNDM1Yi00M2RlLTg1M2YtYmRkODA1Y2NmYTRkLnBkZiJ9"
+  },
+  {
    "id": "4c34c46a6f88ec",
    "fecha": "2026-08-07",
    "edicion": "Sexto Suplemento No. 343",
@@ -316,6 +420,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzA1MGM0MTAtZTNmNS00YjdkLTk1N2UtOGJlY2ZkMTcwNTI0LnBkZiJ9"
   },
   {
+   "id": "e23a0152859cd3",
+   "fecha": "2026-08-04",
+   "edicion": "Edición Especial No. 1584",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1584-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "012-2026",
+   "texto": "012-2026 Cantón Morona: Que regula las políticas públicas para garantizar los derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODlkMjU4ODAtYjc2NS00NTZhLWFkNzQtYzMxNzBlNGMzOGQ4LnBkZiJ9"
+  },
+  {
    "id": "7d08917ab56977",
    "fecha": "2026-08-03",
    "edicion": "Registro Oficial No. 339",
@@ -328,6 +445,19 @@
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGMxOGJlYzEtZGVhZS00MjQ1LWI2M2QtOWQ2ZDRiNWY0N2UyLnBkZiJ9",
    "pronunciamientos": 9
+  },
+  {
+   "id": "ebd537e615dea4",
+   "fecha": "2026-07-31",
+   "edicion": "Segundo Suplemento No. 338",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-338/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Desarrollo Humano",
+   "tipo": "Acuerdo",
+   "codigo": "MDH-DM-2026-0020-A",
+   "texto": "MDH-DM-2026-0020-A Se expide el acuerdo ministerial orientado a operativizar el mecanismo de deducibilidad correspondiente al 150% adicional para el cálculo de la base imponible del impuesto a la renta, aplicable para auspicios o patrocinios otorgados a entidades sin fines de lucro cuya actividad se centre directa o indirectamente en la erradicación o reducción de la desnutrición crónica infantil y atención a madres gestantes y en lactancia, en la atención a personas con discapacidad; y, en el cuidado, defensa y protección de niños, niñas y adolescentes y sus anexos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzNhNmVmZTYtMDYxNC00ZWY0LTg4YTktOWVjZjA5YjA0NGNkLnBkZiJ9"
   },
   {
    "id": "a86ab7a8da22ef",
@@ -367,6 +497,19 @@
    "texto": "461 Se expiden reformas al reglamento general de la ley orgánica del sistema nacional de contratación pública",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTRiYTBmM2UtODUzYy00NTczLWE3YmItZjBkOWM3NjMzYjBkLnBkZiJ9"
+  },
+  {
+   "id": "4d2fa248c34630",
+   "fecha": "2026-07-27",
+   "edicion": "Edición Especial No. 1564",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1564-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "007-2026",
+   "texto": "007-2026 Cantón Rumiñahui: De exención de tributos municipales a favor de las personas adultas mayores y/o con discapacidad y entidades sin fines de lucro",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMjkzYmFmYjMtZWY0ZS00NDg2LWFlM2EtMzExMTRlNDQ3OGNhLnBkZiJ9"
   },
   {
    "id": "d454d0166bab88",
@@ -447,6 +590,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWExMjFkNWEtZDBmNi00NjUxLWEzYjUtNDdjYjZlYWJiM2Y1LnBkZiJ9"
   },
   {
+   "id": "429a4b9b97b84f",
+   "fecha": "2026-07-08",
+   "edicion": "Registro Oficial No. 321",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-321-21/",
+   "categoria": "disc",
+   "institucion": "Consejo De Desarrollo Y Promoción De La Información Y Comunicación",
+   "tipo": "Resoluciones",
+   "codigo": "CDPIC-PLE-2026-0003-R",
+   "texto": "CDPIC-PLE-2026-0003-R Se expide el Reglamento para el Acceso a la Información y Comunicación de las Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTRiNTgzMmUtYjFlZS00OGM2LWFhMDEtNTVhNTI5MjFkOThkLnBkZiJ9"
+  },
+  {
    "id": "20c98849d175f7",
    "fecha": "2026-07-03",
    "edicion": "Registro Oficial No. 318",
@@ -459,6 +615,19 @@
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzYwZDg3NzUtNzQzNy00MDIwLTkxYWEtOWQ3NjZiNDgxZTg4LnBkZiJ9",
    "pronunciamientos": 12
+  },
+  {
+   "id": "8be4ad5c1dd1ca",
+   "fecha": "2026-06-30",
+   "edicion": "Edición Especial No. 1494",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1494-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Mocache: Que crea y regula el Centro Municipal de Atención Integral de la Familia para Personas con Discapacidad Física, Cognitiva, y de Neurodesarrollo",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWVmZmQzMmYtOWVmYi00NDU2LWJiNDktYzEzMDcwYzEwNjY4LnBkZiJ9"
   },
   {
    "id": "54a6c27dcf762f",
@@ -749,6 +918,45 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzM3MzYyNTctMDNjNi00MDAxLWFkNTMtOTk0OWE4Y2MzYzA2LnBkZiJ9"
   },
   {
+   "id": "8bfb76eff192d8",
+   "fecha": "2026-04-14",
+   "edicion": "Edición Especial No. 1265",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1265-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Cañar: Sustitutiva de protección de derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGRlNzJmOTYtYTg3My00MjY5LWI5NWEtMTY4NjllYjc0NmVmLnBkZiJ9"
+  },
+  {
+   "id": "33463b084ffacc",
+   "fecha": "2026-04-14",
+   "edicion": "Edición Especial No. 1265",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1265-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "001-2026",
+   "texto": "001-2026 Cantón San Jacinto de Yaguachi: Que regula los beneficios tributarios de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGRlNzJmOTYtYTg3My00MjY5LWI5NWEtMTY4NjllYjc0NmVmLnBkZiJ9"
+  },
+  {
+   "id": "e617eda099b75a",
+   "fecha": "2026-04-09",
+   "edicion": "Cuarto Suplemento No. 261",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-261/",
+   "categoria": "disc",
+   "institucion": "Instituto De Seguridad Social De La Policía Nacional",
+   "tipo": "Resoluciones",
+   "codigo": "031-CD-SE-06-2025-ISSPOL",
+   "texto": "031-CD-SE-06-2025-ISSPOL Se da por terminado el Convenio Interinstitucional entre el ISSPOL y la DNAIS, del Centro Integrado del Servicio Social para Atención Gerontológica de Adultos Mayores, Personas con Discapacidad, Tratamiento de Adicciones y Otros para personas aseguradas y beneficiarias del ISSPOL",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNmY1MmE3NzUtZGEyNi00MDkyLWI0MzAtMWM0OTJlMmYyOWNkLnBkZiJ9"
+  },
+  {
    "id": "e90d6e2d7e4ebd",
    "fecha": "2026-04-08",
    "edicion": "Tercer Suplemento No. 260",
@@ -775,6 +983,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTg2ZjAyZDctYzQ1YS00NTNiLWFiM2UtMTU4NTliOGI0MjFjLnBkZiJ9"
   },
   {
+   "id": "bddee876abd096",
+   "fecha": "2026-03-25",
+   "edicion": "Edición Constitucional No. 184",
+   "url": "https://www.registroficial.gob.ec/edicion-constitucional-no-184-4/",
+   "categoria": "disc",
+   "institucion": "Sumario",
+   "tipo": "Sentencia",
+   "codigo": "",
+   "texto": "Se recuerda que la Asamblea Nacional es la llamada a materializar el derecho a la protección laboral reforzada de las personas con discapacidad, trabajadores sustitutos de personas con discapacidad y cuidadores de personas con discapacidad, a través del desarrollo de normas jurídicas que permitan operativizar este derecho",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzdjNjRhMGMtMTYzNS00NTdjLTliNTgtNjIzZGM3OTg1YzQ0LnBkZiJ9"
+  },
+  {
    "id": "8c2fc8f4c786b0",
    "fecha": "2026-03-18",
    "edicion": "Tercer Suplemento al Registro Oficial No. 246",
@@ -786,6 +1007,32 @@
    "texto": "328 Se dispone al Centro Nacional de Inteligencia que emita alertas y reportes de riesgo al Presidente de la República respecto de personas naturales o jurídicas que participen, directa o indirectamente, como oferentes, contratistas, subcontratistas, accionistas o beneficiarios finales, en procesos de contratación sujetos al régimen especial previsto en la Ley Orgánica del Sistema Nacional de Contratación Pública y su Reglamento General, así como en aquellos procesos de contratación pública cuya información haya sido clasificada como confidencial, reservada, secreta o secretísima, correspondientes a los ministerios y/o demás entidades de la Función Ejecutiva",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTU0MDY5NGYtYTEyYS00MTM4LThkM2EtOWNjNTI1OGUzNjc4LnBkZiJ9"
+  },
+  {
+   "id": "f224e700e66519",
+   "fecha": "2026-03-16",
+   "edicion": "Séptimo Suplemento al Registro Oficial No. 244",
+   "url": "https://www.registroficial.gob.ec/septimo-suplemento-al-registro-oficial-no-244/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Infraestructura Y Transporte",
+   "tipo": "Acuerdos",
+   "codigo": "",
+   "texto": "Social de Personas con Discapacidad en Ecuador”, componente 2, relativo al contrato de préstamo",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDU0NDRkNmItZTZlOC00MzNjLWEzOGYtZmFkYjQ5ZjljYmI4LnBkZiJ9"
+  },
+  {
+   "id": "3cc4dce9116878",
+   "fecha": "2026-03-16",
+   "edicion": "Edición Especial No. 1157",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1157-4/",
+   "categoria": "disc",
+   "institucion": "Empresa Municipal De Agua Potable Y Alcantarillado De Guayaquil, Emapag Ep",
+   "tipo": "Resolución",
+   "codigo": "6.26.02-2026",
+   "texto": "6.26.02-2026 Se expide el Reglamento para aplicación de exoneraciones determinadas por la Ley Orgánica de las Personas con Discapacidad, la Ley Orgánica de las Personas Adultas Mayores y Otras Entidades 2",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTEzNDNiNjctM2E2Zi00ZDdmLWIwMWEtZjc1OWUyNDJmZjM4LnBkZiJ9"
   },
   {
    "id": "a367662b684da1",
@@ -814,6 +1061,32 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2Y1MTBlYTctNjRlZS00YWY2LWJmMmMtYWEyM2ZkMDM3OTcyLnBkZiJ9"
   },
   {
+   "id": "f5fe3a62acbfec",
+   "fecha": "2026-02-26",
+   "edicion": "Segundo Suplemento No. 232",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-232/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "035-ST-2025",
+   "texto": "035-ST-2025 Se expide el Reglamento Interno de Administración del Talento Humano",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTk3MmY3NzItNmExZS00YzlmLWFjMmQtNzc3ZGRkYTY1YzJkLnBkZiJ9"
+  },
+  {
+   "id": "e83a3416e2e5c1",
+   "fecha": "2026-02-26",
+   "edicion": "Registro Oficial No. 232",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-232-17/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "021-ST-2025",
+   "texto": "021-ST-2025 Se delega a el/la Director/a Administrativo/a Financiero/a del Consejo Nacional para la Igualdad de Discapacidades, para que a nombre y en representación de el/ la Secretario/a Técnico/a, ejerza y ejecute varias atribuciones",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWFmMDQ0ZWUtM2U0Zi00MGQ3LWFkMTctOTgzMjk0ZGJkYzNlLnBkZiJ9"
+  },
+  {
    "id": "9ca6b0067b1f7c",
    "fecha": "2026-02-26",
    "edicion": "Segundo Suplemento No. 232",
@@ -839,6 +1112,32 @@
    "texto": "004-CG-2026 Se expide el Reglamento para la Administración de Fondos de Caja Chica",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2UwNzBhMmEtOGYwNC00NDcxLTliNDgtMGNlMWYzNDVjM2QxLnBkZiJ9"
+  },
+  {
+   "id": "e3d50ceb74133f",
+   "fecha": "2026-02-19",
+   "edicion": "Registro Oficial No. 227",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-227-19/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "001",
+   "texto": "001-PLENO CONADIS-2025 Se conforma y se posesiona al Consejo Consultivo Nacional de Discapacidades",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTY3MGRmNDUtODM1ZS00YWNmLWIzOGQtYjg4ZjAxY2MyYTFkLnBkZiJ9"
+  },
+  {
+   "id": "9373421f7b8f6e",
+   "fecha": "2026-02-18",
+   "edicion": "Edición Especial No. 1093",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1093-4/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "01-2026",
+   "texto": "01-2026 Cantón Nabón: Para la promoción, protección y garantía de los derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2IzY2Y1MWMtOWZkMi00NjE5LWE0NzYtZjEyOTE5YWVlOTBiLnBkZiJ9"
   },
   {
    "id": "597e4053f5fde6",
@@ -879,6 +1178,19 @@
    "texto": "001-TH-2026 Se expide el Manual de descripción, valoración y clasificación de puestos",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODE1NjM0YjUtOGE0ZC00MGJlLTk4NTctZDMzMzk5MTY3NzFjLnBkZiJ9"
+  },
+  {
+   "id": "6ba9b3c0f75078",
+   "fecha": "2026-01-28",
+   "edicion": "Registro Oficial No. 213",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-213-19/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Para La Igualdad De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "082-ST-2025",
+   "texto": "082-ST-2025 Se aprueba el Reglamento interno de higiene y seguridad en el trabajo",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWVjNDA0YWMtZDg0Yy00NzQ1LTliM2UtMmZiNmQyNGIxNWU1LnBkZiJ9"
   },
   {
    "id": "778e7a240524b0",
@@ -933,6 +1245,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODgzOTU5N2MtZjNjYy00ZTliLTk3Y2MtMWExNTlhNGI0NTQ5LnBkZiJ9"
   },
   {
+   "id": "596ac072ed81e6",
+   "fecha": "2026-01-21",
+   "edicion": "Edición Especial No. 987",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-987-8/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas metropolitanas",
+   "codigo": "110-2025",
+   "texto": "110-2025 Concejo del Distrito Metropolitano de Quito: Que regula y controla la excepción de restricción vehicular para las personas con discapacidad y su entorno de cuidado",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzk0Y2FiZjctOWUzMi00YmRkLTkxNWItZjU3OGFlODFhNWNjLnBkZiJ9"
+  },
+  {
    "id": "48ffffb158e4eb",
    "fecha": "2026-01-21",
    "edicion": "Registro Oficial No. 208",
@@ -957,6 +1282,19 @@
    "texto": "289 Se reforma el Reglamento General de la Ley Orgánica del Sistema Nacional de Contratación Pública..",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGI2MTI0M2EtMmZhZC00MGEwLWIxOGEtMTEyZjNkMzM2MzFkLnBkZiJ9"
+  },
+  {
+   "id": "db4eeac260411b",
+   "fecha": "2026-01-07",
+   "edicion": "Edición Especial No. 906",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-906-8/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "De protección de derechos de las personas con discapacidad en la accesibilidad a la comunicación, al medio físico, transporte público y comercial, educación, cultura y de la protección, defensa y exigibilidad de derechos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGJmNzVlNzQtMWI0Zi00YmVlLWEyOTYtZjU3Y2Q1YmY2NDYzLnBkZiJ9"
   },
   {
    "id": "043439af6be3fc",
@@ -1078,6 +1416,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDY0YjdkYWItMGYxNC00OWQ4LTk2MzItZjZkY2MwYTI2OTVjLnBkZiJ9"
   },
   {
+   "id": "e99827dc490ccc",
+   "fecha": "2025-11-26",
+   "edicion": "Edición Especial No. 743",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-743-8/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "GADMP-CC-2023",
+   "texto": "GADMP-CC-2023/2027-037-O Para promover la prevención y protección de los derechos de las personas con discapacidad, personas con enfermedades catastróficas, raras o huérfanas",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDQyYjVhZDgtNzk2NC00MDhjLWEyZTEtYjg5M2RmNDhkNzQxLnBkZiJ9"
+  },
+  {
    "id": "d43641c2bddb4d",
    "fecha": "2025-11-26",
    "edicion": "Suplemento No. 172",
@@ -1193,6 +1544,19 @@
    "texto": "076-CG-2025 Se aprueba la actualización del Plan Estratégico de Tecnologías de la Información y Comunicaciones de la CGE para el período 2023 – 2028",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTc4YThhZmEtNTBkZC00MWJiLWFlMjAtNzYyNThiNTE4OGM5LnBkZiJ9"
+  },
+  {
+   "id": "ebcc4c6938ec06",
+   "fecha": "2025-11-10",
+   "edicion": "Edición Especial No. 713",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-713-8/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "016-2025",
+   "texto": "016-2025 Cantón Morona: Para la asignación de recursos destinados a terapias inclusivas para personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjMyZGFkYmQtZDE2MC00NTY3LTg0ODItZTYxYTIwZTFiN2Y5LnBkZiJ9"
   },
   {
    "id": "c489babf1f02e3",
@@ -1376,6 +1740,19 @@
    "texto": "065-CG-2025 Se reforma el Estatuto Orgánico de Gestión Organizacional por Procesos",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDM0YzgyNGMtMjlhOS00Y2Y1LTk0ZjQtNjBiYjVjOWI5ZmU2LnBkZiJ9"
+  },
+  {
+   "id": "b4391b2ff2861c",
+   "fecha": "2025-10-22",
+   "edicion": "Edición Especial No. 685",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-685-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "CMCQ-008-2025",
+   "texto": "CMCQ-008-2025 Cantón Quinsaloma: Que regula la exoneración en el pago de impuestos y tasas para las personas con discapacidad, adultas mayores y con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZjc2NDIyMjYtNGIwZi00YjgyLWJmZmEtYzdiNmZhYmNhNWNiLnBkZiJ9"
   },
   {
    "id": "d53ec66c7ac6ef",
@@ -1587,6 +1964,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDNiOGEzZmItMGNiNi00ZTg1LTgxYjQtNWNlNDVjNGY3MWExLnBkZiJ9"
   },
   {
+   "id": "af2e972c6b8af1",
+   "fecha": "2025-09-19",
+   "edicion": "Edición Especial No. 603",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-603-9/",
+   "categoria": "disc",
+   "institucion": "Reglamento Municipal",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Isabela: Que regula la exoneración de impuestos municipales para personas adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjM5MGFmZWUtZDI2NS00Njg3LTljMjEtNzM4ZDI3Yjk0YjIwLnBkZiJ9"
+  },
+  {
    "id": "c48f1d051162f5",
    "fecha": "2025-09-18",
    "edicion": "Quinto Suplemento No. 127",
@@ -1783,6 +2173,32 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTcxNWMzMWYtMGU5OC00NDM3LTliMmQtYTNlZTBiNzQyYWUwLnBkZiJ9"
   },
   {
+   "id": "64b25f1121cfeb",
+   "fecha": "2025-08-27",
+   "edicion": "Registro Oficial No. 111",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-111-19/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Educación",
+   "tipo": "Acuerdos",
+   "codigo": "MINEDUC-MINEDUC-2025-00033-A",
+   "texto": "MINEDUC-MINEDUC-2025-00033-A Se expide el lineamiento para la aplicación de becas ordinarias; becas para personas con discapacidad; personas víctimas de violencia de género; y víctimas indirectas de femicidios en las instituciones educativas particulares y fiscomisionales",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzUyNThhY2EtOGI4MS00OTI2LTkwYmEtYmNjM2I5MjBjM2Q5LnBkZiJ9"
+  },
+  {
+   "id": "7317bbe3b400e9",
+   "fecha": "2025-08-26",
+   "edicion": "Tercer Suplemento al Registro Oficial No. 110",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-al-registro-oficial-no-110-2/",
+   "categoria": "disc",
+   "institucion": "Ministerio Del Trabajo",
+   "tipo": "Acuerdo",
+   "codigo": "MDT-2025-105",
+   "texto": "MDT-2025-105 Se expide la Norma para la certificación de sustitutos directos de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTBlMTc0NjAtMzllMC00ZjRkLWEzMjYtZGJiZDBhNzg4YTkwLnBkZiJ9"
+  },
+  {
    "id": "dc5748c6002c85",
    "fecha": "2025-08-19",
    "edicion": "Registro Oficial No. 105",
@@ -1901,6 +2317,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzlmZWM1MmQtNDk0My00M2M1LTkwNTAtYzdkYTI3NzAzMWM2LnBkZiJ9"
   },
   {
+   "id": "348785c0d61556",
+   "fecha": "2025-08-05",
+   "edicion": "Edición Especial No. 473",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-473-8/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "13-2024",
+   "texto": "13-2024 Cantón Machala: Para la promoción y fomento de los derechos de las personas con discapacidad ……",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzEzNzA3YmItZjk1OC00YWM1LWE3OTUtYjMxNDE1YmVmNzVmLnBkZiJ9"
+  },
+  {
    "id": "4150d43f526125",
    "fecha": "2025-08-04",
    "edicion": "Suplemento No. 95",
@@ -1912,6 +2341,32 @@
    "texto": "031-CG-2025 Se expide el reglamento para la declaración, presentación y registro de las declaraciones patrimoniales juradas, otorgadas electrónicamente a través del sitio web de la cge",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGMyNWIxMmEtNGE4Ni00OTMwLWE0ZWMtM2VlNzY5NDZhMDRkLnBkZiJ9"
+  },
+  {
+   "id": "b33afc13a64400",
+   "fecha": "2025-07-31",
+   "edicion": "Edición Especial No. 455",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-455-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Huamboya: Que regula la aplicación de los beneficios tributarios a favor de personas adultas mayores y de personas con discapacidad, y que establece el régimen diferenciado de determinación y exoneración de tasas por servicios de agua potable y alcantarillado sanitario y de contribuciones especiales de mejoras, de acuerdo a las condiciones socioeconómicas de los contribuyentes",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTE5M2NmMDItYTYyMC00ZTQzLWEzNDAtMzNlZWZjZDVhNDEzLnBkZiJ9"
+  },
+  {
+   "id": "1d11a13098f96c",
+   "fecha": "2025-07-28",
+   "edicion": "Edición Especial No. 438",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-438-12/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "44-GADMQ-2025",
+   "texto": "44-GADMQ-2025 Cantón Quijos: Sustitutiva a la Ordenanza que regula la aplicación de los beneficios tributarios a favor de las personas adultas mayores en el cantón; y pone en vigencia la regulación de la exoneración del pago de impuestos municipales y de servicios básicos, para las personas con discapacidad, personas adultas mayores y personas con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmY1OTMzZjItNGUxZC00MzExLWIwYjgtYzkzM2U2OTAzODVhLnBkZiJ9"
   },
   {
    "id": "6f7f9784404389",
@@ -1951,6 +2406,32 @@
    "texto": "029-CG-2025 Se expide el Reglamento para la implementación del mecanismo de compensación obligatoria a favor de la CGE en la liquidación de contratos",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2JjNDFlYmEtZTQ2MS00M2MzLTllNjItODUxODljNjNjYmJlLnBkZiJ9"
+  },
+  {
+   "id": "5b05c9ca13debe",
+   "fecha": "2025-07-23",
+   "edicion": "Edición Especial No. 420",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-420-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "18-2025",
+   "texto": "18-2025 De codificación de la Ordenanza que regula la aplicación de exoneraciones tributarias y no tributarias municipales a favor de las personas adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjQ0OTVhYzctNTVkMy00ZTQ1LTk4M2EtNDNhOGJkZjk1YmFjLnBkZiJ9"
+  },
+  {
+   "id": "d5901389c70ad6",
+   "fecha": "2025-07-21",
+   "edicion": "Cuarto Suplemento No. 85",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-85/",
+   "categoria": "disc",
+   "institucion": "Asamblea Nacional",
+   "tipo": "Fe de erratas",
+   "codigo": "",
+   "texto": "A la publicación de la Ley Orgánica de las Personas con Discapacidad, efectuada en el Cuarto Suplemento del Registro Oficial No. 73 de 03 de julio de 2025",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIzNmUyMmYtYjIzNS00NGFkLTg0YmItNjgyZTUzOTRlNzFlLnBkZiJ9"
   },
   {
    "id": "fd259268a72d01",
@@ -2005,6 +2486,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZjhjMmVjNzAtYzhiZC00MjE1LThmNDYtNTVkNjVlZTljYTY4LnBkZiJ9"
   },
   {
+   "id": "df25171933505a",
+   "fecha": "2025-07-01",
+   "edicion": "Registro Oficial No. 71",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-71-19/",
+   "categoria": "disc",
+   "institucion": "Corte Nacional De Justicia",
+   "tipo": "",
+   "codigo": "12-2025",
+   "texto": "12-2025 En los procesos de alimentos de niñas, niños, adolescentes y personas discapacitadas, cuando la parte demandada alegue no poder cumplir esta obligación por tener una discapacidad, además de justificar tal condición, deberá demostrar que la misma no le permite ejercer una actividad económica productiva, correspondiéndole probar que carece de cualquier otra fuente de ingresos alternativa. Establecidas estas condiciones, la Jueza o",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZjJmYTkxZDctODI3ZS00YzYyLWE1OGEtMWQwYjg3N2JlZDgzLnBkZiJ9"
+  },
+  {
    "id": "f224cc8fff5d69",
    "fecha": "2025-06-27",
    "edicion": "Quinto Suplemento No. 69",
@@ -2043,6 +2537,19 @@
    "texto": "MMDH-MMDH-2025-0005-A Se expide la delegación de atribuciones administrativas, jurídicas, financieras, de talento humano y contratación pública",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTU5ODc4NDEtOTFiNi00OWIyLWI0N2EtZDYzZGM2NjJiZjhlLnBkZiJ9"
+  },
+  {
+   "id": "83ca0ee2c08a05",
+   "fecha": "2025-06-04",
+   "edicion": "Registro Oficial No. 52",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-52-19/",
+   "categoria": "disc",
+   "institucion": "Ministerio Del Trabajo",
+   "tipo": "Acuerdos",
+   "codigo": "MDT-2025-054",
+   "texto": "MDT-2025-054 Se reforma la Norma para la certificación de sustitutos de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDU2MmE2NDktOWI5OC00ZTVhLThmYjItNDM4ZjI1YmM2OTk4LnBkZiJ9"
   },
   {
    "id": "d1cbd0cfd125b7",
@@ -2202,6 +2709,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZjU2NDZjNGEtMWQ4Yi00MWQyLTk3NjMtN2VjNDc3ZTE4ZmM1LnBkZiJ9"
   },
   {
+   "id": "c155e799cedb3b",
+   "fecha": "2025-05-16",
+   "edicion": "Edición Especial No. 204",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-204-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Suscal: Que expide la primera reforma a la Ordenanza que regula la exoneración del pago de impuestos municipales y de servicios básicos, para las personas con discapacidad, personas adultas mayores y personas con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWIxZGIwMWItNGEyYi00OTcwLWI4ZTQtOGU1OWIyMmM5ZjllLnBkZiJ9"
+  },
+  {
    "id": "3ce97153d2e9e6",
    "fecha": "2025-05-13",
    "edicion": "Segundo Suplemento No. 37",
@@ -2216,6 +2736,45 @@
    "pronunciamientos": 7
   },
   {
+   "id": "2fb0cd96243de4",
+   "fecha": "2025-05-12",
+   "edicion": "Edición Especial No. 180",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-180-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "GADMCD-2025-003",
+   "texto": "GADMCD-2025-003 Cantón Durán: Que expide la primera reforma a la Ordenanza que regula la exoneración de impuestos, tasas y contribuciones especiales de mejoras municipales y más beneficios a las personas adultos mayores, personas con discapacidad y personas con enfermedades catastróficas",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTllNWI1NTctMjliMS00MTQ5LWEyNWEtMTYzNzFlMWJhNzk1LnBkZiJ9"
+  },
+  {
+   "id": "72a0d3617d4c97",
+   "fecha": "2025-05-06",
+   "edicion": "Suplemento No. 32",
+   "url": "https://www.registroficial.gob.ec/suplemento-no-32/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Acuerdos",
+   "codigo": "MIES-MIES-2025-0012-A",
+   "texto": "MIES-MIES-2025-0012-A Se aprueba la disolución y liquidación voluntaria de la Asociación de Padres de Jóvenes con Discapacidad “Creando",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzk1ZDMzZGMtYjU4ZS00NGUwLTg0ZmYtZmRmYjZlM2UwYmE5LnBkZiJ9"
+  },
+  {
+   "id": "285428c1e57dcc",
+   "fecha": "2025-05-01",
+   "edicion": "Suplemento No. 30",
+   "url": "https://www.registroficial.gob.ec/suplemento-no-30/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Acuerdo",
+   "codigo": "MIES-MIES-2025-0010-A",
+   "texto": "MIES-MIES-2025-0010-A Se aprueba y expide la “norma técnica para la prestación del servicio de atención en “centros de vida independiente”, para personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjBhNGI4MmYtM2Y1ZC00OTc1LWI0ZmQtMzc5MmYwNzQ0MjBhLnBkZiJ9"
+  },
+  {
    "id": "0a7a0b20119d6c",
    "fecha": "2025-04-28",
    "edicion": "Registro Oficial No. 27",
@@ -2228,6 +2787,19 @@
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWMzMmQ2YjctZDFhZC00YTdkLTk2N2EtOGE1YzBiYjUwYjM3LnBkZiJ9",
    "pronunciamientos": 12
+  },
+  {
+   "id": "6e3b6203c43f9a",
+   "fecha": "2025-04-25",
+   "edicion": "Edición Especial No. 111",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-111-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Libro IV Convivencia y Desarrollo; Título I “De lo Social”, Capítulo V “De La Accesibilidad, Comunicacional y Actitudinal en las Personas con Discapacidad”, Sección II “Eliminación de Barreras Actitudinales”",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDU2MDM2OGEtNjA0NC00N2U0LWFiMDUtOGEyNGE4YjU0MWIyLnBkZiJ9"
   },
   {
    "id": "4e5a154593e622",
@@ -2267,6 +2839,19 @@
    "texto": "016-CG–2025 Se expide el Reglamento para la elaboración, trámite y aprobación de informes de auditoría gubernamental",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZjY1NzMxZDctZDZhZC00NDM5LWJlYWItYjg1YzlkMDkyMjMwLnBkZiJ9"
+  },
+  {
+   "id": "7e199924c45dc6",
+   "fecha": "2025-04-16",
+   "edicion": "Edición Especial No. 84",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-84-9/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Suscal: Que regula la exoneración del pago de impuestos municipales y de servicios básicos, para las personas con discapacidad, personas adultas mayores y personas con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGY2Y2E2YTQtM2M2OS00YTBjLTkxOTEtY2RlZjMyNzk3ZWNiLnBkZiJ9"
   },
   {
    "id": "456bc9fcdde1fb",
@@ -2412,6 +2997,71 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMGUzODliZDMtODQyOC00NjczLTkxN2YtZmRiNTQ4NDMxYzk2LnBkZiJ9"
   },
   {
+   "id": "8f0dd38f2252d3",
+   "fecha": "2025-02-24",
+   "edicion": "Edición Especial No. 2128",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-2128/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "goce efectivo de derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMGRhNWNlMjItNjZkYy00MjA1LTkzNzktNTUyMDMxMmUwYTIwLnBkZiJ9"
+  },
+  {
+   "id": "a9ae1ec6e631c1",
+   "fecha": "2025-02-12",
+   "edicion": "Suplemento al Registro Oficial No. 742",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-742-5/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Acuerdos",
+   "codigo": "",
+   "texto": "con discapacidad y cuidado,",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTI2NTc5OTEtNjc5NS00YjFlLWEyYmQtMjM5MThmYTIyM2E0LnBkZiJ9"
+  },
+  {
+   "id": "f9ccbd55e48287",
+   "fecha": "2025-02-06",
+   "edicion": "Edición Constitucional No. 499",
+   "url": "https://www.registroficial.gob.ec/edicion-constitucional-no-499/",
+   "categoria": "disc",
+   "institucion": "Providencia",
+   "tipo": "",
+   "codigo": "",
+   "texto": "de Ley de Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNThlODcwOTgtMWUzZi00MWIyLWI2MDAtN2E1MzYzOGY1ZDY3LnBkZiJ9"
+  },
+  {
+   "id": "dc0fb25b9e6a09",
+   "fecha": "2025-02-04",
+   "edicion": "Edición Especial No. 2059",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-2059/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "con discapacidad y con enfermedades catastróficas",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDhkNzc2NDAtNThhYy00NGJhLTgwZWMtNDVkMjAxZDlhMDc0LnBkZiJ9"
+  },
+  {
+   "id": "5e48cc893ab3a0",
+   "fecha": "2025-01-17",
+   "edicion": "Registro Oficial No. 724",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-724/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Educación",
+   "tipo": "Acuerdos",
+   "codigo": "MINEDUC-MINEDUC-2024-00089-A",
+   "texto": "MINEDUC-MINEDUC-2024-00089-A Se expiden los lineamientos para la evaluación de los aprendizajes para personas con necesidades educativas específicas asociadas o no a la discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmY3ZDAxZmYtZWY4NC00YzVlLWFiNGMtOTc0MTg3OGZkODlkLnBkZiJ9"
+  },
+  {
    "id": "e2731c40cb139f",
    "fecha": "2025-01-07",
    "edicion": "Quinto Suplemento al Registro Oficial No. 716",
@@ -2438,6 +3088,32 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmU0YjE3NGUtZTFjYy00ZmI1LTk1MWMtOTA5YTUxOWZkNGVmLnBkZiJ9"
   },
   {
+   "id": "7123bbb873643c",
+   "fecha": "2024-12-11",
+   "edicion": "Edición Especial No. 1924",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1924/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "12-2024",
+   "texto": "12-2024 Cantón Puerto Quito: Reformatoria a la Ordenan-za que regula la aplicación de exoneraciones tributarias y no tributarias municipales a favor de las personas adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2RkN2E2NWUtNTliZi00ZGQ5LTllOGQtNTFlYjk2M2E0ZTYyLnBkZiJ9"
+  },
+  {
+   "id": "c2f04347f3d014",
+   "fecha": "2024-11-15",
+   "edicion": "Suplemento al Registro Oficial No. 684",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-684/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Acuerdos",
+   "codigo": "MIES-MIES-2024-0025-A",
+   "texto": "MIES-MIES-2024-0025-A Se expide la Normativa para Regular los Parámetros y Procedimiento para la Calificación y Certificación para la Deducibilidad de la Base Imponible del Impuesto a la Renta de los Programas o Proyectos de Atención a Personas con Discapacidad, y Cuidado, Defensa y Protección de Niños, Niñas y Adolescentes",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiM2U1ZDQtYThhZi00ZDMyLWJmMjYtMDE0M2JmNzAxYzFmLnBkZiJ9"
+  },
+  {
    "id": "a1101e1547cdc5",
    "fecha": "2024-11-13",
    "edicion": "Quinto Suplemento al Registro Oficial No. 682",
@@ -2449,6 +3125,32 @@
    "texto": "RE-SERCOP-2024-0145",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMjJlYTBhODItNmQ2ZC00YTA5LWI1YmQtMTA3ZDQ2NDllNmZlLnBkZiJ9"
+  },
+  {
+   "id": "2d10639d7466cd",
+   "fecha": "2024-10-29",
+   "edicion": "Cuarto Suplemento al Registro Oficial No. 674",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-al-registro-oficial-no-674/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "para Personas con Discapacidad Visual",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmI5ODg5MjQtYmEwMS00MjQ4LTg2MWYtNDQ5NDYyODAxMjU5LnBkZiJ9"
+  },
+  {
+   "id": "89013a8bb97dc7",
+   "fecha": "2024-09-30",
+   "edicion": "Edición Especial No. 1803",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1803/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDdjMmVmYzMtNWIyNy00MjZlLWFkZGYtMGI0NGVlZmUzMzU2LnBkZiJ9"
   },
   {
    "id": "9b96b3fe67fa00",
@@ -2529,6 +3231,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTU2OTBmYzUtMjQxZi00OTU3LThkOWItOWE5YWFhY2UzZTczLnBkZiJ9"
   },
   {
+   "id": "bb7b5e7e3de253",
+   "fecha": "2024-08-27",
+   "edicion": "Edición Especial No. 1745",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1745/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "– Cantón Salinas: Reformatoria de la Ordenanza de constitución del Comité Cantonal Interinstitucional de Gestión Inclusiva de Riesgo de Desastre para Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjdiMzRmOTUtOTM5Ny00NmIwLTlkNmQtN2QzNzEyYzM4MDRkLnBkZiJ9"
+  },
+  {
    "id": "fd906699f53060",
    "fecha": "2024-07-19",
    "edicion": "Cuarto Suplemento al Registro Oficial No. 603",
@@ -2553,6 +3268,45 @@
    "texto": "RE-SERCOP-2024-0144 Refórmese la Resolución",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZDliZjYwMTEtMzJkYy00ODU2LWI0NjAtOTBlZmI0NjU1ZmEyLnBkZiJ9"
+  },
+  {
+   "id": "e8afad5074227c",
+   "fecha": "2024-07-09",
+   "edicion": "Edición Especial No. 1669",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1669/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDc0MjQ4NWEtODUzMi00YWJlLWExNGMtOWU4ZDdhMDVlZTYxLnBkZiJ9"
+  },
+  {
+   "id": "8d860ea92b87c4",
+   "fecha": "2024-07-09",
+   "edicion": "Edición Especial No. 1668",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1668/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTBkMjFjYjEtZTNkNy00Nzg2LThkYTktNjhkOWVmMWI1NjY5LnBkZiJ9"
+  },
+  {
+   "id": "f9ee0e236a921b",
+   "fecha": "2024-06-28",
+   "edicion": "Edición Especial No. 1651",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1651/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "– Cantón Santa Clara: Que expide la primera reforma a la Ordenanza que norma y regula la exoneración en el pago de impuestos, aranceles, tasas, contribución especial de mejoras para las personas adultas mayores, con discapacidad y con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTA5YTc3N2QtZDA1Yi00NjIyLWI1NmMtMDk2MzAyOTFkOTY4LnBkZiJ9"
   },
   {
    "id": "fcfbee9c6d9667",
@@ -2620,6 +3374,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGFkN2NiZTgtYTI5MC00OGJhLTlkOGItNmEyYmIyZDlkZGY1LnBkZiJ9"
   },
   {
+   "id": "30060f9f4663f8",
+   "fecha": "2024-05-27",
+   "edicion": "Registro Oficial No. 565",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-565/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Salud Pública",
+   "tipo": "Acuerdos",
+   "codigo": "00078-2024",
+   "texto": "00078-2024 Apruébese y expídese el Nuevo Reglamento Operativo del Contrato de Préstamo No. 4634- 0C-EC (EC – L1236), Programa de Apoyo a la Inclusión Social de Personas con Discapacidad en Ecuador",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzM1NGRkN2MtNDBiYS00ZGVjLTg0ZTItZGJlMjQzZGVlNWZkLnBkZiJ9"
+  },
+  {
    "id": "fa6913bc81f3e7",
    "fecha": "2024-05-22",
    "edicion": "Segundo Suplemento al Registro Oficial No. 562",
@@ -2657,6 +3424,19 @@
    "texto": "Resolución No. RI-SERCOP-2022-0015 de 16 de",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWIxODM0ZGItZWE5Ny00NjQ5LWIwMWUtZDEzYjRhYTRmOWQ3LnBkZiJ9"
+  },
+  {
+   "id": "0d67fbc9c3d0b5",
+   "fecha": "2024-05-22",
+   "edicion": "Edición Especial No. 1582",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1582/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "discapacidad, necesidades pedagógicas especiales",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2IwYzI2OTUtN2ZiNi00YTNiLThmYTAtMWRkZjdiYzhlMTYwLnBkZiJ9"
   },
   {
    "id": "8424f3d2530d84",
@@ -2724,6 +3504,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTA2NzIwMWEtNzRlZS00NWExLWE4N2UtN2ZiZjA1MjM3NDZiLnBkZiJ9"
   },
   {
+   "id": "1390c99025275c",
+   "fecha": "2024-05-17",
+   "edicion": "Edición Especial No. 1573",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1573/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "la accesibilidad e inclusión de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTJjODZjNjctZWY3Mi00NmIyLTk3YWUtMzRiZDYxNDFmOWVlLnBkZiJ9"
+  },
+  {
    "id": "a4b75ed433de2b",
    "fecha": "2024-05-11",
    "edicion": "Segundo Suplemento al Registro Oficial No. 555",
@@ -2735,6 +3528,19 @@
    "texto": "RE-SERCOP-2024-0141 Expídese el Instructivo de actuación ante los casos de extorsión en la ejecución del contrato",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzlmN2FiNDEtMjhkMi00ZjM0LTllZGQtNThkMjRlOWIyNzM5LnBkZiJ9"
+  },
+  {
+   "id": "9985d0b20aba2e",
+   "fecha": "2024-05-11",
+   "edicion": "Edición Especial No. 1559",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1559/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Shushufindi: Que regula la exoneración en el pago de impuestos, tasas y contribuciones especiales de mejoras para las personas con discapacidad, adultas mayores con enfermedades catastróficas o de alta complejidad, con domicilio en el cantón",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTcwOTA2YTktM2NkMS00MDliLWEwNDEtNjRhOWYwMDQ1MGM0LnBkZiJ9"
   },
   {
    "id": "51570fc6be22c5",
@@ -2763,6 +3569,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzlmN2FiNDEtMjhkMi00ZjM0LTllZGQtNThkMjRlOWIyNzM5LnBkZiJ9"
   },
   {
+   "id": "972fad6c995aeb",
+   "fecha": "2024-05-10",
+   "edicion": "Segundo Suplemento al Registro Oficial No. 554",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-al-registro-oficial-no-554/",
+   "categoria": "disc",
+   "institucion": "Función Ejecutiva Presidencia De La República: Decretos",
+   "tipo": "",
+   "codigo": "255",
+   "texto": "255 Expídese el Reglamento de Seguridad y Salud en el Trabajo … 34 FUNCIÓN JUDICIAL Y JUSTICIA INDÍGENA RESOLUCIÓN: CORTE NACIONAL DE JUSTICIA: 07-2024 Dispónese que los artículos 88, 137, 256, 278, 279 y 413 del Código Orgánico General de Procesos, deberán interpretarse sistemáticamente de la siguiente manera: En la fase de la ejecución de las decisiones judiciales o acuerdos extrajudiciales que hayan fijado medidas para el cumplimiento de obligaciones de alimentos a favor de niñas, niños, adolescentes, o personas con discapacidad, no caben los recursos de apelación y de hecho respecto de los autos interlocutorios que fijan el monto de las pensiones adeudadas u otros aspectos que tengan que ver con su objeto ni de aquellos dictados para la ejecución de los apremios personales o reales",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY1OTIxNTItYWNhNy00MzgzLThkZDUtNGQ4MzkyOTVlNzRkLnBkZiJ9"
+  },
+  {
    "id": "7e1438cd8cae14",
    "fecha": "2024-04-06",
    "edicion": "Tercer Suplemento al Registro Oficial No. 533",
@@ -2774,6 +3593,136 @@
    "texto": "R.E-SERCOP-2024-0140 Expídense reformas a la Normativa Secundaria del Sistema Nacional de Contratación Pública",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzVlY2Q1YzAtODMzZS00ZTQwLWFmMTctZWY0MWU5NDA3OWJhLnBkZiJ9"
+  },
+  {
+   "id": "454bc77c518c69",
+   "fecha": "2024-03-29",
+   "edicion": "Edición Especial No. 1511",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1511/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "CMCQ-003-2024",
+   "texto": "CMCQ-003-2024 De protección de derechos de las personas con discapacidad en la accesibilidad a la comunicación, al medio físico, transporte público y comercial, educación, cultura y de la protección, defensa y exigibilidad de derechos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMjgwNWRmM2EtNzMwMi00NWQ3LTg3YzQtN2MyYmMzOWQzOTlkLnBkZiJ9"
+  },
+  {
+   "id": "e35b1306ed9e19",
+   "fecha": "2024-03-27",
+   "edicion": "Suplemento al Registro Oficial No. 526",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-526/",
+   "categoria": "disc",
+   "institucion": "Servicio Nacional De Aduana Del Ecuador",
+   "tipo": "Resoluciones",
+   "codigo": "SENAE-SENAE-2024-0027-RE",
+   "texto": "SENAE-SENAE-2024-0027-RE Expídese los procedimientos documentados denominados: SENAE-ISEE-3-2-095-V2 Instructivo de Sistemas para el Registro de Usuario de Persona con Discapacidad y otro",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzBiYjI0MDEtZTdiYi00MTU0LWFiYTgtY2QxOWEyODFhNTRjLnBkZiJ9"
+  },
+  {
+   "id": "51d34d69f25332",
+   "fecha": "2024-03-27",
+   "edicion": "Suplemento al Registro Oficial No. 526",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-526/",
+   "categoria": "disc",
+   "institucion": "Servicio Nacional De Aduana Del Ecuador",
+   "tipo": "Resoluciones",
+   "codigo": "SENAE-SENAE-2024-0026-RE",
+   "texto": "SENAE-SENAE-2024-0026-RE Expídese el procedimiento documentado denominado: SENAE-MEE-2-2-042-V4 Manual Específico para Obtener la Exención de Tributos al Comercio Exterior para la Importación de Bienes y Vehículos para Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzBiYjI0MDEtZTdiYi00MTU0LWFiYTgtY2QxOWEyODFhNTRjLnBkZiJ9"
+  },
+  {
+   "id": "36aa58a7a8d1ff",
+   "fecha": "2024-03-01",
+   "edicion": "Suplemento al Registro Oficial No. 508",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-508/",
+   "categoria": "disc",
+   "institucion": "Consejo Nacional Electoral",
+   "tipo": "",
+   "codigo": "PLE-CNE-2-26-2-2024",
+   "texto": "PLE-CNE-2-26-2-2024 Convóquese a las ciudadanas y ciudadanos ecuatorianos mayores de dieciocho años con derecho a ejercer el voto; así como a las personas mayores de dieciocho años de edad privadas de la libertad sin sentencia condenatoria ejecutoriada; y, de forma facultativa, a las ecuatorianas y ecuatorianos entre dieciséis y dieciocho años de edad, mayores de sesenta y cinco años, ecuatorianas y ecuatorianos domiciliados en el exterior debidamente registrados, integrantes de las Fuerzas Armadas y Policía Nacional en servicio activo, personas con discapacidad, extranjeras y extranjeros desde los dieciséis años de edad que hayan residido legalmente en el país al menos cinco años y se hubieren inscrito en el registro electoral, para el proceso de “Referéndum y Consulta Popular 2024”",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2NkZjMwNGMtMGU4Ny00YThjLThlYzQtNmMzY2RiMTdkODYyLnBkZiJ9"
+  },
+  {
+   "id": "a9f194dd1a8fb1",
+   "fecha": "2024-02-23",
+   "edicion": "Suplemento al Registro Oficial No. 503",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-503/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Acuerdos",
+   "codigo": "",
+   "texto": "MIES- 2024-004 Expídese la tabla de pensiones alimenticias mínimas y tabla de pensiones alimenticias para niñas, niños y adolescentes con discapacidad, para el año 2024",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWIwOGY0ZmUtMDViZS00OGFlLWI4NzMtZWVmMWNiOWQzOTZmLnBkZiJ9"
+  },
+  {
+   "id": "a3f4c19a270b50",
+   "fecha": "2024-02-15",
+   "edicion": "Edición Especial No. 1377",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1377/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "GADMP-CC-2023",
+   "texto": "GADMP-CC-2023/2027-004-O Para implementar el Sistema de protección integral de prevención y erradicación de la violencia de género contra las mujeres, niñas, niños, adolescentes, jóvenes, personas con discapacidad, personas en movilidad humana, comunidad sexo genérico, adultas y adultos mayores, en todas sus diversidades",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmM2NDJkNWMtOTcyOS00MWJjLWFmZDEtOTg4OGNkNjg1Nzk5LnBkZiJ9"
+  },
+  {
+   "id": "8d1c92bc9870f6",
+   "fecha": "2024-02-07",
+   "edicion": "Edición Especial No. 1350",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1350/",
+   "categoria": "otros",
+   "institucion": "",
+   "tipo": "Ordenanzas provinciales",
+   "codigo": "CPG-ORD-007-2023",
+   "texto": "CPG-ORD-007-2023 Gobierno Provincial de Guayas: De fomento, desarrollo y fortalecimiento de la economía popular y solidaria, y su participación en los procesos de contratación pública a través de los procedimientos de feria inclusiva",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGY4MTc4Y2UtMjNlZC00NmU0LTg0MzAtYjZhZTJkMDIwMjJjLnBkZiJ9"
+  },
+  {
+   "id": "271281fc3ddb7d",
+   "fecha": "2024-02-07",
+   "edicion": "Edición Especial No. 1350",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1350/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Santa Clara: Que norma y regula la exoneración en el pago de impuestos, aranceles, tasas, contribución especial de mejoras para las personas adultas mayores, con discapacidad y con enfermedades catastróficas o de alta complejidad .",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGY4MTc4Y2UtMjNlZC00NmU0LTg0MzAtYjZhZTJkMDIwMjJjLnBkZiJ9"
+  },
+  {
+   "id": "a337aa6ccf8075",
+   "fecha": "2024-02-03",
+   "edicion": "Edición Especial No. 1342",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1342/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "113",
+   "texto": "113-GADMT Cantón Tena: Que regula la exoneración del pago de impuestos municipales y de servicios básicos, para las personas con discapacidad, personas adultas mayores y personas con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTlhNDhhNjctZjg4ZS00ZWRiLTg3NTYtMmE0MWVjNWI0Y2YxLnBkZiJ9"
+  },
+  {
+   "id": "bf4ee99c67727d",
+   "fecha": "2023-12-07",
+   "edicion": "Quinto Suplemento al Registro Oficial No. 452",
+   "url": "https://www.registroficial.gob.ec/quinto-suplemento-al-registro-oficial-no-452/",
+   "categoria": "disc",
+   "institucion": "Servicio Nacional De Aduana Del Ecuador – Senae",
+   "tipo": "Resoluciones",
+   "codigo": "SENAE-SENAE-2023-0090-RE",
+   "texto": "SENAE-SENAE-2023-0090-RE Expídese el proce-dimiento documentado: SENAE-MEE-2-2-042-V3 Manual específico para obtener la exención de tributos al comercio exterior para la importación de bienes y vehículos para personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjRlM2MyY2ItNjRjZS00NWFjLWFiODktMTBmYjYwNTZhNzk1LnBkZiJ9"
   },
   {
    "id": "0f04138f372731",
@@ -2867,6 +3816,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTAwYTZjOTMtM2U4Yi00OTBmLTkxYmYtNWQxYzYzYTgwZDczLnBkZiJ9"
   },
   {
+   "id": "faca9ef95f10ac",
+   "fecha": "2023-11-10",
+   "edicion": "Edición Especial No. 1115",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1115/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "05-2023",
+   "texto": "05-2023 Cantón Pallatanga: Que regula la exención de impuestos y tasas municipales a favor de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTgzY2RkMjItZjQ0My00MTYyLTk1YzMtZDI1NTY4MjgyMzk3LnBkZiJ9"
+  },
+  {
    "id": "fdb3de8175105f",
    "fecha": "2023-11-01",
    "edicion": "Tercer Suplemento al Registro Oficial No. 428",
@@ -2880,6 +3842,32 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNWY0YmFiNTItZjhhOS00MDE1LWE0ZTMtMmZkOWVmYWE4NWNiLnBkZiJ9"
   },
   {
+   "id": "2dde42ff57e1f9",
+   "fecha": "2023-10-13",
+   "edicion": "Edición Especial No. 1070",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1070/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Las Naves: Que regula la aplicación de exoneraciones, exenciones y rebajas en el pago del impuesto predial y rebajas en servicios de agua potable a favor de las personas adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2EwZGRkMjktZTVlNi00ZTI5LWE3ZTgtYjU1ZTZjYmRhODU3LnBkZiJ9"
+  },
+  {
+   "id": "6fec125b79835c",
+   "fecha": "2023-10-12",
+   "edicion": "Edición Especial No. 1066",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1066/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Chambo: Que garantiza la exoneración del pago del impuesto predial, y el valor de consumo de los servicios de agua potable y alcantarillado de las personas adultas mayores y personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTlkZThlMTktMWRmMi00YzRhLWJhMWMtODhlMTkyMDdmNjAzLnBkZiJ9"
+  },
+  {
    "id": "4307d3d6639eed",
    "fecha": "2023-10-12",
    "edicion": "Segundo Suplemento al Registro Oficial No. 414",
@@ -2891,6 +3879,19 @@
    "texto": "R.E-SERCOP-2023-0137",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTQ4NWFhMzgtY2FlZi00Yzg3LWE0MmQtMWQ5Y2FiNGRjODMxLnBkZiJ9"
+  },
+  {
+   "id": "b98ce06e951817",
+   "fecha": "2023-10-11",
+   "edicion": "Tercer Suplemento al Registro Oficial No. 413",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-al-registro-oficial-no-413/",
+   "categoria": "disc",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC23-00000029 Refórmese la Resolución Nro. NAC-DGERCGC22-00000045, publicada en el Segundo Suplemento del Registro Oficial Nro. 157 de 27 de septiembre de 2020 a través de la cual se regula el procedimiento y requisitos para la devolución del Impuesto al Valor Agregado (IVA) a personas con discapacidad o sus sustitutos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMThkZGQ0YTUtYjBmNy00NGU2LTk2MTgtMjBhYjNlOGFlMDc5LnBkZiJ9"
   },
   {
    "id": "d644048d2a9773",
@@ -2930,6 +3931,58 @@
    "texto": "RI-SERCOP-2023-0008 Expídese la resolución de delegación a los órganos administrativos que conforman el SERCOP",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmE5NGFlMWMtNjc5NS00NGI1LTliNzktMWUzMDA3YTI5ZWRiLnBkZiJ9"
+  },
+  {
+   "id": "535c59feadb170",
+   "fecha": "2023-08-08",
+   "edicion": "Edición Especial No. 984",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-984/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "– Cantón Isidro Ayora: Que regula la exoneración en el pago de impuestos, de tarifas y servicios preferenciales, para las personas adultas mayores, con discapacidad y con enfermedades catastróficas o de alta complejidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjEwZjc2YjgtMWY2My00OWQ0LWEzYmQtOTE0NmFhMDMzMjE4LnBkZiJ9"
+  },
+  {
+   "id": "2a28cd636a5eb3",
+   "fecha": "2023-06-23",
+   "edicion": "Edición Especial No. 932",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-932/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Gualaceo: Para la protección de derechos de las personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMThjOTNhMGYtYTlkMy00M2NkLTg4MDMtNDA5MTZhM2U3MDZlLnBkZiJ9"
+  },
+  {
+   "id": "e70147926bf28f",
+   "fecha": "2023-06-03",
+   "edicion": "Edición Especial No. 898",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-898/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Patate: De constitución del Comité Cantonal Interinstitucional de Gestión Inclusiva de Riesgo de Desastre para Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWY2NWIzYjUtMDU1MC00NTVkLTk2NTgtYTJmOGU0OGM5YmFkLnBkZiJ9"
+  },
+  {
+   "id": "6d817d07ce0118",
+   "fecha": "2023-05-30",
+   "edicion": "Edición Especial No. 890",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-890/",
+   "categoria": "disc",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "– Cantón Guayaquil: Que promueve la inclusión social de personas con discapacidad, necesidades pedagógicas especiales y trastornos emocionales",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZDhjODNhY2ItNDIwZi00YzU3LWFlNTMtYzM1ZThmZGRkOGRkLnBkZiJ9"
   },
   {
    "id": "8bda0d43ab7e9e",
@@ -2972,6 +4025,19 @@
    "pronunciamientos": 6
   },
   {
+   "id": "3f35355da6e8f4",
+   "fecha": "2022-09-28",
+   "edicion": "Segundo Suplemento al Registro Oficial No. 157",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-al-registro-oficial-no-157/",
+   "categoria": "disc",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC22-00000045 Establécense las normas que regulan el procedimiento y requisitos para la devolución del Impuesto al Valor Agregado (IVA) a personas con discapacidad o sus sustitutos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTgzMmNlNjgtMzFhYS00NTYzLTgwOWItZWMwYzQ0YjY3M2UxLnBkZiJ9"
+  },
+  {
    "id": "c008f279770b24",
    "fecha": "2022-05-17",
    "edicion": "Suplemento al Registro Oficial No. 63",
@@ -2996,6 +4062,19 @@
    "texto": "006-CG-2022 Expídese el Instructivo Interno para la Asignación y Control de Usuarios de los Sistemas Financieros del SINFIP",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2ExZmY2M2EtMjgzOC00YWRjLTk4MmQtYzY2NzZkNGFkOWVlLnBkZiJ9"
+  },
+  {
+   "id": "4cb7b23679de3f",
+   "fecha": "2021-09-09",
+   "edicion": "Tercer Suplemento al Registro Oficial No. 533",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-al-registro-oficial-no-533-3/",
+   "categoria": "disc",
+   "institucion": "Resoluciones: Instituto Nacional De Economía Popular Y Solidaria",
+   "tipo": "Acuerdos",
+   "codigo": "056-IEPS-2021",
+   "texto": "056-IEPS-2021 Expídese el “Procedimiento de actualización de información de los servidores y trabajadores que se encuentren dentro de los grupos de atención prioritaria (personas con discapacidad y sustitutos)”",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMGRlNWQ2NjMtZWE4MS00NDY3LWExMzUtNTQyYzk4NjA1ZGJkLnBkZiJ9"
   },
   {
    "id": "ba3511bd97de40",
@@ -3064,6 +4143,32 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2YyZWVjNDQtY2QyZC00MjlmLTliZjctY2ViOGM1NTU0NGQwLnBkZiJ9"
   },
   {
+   "id": "620a3ce62f1815",
+   "fecha": "2018-11-28",
+   "edicion": "Registro Oficial No. 377",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-377-14/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Social",
+   "tipo": "",
+   "codigo": "046",
+   "texto": "046 Expídese la Norma técnica para la acreditación y certificación de sustituto por solidaridad humana persona discapacidad verifi cación periódica respecto correcto cuidado y manutención económica de las personas con discapacidad cargo sustitutos del porcentaje inclusión laboral",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2RhMjQxZjYtYTI0Mi00YjQ4LTg5MDktOWMyMmM2NWU3MTdiLnBkZiJ9"
+  },
+  {
+   "id": "0cf0b6217ed843",
+   "fecha": "2018-09-27",
+   "edicion": "Registro Oficial No. 336",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-336-15/",
+   "categoria": "disc",
+   "institucion": "Ministerio Del Trabajo",
+   "tipo": "Acuerdos",
+   "codigo": "",
+   "texto": "certifi cación de sustitutos directos de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzc1YzVkMGEtZmRjZi00MTZkLTg5OTYtODdlYjkxMThjYzVlLnBkZiJ9"
+  },
+  {
    "id": "711f51f234b0f3",
    "fecha": "2017-11-28",
    "edicion": "Registro Oficial No. 129",
@@ -3078,6 +4183,45 @@
    "pronunciamientos": 2
   },
   {
+   "id": "512d9e0f55766a",
+   "fecha": "2017-09-19",
+   "edicion": "Registro Oficial No. 82",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-82-14/",
+   "categoria": "disc",
+   "institucion": "Ministerio Del Trabajo",
+   "tipo": "Acuerdos",
+   "codigo": "MDT-2017-0108",
+   "texto": "MDT-2017-0108 Expídese el Reglamento para garantizar la inclusión laboral de las personas con discapacidad, a través del registro y control de trabajadores sustitutos, trabajadores sustitutos por solidaridad humana y personas que tengan a su cargo la manutención de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZWIxNjI0ZWQtZmQwNi00ZDgyLWIwYWYtOThhOWNjZmRjYWVkLnBkZiJ9"
+  },
+  {
+   "id": "fda9031146b6b6",
+   "fecha": "2017-08-25",
+   "edicion": "Suplemento al Registro Oficial No. 65",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-65-9/",
+   "categoria": "cge",
+   "institucion": "Contraloría General Del Estado",
+   "tipo": "Acuerdo",
+   "codigo": "025-CG-2017",
+   "texto": "025-CG-2017 Refórmese el Reglamento general para la administración, utilización, manejo y control de los bienes y existencias del sector público",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2E2OTA4N2EtY2JmYy00MWI3LTkxMjUtNDA3NmExOGJiNWU3LnBkZiJ9"
+  },
+  {
+   "id": "6336e4c2d1bf80",
+   "fecha": "2017-08-25",
+   "edicion": "Suplemento al Registro Oficial No. 65",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-65-9/",
+   "categoria": "disc",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "",
+   "codigo": "",
+   "texto": "NAC-DGERCGC17-00000451 Expídense las normas para la liquidación de la deducción adicional por pago de remuneraciones y beneficios sociales a personas con discapacidad, sustitutos o a trabajadores que tengan cónyuge, pareja en unión de hecho o hijos con discapacidad dependientes suyos",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2E2OTA4N2EtY2JmYy00MWI3LTkxMjUtNDA3NmExOGJiNWU3LnBkZiJ9"
+  },
+  {
    "id": "991eb621d644b9",
    "fecha": "2017-03-17",
    "edicion": "Registro Oficial No. 965",
@@ -3089,6 +4233,19 @@
    "texto": "096 Deléguense funciones al Director Regional 1",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTNkN2U4YmMtNTdkYy00NDNjLTk2NzUtMGJmMmMwOWViMDJlLnBkZiJ9"
+  },
+  {
+   "id": "ad95c2e7baf9b7",
+   "fecha": "2016-02-23",
+   "edicion": "Registro Oficial No. 697",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-697-7/",
+   "categoria": "disc",
+   "institucion": "Secretaría Técnica Para La Gestión Inclusiva En Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "CP-001-2016",
+   "texto": "CP-001-2016 Apruébese el Plan Anual de Contrataciones (PAC) 2016",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGZlNGZkMmItN2IxZi00M2FkLWEwMDQtYWMzYWViYTExODkwLnBkZiJ9"
   },
   {
    "id": "ab15939ce44a01",
@@ -3130,6 +4287,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmVhMmI4YzYtZTU2Yy00OGIyLTgzMTktNjBhNGJiYWUzN2I1LnBkZiJ9"
   },
   {
+   "id": "70cc094c8265dc",
+   "fecha": "2015-01-30",
+   "edicion": "Registro Oficial No. 428",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-428-15/",
+   "categoria": "disc",
+   "institucion": "Secretaría Técnica De Discapacidades",
+   "tipo": "Resoluciones",
+   "codigo": "STD-CGJ-RA-0086-2014",
+   "texto": "STD-CGJ-RA-0086-2014 Autorízase el viaje y declárase en comisión de servicio al economista Santiago Santos Repetto, Asesor 3 del Despacho",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzMyYTA5YmYtYzZkOC00NWVlLWE1ZmEtY2FkZjI1YjgzNjY1LnBkZiJ9"
+  },
+  {
    "id": "b955fde0ac73b3",
    "fecha": "2014-04-02",
    "edicion": "Registro Oficial No. 217",
@@ -3169,6 +4339,19 @@
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjM5NWM0YTItZDgzMC00NzAxLTkxY2UtYjZjZmVlNzZkM2RhLnBkZiJ9"
   },
   {
+   "id": "c4304b13c25cf4",
+   "fecha": "2013-03-12",
+   "edicion": "Suplemento al Registro Oficial No. 909",
+   "url": "https://www.registroficial.gob.ec/suplemento-al-registro-oficial-no-909/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Relaciones Laborales",
+   "tipo": "Acuerdos",
+   "codigo": "MRL-2013-0041",
+   "texto": "MRL-2013-0041 Expídese el Reglamento para el registro de trabajadores sustitutos de personas con discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTI1OGFhMTUtMjAxOC00ZjNmLWJiYjYtMzRlOWMwNGNjYWU0LnBkZiJ9"
+  },
+  {
    "id": "83856c774caa7b",
    "fecha": "2012-05-14",
    "edicion": "Registro Oficial No. 702",
@@ -3183,6 +4366,19 @@
    "pronunciamientos": 18
   },
   {
+   "id": "ebede205b8f64c",
+   "fecha": "2012-02-03",
+   "edicion": "Registro Oficial No. 633",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-633-13/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Extractos",
+   "codigo": "005",
+   "texto": "005 Asociación de Personas con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTNjZTE1MDEtMWM5ZC00MjAzLWJmMDUtMDRkZmY0MTQ3NzE5LnBkZiJ9"
+  },
+  {
    "id": "dce6dd8df262ec",
    "fecha": "2012-02-03",
    "edicion": "Registro Oficial No. 633",
@@ -3193,6 +4389,32 @@
    "codigo": "",
    "texto": "INCOP 052-2011 Expídese el procedimiento administrativo del Registro Único de Proveedores",
    "detectado": "2026-12-03T00:00:00+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTNjZTE1MDEtMWM5ZC00MjAzLWJmMDUtMDRkZmY0MTQ3NzE5LnBkZiJ9"
+  },
+  {
+   "id": "bb1acc80e5289a",
+   "fecha": "2012-02-03",
+   "edicion": "Registro Oficial No. 633",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-633-13/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Inclusión Económica Y Social",
+   "tipo": "Extractos",
+   "codigo": "002",
+   "texto": "002 Asociación de Padres de Niños y Adultos con Discapacidad",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTNjZTE1MDEtMWM5ZC00MjAzLWJmMDUtMDRkZmY0MTQ3NzE5LnBkZiJ9"
+  },
+  {
+   "id": "a4f529851c40f6",
+   "fecha": "2012-02-03",
+   "edicion": "Registro Oficial No. 633",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-633-13/",
+   "categoria": "disc",
+   "institucion": "Ministerio De Relaciones Exteriores, Comercio E Integración",
+   "tipo": "Acuerdos",
+   "codigo": "",
+   "texto": "Personas con Discapacidad Visual",
+   "detectado": "2026-12-06T21:33:40+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTNjZTE1MDEtMWM5ZC00MjAzLWJmMDUtMDRkZmY0MTQ3NzE5LnBkZiJ9"
   },
   {
@@ -4533,6 +5755,19 @@
    "texto": "014-09, mediante la cual se expidieron",
    "detectado": "2026-12-03T00:00:00+00:00",
    "pdf": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzgyY2VmMjAtNWYzZS00NTUxLWExZmItZTUxYjc0MzdhMjUxLnBkZiJ9"
+  },
+  {
+   "id": "4b3686a504f35b",
+   "fecha": "2003-05-15",
+   "edicion": "Registro Oficial No. 82",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-82-20/",
+   "categoria": "disc",
+   "institucion": "Corte Suprema De Justicia Segunda Sala De Lo Civil Y Mercantil",
+   "tipo": "Fe de erratas",
+   "codigo": "27",
+   "texto": "No. 27 del viernes 21 de febrero de 2003 que contiene el Reglamento General de la Ley de Discapacidades",
+   "detectado": "2026-12-06T21:33:40+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRmN2JlYjItZjcyNS00ZTA1LWFiMGMtYTA3NDRhOWU1NWQ0LnBkZiJ9"
   },
   {
    "id": "f79cba2074efc0",
