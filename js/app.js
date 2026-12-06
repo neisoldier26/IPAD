@@ -1235,7 +1235,10 @@
       return;
     }
     vista.innerHTML = '<div class="vacio">Cargando accesos…</div>';
-    const equipos = await contarSolicitudes();
+    let info = null;
+    try { info = await llamarPortero('admin/lista'); } catch { /* */ }
+    const equipos = info && info.equipos;
+    contarSolicitudes();
     if (!equipos) { vista.innerHTML = '<div class="alerta-caja">No se pudo leer la lista de accesos. Revisa tu conexión.</div>'; return; }
     const grupo = (titulo, lista, vacio) => `<h2 class="seccion">${titulo} <span class="cuenta">${lista.length}</span></h2>
       <div class="tarjeta lista accesos">${lista.length ? lista.map(filaAcceso).join('') : `<div class="vacio" style="padding:18px">${vacio}</div>`}</div>`;
@@ -1246,6 +1249,14 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><code style="font-size:15px;word-break:break-all">${esc(enlace)}</code><button class="btn peq" data-accion="acc-copiar" data-enlace="${esc(enlace)}">${icono.copiar} Copiar</button></div>
         <p style="margin:8px 0 0;color:var(--texto-2);font-size:14px">Quien lo abra verá un formulario. Su solicitud aparecerá aquí y en el menú «Accesos».</p></div>
       ${grupo('Solicitudes pendientes', equipos.filter(e => e.estado === 'pendiente'), 'No hay solicitudes pendientes.')}
+      <h2 class="seccion">Si pierdes o te roban un equipo</h2>
+      <div class="tarjeta" style="padding:16px 18px">
+        <p style="margin:0 0 10px"><b>Código de recuperación.</b> Con él puedes volver a ser administrador desde cualquier equipo nuevo, sin GitHub: en la pantalla de acceso toca «¿Eres el administrador?» y escríbelo. Guárdalo fuera de este equipo (en Notas de otro dispositivo, una foto o en papel).</p>
+        <p style="margin:0 0 10px;color:var(--texto-2);font-size:14px">${info.recuperacionDesde ? 'Tienes un código creado el ' + fechaHora(info.recuperacionDesde) + '. Crear uno nuevo anula el anterior.' : 'Todavía no tienes código de recuperación.'}</p>
+        <div id="codigo-recuperacion"></div>
+        <button class="btn ${info.recuperacionDesde ? '' : 'primario'}" data-accion="acc-codigo">${info.recuperacionDesde ? 'Crear código nuevo' : 'Crear código de recuperación'}</button>
+        <p style="margin:14px 0 0;color:var(--texto-2);font-size:14px"><b>Varios administradores:</b> en «Equipos autorizados» toca <i>Hacer administrador</i> en tu iPhone o computador; así, si pierdes uno, desde el otro le quitas el acceso al perdido. Si el equipo perdido tenía tu permiso de GitHub, anúlalo también en <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub → tokens</a> y, si quieres seguir editando, crea uno nuevo y pégalo en Biblioteca → Compartir en todos tus equipos.</p>
+      </div>
       ${grupo('Equipos autorizados', equipos.filter(e => e.estado === 'autorizado'), 'Ninguno.')}
       ${equipos.some(e => ['rechazado', 'revocado'].includes(e.estado)) ? grupo('Rechazados o retirados', equipos.filter(e => ['rechazado', 'revocado'].includes(e.estado)), '') : ''}`;
   }
@@ -1261,10 +1272,16 @@
         <div class="s">${esc(e.equipo || navegadorDe(e.ua))}${lugar ? ' · ' + esc(lugar) : ''} · solicitó ${fechaHora(e.creado)}${e.ultimoUso ? ' · último uso ' + fechaHora(e.ultimoUso) : ''}</div>
       </div>
       <div class="acc-botones">${yo ? '' : e.estado === 'pendiente' ? b('autorizar', 'Autorizar', 'primario') + b('rechazar', 'Rechazar')
-        : e.estado === 'autorizado' ? b('revocar', 'Quitar acceso') : b('autorizar', 'Autorizar') + b('eliminar', 'Borrar')}</div></div>`;
+        : e.estado === 'autorizado' ? (e.admin ? b('quitar-admin', 'Quitar administrador') : b('hacer-admin', 'Hacer administrador')) + b('revocar', 'Quitar acceso') : b('autorizar', 'Autorizar') + b('eliminar', 'Borrar')}</div></div>`;
   }
 
   async function decidirAcceso(id, op) {
+    if (op === 'hacer-admin' || op === 'quitar-admin') {
+      if (op === 'hacer-admin' && !confirm('¿Hacer administrador a este equipo? Podrá autorizar y quitar accesos, igual que tú. Hazlo solo con equipos tuyos.')) return;
+      try { await llamarPortero('admin/decidir', { id, accion: 'admin', valor: op === 'hacer-admin' }); aviso(op === 'hacer-admin' ? 'Ahora ese equipo también es administrador.' : 'Ese equipo ya no es administrador.'); }
+      catch (err) { aviso('No se pudo: ' + err.message, 6000); }
+      return vistaAccesos();
+    }
     const textos = { revocar: '¿Quitar el acceso a este equipo? Dejará de abrir la app de inmediato y se borrará la copia guardada en él cuando se conecte.', rechazar: '¿Rechazar esta solicitud?', eliminar: '¿Borrar este registro? Si vuelve a abrir el enlace, deberá pedir acceso otra vez.' };
     if (textos[op] && !confirm(textos[op])) return;
     try { await llamarPortero('admin/decidir', { id, accion: op }); aviso({ autorizar: 'Equipo autorizado: ya puede abrir la app.', rechazar: 'Solicitud rechazada.', revocar: 'Acceso retirado.', eliminar: 'Registro borrado.' }[op]); }
@@ -1310,7 +1327,7 @@
       const v = (document.getElementById('gh-token').value || '').trim();
       if (!v) { aviso('Pega el token de GitHub'); return; }
       LS.set('tokenGitHub', v);
-      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); sincronizarFragmentos(); }
+      try { await probarGitHub(); aviso('Listo: compartir en todos tus equipos está activado'); sincronizarFragmentos(); if (E.acceso && E.acceso.admin) llamarPortero('admin/github', { token: v }).catch(() => {}); }
       catch (err) { LS.set('tokenGitHub', ''); aviso('No se activó: ' + err.message, 8000); }
       render(); return;
     }
@@ -1320,7 +1337,16 @@
     }
     if (acc === 'gh-quitar') { LS.set('tokenGitHub', ''); aviso('Desactivado en este equipo'); render(); return; }
     if (acc === 'acc-decidir') return decidirAcceso(b.dataset.id, b.dataset.op);
-    if (acc === 'acc-copiar') { try { await navigator.clipboard.writeText(b.dataset.enlace); aviso('Enlace copiado'); } catch { aviso('No se pudo copiar'); } return; }
+    if (acc === 'acc-codigo') {
+      if (b.textContent.includes('nuevo') && !confirm('¿Crear un código nuevo? El anterior dejará de servir.')) return;
+      try {
+        const { codigo } = await llamarPortero('admin/recuperacion', {});
+        document.getElementById('codigo-recuperacion').innerHTML = `<div class="info-caja"><b>Tu código de recuperación:</b><div style="font:600 22px ui-monospace,Menlo,monospace;letter-spacing:.06em;margin:8px 0;word-break:break-all">${esc(codigo)}</div>Cópialo y guárdalo ahora: no se vuelve a mostrar.<div style="margin-top:8px"><button class="btn peq" data-accion="acc-copiar" data-enlace="${esc(codigo)}">${icono.copiar} Copiar código</button></div></div>`;
+        b.remove();
+      } catch (err) { aviso('No se pudo crear: ' + err.message, 6000); }
+      return;
+    }
+    if (acc === 'acc-copiar') { try { await navigator.clipboard.writeText(b.dataset.enlace); aviso('Copiado'); } catch { aviso('No se pudo copiar'); } return; }
     if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }
     if (acc === 'sel' && clave) {
       if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
