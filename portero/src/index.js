@@ -157,6 +157,7 @@ async function api(req, env, ctx, url) {
       await env.ACCESO.put('config:github', JSON.stringify({ token: cuerpo.github, guardado: ahora(), por: id }));
       return json({ estado: 'autorizado', admin: true, id });
     }
+    if (cuerpo.github) return json({ estado: 'github-invalido', id });
     if (eq) return json({ estado: eq.estado, id });
     const lim = +(await env.ACCESO.get('rl:' + ip) || 0);
     if (lim >= 5) return json({ error: 'Demasiadas solicitudes desde esta conexión. Intenta más tarde.' }, 429);
@@ -351,8 +352,28 @@ function formulario(err){
    +'<form id="f"><label for="n">Tu nombre</label><input id="n" required maxlength="80" autocomplete="name">'
    +'<label for="r">Relación o motivo</label><textarea id="r" maxlength="200" placeholder="Ej.: hermana de Hernando, para consultar el Reglamento"></textarea>'
    +'<label for="e">Este equipo</label><input id="e" maxlength="80" value="'+esc(equipoProbable())+'">'
-   +'<button id="b">Enviar solicitud</button></form>');
+   +'<button id="b">Enviar solicitud</button></form>'
+   +'<p style="margin:16px 0 0;text-align:center;font-size:14px"><a href="#" id="adm">¿Eres el administrador?</a></p>');
   document.getElementById('f').onsubmit=function(ev){ev.preventDefault();solicitar({nombre:document.getElementById('n').value,nota:document.getElementById('r').value,equipo:document.getElementById('e').value})};
+  document.getElementById('adm').onclick=function(ev){ev.preventDefault();formularioAdmin()};
+}
+
+function formularioAdmin(err){
+  pintar('<p><b style="color:var(--texto)">Entrar como administrador</b><br>Pega tu permiso de GitHub (el mismo de «Compartir en todos tus equipos»). Este equipo quedará autorizado como administrador.</p>'
+   +(err?'<p class="mal">'+esc(err)+'</p>':'')
+   +'<form id="fa"><label for="t">Permiso de GitHub</label><input id="t" type="password" autocomplete="off" placeholder="github_pat_…" required>'
+   +'<button>Entrar</button></form><p style="margin:16px 0 0;text-align:center;font-size:14px"><a href="#" id="vol">Volver</a></p>');
+  document.getElementById('vol').onclick=function(ev){ev.preventDefault();formulario()};
+  document.getElementById('fa').onsubmit=function(ev){ev.preventDefault();var t=document.getElementById('t').value.trim();
+    try{localStorage.setItem('ncp.tokenGitHub',JSON.stringify(t))}catch(e){}
+    espera('Comprobando permiso…');
+    leer().then(function(eq){return eq||crearLlave()}).then(function(eq){
+      return post('solicitar',{jwk:eq.jwk,nombre:'Administrador',equipo:equipoProbable(),github:t}).then(function(r){
+        if(!r.admin){try{localStorage.removeItem('ncp.tokenGitHub')}catch(e){}formularioAdmin('Ese permiso no es válido o no puede escribir en el repositorio.');return}
+        eq.id=r.id;return escribir(eq).then(function(){seguir(eq,'autorizado')});
+      });
+    }).catch(function(e){formularioAdmin(e.message)});
+  };
 }
 
 function crearLlave(){
@@ -396,7 +417,19 @@ function iniciar(){
     var eq=res[0],est=res[1];
     if(est.estado==='autorizado'){location.replace(volver);return}
     var gh=tokenGitHub();
-    if(gh){solicitar({nombre:'Administrador',nota:'',equipo:equipoProbable(),github:gh});return}
+    if(gh){
+      espera('Comprobando permiso de administrador…');
+      (eq?Promise.resolve(eq):crearLlave()).then(function(e2){
+        return post('solicitar',{jwk:e2.jwk,nombre:'Administrador',equipo:equipoProbable(),github:gh}).then(function(r){
+          e2.id=r.id;return escribir(e2).then(function(){
+            if(r.admin){seguir(e2,'autorizado');return}
+            if(eq&&eq.id){entrar(eq).then(function(x){seguir(eq,x.estado||'desconocido')}).catch(function(){formulario()});return}
+            formularioAdmin('Tu permiso de GitHub guardado en este equipo ya no es válido. Pega uno vigente.');
+          });
+        });
+      }).catch(function(){formulario()});
+      return;
+    }
     if(eq&&eq.id){espera('Comprobando autorización…');entrar(eq).then(function(r){seguir(eq,r.estado||(r._status===403?'desconocido':'pendiente'))}).catch(function(){seguir(eq,'pendiente')});return}
     formulario();
   }).catch(function(e){formulario()});
