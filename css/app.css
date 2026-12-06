@@ -423,3 +423,5 @@ a.cita:hover { outline: 1px solid var(--oro); }
   .docs-mod .fila { flex-wrap: wrap; }
   .ref-doc { margin-left: 0; width: 100%; }
 }
+.ref-acc { display: flex; gap: 2px; margin: 6px 0 2px -8px; }
+.tema-compartir { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }

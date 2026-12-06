@@ -33,7 +33,7 @@
       doc.setFillColor(...AZUL); doc.rect(0, 0, W, 24, 'F');
       doc.setFillColor(...ORO); doc.rect(0, 24, W, 1.2, 'F');
       doc.setTextColor(255, 255, 255); doc.setFont('helvetica', 'bold'); doc.setFontSize(13);
-      doc.text(seguro('Extracto de normativa · Contratación Pública'), M, 11);
+      doc.text(seguro('Extracto de normativa · ' + materiaDe(frags)), M, 11);
       doc.setFont('helvetica', 'normal'); doc.setFontSize(9);
       doc.setTextColor(200, 212, 230);
       doc.text(seguro('República del Ecuador · Exportado el ' + hoyLargo()), M, 17.5);
@@ -77,12 +77,24 @@
     return { blob: doc.output('blob'), nombre: nombreArchivo(frags, 'pdf') };
   }
 
+  function materiaDe(frags) {
+    const m = [...new Set(frags.map(f => f.materia || 'Contratación Pública'))];
+    return m.length === 1 ? m[0] : 'República del Ecuador';
+  }
+
   function envolver(ctx, texto, ancho) {
     const lineas = [];
     for (const par of String(texto).split('\n')) {
       const palabras = par.split(/\s+/).filter(Boolean);
       let l = '';
-      for (const p of palabras) {
+      for (let p of palabras) {
+        // Palabras más anchas que la línea (enlaces largos): se cortan por caracteres.
+        while (ctx.measureText(p).width > ancho && p.length > 1) {
+          if (l) { lineas.push(l); l = ''; }
+          let n = p.length;
+          while (n > 1 && ctx.measureText(p.slice(0, n)).width > ancho) n--;
+          lineas.push(p.slice(0, n)); p = p.slice(n);
+        }
         const prueba = l ? l + ' ' + p : p;
         if (ctx.measureText(prueba).width > ancho && l) { lineas.push(l); l = p; }
         else l = prueba;
@@ -123,7 +135,7 @@
     ctx.fillStyle = '#c9973f'; ctx.fillRect(0, 118, W, 5);
     ctx.textBaseline = 'alphabetic';
     ctx.fillStyle = '#ffffff'; ctx.font = `700 30px ${sans}`;
-    ctx.fillText('Extracto de normativa · Contratación Pública', M, 56);
+    ctx.fillText('Extracto de normativa · ' + materiaDe(frags), M, 56);
     ctx.fillStyle = '#c8d4e6'; ctx.font = `400 21px ${sans}`;
     ctx.fillText('República del Ecuador · ' + hoyLargo(), M, 92);
 
