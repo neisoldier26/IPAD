@@ -494,6 +494,7 @@
         <p>${nuevas.length ? `<b>${nuevas.length}</b> publicaciones ${E.visitaAnterior ? 'nuevas desde tu última visita (' + fechaCorta(E.visitaAnterior) + ')' : 'en los últimos 30 días'}` : 'No hay publicaciones nuevas desde tu última visita'}.</p></div>
         <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
       </div>
+      ${E.acceso && E.acceso.admin ? `<div id="aviso-solicitudes">${cajaSolicitudes()}</div>` : ''}
       ${alertas.filter(x => x.st.pendiente).map(({ f }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> hay una versión nueva del documento pendiente de tu verificación. Se sigue usando la vigente hasta que la revises. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       ${alertas.filter(x => x.st.alertas.length).map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       <form class="tarjeta pregunta-inicio" id="form-pregunta">
@@ -906,6 +907,7 @@
       </section>
       ${E.acceso && E.acceso.admin ? `<a class="tarjeta fila" href="#/accesos" style="text-decoration:none;margin-bottom:16px;padding:16px 18px"><div class="grow"><div class="t"><b>Accesos de tu familia</b></div><div class="s">Autoriza o quita el acceso a cada equipo.</div></div><span class="cuenta" id="cuenta-accesos-bib"></span></a>` : ''}
       ${tarjetaCompartir()}
+      <div class="tarjeta fila" style="margin-bottom:16px;padding:14px 18px"><div class="grow"><div class="t"><b>Versión de la app</b></div><div class="s" id="version-app">${VERSION_APP} · si algo nuevo no aparece, toca «Actualizar ahora».</div></div><button class="btn peq" data-accion="actualizar-app">Actualizar ahora</button></div>
       ${importados.length ? `<h2 class="seccion">Documentos importados</h2><div class="tarjeta lista">${importados.map(d => `
         <div class="fila"><div class="grow"><a class="t" href="#/doc/${esc(d.id)}" style="text-decoration:none">${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</a>
         <div class="s">${(d.articulos || []).length} ${d.modo === 'paginas' ? 'páginas' : 'unidades'} · ${d.version ? 'última reforma ' + fechaCorta(d.version) + ' · ' : ''}importado el ${fechaCorta(d.importado)} · ${esc(d.archivo || '')}</div></div>
@@ -1353,6 +1355,7 @@
       E.acceso = est;
       if (est.admin) {
         document.getElementById('menu-accesos').hidden = false;
+        document.getElementById('tab-accesos').hidden = false;
         const token = LS.get('tokenGitHub', '');
         if (!est.repositorioConectado && token) llamarPortero('admin/github', { token }).catch(() => {});
         contarSolicitudes();
@@ -1387,13 +1390,21 @@
     return j;
   }
 
+  const VERSION_APP = 'Versión 13 (6-dic-2026)';
+
+  function cajaSolicitudes() {
+    const n = E.solicitudes || 0;
+    return n ? `<a class="alerta-caja" href="#/accesos" style="display:block;text-decoration:none;color:inherit"><b>${n === 1 ? '1 equipo pide' : n + ' equipos piden'} acceso a la app.</b> Toca aquí para autorizarlo o rechazarlo.</a>` : '';
+  }
+
   async function contarSolicitudes() {
     try {
       const { equipos } = await llamarPortero('admin/lista');
       const n = equipos.filter(e => e.estado === 'pendiente').length;
-      const c = document.getElementById('cuenta-accesos');
-      c.hidden = !n; c.textContent = n;
-      if (n && !E._avisoAccesos) { E._avisoAccesos = true; setTimeout(() => aviso(n === 1 ? 'Tienes 1 solicitud de acceso por revisar (menú Accesos).' : `Tienes ${n} solicitudes de acceso por revisar (menú Accesos).`, 6000), 1500); }
+      E.solicitudes = n;
+      for (const idc of ['cuenta-accesos', 'cuenta-accesos-tab', 'cuenta-accesos-bib']) { const c = document.getElementById(idc); if (c) { c.hidden = !n; c.textContent = n; } }
+      const caja = document.getElementById('aviso-solicitudes'); if (caja) caja.innerHTML = cajaSolicitudes();
+      if (n && !E._avisoAccesos) { E._avisoAccesos = true; setTimeout(() => aviso(n === 1 ? 'Tienes 1 solicitud de acceso por revisar (botón Accesos).' : `Tienes ${n} solicitudes de acceso por revisar (botón Accesos).`, 6000), 1500); }
       return equipos;
     } catch { return null; }
   }
@@ -1562,6 +1573,12 @@
     if (acc === 'guard-pdf' || acc === 'guard-img') {
       const frags = LS.get('guardados', []).map(g => fragDeClave(g.clave)).filter(Boolean);
       return exportar(frags, acc === 'guard-pdf' ? 'pdf' : 'img');
+    }
+    if (acc === 'actualizar-app') {
+      aviso('Actualizando la app…');
+      try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
+      try { for (const r2 of await navigator.serviceWorker.getRegistrations()) await r2.unregister(); } catch { /* */ }
+      location.reload(); return;
     }
     if (acc === 'elegir-pdf') { document.getElementById('archivo-pdf').click(); return; }
     if (acc === 'obtener') return obtenerOficial(b.dataset.fav);

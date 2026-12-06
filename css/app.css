@@ -425,3 +425,7 @@ a.cita:hover { outline: 1px solid var(--oro); }
 }
 .ref-acc { display: flex; gap: 2px; margin: 6px 0 2px -8px; }
 .tema-compartir { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+@media (max-width: 760px) {
+  .barra-inferior a { min-width: 0; flex: 1 1 0; position: relative; }
+  .barra-inferior .cuenta.punto { position: absolute; top: 0; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; border-radius: 9px; background: #c0392b; color: #fff; }
+}

@@ -1,6 +1,6 @@
 /* Funcionamiento sin conexión: la app se guarda en el iPad y los datos se
    actualizan desde la red cuando hay internet (si no, se usa la última copia). */
-const VERSION = 'ncp-v12';
+const VERSION = 'ncp-v13';
 const APP = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js', 'js/asistente.js', 'vendor/anthropic-sdk.min.js',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/jspdf.umd.min.js',
@@ -26,7 +26,7 @@ self.addEventListener('fetch', e => {
   if (esDato || esApp) {
     // Red primero: siempre la versión más reciente si hay internet.
     e.respondWith(
-      fetch(e.request).then(r => {
+      fetch(e.request, esApp ? { cache: 'no-cache' } : undefined).then(r => {
         // Sesión vencida: el portero redirige a la página de acceso (no se guarda en la copia).
         if (r.redirected) return Response.redirect(r.url, 302);
         if (r.ok) { const copia = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copia)); }
