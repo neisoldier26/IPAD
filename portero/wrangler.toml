@@ -1,0 +1,13 @@
+# Portero de Normativa CP: entrega la app solo a equipos autorizados por el administrador.
+# Se publica con:  npx wrangler deploy   (desde esta carpeta)
+name = "normativa-cp"
+main = "src/index.js"
+compatibility_date = "2026-06-01"
+
+[vars]
+REPO = "neisoldier26/IPAD"
+RAMA = "main"
+
+[[kv_namespaces]]
+binding = "ACCESO"
+id = "0f53955561f448348719cf49be7d2f99"
