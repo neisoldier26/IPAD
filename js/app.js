@@ -284,6 +284,7 @@
     else if (r === 'biblioteca') { marcarMenu('biblioteca'); vistaBiblioteca(); }
     else if (r === 'importar') { marcarMenu('biblioteca'); vistaBiblioteca(partes[1] || 'otro'); }
     else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
+    else if (r === 'accesos') { marcarMenu('accesos'); vistaAccesos(); }
     else if (r === 'preguntar' && window.NCP.vistas.preguntar) { marcarMenu('preguntar'); window.NCP.vistas.preguntar(params.get('q') || ''); }
     else { marcarMenu('inicio'); vistaInicio(); }
     actualizarBarraSel();
@@ -726,6 +727,7 @@
         </div>
         <div id="imp-estado" style="margin-top:14px"></div>
       </section>
+      ${E.acceso && E.acceso.admin ? `<a class="tarjeta fila" href="#/accesos" style="text-decoration:none;margin-bottom:16px;padding:16px 18px"><div class="grow"><div class="t"><b>Accesos de tu familia</b></div><div class="s">Autoriza o quita el acceso a cada equipo.</div></div><span class="cuenta" id="cuenta-accesos-bib"></span></a>` : ''}
       ${tarjetaCompartir()}
       ${importados.length ? `<h2 class="seccion">Documentos importados</h2><div class="tarjeta lista">${importados.map(d => `
         <div class="fila"><div class="grow"><a class="t" href="#/doc/${esc(d.id)}" style="text-decoration:none">${esc(d.sigla ? d.sigla + ' · ' : '')}${esc(d.titulo)}</a>
@@ -1149,6 +1151,127 @@
     return `<p id="sync-estado" class="sync-estado">${E.sync.estado === 'ok' ? '✓ ' + esc(E.sync.mensaje) + ' · en todos tus equipos' : 'Sincronizando con tus equipos…'}</p>`;
   }
 
+  // ------------------------------------------------------------ Portero: acceso solo a equipos autorizados
+  // Cuando la app se sirve desde el portero (Cloudflare), cada equipo debe estar autorizado por el
+  // administrador. Aquí se comprueba al abrir y, para el administrador, se ofrece el panel «Accesos».
+  E.acceso = null;
+  const conPortero = () => !/github\.io$/.test(location.hostname) && location.protocol !== 'file:';
+
+  async function borrarCopiaLocal() {
+    try { for (const k of await caches.keys()) await caches.delete(k); } catch { /* */ }
+    try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister(); } catch { /* */ }
+    try { indexedDB.deleteDatabase('normativa-cp'); } catch { /* */ }
+    try { Object.keys(localStorage).filter(k => k.startsWith('ncp.')).forEach(k => localStorage.removeItem(k)); } catch { /* */ }
+  }
+
+  async function verificarAcceso() {
+    if (!conPortero()) return true;
+    let est;
+    try {
+      const r = await fetch('/_acceso/estado', { cache: 'no-store', credentials: 'same-origin' });
+      if (!r.ok) return true;
+      est = await r.json();
+    } catch { return true; } // sin conexión: se usa la copia guardada
+    if (est.estado === 'autorizado') {
+      E.acceso = est;
+      if (est.admin) {
+        document.getElementById('menu-accesos').hidden = false;
+        const token = LS.get('tokenGitHub', '');
+        if (!est.repositorioConectado && token) llamarPortero('admin/github', { token }).catch(() => {});
+        contarSolicitudes();
+      }
+      return true;
+    }
+    if (est.estado === 'revocado' || est.estado === 'rechazado') await borrarCopiaLocal();
+    location.replace('/_acceso/?volver=' + encodeURIComponent(location.pathname + location.search + location.hash));
+    return false;
+  }
+
+  // Dirección anterior (github.io): se trasladan los datos de este navegador a la nueva dirección.
+  async function mudarseSiCorresponde() {
+    const nueva = (E.fuentes.direccion || '').replace(/\/$/, '');
+    if (!nueva || !/github\.io$/.test(location.hostname)) return false;
+    vista.innerHTML = `<div class="tarjeta" style="padding:24px;max-width:520px;margin:40px auto;text-align:center"><h2 style="font:600 22px var(--serif);margin:0 0 8px">La app cambió de dirección</h2><p style="color:var(--texto-2)">Te llevamos a la nueva dirección con tus fragmentos, consultas y ajustes de este equipo…</p></div>`;
+    let destino = nueva + '/_acceso/?volver=' + encodeURIComponent('/' + location.hash);
+    try {
+      const datos = {};
+      for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); datos[k] = localStorage.getItem(k); }
+      const r = await fetch(nueva + '/_acceso/migrar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ datos }) });
+      if (r.ok) destino += '#migrar=' + (await r.json()).id;
+    } catch (e) { console.warn('Traslado', e); }
+    location.replace(destino);
+    return true;
+  }
+
+  async function llamarPortero(ruta, datos) {
+    const r = await fetch('/_acceso/' + ruta, datos ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos), credentials: 'same-origin' } : { cache: 'no-store', credentials: 'same-origin' });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || 'el portero respondió ' + r.status);
+    return j;
+  }
+
+  async function contarSolicitudes() {
+    try {
+      const { equipos } = await llamarPortero('admin/lista');
+      const n = equipos.filter(e => e.estado === 'pendiente').length;
+      const c = document.getElementById('cuenta-accesos');
+      c.hidden = !n; c.textContent = n;
+      if (n && !E._avisoAccesos) { E._avisoAccesos = true; setTimeout(() => aviso(n === 1 ? 'Tienes 1 solicitud de acceso por revisar (menú Accesos).' : `Tienes ${n} solicitudes de acceso por revisar (menú Accesos).`, 6000), 1500); }
+      return equipos;
+    } catch { return null; }
+  }
+
+  const fechaHora = s => s ? new Date(s * 1000).toLocaleString('es-EC', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+  function navegadorDe(ua) {
+    ua = ua || '';
+    const d = /iPad/.test(ua) || (/Macintosh/.test(ua) && /Mobile/.test(ua)) ? 'iPad' : /iPhone/.test(ua) ? 'iPhone' : /Android/.test(ua) ? 'Android' : /Mac OS/.test(ua) ? 'Mac' : /Windows/.test(ua) ? 'Windows' : 'Otro';
+    const n = /CriOS|Chrome/.test(ua) ? 'Chrome' : /FxiOS|Firefox/.test(ua) ? 'Firefox' : /Edg/.test(ua) ? 'Edge' : /Safari/.test(ua) ? 'Safari' : '';
+    return d + (n ? ' · ' + n : '');
+  }
+
+  async function vistaAccesos() {
+    if (!E.acceso || !E.acceso.admin) {
+      vista.innerHTML = `<div class="encabezado"><div><h1>Accesos</h1><p>${conPortero() ? 'Solo el administrador puede ver esta sección.' : 'El control de accesos funciona en la dirección protegida de la app.'}</p></div></div>`;
+      return;
+    }
+    vista.innerHTML = '<div class="vacio">Cargando accesos…</div>';
+    const equipos = await contarSolicitudes();
+    if (!equipos) { vista.innerHTML = '<div class="alerta-caja">No se pudo leer la lista de accesos. Revisa tu conexión.</div>'; return; }
+    const grupo = (titulo, lista, vacio) => `<h2 class="seccion">${titulo} <span class="cuenta">${lista.length}</span></h2>
+      <div class="tarjeta lista accesos">${lista.length ? lista.map(filaAcceso).join('') : `<div class="vacio" style="padding:18px">${vacio}</div>`}</div>`;
+    const enlace = location.origin + '/';
+    vista.innerHTML = `
+      <div class="encabezado"><div><h1>Accesos</h1><p>Solo los equipos que autorices pueden abrir la app. Si alguien abre el enlace en otro equipo o navegador, tendrá que pedirte acceso de nuevo.</p></div></div>
+      <div class="tarjeta" style="padding:16px 18px;margin-bottom:16px"><b>Enlace para compartir</b>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><code style="font-size:15px;word-break:break-all">${esc(enlace)}</code><button class="btn peq" data-accion="acc-copiar" data-enlace="${esc(enlace)}">${icono.copiar} Copiar</button></div>
+        <p style="margin:8px 0 0;color:var(--texto-2);font-size:14px">Quien lo abra verá un formulario. Su solicitud aparecerá aquí y en el menú «Accesos».</p></div>
+      ${grupo('Solicitudes pendientes', equipos.filter(e => e.estado === 'pendiente'), 'No hay solicitudes pendientes.')}
+      ${grupo('Equipos autorizados', equipos.filter(e => e.estado === 'autorizado'), 'Ninguno.')}
+      ${equipos.some(e => ['rechazado', 'revocado'].includes(e.estado)) ? grupo('Rechazados o retirados', equipos.filter(e => ['rechazado', 'revocado'].includes(e.estado)), '') : ''}`;
+  }
+
+  function filaAcceso(e) {
+    const yo = E.acceso && e.id === E.acceso.id;
+    const etq = { pendiente: 'alerta', autorizado: 'ok', rechazado: 'pend', revocado: 'pend' }[e.estado];
+    const lugar = [e.ciudad, e.pais].filter(Boolean).join(', ');
+    const b = (accion, texto, clase = '') => `<button class="btn peq ${clase}" data-accion="acc-decidir" data-id="${esc(e.id)}" data-op="${accion}">${texto}</button>`;
+    return `<div class="fila"><div class="grow">
+        <div class="t">${esc(e.nombre)} ${e.admin ? '<span class="etiqueta ok">administrador</span>' : ''} ${yo ? '<span class="etiqueta pend">este equipo</span>' : ''} <span class="etiqueta ${etq}">${esc(e.estado)}</span></div>
+        ${e.nota ? `<div class="s" style="color:var(--texto)">${esc(e.nota)}</div>` : ''}
+        <div class="s">${esc(e.equipo || navegadorDe(e.ua))}${lugar ? ' · ' + esc(lugar) : ''} · solicitó ${fechaHora(e.creado)}${e.ultimoUso ? ' · último uso ' + fechaHora(e.ultimoUso) : ''}</div>
+      </div>
+      <div class="acc-botones">${yo ? '' : e.estado === 'pendiente' ? b('autorizar', 'Autorizar', 'primario') + b('rechazar', 'Rechazar')
+        : e.estado === 'autorizado' ? b('revocar', 'Quitar acceso') : b('autorizar', 'Autorizar') + b('eliminar', 'Borrar')}</div></div>`;
+  }
+
+  async function decidirAcceso(id, op) {
+    const textos = { revocar: '¿Quitar el acceso a este equipo? Dejará de abrir la app de inmediato y se borrará la copia guardada en él cuando se conecte.', rechazar: '¿Rechazar esta solicitud?', eliminar: '¿Borrar este registro? Si vuelve a abrir el enlace, deberá pedir acceso otra vez.' };
+    if (textos[op] && !confirm(textos[op])) return;
+    try { await llamarPortero('admin/decidir', { id, accion: op }); aviso({ autorizar: 'Equipo autorizado: ya puede abrir la app.', rechazar: 'Solicitud rechazada.', revocar: 'Acceso retirado.', eliminar: 'Registro borrado.' }[op]); }
+    catch (err) { aviso('No se pudo: ' + err.message, 6000); }
+    vistaAccesos();
+  }
+
   // ------------------------------------------------------------ selección y exportación
   function fragDeClave(clave) {
     const [docId, id] = clave.split('::');
@@ -1196,6 +1319,8 @@
       return;
     }
     if (acc === 'gh-quitar') { LS.set('tokenGitHub', ''); aviso('Desactivado en este equipo'); render(); return; }
+    if (acc === 'acc-decidir') return decidirAcceso(b.dataset.id, b.dataset.op);
+    if (acc === 'acc-copiar') { try { await navigator.clipboard.writeText(b.dataset.enlace); aviso('Enlace copiado'); } catch { aviso('No se pudo copiar'); } return; }
     if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }
     if (acc === 'sel' && clave) {
       if (b.checked) { const f = fragDeClave(clave); if (f) E.seleccion.set(clave, f); } else E.seleccion.delete(clave);
@@ -1267,8 +1392,10 @@
   (async function iniciar() {
     vista.innerHTML = '<div class="vacio">Cargando normativa…</div>';
     registrarVisita();
+    if (!(await verificarAcceso())) return;
     try { await cargar(); }
     catch (e) { vista.innerHTML = `<div class="alerta-caja">No se pudieron cargar los datos: ${esc(e.message)}</div>`; return; }
+    if (await mudarseSiCorresponde()) return;
     pintarMenu();
     render();
     sincronizarOficiales();

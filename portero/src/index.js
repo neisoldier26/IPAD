@@ -1,0 +1,406 @@
+/*
+ * Portero de Normativa CP (Cloudflare Worker).
+ *
+ * Entrega la app únicamente a equipos que el administrador autorizó:
+ *  - Cada navegador crea una llave ECDSA que NO se puede exportar (queda guardada en ese
+ *    navegador). La solicitud de acceso envía solo la parte pública.
+ *  - El administrador autoriza, rechaza o revoca desde el panel «Accesos» de la app.
+ *  - Para entrar, el navegador firma un reto con su llave; el portero comprueba la firma y que el
+ *    equipo siga autorizado, y entrega una cookie de sesión. En cada petición se vuelve a
+ *    comprobar que el equipo siga autorizado (revocar surte efecto de inmediato).
+ *  - El administrador se reconoce porque su permiso de GitHub puede escribir en el repositorio.
+ *    Ese permiso queda guardado aquí para leer los archivos del repositorio (que puede ser privado).
+ *
+ * Los archivos de la app se leen del repositorio de GitHub (siempre la última versión de la rama).
+ */
+
+const COOKIE = 'ncp_s';
+const SESION_SEG = 14 * 24 * 3600;
+const RETO_SEG = 300;
+const PUBLICAS = [/^\/salud(\/|$)/]; // app de salud familiar: sigue abierta como antes
+const PROTEGIDAS = [/^\/$/, /^\/index\.html$/, /^\/sw\.js$/, /^\/manifest\.webmanifest$/, /^\/(css|js|vendor|icons|data)\//];
+const TIPOS = {
+  html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',
+  css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json',
+  png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', ico: 'image/x-icon',
+  pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', woff2: 'font/woff2',
+};
+const ORIGENES_MIGRACION = ['https://neisoldier26.github.io'];
+
+const enc = new TextEncoder();
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const desdeB64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const hex = buf => [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, '0')).join('');
+const aleatorio = n => hex(crypto.getRandomValues(new Uint8Array(n)));
+const ahora = () => Math.floor(Date.now() / 1000);
+
+function json(datos, estado = 200, extra = {}) {
+  return new Response(JSON.stringify(datos), { status: estado, headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store', ...extra } });
+}
+
+// ------------------------------------------------------------------ claves y firmas
+async function claveSesion(env) {
+  let k = await env.ACCESO.get('config:clave');
+  if (!k) { k = aleatorio(32); await env.ACCESO.put('config:clave', k); }
+  return crypto.subtle.importKey('raw', enc.encode(k), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign', 'verify']);
+}
+async function firmarHMAC(env, texto) { return b64u(await crypto.subtle.sign('HMAC', await claveSesion(env), enc.encode(texto))); }
+async function verificarHMAC(env, texto, firma) {
+  try { return await crypto.subtle.verify('HMAC', await claveSesion(env), desdeB64u(firma), enc.encode(texto)); } catch { return false; }
+}
+
+async function idDeLlave(jwk) {
+  // Huella de la llave pública (RFC 7638).
+  const canon = JSON.stringify({ crv: jwk.crv, kty: jwk.kty, x: jwk.x, y: jwk.y });
+  return hex(await crypto.subtle.digest('SHA-256', enc.encode(canon))).slice(0, 32);
+}
+
+function leerCookie(req, nombre) {
+  const c = req.headers.get('cookie') || '';
+  const m = c.match(new RegExp('(?:^|;\\s*)' + nombre + '=([^;]+)'));
+  return m ? decodeURIComponent(m[1]) : '';
+}
+
+async function equipo(env, id) {
+  const v = id && await env.ACCESO.get('eq:' + id);
+  return v ? JSON.parse(v) : null;
+}
+async function guardarEquipo(env, eq) { await env.ACCESO.put('eq:' + eq.id, JSON.stringify(eq)); }
+
+async function sesion(req, env) {
+  const v = leerCookie(req, COOKIE);
+  const [id, exp, firma] = v.split('.');
+  if (!id || !exp || !firma || +exp < ahora()) return null;
+  if (!(await verificarHMAC(env, id + '.' + exp, firma))) return null;
+  const eq = await equipo(env, id);
+  if (!eq || eq.estado !== 'autorizado') return { revocado: true, eq };
+  // Último uso (como mucho una escritura por hora y equipo).
+  if (!eq.ultimoUso || ahora() - eq.ultimoUso > 3600) { eq.ultimoUso = ahora(); await guardarEquipo(env, eq); }
+  return { eq };
+}
+
+// ------------------------------------------------------------------ GitHub
+async function configGitHub(env) {
+  const v = await env.ACCESO.get('config:github');
+  return v ? JSON.parse(v) : null;
+}
+
+async function permisoGitHub(env, token) {
+  if (!token) return null;
+  if (env.PRUEBAS_TOKEN_ADMIN) return token === env.PRUEBAS_TOKEN_ADMIN ? { permissions: { push: true } } : null; // solo en pruebas locales
+  const r = await fetch(`https://api.github.com/repos/${env.REPO}`, {
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'normativa-cp-portero' },
+  });
+  if (!r.ok) return null;
+  const info = await r.json();
+  return info.permissions && (info.permissions.admin || info.permissions.push) ? info : null;
+}
+
+async function archivoRepo(env, ruta, ctx) {
+  const cache = caches.default;
+  const clave = new Request(`https://portero.cache/${env.RAMA}/${ruta}`);
+  const guardado = await cache.match(clave);
+  if (guardado) return guardado;
+  const cfg = await configGitHub(env);
+  const base = env.PRUEBAS_ORIGEN || `https://raw.githubusercontent.com/${env.REPO}/${env.RAMA}`; // PRUEBAS_ORIGEN: solo en pruebas locales
+  const r = await fetch(`${base}/${ruta.split('/').map(encodeURIComponent).join('/')}`, {
+    headers: { 'User-Agent': 'normativa-cp-portero', ...(cfg && cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}) },
+    cf: { cacheTtl: 0 },
+  });
+  if (!r.ok) return new Response(r.status === 404 ? 'No encontrado' : 'No se pudo leer el repositorio (' + r.status + ')', { status: r.status === 404 ? 404 : 502 });
+  const ext = (ruta.split('.').pop() || '').toLowerCase();
+  const resp = new Response(r.body, {
+    headers: { 'content-type': TIPOS[ext] || 'application/octet-stream', 'cache-control': 'public, max-age=' + (ruta.startsWith('data/') ? 120 : 300) },
+  });
+  ctx.waitUntil(cache.put(clave, resp.clone()));
+  return resp;
+}
+
+async function servirArchivo(req, env, ctx, ruta) {
+  const r = await archivoRepo(env, ruta, ctx);
+  const h = new Headers(r.headers);
+  h.set('cache-control', 'no-cache'); // el navegador siempre consulta (la app maneja su copia sin conexión)
+  h.set('x-robots-tag', 'noindex');
+  return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: h });
+}
+
+// ------------------------------------------------------------------ API de acceso
+async function api(req, env, ctx, url) {
+  const ruta = url.pathname.replace(/^\/_acceso\/?/, '');
+  const cuerpo = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+  const ip = req.headers.get('cf-connecting-ip') || '';
+
+  if (ruta === 'estado') {
+    const s = await sesion(req, env);
+    if (!s) return json({ estado: 'sin-sesion' });
+    if (s.revocado) return json({ estado: s.eq ? s.eq.estado : 'desconocido' });
+    const cfg = await configGitHub(env);
+    return json({ estado: 'autorizado', admin: !!s.eq.admin, nombre: s.eq.nombre, equipo: s.eq.equipo, id: s.eq.id, repositorioConectado: !!(cfg && cfg.token) });
+  }
+
+  if (ruta === 'reto' && req.method === 'POST') {
+    const valor = ahora() + '.' + aleatorio(16);
+    return json({ reto: valor + '.' + await firmarHMAC(env, 'reto.' + valor) });
+  }
+
+  if (ruta === 'solicitar' && req.method === 'POST') {
+    const jwk = cuerpo.jwk;
+    if (!jwk || jwk.kty !== 'EC' || jwk.crv !== 'P-256' || !jwk.x || !jwk.y) return json({ error: 'llave no válida' }, 400);
+    const id = await idDeLlave(jwk);
+    let eq = await equipo(env, id);
+    const permiso = await permisoGitHub(env, cuerpo.github);
+    if (permiso) {
+      // Administrador: se autoriza solo y su permiso queda para leer el repositorio.
+      eq = { ...(eq || {}), id, jwk, nombre: cuerpo.nombre || (eq && eq.nombre) || 'Administrador', nota: 'Administrador', equipo: cuerpo.equipo || (eq && eq.equipo) || '',
+        estado: 'autorizado', admin: true, creado: (eq && eq.creado) || ahora(), decidido: ahora(), ua: req.headers.get('user-agent') || '', pais: (req.cf && req.cf.country) || '' };
+      await guardarEquipo(env, eq);
+      await env.ACCESO.put('config:github', JSON.stringify({ token: cuerpo.github, guardado: ahora(), por: id }));
+      return json({ estado: 'autorizado', admin: true, id });
+    }
+    if (eq) return json({ estado: eq.estado, id });
+    const lim = +(await env.ACCESO.get('rl:' + ip) || 0);
+    if (lim >= 5) return json({ error: 'Demasiadas solicitudes desde esta conexión. Intenta más tarde.' }, 429);
+    await env.ACCESO.put('rl:' + ip, String(lim + 1), { expirationTtl: 3600 });
+    const pendientes = (await env.ACCESO.list({ prefix: 'eq:' })).keys.length;
+    if (pendientes > 300) return json({ error: 'No se reciben más solicitudes por ahora.' }, 429);
+    const limpio = (s, n) => String(s || '').replace(/[<>]/g, '').trim().slice(0, n);
+    if (!limpio(cuerpo.nombre, 80)) return json({ error: 'Escribe tu nombre.' }, 400);
+    eq = { id, jwk, nombre: limpio(cuerpo.nombre, 80), nota: limpio(cuerpo.nota, 200), equipo: limpio(cuerpo.equipo, 80),
+      estado: 'pendiente', admin: false, creado: ahora(), ua: (req.headers.get('user-agent') || '').slice(0, 300), pais: (req.cf && req.cf.country) || '', ciudad: (req.cf && req.cf.city) || '' };
+    await guardarEquipo(env, eq);
+    return json({ estado: 'pendiente', id });
+  }
+
+  if (ruta === 'entrar' && req.method === 'POST') {
+    const { id, reto, firma } = cuerpo;
+    const partes = String(reto || '').split('.');
+    if (partes.length !== 3 || ahora() - +partes[0] > RETO_SEG) return json({ error: 'reto vencido' }, 400);
+    if (!(await verificarHMAC(env, 'reto.' + partes[0] + '.' + partes[1], partes[2]))) return json({ error: 'reto no válido' }, 400);
+    const usado = 'usado:' + partes[1];
+    if (await env.ACCESO.get(usado)) return json({ error: 'reto ya usado' }, 400);
+    const eq = await equipo(env, id);
+    if (!eq) return json({ estado: 'desconocido' }, 403);
+    const llave = await crypto.subtle.importKey('jwk', eq.jwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const ok = await crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, llave, desdeB64u(firma || ''), enc.encode(reto)).catch(() => false);
+    if (!ok) return json({ error: 'firma no válida' }, 403);
+    await env.ACCESO.put(usado, '1', { expirationTtl: RETO_SEG * 2 });
+    if (eq.estado !== 'autorizado') return json({ estado: eq.estado }, 403);
+    const exp = ahora() + SESION_SEG;
+    const valor = id + '.' + exp + '.' + await firmarHMAC(env, id + '.' + exp);
+    eq.ultimoUso = ahora(); await guardarEquipo(env, eq);
+    return json({ estado: 'autorizado', admin: !!eq.admin }, 200, {
+      'set-cookie': `${COOKIE}=${valor}; Path=/; Max-Age=${SESION_SEG}; HttpOnly; Secure; SameSite=Lax`,
+    });
+  }
+
+  if (ruta === 'salir' && req.method === 'POST') {
+    return json({ ok: true }, 200, { 'set-cookie': `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` });
+  }
+
+  // Traslado de los datos guardados en el navegador desde la dirección anterior (github.io).
+  if (ruta === 'migrar' && req.method === 'OPTIONS') {
+    const o = req.headers.get('origin') || '';
+    return new Response(null, { status: 204, headers: ORIGENES_MIGRACION.includes(o) ? { 'access-control-allow-origin': o, 'access-control-allow-methods': 'POST', 'access-control-allow-headers': 'content-type' } : {} });
+  }
+  if (ruta === 'migrar' && req.method === 'POST') {
+    const o = req.headers.get('origin') || '';
+    if (!ORIGENES_MIGRACION.includes(o)) return json({ error: 'origen no permitido' }, 403);
+    const datos = JSON.stringify(cuerpo.datos || {});
+    if (datos.length > 8e6) return json({ error: 'demasiado grande' }, 413, { 'access-control-allow-origin': o });
+    const id = aleatorio(24);
+    await env.ACCESO.put('mig:' + id, datos, { expirationTtl: 1800 });
+    return json({ id }, 200, { 'access-control-allow-origin': o });
+  }
+  if (ruta.startsWith('migrar/') && req.method === 'POST') {
+    const id = ruta.slice(7).replace(/[^a-f0-9]/g, '');
+    const v = await env.ACCESO.get('mig:' + id);
+    if (!v) return json({ error: 'no encontrado o vencido' }, 404);
+    await env.ACCESO.delete('mig:' + id);
+    return new Response(v, { headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
+  }
+
+  // ---- administración
+  if (ruta.startsWith('admin/')) {
+    const s = await sesion(req, env);
+    if (!s || s.revocado || !s.eq.admin) return json({ error: 'solo el administrador' }, 403);
+    const accion = ruta.slice(6);
+    if (accion === 'lista') {
+      const claves = [];
+      let cursor;
+      do { const l = await env.ACCESO.list({ prefix: 'eq:', cursor }); claves.push(...l.keys); cursor = l.list_complete ? null : l.cursor; } while (cursor);
+      const equipos = (await Promise.all(claves.map(k => env.ACCESO.get(k.name)))).filter(Boolean).map(v => { const e = JSON.parse(v); delete e.jwk; return e; });
+      const cfg = await configGitHub(env);
+      return json({ equipos: equipos.sort((a, b) => (b.creado || 0) - (a.creado || 0)), yo: s.eq.id, repositorioConectado: !!(cfg && cfg.token), repositorioDesde: cfg && cfg.guardado });
+    }
+    if (accion === 'decidir' && req.method === 'POST') {
+      const eq = await equipo(env, cuerpo.id);
+      if (!eq) return json({ error: 'no existe' }, 404);
+      if (eq.id === s.eq.id && cuerpo.accion !== 'renombrar') return json({ error: 'No puedes quitarte el acceso a ti mismo.' }, 400);
+      if (cuerpo.accion === 'eliminar') { await env.ACCESO.delete('eq:' + eq.id); return json({ ok: true }); }
+      const estados = { autorizar: 'autorizado', rechazar: 'rechazado', revocar: 'revocado' };
+      if (estados[cuerpo.accion]) { eq.estado = estados[cuerpo.accion]; eq.decidido = ahora(); }
+      if (cuerpo.accion === 'admin') eq.admin = !!cuerpo.valor;
+      if (cuerpo.nombre !== undefined) eq.nombre = String(cuerpo.nombre).slice(0, 80);
+      if (cuerpo.nota !== undefined) eq.nota = String(cuerpo.nota).slice(0, 200);
+      await guardarEquipo(env, eq);
+      return json({ ok: true, estado: eq.estado });
+    }
+    if (accion === 'github' && req.method === 'POST') {
+      if (!(await permisoGitHub(env, cuerpo.token))) return json({ error: 'El permiso de GitHub no es válido o no puede escribir en el repositorio.' }, 400);
+      await env.ACCESO.put('config:github', JSON.stringify({ token: cuerpo.token, guardado: ahora(), por: s.eq.id }));
+      return json({ ok: true });
+    }
+    return json({ error: 'acción desconocida' }, 404);
+  }
+  return json({ error: 'no encontrado' }, 404);
+}
+
+// ------------------------------------------------------------------ página de acceso
+function paginaAcceso() {
+  return new Response(PAGINA, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
+}
+
+export default {
+  async fetch(req, env, ctx) {
+    const url = new URL(req.url);
+    const p = url.pathname;
+    if (p === '/_acceso' || p === '/_acceso/') return paginaAcceso();
+    if (p.startsWith('/_acceso/')) return api(req, env, ctx, url);
+    if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });
+    if (!['GET', 'HEAD'].includes(req.method)) return new Response('Método no permitido', { status: 405 });
+    const ruta = p === '/' ? 'index.html' : decodeURIComponent(p.slice(1));
+    if (ruta.includes('..')) return new Response('No encontrado', { status: 404 });
+    if (PUBLICAS.some(r => r.test(p))) return servirArchivo(req, env, ctx, ruta.endsWith('/') || ruta === 'salud' ? ruta.replace(/\/?$/, '/index.html') : ruta);
+    if (!PROTEGIDAS.some(r => r.test(p))) return new Response('No encontrado', { status: 404 });
+    const s = await sesion(req, env);
+    if (s && !s.revocado) return servirArchivo(req, env, ctx, ruta);
+    const esPagina = req.headers.get('sec-fetch-mode') === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
+    if (esPagina) return Response.redirect(url.origin + '/_acceso/?volver=' + encodeURIComponent(p + url.search), 302);
+    return new Response('Acceso no autorizado', { status: 401, headers: { 'cache-control': 'no-store' } });
+  },
+};
+
+const PAGINA = `<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e2545"><meta name="robots" content="noindex">
+<title>Normativa CP · Acceso</title>
+<style>
+:root{--azul:#0e2545;--azul-3:#2a5285;--oro:#c9973f;--fondo:#f4f2ee;--papel:#fff;--texto:#1b2230;--texto-2:#586174;--borde:#e2ddd3;--verde:#1f7a4d;--rojo:#b3261e;
+--sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif;--serif:"New York",ui-serif,Georgia,serif}
+@media (prefers-color-scheme:dark){:root{--fondo:#0b1424;--papel:#132036;--texto:#e8ecf3;--texto-2:#9aa6ba;--borde:#24344f}}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--fondo);color:var(--texto);font:16px/1.5 var(--sans);display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 16px 32px}
+header{width:100%;max-width:460px;padding:36px 0 18px;text-align:center}
+.logo{width:56px;height:56px;border-radius:14px;background:var(--azul);display:inline-flex;align-items:center;justify-content:center;color:var(--oro);font:700 22px var(--serif)}
+h1{font:600 26px var(--serif);margin:14px 0 2px}.firma{color:var(--oro);font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+main{width:100%;max-width:460px;background:var(--papel);border:1px solid var(--borde);border-radius:16px;padding:22px;box-shadow:0 4px 16px rgba(14,37,69,.06)}
+p{margin:0 0 12px;color:var(--texto-2)}label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,textarea{width:100%;font:16px var(--sans);padding:11px 12px;border:1px solid var(--borde);border-radius:10px;background:var(--fondo);color:var(--texto)}
+textarea{min-height:70px;resize:vertical}
+button{margin-top:18px;width:100%;padding:13px;border:0;border-radius:12px;background:var(--azul);color:#fff;font:600 16px var(--sans);cursor:pointer}
+@media (prefers-color-scheme:dark){button{background:var(--oro);color:#1b1b1b}}
+button:disabled{opacity:.6}.estado{text-align:center}.estado b{display:block;font:600 19px var(--serif);margin:6px 0;color:var(--texto)}
+.ok{color:var(--verde)}.mal{color:var(--rojo)}.spin{width:26px;height:26px;border:3px solid var(--borde);border-top-color:var(--oro);border-radius:50%;animation:g 1s linear infinite;margin:6px auto}
+@keyframes g{to{transform:rotate(360deg)}}small{display:block;margin-top:14px;color:var(--texto-2);font-size:12.5px;text-align:center}
+</style></head><body>
+<header><div class="logo">§</div><h1>Normativa CP</h1><div class="firma">by Hernando Mendoza</div></header>
+<main id="caja"><div class="estado"><div class="spin"></div><p>Comprobando este equipo…</p></div></main>
+<small>Acceso privado. Cada equipo debe ser autorizado por el administrador.</small>
+<script>
+(function(){
+'use strict';
+var caja=document.getElementById('caja');
+var params=new URLSearchParams(location.search);
+var volver=params.get('volver')||'/';
+if(!/^\\/[^\\/]/.test(volver)&&volver!=='/')volver='/';
+var esc=function(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
+function bd(){return new Promise(function(ok,mal){var r=indexedDB.open('ncp-acceso',1);r.onupgradeneeded=function(){r.result.createObjectStore('llave')};r.onsuccess=function(){ok(r.result)};r.onerror=function(){mal(r.error)}})}
+function leer(){return bd().then(function(db){return new Promise(function(ok,mal){var q=db.transaction('llave').objectStore('llave').get('equipo');q.onsuccess=function(){ok(q.result)};q.onerror=function(){mal(q.error)}})})}
+function escribir(v){return bd().then(function(db){return new Promise(function(ok,mal){var t=db.transaction('llave','readwrite');t.objectStore('llave').put(v,'equipo');t.oncomplete=function(){ok()};t.onerror=function(){mal(t.error)}})})}
+function post(ruta,datos){return fetch('/_acceso/'+ruta,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(datos||{}),credentials:'same-origin'}).then(function(r){return r.json().then(function(j){j._status=r.status;return j})})}
+function b64u(buf){return btoa(String.fromCharCode.apply(null,new Uint8Array(buf))).replace(/\\+/g,'-').replace(/\\//g,'_').replace(/=+$/,'')}
+function equipoProbable(){var u=navigator.userAgent;var d=/iPad|Macintosh/.test(u)&&navigator.maxTouchPoints>1?'iPad':/iPhone/.test(u)?'iPhone':/Android/.test(u)?'Android':/Mac/.test(u)?'Mac':/Windows/.test(u)?'Windows':'Equipo';var n=/CriOS|Chrome/.test(u)?'Chrome':/FxiOS|Firefox/.test(u)?'Firefox':/Edg/.test(u)?'Edge':/Safari/.test(u)?'Safari':'';return d+(n?' · '+n:'')}
+function pintar(h){caja.innerHTML=h}
+function espera(t){pintar('<div class="estado"><div class="spin"></div><p>'+esc(t)+'</p></div>')}
+
+// Datos traídos desde la dirección anterior (se guardan en este navegador).
+function migracion(){
+  var m=location.hash.match(/migrar=([a-f0-9]+)/);
+  var v=volver.match(/migrar=([a-f0-9]+)/);
+  var id=(m&&m[1])||(v&&v[1]);
+  if(!id)return Promise.resolve(null);
+  return fetch('/_acceso/migrar/'+id,{method:'POST'}).then(function(r){return r.ok?r.json():null}).then(function(d){
+    if(d){Object.keys(d).forEach(function(k){try{localStorage.setItem(k,d[k])}catch(e){}})}
+    volver=volver.replace(/[#&]?migrar=[a-f0-9]+/,'');
+    return d;
+  }).catch(function(){return null});
+}
+function tokenGitHub(){try{var t=localStorage.getItem('ncp.tokenGitHub');return t?JSON.parse(t):''}catch(e){return ''}}
+
+function entrar(eq){
+  return post('reto').then(function(r){
+    return crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},eq.llaves.privateKey,new TextEncoder().encode(r.reto)).then(function(f){
+      return post('entrar',{id:eq.id,reto:r.reto,firma:b64u(f)});
+    });
+  });
+}
+
+function formulario(err){
+  pintar('<p><b style="color:var(--texto)">Solicitar acceso</b><br>Esta aplicación es privada. Escribe tus datos; el administrador recibirá tu solicitud y podrá autorizar <b>este equipo y este navegador</b>.</p>'
+   +(err?'<p class="mal">'+esc(err)+'</p>':'')
+   +'<form id="f"><label for="n">Tu nombre</label><input id="n" required maxlength="80" autocomplete="name">'
+   +'<label for="r">Relación o motivo</label><textarea id="r" maxlength="200" placeholder="Ej.: hermana de Hernando, para consultar el Reglamento"></textarea>'
+   +'<label for="e">Este equipo</label><input id="e" maxlength="80" value="'+esc(equipoProbable())+'">'
+   +'<button id="b">Enviar solicitud</button></form>');
+  document.getElementById('f').onsubmit=function(ev){ev.preventDefault();solicitar({nombre:document.getElementById('n').value,nota:document.getElementById('r').value,equipo:document.getElementById('e').value})};
+}
+
+function crearLlave(){
+  return crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']).then(function(ll){
+    return crypto.subtle.exportKey('jwk',ll.publicKey).then(function(jwk){return {llaves:ll,jwk:{kty:jwk.kty,crv:jwk.crv,x:jwk.x,y:jwk.y}}});
+  });
+}
+
+function solicitar(datos){
+  espera('Enviando solicitud…');
+  leer().then(function(eq){return eq||crearLlave()}).then(function(eq){
+    return post('solicitar',{jwk:eq.jwk,nombre:datos.nombre,nota:datos.nota,equipo:datos.equipo,github:datos.github||''}).then(function(r){
+      if(r.error){formulario(r.error);return}
+      eq.id=r.id;return escribir(eq).then(function(){seguir(eq,r.estado)});
+    });
+  }).catch(function(e){formulario('No se pudo enviar: '+e.message)});
+}
+
+var sondeo;
+function seguir(eq,estado){
+  clearTimeout(sondeo);
+  if(estado==='autorizado'){
+    espera('Entrando…');
+    entrar(eq).then(function(r){
+      if(r.estado==='autorizado'){location.replace(volver)}
+      else seguir(eq,r.estado||'error');
+    }).catch(function(){pintar('<div class="estado"><b class="mal">Sin conexión</b><p>Vuelve a intentarlo cuando tengas internet.</p><button onclick="location.reload()">Reintentar</button></div>')});
+  }else if(estado==='pendiente'){
+    pintar('<div class="estado"><div class="spin"></div><b>Solicitud enviada</b><p>Espera a que el administrador autorice este equipo. Esta página se abrirá sola cuando lo haga; también puedes cerrarla y volver luego.</p></div>');
+    sondeo=setTimeout(function(){entrar(eq).then(function(r){seguir(eq,r.estado||'pendiente')}).catch(function(){seguir(eq,'pendiente')})},20000);
+  }else if(estado==='rechazado'||estado==='revocado'){
+    pintar('<div class="estado"><b class="mal">'+(estado==='rechazado'?'Solicitud no autorizada':'Acceso retirado')+'</b><p>El administrador '+(estado==='rechazado'?'no autorizó':'retiró el acceso de')+' este equipo. Si crees que es un error, comunícate con él.</p></div>');
+  }else{
+    formulario();
+  }
+}
+
+function iniciar(){
+  if(!window.crypto||!crypto.subtle||!window.indexedDB){pintar('<div class="estado"><b class="mal">Navegador no compatible</b><p>Abre este enlace en Safari o Chrome actualizado.</p></div>');return}
+  migracion().then(function(){return Promise.all([leer().catch(function(){return null}),fetch('/_acceso/estado',{cache:'no-store'}).then(function(r){return r.json()})])}).then(function(res){
+    var eq=res[0],est=res[1];
+    if(est.estado==='autorizado'){location.replace(volver);return}
+    var gh=tokenGitHub();
+    if(gh){solicitar({nombre:'Administrador',nota:'',equipo:equipoProbable(),github:gh});return}
+    if(eq&&eq.id){espera('Comprobando autorización…');entrar(eq).then(function(r){seguir(eq,r.estado||(r._status===403?'desconocido':'pendiente'))}).catch(function(){seguir(eq,'pendiente')});return}
+    formulario();
+  }).catch(function(e){formulario()});
+}
+iniciar();
+})();
+</script></body></html>`;
