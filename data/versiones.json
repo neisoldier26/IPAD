@@ -13,7 +13,7 @@
    "vigencia": "Normativa: Vigente · Última Reforma: Cuarto Suplemento del Registro Oficial 140, 7-X-2025",
    "estado": "vigente",
    "verificado": "2026-12-03T06:29:14+00:00",
-   "ultima_consulta": "2026-12-06T20:55:52+00:00",
+   "ultima_consulta": "2026-12-06T21:29:08+00:00",
    "ro": [
     {
      "fecha": "2025-10-08",
@@ -98,6 +98,108 @@
      "coincide": false
     }
    ]
+  }
+ ],
+ "constitucion": [
+  {
+   "sha256": "37cbc518b8e5987039aadb9c04182fb8e8c6b0f4ca0b5549f465ad83a9a562dd",
+   "archivo": "data/versiones/constitucion/2026-12-06-37cbc518b8.pdf",
+   "bytes": 811407,
+   "nombre": "WFDescarga.aspx",
+   "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=961&tipo=nor",
+   "origen": "Contraloría",
+   "consultado": "2026-12-06T21:31:39+00:00",
+   "detectado": "2026-12-06T21:31:39+00:00",
+   "reforma": "2024-05-30",
+   "vigencia": "Normativa: Vigente · Última Reforma: Tercer Suplemento del Registro Oficial 568, 30-V-2024",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:31:39+00:00",
+   "ro": []
+  }
+ ],
+ "lopd": [
+  {
+   "sha256": "69a281c715b2439c587695d4058d1bda472678c1eaa360e922d37a6ae5e7e5d2",
+   "archivo": "data/versiones/lopd/2026-12-06-69a281c715.pdf",
+   "bytes": 1090100,
+   "nombre": "Cuarto Suplemento No. 73 (2025-07-03).pdf",
+   "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTNlMjZkMzEtNzFkOS00MWMzLWE5N2QtZDEzYzBlYmQzNTRmLnBkZiJ9",
+   "origen": "Registro Oficial",
+   "consultado": "2026-12-06T21:31:40+00:00",
+   "detectado": "2026-12-06T21:31:40+00:00",
+   "reforma": "2025-07-03",
+   "vigencia": "",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:31:41+00:00",
+   "ro": []
+  }
+ ],
+ "lrdl": [
+  {
+   "sha256": "71d038bf22c5b0b6db2f9f0c5d7a55792daa78fea176569584744a7de2668208",
+   "archivo": "data/versiones/lrdl/2026-12-06-71d038bf22.pdf",
+   "bytes": 649258,
+   "nombre": "Quinto Suplemento No. 64 (2025-06-20).pdf",
+   "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWMxY2Q4ZjktYTIzOS00Nzc1LTg2YTAtNTJhN2FkMGU0NGFjLnBkZiJ9",
+   "origen": "Registro Oficial",
+   "consultado": "2026-12-06T21:31:41+00:00",
+   "detectado": "2026-12-06T21:31:41+00:00",
+   "reforma": "2025-06-20",
+   "vigencia": "",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:31:41+00:00",
+   "ro": []
+  }
+ ],
+ "ctrabajo": [
+  {
+   "sha256": "72ba00e2d73286ad812d5fb20db7344f61ed53f32f17eb4a02a0dce4295f3d5f",
+   "archivo": "data/versiones/ctrabajo/2026-12-06-72ba00e2d7.pdf",
+   "bytes": 935932,
+   "nombre": "WFDescarga.aspx",
+   "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=964&tipo=nor",
+   "origen": "Contraloría",
+   "consultado": "2026-12-06T21:31:44+00:00",
+   "detectado": "2026-12-06T21:31:44+00:00",
+   "reforma": "2025-11-07",
+   "vigencia": "Normativa: Vigente · Última Reforma: Sexto Suplemento del Registro Oficial 159, 7-XI-2025",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:31:44+00:00",
+   "ro": []
+  }
+ ],
+ "losep": [
+  {
+   "sha256": "b7df8ccf2661d39b18caeb472150c173e3fc9e031c43cfcc466e5b941e44f3a0",
+   "archivo": "data/versiones/losep/2026-12-06-b7df8ccf26.pdf",
+   "bytes": 525760,
+   "nombre": "WFDescarga.aspx",
+   "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=966&tipo=nor",
+   "origen": "Contraloría",
+   "consultado": "2026-12-06T21:31:58+00:00",
+   "detectado": "2026-12-06T21:31:58+00:00",
+   "reforma": "2025-10-03",
+   "vigencia": "Normativa: Vigente · Última Reforma: Edición Constitucional del Registro Oficial 96, 3-X-2025",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:31:58+00:00",
+   "ro": []
+  }
+ ],
+ "scc-1937-19-jp": [
+  {
+   "sha256": "1451f9d2236b3dce4f9796412d36ce5686647b98104e6ab699d754d5b9334085",
+   "archivo": "data/versiones/scc-1937-19-jp/2026-12-06-1451f9d223.pdf",
+   "bytes": 1487910,
+   "nombre": "Edición Constitucional No. 184 (2026-03-25).pdf",
+   "url": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzdjNjRhMGMtMTYzNS00NTdjLTliNTgtNjIzZGM3OTg1YzQ0LnBkZiJ9",
+   "origen": "Registro Oficial",
+   "consultado": "2026-12-06T21:31:59+00:00",
+   "detectado": "2026-12-06T21:31:59+00:00",
+   "reforma": "2026-03-25",
+   "vigencia": "",
+   "estado": "vigente",
+   "verificado": "2026-12-06T21:32:00+00:00",
+   "ro": []
   }
  ]
 }
