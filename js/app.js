@@ -17,7 +17,7 @@
     importPendiente: null,
   };
   const CATS = {
-    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades'
+    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades', disc: 'Discapacidad'
   };
   const vista = document.getElementById('vista');
   const LS = {
@@ -109,7 +109,7 @@
         try {
           const d = await json(f.archivo);
           d.sigla = f.sigla; d.origen = 'automatico';
-          d.version = ultimaFechaNCI(d);
+          d.version = ultimaFechaNCI(d) || d.version || '';
           E.docs.set(f.id, d);
         } catch (e) { console.warn(e); }
       }
@@ -119,7 +119,7 @@
         // Si mejoró el importador, se vuelve a dividir con el texto guardado (sin reimportar).
         if (d.paginas && d.formato !== Importador.FORMATO) {
           try {
-            const { unidades, modo } = Importador.dividir(d.paginas);
+            const { unidades, modo } = dividirSegun(favPorId(d.id), d.paginas);
             Object.assign(d, { articulos: unidades, modo, tipoUnidad: modo === 'paginas' ? 'pagina' : 'articulo', formato: Importador.FORMATO });
             BD.guardar(d).catch(() => {});
           } catch (e) { console.warn('redividir', d.id, e); }
@@ -127,6 +127,17 @@
         E.docs.set(d.id, d);
       }
     } catch (e) { console.warn('IndexedDB', e); }
+  }
+
+  // Sentencias y documentos sin articulado: una unidad por página.
+  function dividirSegun(fav, paginas) {
+    if (fav && fav.division === 'paginas') {
+      return {
+        modo: 'paginas',
+        unidades: paginas.map((ls, i) => ({ id: 'pag-' + (i + 1), num: 'Pág. ' + (i + 1), titulo: '', grupo: '', pagina: i + 1, texto: Importador.unirParrafos(ls) })).filter(u => u.texto.trim()),
+      };
+    }
+    return Importador.dividir(paginas);
   }
 
   // LOSNCP y RGLOSNCP: la actualización automática deja el PDF oficial del SERCOP
@@ -142,12 +153,12 @@
       const o = E.oficial[fav.id];
       E.cargandoOficial = fav.id;
       pintarMenu();
-      if (!E.docs.has(fav.id)) aviso('Cargando el texto oficial de la ' + fav.sigla + '…', 4000);
+      if (!E.docs.has(fav.id)) aviso('Cargando el texto oficial: ' + (fav.corto || fav.sigla) + '…', 4000);
       try {
         const r = await fetch(o.archivo + '?v=' + o.sha256.slice(0, 12));
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const paginas = await Importador.leerPDF(new Uint8Array(await r.arrayBuffer()));
-        const { unidades, modo } = Importador.dividir(paginas);
+        const { unidades, modo } = dividirSegun(fav, paginas);
         const ref = Importador.detectarReforma(paginas);
         const version = ref.fecha || o.reforma || (o.url === fav.pdf ? fav.ultimaReforma : '') || '';
         const previo = E.docs.get(fav.id);
@@ -233,7 +244,7 @@
     const re = new RegExp(fav.alertaReforma, 'i');
     const ex = fav.excluirAlerta ? new RegExp(fav.excluirAlerta, 'i') : null;
     return E.novedades.filter(n => n.fecha > version && re.test(n.texto) && !(ex && ex.test(n.texto))
-      && ['ley', 'sercop', 'cge', 'otros'].includes(n.categoria));
+      && ['ley', 'sercop', 'cge', 'otros', 'disc'].includes(n.categoria));
   }
 
   function estadoFav(fav) {
@@ -278,12 +289,13 @@
     const { partes, params } = ruta();
     const r = partes[0];
     vista.scrollTop = 0;
-    if (r === 'doc') { marcarMenu('fav-' + partes[1]); vistaDoc(partes[1], partes[2], params.get('q') || ''); }
+    if (r === 'doc') { const f = favPorId(partes[1]); marcarMenu(f && f.modulo ? 'mod-' + f.modulo : 'fav-' + partes[1]); vistaDoc(partes[1], partes[2], params.get('q') || ''); }
     else if (r === 'buscar') { marcarMenu('buscar'); vistaBuscar(params.get('q') || ''); }
     else if (r === 'guardados') { marcarMenu('guardados'); vistaGuardados(); }
     else if (r === 'biblioteca') { marcarMenu('biblioteca'); vistaBiblioteca(); }
     else if (r === 'importar') { marcarMenu('biblioteca'); vistaBiblioteca(partes[1] || 'otro'); }
     else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
+    else if (r === 'modulo') { marcarMenu('mod-' + partes[1]); vistaModulo(partes[1], partes[2]); }
     else if (r === 'accesos') { marcarMenu('accesos'); vistaAccesos(); }
     else if (r === 'preguntar' && window.NCP.vistas.preguntar) { marcarMenu('preguntar'); window.NCP.vistas.preguntar(params.get('q') || ''); }
     else { marcarMenu('inicio'); vistaInicio(); }
@@ -293,9 +305,12 @@
 
   function pintarMenu() {
     const cont = document.getElementById('menu-favoritos');
-    cont.innerHTML = E.fuentes.favoritos.map(f => {
+    cont.innerHTML = favPrincipales().map(f => {
       const st = estadoFav(f);
       return `<a href="#/doc/${f.id}" data-ruta="fav-${f.id}"><span class="sigla">${esc(f.sigla)}</span>${esc(f.corto || f.sigla)}${st.clase !== 'ok' ? '<span class="punto" title="' + esc(st.texto) + '"></span>' : ''}</a>`;
+    }).join('') + modulos().map(m => {
+      const est = estadoModulo(m);
+      return `<a href="#/modulo/${m.id}" data-ruta="mod-${m.id}"><span class="sigla">${esc(m.sigla)}</span>${esc(m.corto || m.titulo)}${est.clase !== 'ok' ? '<span class="punto" title="' + esc(est.texto) + '"></span>' : ''}</a>`;
     }).join('');
     const ed = document.getElementById('estado-datos');
     const act = E.meta && E.meta.actualizado;
@@ -306,7 +321,7 @@
 
   // ------------------------------------------------------------ Inicio
   function tarjetasFavoritos() {
-    return `<div class="favoritos">${E.fuentes.favoritos.map(f => {
+    return `<div class="favoritos">${favPrincipales().map(f => {
       const st = estadoFav(f);
       const d = st.doc;
       const n = d ? (d.articulos || []).length : 0;
@@ -319,7 +334,147 @@
         <span class="meta">${detalle}</span>
         <span class="etiqueta ${st.clase}">${st.clase === 'ok' ? '●' : st.clase === 'alerta' ? '▲' : '○'} ${esc(st.texto)}</span>
       </a>`;
+    }).join('')}${modulos().map(m => {
+      const est = estadoModulo(m);
+      return `<a class="tarjeta fav modulo" href="#/modulo/${m.id}">
+        <span class="sigla">Módulo · ${esc(m.sigla)}</span>
+        <h3>${esc(m.titulo)}</h3>
+        <span class="meta">${m.documentos.length} documentos · ${m.bloques.reduce((n, b) => n + b.temas.length, 0)} temas</span>
+        <span class="etiqueta ${est.clase}">${est.clase === 'ok' ? '●' : est.clase === 'alerta' ? '▲' : '○'} ${esc(est.texto)}</span>
+      </a>`;
     }).join('')}</div>`;
+  }
+
+  // ------------------------------------------------------------ módulos temáticos (p. ej. discapacidad)
+  const modulos = () => E.fuentes.modulos || [];
+  const favPrincipales = () => E.fuentes.favoritos.filter(f => !f.modulo);
+  const moduloPorId = id => modulos().find(m => m.id === id);
+
+  function novedadesModulo(m) {
+    const re = new RegExp(m.patronNovedades, 'i');
+    const fuera = m.excluirNovedades ? new RegExp(m.excluirNovedades, 'i') : null;
+    return E.novedades.filter(n => { const t = `${n.institucion} ${n.texto}`; return re.test(t) && !(fuera && fuera.test(t)); });
+  }
+
+  function estadoModulo(m) {
+    const favs = m.documentos.map(favPorId).filter(Boolean);
+    const est = favs.map(f => ({ f, st: estadoFav(f) }));
+    const alerta = est.filter(x => x.st.clase === 'alerta');
+    const pend = est.filter(x => x.st.clase === 'pend');
+    const nuevas = novedadesModulo(m).filter(esNueva).length;
+    if (alerta.length) return { clase: 'alerta', texto: alerta.length === 1 ? alerta[0].f.sigla + ': ' + alerta[0].st.texto.toLowerCase() : alerta.length + ' documentos por revisar', est };
+    if (pend.length === favs.length) return { clase: 'pend', texto: 'Cargando textos oficiales…', est };
+    if (nuevas) return { clase: 'ok', texto: nuevas + ' novedad' + (nuevas > 1 ? 'es' : '') + ' nueva' + (nuevas > 1 ? 's' : ''), est };
+    return { clase: pend.length ? 'pend' : 'ok', texto: pend.length ? `${favs.length - pend.length} de ${favs.length} textos cargados` : 'Todo vigente', est };
+  }
+
+  // Referencia "lopd:7", "mdt-2025-105:3", "lopd:DT Segunda" o "scc-1937-19-jp" (documento completo).
+  function resolverRef(ref) {
+    const i = ref.indexOf(':');
+    const docId = i === -1 ? ref : ref.slice(0, i);
+    const num = i === -1 ? '' : ref.slice(i + 1);
+    const d = E.docs.get(docId);
+    const fav = favPorId(docId);
+    if (!num) return { docId, d, fav, a: null };
+    if (!d) return { docId, d, fav, a: null, num };
+    const buscado = /^\d/.test(num) ? 'Art. ' + num : num;
+    const a = (d.articulos || []).find(x => x.num === buscado) || (d.articulos || []).find(x => norm(x.num) === norm(buscado));
+    return { docId, d, fav, a, num };
+  }
+
+  function etiquetaRef(r) {
+    const sig = (r.fav && r.fav.sigla) || (r.d && r.d.sigla) || r.docId;
+    return r.num ? `${sig} ${/^\d/.test(r.num) ? 'Art. ' + r.num : r.num}` : sig;
+  }
+
+  function temaHTML(m, b, t, ib, it) {
+    const clave = `${ib}-${it}`;
+    const refs = t.refs.map(resolverRef);
+    const chips = refs.map(r => `<a class="chip ref" href="#/doc/${esc(r.docId)}${r.a ? '/' + esc(r.a.id) : ''}">${esc(etiquetaRef(r))}</a>`).join('');
+    const cuerpo = refs.map(r => {
+      if (!r.num) {
+        const f = r.fav || {};
+        return `<div class="ref-art"><div class="ref-cab"><b>${esc(f.sigla || r.docId)}</b> ${esc(f.titulo || '')}</div>
+          <p class="ref-nota">${esc(f.emisor || '')}</p><a class="btn peq" href="#/doc/${esc(r.docId)}">Leer el documento completo →</a>${f.pagina ? ` <a class="btn peq" href="${esc(f.pagina)}" target="_blank" rel="noopener">${icono.externo} Registro Oficial</a>` : ''}</div>`;
+      }
+      if (!r.d) return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b></div><p class="ref-nota">Cargando el texto oficial en este equipo…</p></div>`;
+      if (!r.a) return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b></div><p class="ref-nota">No se encontró en la versión cargada. <a href="#/doc/${esc(r.docId)}">Abrir el documento</a></p></div>`;
+      const nota = notaDe(r.docId, r.a.id);
+      return `<div class="ref-art"><div class="ref-cab"><b>${esc(etiquetaRef(r))}</b>${r.a.titulo ? ' · ' + esc(r.a.titulo) : ''}<span class="ref-doc">${esc((r.fav && r.fav.corto) || r.d.titulo)}</span></div>
+        <div class="ref-texto">${esc(r.a.texto).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
+        ${nota ? `<div class="reforma"><b>${esc(nota.titulo)}</b> · ${esc(nota.texto)}${nota.url ? ` <a href="${esc(nota.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>` : ''}
+        <a class="ref-ir" href="#/doc/${esc(r.docId)}/${esc(r.a.id)}">Ver en el documento →</a></div>`;
+    }).join('');
+    return `<details class="tema" id="tema-${clave}" data-clave="${clave}">
+      <summary><span class="tema-t">${esc(t.titulo)}</span><span class="tema-n">${refs.length}</span></summary>
+      <div class="tema-cuerpo"><p class="tema-resumen">${esc(t.resumen)}</p><div class="chips">${chips}</div>${cuerpo}
+      <p class="tema-aviso">Resumen orientativo. Lo que rige es el texto oficial de cada artículo, mostrado arriba.</p></div>
+    </details>`;
+  }
+
+  function vistaModulo(id, abrir) {
+    const m = moduloPorId(id);
+    if (!m) { vista.innerHTML = '<div class="vacio">Módulo no encontrado.</div>'; return; }
+    const est = estadoModulo(m);
+    const nov = novedadesModulo(m);
+    const esLocal = n => /cant[oó]n|municip|gobierno aut[oó]nomo|parroqu|provincial|ordenanza/i.test(`${n.institucion} ${n.texto}`);
+    const nac = nov.filter(n => !esLocal(n)), loc = nov.filter(esLocal);
+    const pendientes = (m.pendientes || []).map(p => ({ p, pub: E.novedades.find(n => new RegExp(p.patron, 'i').test(n.texto)) }));
+    // Pronunciamientos de la Procuraduría que tratan el tema.
+    const reTema = new RegExp(m.patronNovedades, 'i');
+    const pge = [...E.docs.values()].filter(d => d.tipo === 'pge' && d.tipoUnidad === 'pronunciamiento')
+      .flatMap(d => d.articulos.filter(a => reTema.test(a.titulo + ' ' + a.texto)).map(a => ({ d, a })));
+    const filtro = E.filtroMod || '';
+    vista.innerHTML = `
+      <div class="tarjeta doc-cab">
+        <div class="sigla">Módulo · ${esc(m.sigla)}</div>
+        <h1>${esc(m.titulo)}</h1>
+        <p>${esc(m.descripcion)}</p>
+        <div class="acciones"><a class="btn peq" href="#modulo-docs">Documentos</a><a class="btn peq" href="#modulo-nov">Novedades (${nov.length})</a><a class="btn peq oro" href="#/preguntar?q=${encodeURIComponent('Como padre sustituto de una hija con discapacidad, ¿cuáles son mis derechos laborales?')}">Preguntar sobre el tema</a></div>
+      </div>
+      ${est.est.filter(x => x.st.clase === 'alerta').map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0] ? st.alertas[0].texto + ' (' + fechaCorta(st.alertas[0].fecha) + ')' : st.texto)}. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${pendientes.map(({ p, pub }) => pub
+        ? `<div class="info-caja"><b>Publicado: ${esc(p.titulo)}</b> · ${esc(pub.edicion)} (${fechaCorta(pub.fecha)}). ${pub.pdf ? `<a href="${esc(pub.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a>` : `<a href="${esc(pub.url)}" target="_blank" rel="noopener">Ver ↗</a>`}</div>`
+        : `<div class="info-caja"><b>Pendiente: ${esc(p.titulo)}.</b> ${esc(p.texto)}</div>`).join('')}
+      <div class="buscador" style="margin:18px 0 6px">${icono.buscar}<input id="buscar-mod" type="search" placeholder="Buscar un tema (permiso, despido, IVA, certificado…)" value="${esc(filtro)}" autocomplete="off"></div>
+      <div id="bloques">${m.bloques.map((b, ib) => `<section class="bloque" data-b="${ib}"><h2 class="seccion">${esc(b.titulo)}</h2><div class="tarjeta temas">${b.temas.map((t, it) => temaHTML(m, b, t, ib, it)).join('')}</div></section>`).join('')}</div>
+      <div id="sin-temas" class="vacio" hidden>${icono.buscar}<div>Ningún tema coincide. <a href="#/buscar?q=${encodeURIComponent(filtro)}" id="ir-buscador">Buscar en todos los textos →</a></div></div>
+      <h2 class="seccion" id="modulo-docs">Documentos del módulo</h2>
+      <div class="tarjeta lista docs-mod">${m.documentos.map(favPorId).filter(Boolean).map(f => {
+        const st = estadoFav(f); const d = st.doc;
+        return `<a class="fila" href="#/doc/${f.id}"><span class="sigla-mini">${esc(f.sigla)}</span><div class="grow"><div class="t">${esc(f.titulo)}</div><div class="s">${esc(f.emisor || '')}${d ? ' · ' + (d.articulos || []).length + (d.tipoUnidad === 'pagina' ? ' páginas' : ' artículos') : ''}</div></div><span class="etiqueta ${st.clase}">${st.clase === 'ok' ? '●' : st.clase === 'alerta' ? '▲' : '○'} ${esc(st.texto)}</span></a>`;
+      }).join('')}</div>
+      <p class="nota-mod">Cada documento se revisa automáticamente dos veces al día en la Contraloría y en el Registro Oficial. Si aparece una versión nueva o una reforma, la verás marcada aquí.</p>
+      ${pge.length ? `<h2 class="seccion">Pronunciamientos de la Procuraduría sobre el tema</h2><div class="tarjeta lista">${pge.slice(0, 30).map(({ d, a }) => `<a class="res" href="#/doc/${esc(d.id)}/${esc(a.id)}"><div class="t"><span class="num">${esc(a.num)}</span> ${esc(a.titulo)}</div><div class="s">${esc([a.consultante, a.fechaOficio].filter(Boolean).join(' · '))}</div></a>`).join('')}</div>` : ''}
+      <h2 class="seccion" id="modulo-nov">Novedades del Registro Oficial sobre el tema ${nac.filter(esNueva).length ? `<span class="cuenta">${nac.filter(esNueva).length} nuevas</span>` : ''}</h2>
+      <div class="tarjeta novedades">${nac.length ? nac.slice(0, 60).map(n => itemNovedad(n, esc)).join('') : `<div class="vacio">Todavía no hay publicaciones registradas. Se agregan solas cuando aparecen en el Registro Oficial.</div>`}</div>
+      ${loc.length ? `<details class="tarjeta locales"><summary>Ordenanzas municipales y provinciales (${loc.length})</summary><div class="novedades">${loc.slice(0, 80).map(n => itemNovedad(n, esc)).join('')}</div></details>` : ''}`;
+    const inp = document.getElementById('buscar-mod');
+    const filtrar = () => {
+      const q = norm(inp.value).split(/\s+/).filter(Boolean);
+      E.filtroMod = inp.value;
+      let alguno = false;
+      vista.querySelectorAll('.bloque').forEach(sec => {
+        let enBloque = false;
+        sec.querySelectorAll('.tema').forEach(el => {
+          const ok = !q.length || q.every(w => norm(el.textContent).includes(w));
+          el.hidden = !ok; if (ok) enBloque = true;
+          if (q.length && ok) el.open = true;
+        });
+        sec.hidden = !enBloque; if (enBloque) alguno = true;
+      });
+      document.getElementById('sin-temas').hidden = alguno;
+      const ir = document.getElementById('ir-buscador'); if (ir) ir.href = '#/buscar?q=' + encodeURIComponent(inp.value);
+    };
+    inp.addEventListener('input', filtrar);
+    if (filtro) filtrar();
+    vista.querySelectorAll('.acciones a[href^="#modulo-"]').forEach(a => a.addEventListener('click', ev => { ev.preventDefault(); document.getElementById(a.getAttribute('href').slice(1)).scrollIntoView({ block: 'start' }); }));
+    if (abrir) { const el = document.getElementById('tema-' + abrir); if (el) { el.open = true; requestAnimationFrame(() => el.scrollIntoView({ block: 'start' })); } }
+  }
+
+  function notaDe(docId, artId) {
+    const f = favPorId(docId);
+    return f && f.notas ? f.notas[artId] || null : null;
   }
 
   function vistaInicio() {
@@ -404,7 +559,7 @@
   }
 
   function vistaFavoritos() {
-    vista.innerHTML = `<div class="encabezado"><div><h1>Favoritos</h1><p>Los cuatro cuerpos normativos principales.</p></div></div>
+    vista.innerHTML = `<div class="encabezado"><div><h1>Favoritos</h1><p>Los cuerpos normativos principales y los módulos temáticos.</p></div></div>
       ${tarjetasFavoritos()}
       ${E.fuentes.favoritos.some(f => botonSercop(f)) ? `<h2 class="seccion">Comprobar versión en el SERCOP</h2>
       <div class="tarjeta" style="padding:16px 18px"><p style="margin:0 0 10px;color:var(--texto-2)">Consulta desde este equipo la página oficial del SERCOP, descarga el PDF vigente y lo compara con el que tienes. Si es distinto, queda pendiente de tu verificación.</p>
@@ -488,7 +643,7 @@
         <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
         <h1>${esc(d.titulo)}</h1>
         ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
-        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente de ' + (d.emisorDescarga === 'Contraloría' ? 'la Contraloría' : 'el ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente ' + (d.emisorDescarga === 'Contraloría' ? 'de la Contraloría' : 'del ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
@@ -502,6 +657,8 @@
       ${fav ? historialVersiones(fav) : ''}
       ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
       ${d.reimportar ? `<div class="info-caja"><b>Mejoramos el índice:</b> ahora se reconocen libros, títulos, capítulos y secciones. Vuelve a importar este PDF una vez para ver el índice completo. <a href="#/importar/${esc(fav ? fav.id : 'otro')}">Importar de nuevo</a></div>` : ''}
+      ${d.nota ? `<div class="info-caja">${esc(d.nota)}</div>` : ''}
+      ${fav && fav.modulo && moduloPorId(fav.modulo) ? `<div class="chips" style="margin:0 0 12px"><a class="chip" href="#/modulo/${esc(fav.modulo)}">← Módulo ${esc(moduloPorId(fav.modulo).titulo)}</a></div>` : ''}
       ${(d.reformas || []).length ? `<div class="info-caja"><b>Reformas incorporadas:</b> ${d.reformas.map(r => `${esc(r.acuerdo)} (${esc((r.vigencia || []).join('; '))}) — afecta ${esc((r.normas || []).join(', '))}`).join('<br>')}</div>` : ''}
       <div class="lector">
         <button class="boton-indice" data-accion="indice" aria-label="Abrir índice">${icono.menu || '☰'}<span>Índice</span></button>
@@ -539,7 +696,7 @@
         </div>
       </div>
       <div class="art-texto">${resaltar(a.texto, terms).split('\n').map(x => /^Nota:/.test(x) ? `<p class="nota-reforma">${x}</p>` : `<p>${x}</p>`).join('')}</div>
-      ${ref}
+      ${ref}${(n => n ? `<div class="reforma"><b>${esc(n.titulo)}</b> · ${esc(n.texto)}${n.url ? ` <a href="${esc(n.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>` : '')(notaDe(d.id, a.id))}
     </article>`;
   }
 
@@ -572,6 +729,13 @@
   }
 
   function vistaDocPendiente(fav) {
+    if (fav.modulo) {
+      const cargando = !!(E.oficial || {})[fav.id];
+      vista.innerHTML = `<div class="tarjeta doc-cab"><div class="sigla">${esc(fav.sigla)}</div><h1>${esc(fav.titulo)}</h1><p>${esc(fav.emisor || '')}</p></div>
+        <div class="info-caja"><b>${cargando ? 'Cargando el texto oficial…' : 'El texto oficial llegará en la próxima actualización automática.'}</b> ${cargando ? 'La app descarga el PDF vigente y lo divide en artículos. Tarda unos segundos la primera vez; no necesitas hacer nada.' : 'La app revisa las fuentes oficiales dos veces al día y descargará este documento sola.'}</div>
+        <div class="chips"><a class="chip" href="#/modulo/${esc(fav.modulo)}">← Volver al módulo</a>${fav.pagina ? `<a class="chip" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Ver la fuente oficial ↗</a>` : ''}</div>`;
+      return;
+    }
     vista.innerHTML = `
       <div class="tarjeta doc-cab"><div class="sigla">${esc(fav.sigla)}</div><h1>${esc(fav.titulo)}</h1>
         <p>${esc(fav.emisor || '')}</p>
@@ -625,7 +789,7 @@
   function vistaBuscar(q) {
     const rapidas = E.fuentes.consultasRapidas || [];
     vista.innerHTML = `
-      <div class="encabezado"><div><h1>Buscador</h1><p>Busca en la LOSNCP, el Reglamento, las NCI, los documentos importados y las novedades. Usa comillas para frases exactas.</p></div></div>
+      <div class="encabezado"><div><h1>Buscador</h1><p>Busca en la LOSNCP, el Reglamento, las NCI, el módulo de discapacidad, los documentos importados y las novedades. Usa comillas para frases exactas.</p></div></div>
       <div class="buscador">${icono.buscar}<input id="q" type="search" placeholder="Ej.: administrador del contrato, “términos de referencia”, multas…" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></div>
       <div class="chips" style="margin:14px 0 6px">${rapidas.map(r => `<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>
       <div id="resultados" style="margin-top:18px"></div>`;
