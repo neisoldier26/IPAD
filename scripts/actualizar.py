@@ -226,7 +226,7 @@ def entradas_sumario(contenido_html: str) -> list[dict]:
 # Se dejan fuera las de clubes y federaciones deportivas (son numerosas y no tratan derechos).
 RE_DISC = re.compile(r"discapacidad|\bsustitut[oa]s?\s+(direct|de (las )?personas|por solidaridad)|cuidador(es|as)? de personas|"
                      r"joaqu[ií]n gallegos lara|conadis|igualdad de discapacidades", re.I)
-RE_DISC_FUERA = re.compile(r"deport|\bclub\b|federaci[oó]n|paral[ií]mpic|\bliga\b|ol[ií]mpic", re.I)
+RE_DISC_FUERA = re.compile(r"deport|\bclub\b|federaci[oó]n|paral[ií]mpic|\bliga\b|ol[ií]mpic|disuelt|liquidad[ao]|se convoca", re.I)
 
 
 def es_discapacidad(inst: str, texto: str) -> bool:
@@ -334,6 +334,8 @@ def clave_edicion(titulo: str, numero: str) -> str:
     t = re.sub(r"\s+", " ", t).strip()
     if t == "suplemento":
         t = "primer suplemento"
+    if t in ("edicion constitucional", "ediciones constitucional", "edicion constitucionales"):
+        t = "ediciones constitucionales"  # así se llama en la lista de productos
     if t.startswith("primero "):
         t = "primer " + t[8:]
     n = re.sub(r"\D", "", numero or "")

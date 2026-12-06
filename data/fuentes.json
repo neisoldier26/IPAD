@@ -244,10 +244,10 @@
     "scc-1937-19-jp"
    ],
    "patronNovedades": "discapacidad|\\bsustitut[oa]s?\\s+(direct|de (las )?personas|por solidaridad)|cuidador(es|as)? de personas|joaqu[ií]n gallegos lara|conadis|igualdad de discapacidades",
-   "excluirNovedades": "deport|\\bclub\\b|federaci[oó]n|paral[ií]mpic|\\bliga\\b|ol[ií]mpic",
+   "excluirNovedades": "deport|\\bclub\\b|federaci[oó]n|paral[ií]mpic|\\bliga\\b|ol[ií]mpic|disuelt|liquidad[ao]|se convoca",
    "pendientes": [
     {
-     "patron": "reglamento[^.]{0,80}ley org[aá]nica de (las )?personas con discapacidad",
+     "patron": "reglamento general (de|para la aplicaci[oó]n de) la ley org[aá]nica de (las )?personas con discapacidad",
      "titulo": "Reglamento General de la Ley Orgánica de las Personas con Discapacidad",
      "texto": "La ley ordenó al Presidente de la República expedirlo en 90 días (Disposición Transitoria Segunda). Aún no aparece publicado en el Registro Oficial; la app lo detectará y lo mostrará aquí en cuanto se publique.",
      "ref": "lopd:DT Segunda"
