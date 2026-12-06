@@ -103,10 +103,15 @@ async function archivoRepo(env, ruta, ctx) {
   if (guardado) return guardado;
   const cfg = await configGitHub(env);
   const base = env.PRUEBAS_ORIGEN || `https://raw.githubusercontent.com/${env.REPO}/${env.RAMA}`; // PRUEBAS_ORIGEN: solo en pruebas locales
-  const r = await fetch(`${base}/${ruta.split('/').map(encodeURIComponent).join('/')}`, {
-    headers: { 'User-Agent': 'normativa-cp-portero', ...(cfg && cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}) },
+  const url = `${base}/${ruta.split('/').map(encodeURIComponent).join('/')}`;
+  const pedir = conToken => fetch(url, {
+    headers: { 'User-Agent': 'normativa-cp-portero', ...(conToken && cfg && cfg.token ? { Authorization: 'Bearer ' + cfg.token } : {}) },
     cf: { cacheTtl: 0 },
   });
+  let r = await pedir(true);
+  // Si el permiso guardado fue anulado (p. ej. tras perder un equipo), se intenta sin él:
+  // mientras el repositorio sea público, la app sigue funcionando para todos.
+  if (r.status === 401 && cfg && cfg.token) r = await pedir(false);
   if (!r.ok) return new Response(r.status === 404 ? 'No encontrado' : 'No se pudo leer el repositorio (' + r.status + ')', { status: r.status === 404 ? 404 : 502 });
   const ext = (ruta.split('.').pop() || '').toLowerCase();
   const resp = new Response(r.body, {
@@ -148,6 +153,10 @@ async function api(req, env, ctx, url) {
     if (!jwk || jwk.kty !== 'EC' || jwk.crv !== 'P-256' || !jwk.x || !jwk.y) return json({ error: 'llave no válida' }, 400);
     const id = await idDeLlave(jwk);
     let eq = await equipo(env, id);
+    // Un equipo al que se le quitó el acceso no puede volver a entrar por su cuenta
+    // (ni con el permiso de GitHub guardado en él ni con el código): primero hay que
+    // borrar su registro desde «Accesos».
+    if (eq && eq.estado === 'revocado' && (cuerpo.github || cuerpo.recuperacion)) return json({ estado: 'revocado', id });
     const permiso = await permisoGitHub(env, cuerpo.github);
     if (permiso) {
       // Administrador: se autoriza solo y su permiso queda para leer el repositorio.
@@ -158,6 +167,20 @@ async function api(req, env, ctx, url) {
       return json({ estado: 'autorizado', admin: true, id });
     }
     if (cuerpo.github) return json({ estado: 'github-invalido', id });
+    if (cuerpo.recuperacion) {
+      const intentos = +(await env.ACCESO.get('rlr:' + ip) || 0);
+      if (intentos >= 5) return json({ error: 'Demasiados intentos. Espera una hora.' }, 429);
+      const guardado = await env.ACCESO.get('config:recuperacion');
+      const huella = hex(await crypto.subtle.digest('SHA-256', enc.encode(String(cuerpo.recuperacion).toUpperCase().replace(/[^A-Z0-9]/g, ''))));
+      if (!guardado || guardado !== huella) {
+        await env.ACCESO.put('rlr:' + ip, String(intentos + 1), { expirationTtl: 3600 });
+        return json({ estado: 'codigo-invalido', id });
+      }
+      eq = { ...(eq || {}), id, jwk, nombre: cuerpo.nombre || (eq && eq.nombre) || 'Administrador', nota: 'Administrador (código de recuperación)', equipo: cuerpo.equipo || (eq && eq.equipo) || '',
+        estado: 'autorizado', admin: true, creado: (eq && eq.creado) || ahora(), decidido: ahora(), ua: req.headers.get('user-agent') || '', pais: (req.cf && req.cf.country) || '' };
+      await guardarEquipo(env, eq);
+      return json({ estado: 'autorizado', admin: true, id });
+    }
     if (eq) return json({ estado: eq.estado, id });
     const lim = +(await env.ACCESO.get('rl:' + ip) || 0);
     if (lim >= 5) return json({ error: 'Demasiadas solicitudes desde esta conexión. Intenta más tarde.' }, 429);
@@ -231,7 +254,8 @@ async function api(req, env, ctx, url) {
       do { const l = await env.ACCESO.list({ prefix: 'eq:', cursor }); claves.push(...l.keys); cursor = l.list_complete ? null : l.cursor; } while (cursor);
       const equipos = (await Promise.all(claves.map(k => env.ACCESO.get(k.name)))).filter(Boolean).map(v => { const e = JSON.parse(v); delete e.jwk; return e; });
       const cfg = await configGitHub(env);
-      return json({ equipos: equipos.sort((a, b) => (b.creado || 0) - (a.creado || 0)), yo: s.eq.id, repositorioConectado: !!(cfg && cfg.token), repositorioDesde: cfg && cfg.guardado });
+      const recup = await env.ACCESO.get('config:recuperacion-fecha');
+      return json({ equipos: equipos.sort((a, b) => (b.creado || 0) - (a.creado || 0)), yo: s.eq.id, repositorioConectado: !!(cfg && cfg.token), repositorioDesde: cfg && cfg.guardado, recuperacionDesde: recup ? +recup : null });
     }
     if (accion === 'decidir' && req.method === 'POST') {
       const eq = await equipo(env, cuerpo.id);
@@ -245,6 +269,14 @@ async function api(req, env, ctx, url) {
       if (cuerpo.nota !== undefined) eq.nota = String(cuerpo.nota).slice(0, 200);
       await guardarEquipo(env, eq);
       return json({ ok: true, estado: eq.estado });
+    }
+    if (accion === 'recuperacion' && req.method === 'POST') {
+      const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      const bytes = crypto.getRandomValues(new Uint8Array(16));
+      const codigo = [...bytes].map(b => letras[b % letras.length]).join('');
+      await env.ACCESO.put('config:recuperacion', hex(await crypto.subtle.digest('SHA-256', enc.encode(codigo))));
+      await env.ACCESO.put('config:recuperacion-fecha', String(ahora()));
+      return json({ codigo: codigo.match(/.{4}/g).join('-') });
     }
     if (accion === 'github' && req.method === 'POST') {
       if (!(await permisoGitHub(env, cuerpo.token))) return json({ error: 'El permiso de GitHub no es válido o no puede escribir en el repositorio.' }, 400);
@@ -359,17 +391,22 @@ function formulario(err){
 }
 
 function formularioAdmin(err){
-  pintar('<p><b style="color:var(--texto)">Entrar como administrador</b><br>Pega tu permiso de GitHub (el mismo de «Compartir en todos tus equipos»). Este equipo quedará autorizado como administrador.</p>'
+  pintar('<p><b style="color:var(--texto)">Entrar como administrador</b><br>Escribe tu <b>código de recuperación</b> (XXXX-XXXX-XXXX-XXXX) o pega tu permiso de GitHub. Este equipo quedará autorizado como administrador.</p>'
    +(err?'<p class="mal">'+esc(err)+'</p>':'')
-   +'<form id="fa"><label for="t">Permiso de GitHub</label><input id="t" type="password" autocomplete="off" placeholder="github_pat_…" required>'
+   +'<form id="fa"><label for="t">Código de recuperación o permiso de GitHub</label><input id="t" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" required>'
    +'<button>Entrar</button></form><p style="margin:16px 0 0;text-align:center;font-size:14px"><a href="#" id="vol">Volver</a></p>');
   document.getElementById('vol').onclick=function(ev){ev.preventDefault();formulario()};
   document.getElementById('fa').onsubmit=function(ev){ev.preventDefault();var t=document.getElementById('t').value.trim();
-    try{localStorage.setItem('ncp.tokenGitHub',JSON.stringify(t))}catch(e){}
-    espera('Comprobando permiso…');
+    var esCodigo=/^[A-Za-z0-9]{4}(-?[A-Za-z0-9]{4}){3}$/.test(t);
+    if(!esCodigo){try{localStorage.setItem('ncp.tokenGitHub',JSON.stringify(t))}catch(e){}}
+    espera('Comprobando…');
     leer().then(function(eq){return eq||crearLlave()}).then(function(eq){
-      return post('solicitar',{jwk:eq.jwk,nombre:'Administrador',equipo:equipoProbable(),github:t}).then(function(r){
-        if(!r.admin){try{localStorage.removeItem('ncp.tokenGitHub')}catch(e){}formularioAdmin('Ese permiso no es válido o no puede escribir en el repositorio.');return}
+      var datos={jwk:eq.jwk,nombre:'Administrador',equipo:equipoProbable()};
+      if(esCodigo)datos.recuperacion=t;else datos.github=t;
+      return post('solicitar',datos).then(function(r){
+        if(r.error){formularioAdmin(r.error);return}
+        if(r.estado==='revocado'){seguir(eq,'revocado');return}
+        if(!r.admin){try{if(!esCodigo)localStorage.removeItem('ncp.tokenGitHub')}catch(e){}formularioAdmin(esCodigo?'El código de recuperación no es correcto.':'Ese permiso no es válido o no puede escribir en el repositorio.');return}
         eq.id=r.id;return escribir(eq).then(function(){seguir(eq,'autorizado')});
       });
     }).catch(function(e){formularioAdmin(e.message)});
@@ -405,6 +442,7 @@ function seguir(eq,estado){
     pintar('<div class="estado"><div class="spin"></div><b>Solicitud enviada</b><p>Espera a que el administrador autorice este equipo. Esta página se abrirá sola cuando lo haga; también puedes cerrarla y volver luego.</p></div>');
     sondeo=setTimeout(function(){entrar(eq).then(function(r){seguir(eq,r.estado||'pendiente')}).catch(function(){seguir(eq,'pendiente')})},20000);
   }else if(estado==='rechazado'||estado==='revocado'){
+    if(estado==='revocado'){try{Object.keys(localStorage).filter(function(k){return k.indexOf('ncp.')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}try{indexedDB.deleteDatabase('normativa-cp')}catch(e){}try{caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k)})})}catch(e){}}
     pintar('<div class="estado"><b class="mal">'+(estado==='rechazado'?'Solicitud no autorizada':'Acceso retirado')+'</b><p>El administrador '+(estado==='rechazado'?'no autorizó':'retiró el acceso de')+' este equipo. Si crees que es un error, comunícate con él.</p></div>');
   }else{
     formulario();
