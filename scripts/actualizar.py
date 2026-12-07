@@ -51,6 +51,14 @@ RO_CONSULTAS = [
     "Personas con Discapacidad",
     "sustitutos",
     "discapacidad",
+    # Módulo de vivienda de interés social (LOVIS, reglamentos, mínimos habitacionales, subsidios, NEC, LOOTUGS)
+    "vivienda de interés social",
+    "Viviendas de Interés Social",
+    "hábitat y vivienda",
+    "vivienda",
+    "Ordenamiento Territorial, Uso y Gestión de Suelo",
+    "Norma Ecuatoriana de la Construcción",
+    "Propiedad Horizontal",
     None,  # Todas las ediciones (pestaña «Otros»: lo demás que se publica, solo para estar enterado)
 ]
 RO_DIAS_OTROS = 30           # cuántos días se conservan las publicaciones de «Otros»
@@ -236,6 +244,18 @@ def es_discapacidad(inst: str, texto: str) -> bool:
     return bool(RE_DISC.search(t)) and not RE_DISC_FUERA.search(t)
 
 
+# Publicaciones sobre vivienda de interés social, hábitat, suelo y normas de construcción.
+RE_VIV = re.compile(r"vivienda|h[aá]bitat|ordenamiento territorial,? uso y gesti[oó]n|gesti[oó]n de(l)? suelo|propiedad horizontal|"
+                    r"norma ecuatoriana de la construcci[oó]n|\bNEC[- ]|asentamientos humanos|mejoramiento integral de barrios|"
+                    r"m[ií]nimos habitacionales", re.I)
+RE_VIV_FUERA = re.compile(r"disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\bclub\b|embajad|c[oó]nsul", re.I)
+
+
+def es_vivienda(inst: str, texto: str) -> bool:
+    t = (inst or "") + " " + (texto or "")
+    return bool(RE_VIV.search(t)) and not RE_VIV_FUERA.search(t)
+
+
 def categoria(inst: str, texto: str) -> str | None:
     i, t = sin_tildes(inst), sin_tildes(texto)
     if "contratacion publica" in i or "sercop" in t[:40] or (not i and "contratacion publica" in t and "resolucion" in t[:12]):
@@ -250,6 +270,8 @@ def categoria(inst: str, texto: str) -> str | None:
         return "otros"
     if es_discapacidad(inst, texto):
         return "disc"
+    if es_vivienda(inst, texto):
+        return "viv"
     return None
 
 

@@ -183,6 +183,84 @@
    },
    "ultimaReforma": "2026-03-25",
    "ultimaReformaTexto": "Edición Constitucional del R.O. 184 de 25-mar-2026 (sentencia de 11-dic-2025 y auto de aclaración)."
+  },
+  {
+   "id": "lovis",
+   "sigla": "LOVIS",
+   "titulo": "Ley Orgánica de Vivienda de Interés Social",
+   "emisor": "Asamblea Nacional · Segundo Suplemento del R.O. 29, 25-mar-2022",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/lovis.json",
+   "pagina": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzc0MGIwZjItNDQwNi00MmEyLThlMmItZDhmYTM3ZGRiYjc3LnBkZiJ9",
+   "corto": "Ley de Vivienda (LOVIS)",
+   "alertaReforma": "(reforma|reformatoria|deroga|interpretativa)[^.]{0,160}ley org[aá]nica de vivienda de inter[eé]s social|ley org[aá]nica de vivienda de inter[eé]s social[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "ordenanza|cant[oó]n|gobierno aut[oó]nomo"
+  },
+  {
+   "id": "rvis",
+   "sigla": "RVIS",
+   "titulo": "Reglamento de Viviendas de Interés Social e Interés Público",
+   "emisor": "Decreto Ejecutivo 405 (Tercer Suplemento del R.O. 57, 6-may-2022) · reformas de 2023 y 2026 incorporadas",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/rvis.json",
+   "pagina": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzVhYWRkZDEtOGE4OS00YWYwLWIwNTctYmFhODE0NTRlOWM3LnBkZiJ9",
+   "corto": "Reglamento VIS",
+   "alertaReforma": "reglamento de viviendas? de inter[eé]s social",
+   "excluirAlerta": "ordenanza|cant[oó]n"
+  },
+  {
+   "id": "mit-26-05",
+   "sigla": "MINVIS",
+   "titulo": "Reglamento para fijar mínimos habitacionales y urbanísticos de vivienda de interés social",
+   "emisor": "Acuerdo MIT-MIT-26-05-ACU (Segundo Suplemento del R.O. 241, 11-mar-2026)",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/mit-26-05.json",
+   "pagina": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGNlMGFmNDAtYTU3Ny00MjAzLThiMTEtNTA4ZTk2YWIwOThhLnBkZiJ9",
+   "corto": "Mínimos habitacionales",
+   "alertaReforma": "m[ií]nimos habitacionales|MIT-MIT-26-05",
+   "excluirAlerta": "^MIT-MIT-26-05-ACU\\b|ordenanza|cant[oó]n"
+  },
+  {
+   "id": "mit-26-57",
+   "sigla": "SUBVIS",
+   "titulo": "Reglamento que regula el acceso a los subsidios e incentivos para vivienda",
+   "emisor": "Acuerdo MIT-MIT-26-57-ACU (Suplemento del R.O. 414, 23-nov-2026)",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/mit-26-57.json",
+   "pagina": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY4ZDlkN2MtODE0YS00NjcyLTkxZDAtNjI1NjViYjAwZjRlLnBkZiJ9",
+   "corto": "Subsidios de vivienda",
+   "alertaReforma": "subsidios e incentivos (para|de) (la )?vivienda|MIT-MIT-26-57",
+   "excluirAlerta": "^MIT-MIT-26-57-ACU\\b|ordenanza|cant[oó]n"
+  },
+  {
+   "id": "dec-440",
+   "sigla": "INCVIS",
+   "titulo": "Reglamento de incentivos tributarios por donación de vivienda de interés social",
+   "emisor": "Decreto Ejecutivo 440 (Tercer Suplemento del R.O. 319, 6-jul-2026)",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/dec-440.json",
+   "pagina": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmE4MDNmNTgtNGJmOC00MzE3LWI0YzctNzk3OGU3NWM0YTBjLnBkZiJ9",
+   "corto": "Incentivo por donación",
+   "alertaReforma": "incentivos? tributarios? para (la )?vivienda|donaci[oó]n(es)? de viviendas?",
+   "excluirAlerta": "^440\\b"
+  },
+  {
+   "id": "nec-hs-au",
+   "sigla": "NECAU",
+   "titulo": "NEC-HS-AU · Accesibilidad Universal (Norma Ecuatoriana de la Construcción)",
+   "emisor": "Acuerdo 007-19 (Edición Especial del R.O. 924, 20-may-2019)",
+   "modo": "automatico",
+   "modulo": "vivienda",
+   "archivo": "data/docs/nec-hs-au.json",
+   "pagina": "http://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzI1Y2Q3YzEtYmQzYS00ZmJjLTk2OTQtYjM3Mzc3YmE4YzBiLnBkZiJ9",
+   "corto": "NEC Accesibilidad",
+   "alertaReforma": "NEC-HS-AU|(norma ecuatoriana de la construcci[oó]n|\\bNEC\\b)[^.]{0,100}accesibilidad",
+   "excluirAlerta": "ordenanza|cant[oó]n"
   }
  ],
  "enlaces": [
@@ -586,6 +664,436 @@
        "resumen": "La Sentencia 1937-19-JP/25 reconoce el derecho a la protección laboral reforzada de personas con discapacidad, trabajadores sustitutos y cuidadores, y ordenó indemnizar a una sustituta a quien se terminó su contrato ocasional.",
        "refs": [
         "scc-1937-19-jp"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vivienda",
+   "sigla": "VIS",
+   "titulo": "Vivienda de interés social",
+   "corto": "Vivienda VIS",
+   "descripcion": "Normativa vigente para proyectos de vivienda de interés social en el Ecuador: Ley Orgánica de Vivienda de Interés Social, Reglamento VIS con sus reformas de 2026, mínimos habitacionales y urbanísticos (áreas, dimensiones, alturas), subsidios e incentivos, calificación de proyectos y promotores, NEC de Accesibilidad Universal y lo que ya no aplica.",
+   "pregunta": "Para un proyecto de vivienda de interés social del primer segmento en terreno del Estado, ¿cuál es el precio máximo y qué áreas y dimensiones mínimas debo cumplir?",
+   "placeholder": "Buscar un tema (áreas mínimas, segmento, subsidio, promotor…)",
+   "documentos": [
+    "constitucion",
+    "lovis",
+    "rvis",
+    "mit-26-05",
+    "mit-26-57",
+    "dec-440",
+    "nec-hs-au"
+   ],
+   "patronNovedades": "vivienda|h[aá]bitat|ordenamiento territorial,? uso y gesti[oó]n|gesti[oó]n de(l)? suelo|propiedad horizontal|norma ecuatoriana de la construcci[oó]n|\\bNEC[- ]|asentamientos humanos|mejoramiento integral de barrios|m[ií]nimos habitacionales",
+   "excluirNovedades": "disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\\bclub\\b|embajad|c[oó]nsul",
+   "pendientes": [
+    {
+     "patron": "reformatoria a la ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}ley org[aá]nica de ordenamiento territorial,? uso y gesti[oó]n",
+     "titulo": "Ley reformatoria a la LOOTUGS (suelo y ordenamiento territorial)",
+     "texto": "La Asamblea aprobó la reforma en marzo de 2026 y la Corte Constitucional (Dictamen 1-26-OP/26, 25-jun-2026) aceptó parcialmente la objeción del Presidente. Aún no aparece publicada en el Registro Oficial; la app la mostrará aquí en cuanto se publique."
+    },
+    {
+     "patron": "est[aá]ndares de calidad constructiva|normativa t[eé]cnica[^.]{0,80}vivienda de inter[eé]s social",
+     "titulo": "Normativa técnica de calidad constructiva (Decreto 441)",
+     "texto": "El Decreto 441 ordenó al ente rector expedir en 30 días la normativa técnica para los nuevos estándares de calidad constructiva de la VIS. Si se publica en el Registro Oficial, aparecerá aquí."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "NEC",
+     "titulo": "Norma Ecuatoriana de la Construcción (todos los capítulos)",
+     "url": "https://www.habitatyvivienda.gob.ec/documentos-normativos-nec-norma-ecuatoriana-de-la-construccion/",
+     "nota": "Incluye NEC-SE-VIVIENDA (viviendas de hasta 2 pisos), NEC-HS-EE, NEC-HS-ER, estructuras y más. Sitio del ente rector: abre desde Ecuador."
+    },
+    {
+     "sigla": "INEN",
+     "titulo": "Normas técnicas INEN",
+     "url": "https://www.normalizacion.gob.ec/",
+     "nota": "Servicio Ecuatoriano de Normalización."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "Qué es la VIS y qué norma manda",
+     "icono": "casa",
+     "temas": [
+      {
+       "titulo": "¿Qué es una vivienda de interés social?",
+       "resumen": "Es la primera y única vivienda adecuada y digna, en área urbana o rural, para personas en pobreza o vulnerabilidad, grupos de atención prioritaria y familias de ingresos bajos y medios que no hayan recibido antes un beneficio similar. La Constitución garantiza el derecho a una vivienda adecuada y digna y encarga al Estado la rectoría del hábitat y la vivienda.",
+       "refs": [
+        "lovis:30",
+        "rvis:6",
+        "mit-26-57:13",
+        "constitucion:30",
+        "constitucion:375"
+       ]
+      },
+      {
+       "titulo": "¿Qué norma aplica y cuál prevalece?",
+       "resumen": "Orden de jerarquía: Constitución → Ley Orgánica de Vivienda de Interés Social (LOVIS, 2022) → Reglamento de Viviendas de Interés Social e Interés Público (Decreto 405, reformado en 2023 y 2026) → acuerdos del ente rector: mínimos habitacionales MIT-MIT-26-05-ACU y subsidios MIT-MIT-26-57-ACU → normas técnicas NEC e INEN. Si un acuerdo ministerial contradice al reglamento, prevalece el reglamento (por eso los precios del Decreto 441 de julio de 2026 reemplazan a los que traía el acuerdo de mínimos de marzo de 2026). Las ordenanzas municipales pueden exigir más, pero no menos.",
+       "refs": [
+        "lovis:1",
+        "lovis:3",
+        "rvis:2",
+        "mit-26-05:2",
+        "mit-26-05:29"
+       ]
+      },
+      {
+       "titulo": "¿Quién es el ente rector?",
+       "resumen": "El ente rector de hábitat y vivienda es el Ministerio de Infraestructura y Tecnología (MIT), que en 2025 absorbió al antiguo MIDUVI como Viceministerio de Desarrollo Urbano Sostenible y Vivienda. Emite la política y los mínimos habitacionales, califica los proyectos VIS y entrega los subsidios. Los municipios aprueban los proyectos a nivel local y deben verificar que cumplan la LOVIS.",
+       "refs": [
+        "lovis:11",
+        "lovis:12",
+        "rvis:5",
+        "lovis:36",
+        "mit-26-57:143"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Segmentos y precios máximos (vigentes)",
+     "icono": "moneda",
+     "temas": [
+      {
+       "titulo": "Primer segmento: subsidio total del Estado",
+       "resumen": "Vivienda 100 % subsidiada para población en pobreza o vulnerabilidad (Registro Social). Precio máximo: hasta 54 SBU si se construye en terreno propio del beneficiario y hasta 74 SBU en terreno del Estado (incluye urbanización, áreas comunales y equipamiento). Si el terreno estatal fue donado al ente rector, su valor no entra en el subsidio; si fue comprado, sí. Pueden construirla el ente rector, los GAD o las empresas públicas.",
+       "refs": [
+        "rvis:7",
+        "rvis:10",
+        "mit-26-57:14",
+        "mit-26-57:15",
+        "lovis:32"
+       ]
+      },
+      {
+       "titulo": "Segundo segmento: subsidio parcial + crédito preferencial",
+       "resumen": "Para familias de ingresos bajos y medios. Precio máximo hasta 135 SBU, incluidos parqueaderos y bodegas. Subsidio de hasta 21 SBU (más 0,5 SBU por cada categoría de sostenibilidad cumplida, hasta 1,5 SBU, sin superar el tope), y crédito hipotecario con tasa preferencial a hasta 30 años. El arrendamiento social con opción de compra es una modalidad de este segmento.",
+       "refs": [
+        "rvis:11",
+        "rvis:14",
+        "mit-26-57:39",
+        "mit-26-57:42",
+        "mit-26-57:48"
+       ]
+      },
+      {
+       "titulo": "Tercer segmento y vivienda de interés público",
+       "resumen": "Tercer segmento: solo crédito hipotecario con tasa preferencial (sin subsidio), precio hasta 178 SBU incluyendo urbanización y terreno; plazo hasta 30 años. Vivienda de interés público (VIP): de 178,01 a 229 SBU, para familias de ingresos medios con acceso al sistema financiero.",
+       "refs": [
+        "rvis:16",
+        "rvis:17",
+        "rvis:22",
+        "mit-26-57:60",
+        "mit-26-57:61"
+       ]
+      },
+      {
+       "titulo": "Costo por metro cuadrado",
+       "resumen": "Para calificar un anteproyecto o proyecto VIS, el costo por metro cuadrado de la vivienda terminada debe ser menor a 2,49 SBU. Mientras se respeten el tope del segmento y los 2,49 SBU/m², el certificado de calificación no se actualiza por cada cambio de precio. Las VIS y VIP no pueden venderse por un valor superior al calificado.",
+       "refs": [
+        "mit-26-57:13",
+        "mit-26-57:143",
+        "mit-26-57:145",
+        "mit-26-05:7"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Áreas y dimensiones mínimas",
+     "icono": "regla",
+     "temas": [
+      {
+       "titulo": "Ambientes obligatorios",
+       "resumen": "Toda VIS debe tener como mínimo sala-comedor, cocina, un baño completo, 1, 2 o 3 dormitorios y área de lavado (interna o externa, salvo que el proyecto tenga lavandería comunal). En el tercer segmento el mínimo es de 2 dormitorios. Los dormitorios y baños no pueden ser paso obligado a otros ambientes y la cocina debe vincularse directamente con el comedor.",
+       "refs": [
+        "mit-26-05:5",
+        "mit-26-05:6",
+        "mit-26-05:9"
+       ]
+      },
+      {
+       "titulo": "Áreas mínimas del primer segmento",
+       "resumen": "Sin accesibilidad universal / con accesibilidad universal: 1 dormitorio 28 m² / 33 m²; 2 dormitorios 38 m² / 50 m²; 3 dormitorios 46 m² / 54 m². Estas áreas no incluyen el lavado; si el lavado está dentro de la vivienda se suma al área mínima. En el segundo y tercer segmento el área depende del costo (≤ 2,49 SBU/m²) respetando los ambientes mínimos.",
+       "refs": [
+        "mit-26-05:7",
+        "mit-26-05:6"
+       ]
+      },
+      {
+       "titulo": "Lados mínimos por ambiente",
+       "resumen": "Dimensiones internas útiles: cocina 1,50 m; sala-comedor 2,70 m; dormitorios 2,20 m; baño completo 1,20 m; medio baño 0,90 m; lavado 1,20 m (0,90 m si es interior en torre).",
+       "refs": [
+        "mit-26-05:8"
+       ]
+      },
+      {
+       "titulo": "Alturas libres mínimas",
+       "resumen": "Cubiertas y entrepisos planos: 2,50 m en Costa, Amazonía y Galápagos; 2,30 m en la Sierra. Cubiertas inclinadas (al punto más bajo): 2,30 m en Costa, Amazonía y Galápagos; 2,20 m en la Sierra.",
+       "refs": [
+        "mit-26-05:10"
+       ]
+      },
+      {
+       "titulo": "Condiciones por ambiente, materiales y estructura",
+       "resumen": "Cada ambiente debe permitir el equipamiento básico (cocina, refrigerador, mesón, fregadero, etc.), con iluminación y ventilación. Materiales y acabados según normas INEN y la NEC. El promotor o constructor responde por la seguridad estructural según los capítulos de la NEC.",
+       "refs": [
+        "mit-26-05:11",
+        "mit-26-05:12",
+        "mit-26-05:13",
+        "mit-26-05:16"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Accesibilidad y sostenibilidad",
+     "icono": "persona",
+     "temas": [
+      {
+       "titulo": "Viviendas para personas con discapacidad",
+       "resumen": "Si el beneficiario o un miembro de su familia tiene discapacidad física, motora o múltiple, la vivienda se diseña con accesibilidad universal según la NEC-HS-AU, preferentemente en planta baja y con rutas accesibles desde el espacio público, áreas comunales y estacionamientos. La necesidad se define al calificar al beneficiario.",
+       "refs": [
+        "mit-26-05:15",
+        "mit-26-05:5",
+        "mit-26-57:16",
+        "nec-hs-au:Tabla 13"
+       ]
+      },
+      {
+       "titulo": "NEC Accesibilidad Universal: medidas clave",
+       "resumen": "La NEC-HS-AU fija los requisitos de pasillos y aceras, rampas, escaleras, puertas, baños adaptados (cabina de 1,65 × 2,30 m o 1,65 × 2,10 m, giro de 1,50 m), estacionamientos preferenciales y señalización. El texto es OCR de tablas: para medidas exactas abre el PDF oficial.",
+       "refs": [
+        "nec-hs-au:Tabla 1",
+        "nec-hs-au:Tabla 4",
+        "nec-hs-au:Tabla 7",
+        "nec-hs-au:Tabla 13",
+        "nec-hs-au:Tabla 11"
+       ]
+      },
+      {
+       "titulo": "Criterios de sostenibilidad",
+       "resumen": "Las viviendas deben incorporar uso eficiente de energía y de agua y ventilación pasiva (NEC-HS-EE y NEC-HS-ER). En el segundo segmento, cumplir categorías de sostenibilidad (energía, agua, materiales) aumenta el subsidio 0,5 SBU por categoría, hasta 1,5 SBU.",
+       "refs": [
+        "mit-26-05:17",
+        "mit-26-05:18",
+        "mit-26-05:19",
+        "mit-26-05:20",
+        "mit-26-57:42",
+        "mit-26-57:39"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Lineamientos urbanísticos del proyecto",
+     "icono": "mapa",
+     "temas": [
+      {
+       "titulo": "Terreno y regulación predial",
+       "resumen": "El predio debe tener tenencia legal acreditada (escritura, catastro y coordenadas georreferenciadas) y cumplir la norma urbanística municipal (IPRUS o equivalente). Se analizan riesgos, plataformas y taludes.",
+       "refs": [
+        "mit-26-05:22",
+        "mit-26-05:23",
+        "mit-26-05:24",
+        "mit-26-57:17",
+        "lovis:20"
+       ]
+      },
+      {
+       "titulo": "Separaciones, categorías y áreas comunales",
+       "resumen": "Separación mínima de 6 m entre fachadas principales (prevalece la ordenanza si exige otra). Los proyectos se categorizan por número de viviendas (A: 2–6, B: 7–45, C: 46–90, D: 91–150, E: 151–200) y según eso deben prever áreas comunales y equipamiento; los municipios pueden exigir más, nunca menos.",
+       "refs": [
+        "mit-26-05:26",
+        "mit-26-05:27",
+        "mit-26-05:29",
+        "mit-26-05:30",
+        "mit-26-05:28"
+       ]
+      },
+      {
+       "titulo": "Vías, aceras y estacionamientos",
+       "resumen": "Carril vehicular de mínimo 2,80 m libre. Estacionamientos: opcionales en el primer segmento; en el segundo y tercero se fijan mínimos por número de viviendas, con 1 plaza accesible por cada 25 regulares (NEC-HS-AU) y visitas. También se regulan mobiliario, luminarias, señalética y arbolado.",
+       "refs": [
+        "mit-26-05:31",
+        "mit-26-05:32",
+        "mit-26-05:33",
+        "mit-26-05:34",
+        "mit-26-05:35",
+        "mit-26-05:40"
+       ]
+      },
+      {
+       "titulo": "Propiedad horizontal y cooperativas",
+       "resumen": "Si el proyecto se organiza en propiedad horizontal, las áreas comunes se rigen por la Ley de Propiedad Horizontal y su reglamento. Para VIS en predios en propiedad horizontal se requiere autorización mayoritaria de los condóminos; en cooperativas o asociaciones, del máximo órgano.",
+       "refs": [
+        "mit-26-05:28",
+        "lovis:37",
+        "lovis:34",
+        "lovis:41"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Promotores y calificación de proyectos",
+     "icono": "maletin",
+     "temas": [
+      {
+       "titulo": "Registro como promotor/constructor",
+       "resumen": "Personas naturales o jurídicas, públicas o privadas (incluidas las empresas públicas de vivienda) se registran en línea ante el ente rector, sin deudas con el SRI, IESS, SERCOP ni el ministerio. Si el proyecto tiene dos o más viviendas, el promotor debe ser el dueño del terreno.",
+       "refs": [
+        "mit-26-57:149",
+        "mit-26-57:150",
+        "mit-26-57:166"
+       ]
+      },
+      {
+       "titulo": "Calificación de anteproyectos y proyectos VIS",
+       "resumen": "El ente rector califica los anteproyectos y proyectos VIS con declaración responsable y control posterior: informe previo del municipio, documentación habilitante, y verificación del precio y del costo por m². La calificación es necesaria para que los beneficiarios accedan al subsidio.",
+       "refs": [
+        "mit-26-57:143",
+        "mit-26-57:144",
+        "mit-26-57:145",
+        "mit-26-57:151",
+        "mit-26-57:158",
+        "mit-26-57:154"
+       ]
+      },
+      {
+       "titulo": "Aprobación municipal y procedimiento simplificado",
+       "resumen": "Los municipios aprueban los proyectos VIS verificando las garantías de la LOVIS, priorizando el uso eficiente del suelo, mediante un procedimiento administrativo simplificado con plazos; si no cumplen, el Consejo Nacional de Competencias puede intervenir.",
+       "refs": [
+        "lovis:36",
+        "lovis:52",
+        "lovis:62",
+        "mit-26-57:146",
+        "mit-26-57:147"
+       ]
+      },
+      {
+       "titulo": "Responsabilidad y sanciones al promotor",
+       "resumen": "Profesionales y promotores responden civil y administrativamente por diseños, construcción y materiales. Divergencias entre lo aprobado y lo construido se sancionan; no terminar la obra a tiempo implica multa del 10 % del valor del proyecto (90 % si reincide), y los defectos graves obligan a devolver lo invertido.",
+       "refs": [
+        "lovis:58",
+        "lovis:59",
+        "lovis:60",
+        "lovis:61",
+        "mit-26-05:41"
+       ]
+      },
+      {
+       "titulo": "IVA y donaciones",
+       "resumen": "El IVA pagado en bienes y servicios usados directamente en la construcción de VIS se devuelve por un procedimiento ágil. Además, quienes donen viviendas VIS o valores para subsidios pueden rebajar su Impuesto a la Renta (Decreto 440 de 2026).",
+       "refs": [
+        "rvis:21",
+        "dec-440:1",
+        "dec-440:6",
+        "dec-440:8",
+        "dec-440:11"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Beneficiarios y subsidios",
+     "icono": "corazon",
+     "temas": [
+      {
+       "titulo": "Requisitos para postular (primer segmento)",
+       "resumen": "Ser ecuatoriano o extranjero residente, estar bajo la línea de pobreza o pobreza extrema del Registro Social, no haber recibido otro subsidio de vivienda, que sea su primera y única vivienda y, si es en terreno propio, ser dueño del terreno y no tener otros inmuebles.",
+       "refs": [
+        "mit-26-57:22",
+        "mit-26-57:23",
+        "mit-26-57:27",
+        "mit-26-57:19",
+        "mit-26-57:5"
+       ]
+      },
+      {
+       "titulo": "Prohibición de enajenar",
+       "resumen": "Las viviendas con subsidio no pueden venderse durante al menos 10 años desde su inscripción en el Registro de la Propiedad; la prohibición consta en la escritura o resolución de adjudicación. Hay un procedimiento para levantarla en casos excepcionales.",
+       "refs": [
+        "lovis:57",
+        "mit-26-57:21",
+        "mit-26-57:35"
+       ]
+      },
+      {
+       "titulo": "Restitución e incumplimientos",
+       "resumen": "Si el beneficiario incumple las condiciones, el ente rector puede ordenar restituir la vivienda o el subsidio; si no devuelve los fondos en 2 meses, se inicia la coactiva.",
+       "refs": [
+        "lovis:55",
+        "lovis:56",
+        "mit-26-57:175",
+        "mit-26-57:176"
+       ]
+      },
+      {
+       "titulo": "Otros subsidios e incentivos",
+       "resumen": "También existen: ampliaciones y remodelaciones (hasta 15 SBU), servicios públicos (hasta 12 SBU), titulación de terrenos (hasta 2 SBU), vivienda progresiva, autoconstrucción con terreno en especie (hasta 21 SBU), pueblos y nacionalidades, Galápagos, y arrendamiento social.",
+       "refs": [
+        "rvis:19",
+        "rvis:20",
+        "mit-26-57:102",
+        "mit-26-57:113",
+        "mit-26-57:62",
+        "mit-26-57:64",
+        "mit-26-57:65",
+        "mit-26-57:118",
+        "rvis:24"
+       ]
+      },
+      {
+       "titulo": "Emergencias y damnificados",
+       "resumen": "En emergencias o desastres, el reglamento de subsidios de noviembre de 2026 fija: construcción de vivienda hasta 74 SBU en terreno urbanizado por el Estado o promotor y hasta 54 SBU en terreno del beneficiario; reparaciones menores hasta 3 SBU y mayores hasta 32 SBU; e incentivo de arriendo para damnificados de hasta 1,5 SBU por 3 meses (renovable una vez). El damnificado puede recibir un nuevo subsidio aunque ya haya tenido uno, si la afectación es posterior. Se requiere la certificación de la entidad de gestión de riesgos.",
+       "refs": [
+        "mit-26-57:80",
+        "mit-26-57:79",
+        "mit-26-57:88",
+        "mit-26-57:89",
+        "mit-26-57:90",
+        "rvis:18",
+        "rvis:13"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "Qué aplica y qué no aplica",
+     "icono": "balanza",
+     "temas": [
+      {
+       "titulo": "Normas derogadas: no aplicar",
+       "resumen": "Ya NO están vigentes: los acuerdos de mínimos habitacionales MIDUVI-MIDUVI-2024-0021-A y MIDUVI-MIDUVI-2025-0007-A (derogados por MIT-MIT-26-05-ACU), el acuerdo de subsidios MIT-MIT-26-42-ACU (derogado por MIT-MIT-26-57-ACU) y el Decreto 681 de 2019 de «Casa para Todos» (derogado por el Reglamento VIS).",
+       "refs": [
+        "mit-26-05:DD Única",
+        "mit-26-57:DD Única",
+        "rvis:DD Primera"
+       ]
+      },
+      {
+       "titulo": "Precios antiguos: 44, 64 y 102 SBU ya no rigen",
+       "resumen": "El acuerdo de mínimos de marzo de 2026 (arts. 4 y 7) todavía menciona 44 SBU (terreno propio), 64 SBU (terreno del Estado) y 102 SBU (segundo segmento). Esos valores fueron superados por el Decreto 441 de julio de 2026, de mayor jerarquía: hoy son 54, 74 y 135 SBU, y así lo recoge el reglamento de subsidios de noviembre de 2026. Las áreas, dimensiones y alturas del acuerdo de mínimos siguen vigentes.",
+       "refs": [
+        "rvis:7",
+        "mit-26-57:14",
+        "mit-26-05:4",
+        "mit-26-05:7"
+       ]
+      },
+      {
+       "titulo": "Normas municipales",
+       "resumen": "Los mínimos nacionales son obligatorios en todo el país. Las ordenanzas pueden ampliarlos (más áreas comunales, otras separaciones) pero no reducirlos; donde la ordenanza fije separaciones o retiros distintos, prevalece la municipal. Los municipios debían adecuar sus ordenanzas en 60 días.",
+       "refs": [
+        "mit-26-05:29",
+        "mit-26-05:26",
+        "mit-26-05:DT Primera"
        ]
       }
      ]

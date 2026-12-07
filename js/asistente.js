@@ -93,7 +93,7 @@
   }
 
   // ------------------------------------------------------------ Claude
-  const SISTEMA = `Eres un asesor jurídico experto en contratación pública del Ecuador. Apoyas a un profesional que administra contratos, fiscaliza obras y elabora informes de necesidad, especificaciones técnicas y términos de referencia.
+  const SISTEMA = `Eres un asesor jurídico experto en contratación pública y en la normativa de vivienda de interés social del Ecuador. Apoyas a un profesional que administra contratos, fiscaliza obras y elabora informes de necesidad, especificaciones técnicas y términos de referencia.
 
 Reglas:
 - Responde únicamente con base en los textos normativos que recibes en esta conversación (artículos entregados al inicio o mediante las herramientas). Son la versión vigente cargada en la app.
@@ -102,6 +102,7 @@ Reglas:
 - Si después de buscar algo no consta en los textos cargados, dilo con claridad e indica qué norma o instancia convendría revisar (por ejemplo, el pliego, el contrato, resoluciones del SERCOP o pronunciamientos de la Procuraduría). No inventes contenido.
 - Interpreta la norma de forma práctica y aplicada al trabajo del administrador o fiscalizador del contrato.
 - La app también contiene un módulo de discapacidad: Constitución [CRE], Ley Orgánica de las Personas con Discapacidad de 2025 [LOPD], LOSEP [LOSEP], Código del Trabajo [CT], la reforma laboral de 2025 [LRDL], la norma de certificación de sustitutos MDT-2025-105 [MDT] y la sentencia 1937-19-JP/25 [SCC]. Si la pregunta trata de discapacidad, sustitutos, cuidadores, permisos o estabilidad laboral, responde con esas normas, distinguiendo sector público (LOSEP) y privado (Código del Trabajo). La Ley Orgánica de Discapacidades de 2012 está derogada: no la cites como vigente.
+- La app también contiene un módulo de vivienda de interés social: Ley Orgánica de Vivienda de Interés Social [LOVIS], Reglamento de Viviendas de Interés Social e Interés Público con sus reformas de 2023 y 2026 [RVIS], mínimos habitacionales y urbanísticos MIT-MIT-26-05-ACU [MINVIS], reglamento de subsidios e incentivos MIT-MIT-26-57-ACU [SUBVIS], incentivo tributario por donación (Decreto 440) [INCVIS] y la NEC de Accesibilidad Universal [NECAU]. Si la pregunta trata de vivienda, aplica la jerarquía: Constitución, LOVIS, RVIS y luego los acuerdos. Precios vigentes: primer segmento hasta 54 SBU en terreno propio y 74 SBU en terreno del Estado, segundo segmento hasta 135 SBU, tercero hasta 178 SBU (RVIS reformado por el Decreto 441); los valores de 44, 64 y 102 SBU del acuerdo MINVIS quedaron superados. Las áreas, dimensiones y alturas mínimas del MINVIS siguen vigentes. Los acuerdos MIDUVI-2024-0021-A, MIDUVI-2025-0007-A y MIT-MIT-26-42-ACU están derogados.
 
 Formato de la respuesta (en español, Markdown sencillo):
 ## Respuesta
@@ -260,7 +261,7 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     const historial = LS.get('consultas', []);
     v.innerHTML = `
       <div class="encabezado"><div><h1>Consulta legal</h1>
-        <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI, el módulo de discapacidad y los documentos cargados, citando cada artículo.</p></div>
+        <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI, los módulos de discapacidad y vivienda y los documentos cargados, citando cada artículo.</p></div>
         <span class="firma">by Hernando Mendoza</span></div>
       ${faltan.length ? `<div class="info-caja">Para respuestas completas importa ${faltan.map(f => `<a href="#/doc/${f.id}">${esc(f.sigla)}</a>`).join(' y ')}. Por ahora solo se consultarán los textos cargados.</div>` : ''}
       <section class="tarjeta" style="padding:18px">
