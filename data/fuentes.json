@@ -1099,6 +1099,955 @@
      ]
     }
    ]
+  },
+  {
+   "id": "procedimientos",
+   "sigla": "PROC",
+   "titulo": "Contratación pública por procedimientos",
+   "corto": "Procedimientos",
+   "descripcion": "Guía para la unidad requirente: qué procedimiento corresponde (catálogo, ínfima cuantía, subasta inversa, licitación, feria inclusiva, consultoría, régimen especial), con énfasis en obras y servicios, y cómo elaborar y fundamentar el informe de necesidad, el estudio de mercado, las especificaciones técnicas y los términos de referencia según la LOSNCP reformada (2025), su Reglamento General (Decreto 193 y reformas de 2026) y las Normas de Control Interno.",
+   "pregunta": "¿Qué debe contener mi informe de necesidad para contratar una obra y cómo lo fundamento?",
+   "placeholder": "Buscar: informe de necesidad, ínfima, obra, subasta, TDR…",
+   "documentos": [
+    "losncp",
+    "rglosncp",
+    "nci"
+   ],
+   "patronNovedades": "contrataci[oó]n p[uú]blica|\\bSERCOP\\b|LOSNCP|sistema nacional de contrataci[oó]n|R-?E-?SERCOP|subasta inversa|[ií]nfima cuant[ií]a|feria inclusiva|cat[aá]logo electr[oó]nico|modelos? de pliegos?|normas? de control interno",
+   "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|talento humano|estatuto org[aá]nico|se designa|disuelt|liquidad[ao]|se convoca|deport|\\bclub\\b",
+   "pendientes": [
+    {
+     "desde": "2025-10-08",
+     "patron": "metodolog[ií]a[^.]{0,80}mejor valor por dinero",
+     "titulo": "Metodología del SERCOP de mejor valor por dinero",
+     "texto": "El Reglamento (Art. 74) remite al SERCOP para la metodología del análisis de mejor valor por dinero. Si se publica en el Registro Oficial, aparecerá aquí y conviene ajustar el informe de necesidad a ella."
+    },
+    {
+     "desde": "2025-10-08",
+     "patron": "(normativa secundaria|codificaci[oó]n)[^.]{0,80}(SERCOP|contrataci[oó]n p[uú]blica)|R-?E-?SERCOP-?2026",
+     "titulo": "Nueva normativa secundaria del SERCOP",
+     "texto": "La app no ha detectado en el Registro Oficial una normativa secundaria del SERCOP posterior a la reforma de la Ley (oct-2025). Mientras tanto, revisa en el portal del SERCOP las resoluciones y los modelos de pliegos vigentes; la de 2023 solo aplica en lo que no contradiga la Ley y el Reglamento actuales. Aparecerá aquí apenas se publique."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "SERCOP",
+     "titulo": "Portal de Compras Públicas",
+     "url": "https://www.compraspublicas.gob.ec/",
+     "nota": "Procesos similares, catálogo electrónico y PAC."
+    },
+    {
+     "sigla": "PLIEG",
+     "titulo": "Modelos de pliegos y normativa del SERCOP",
+     "url": "https://portal.compraspublicas.gob.ec/sercop/",
+     "nota": "Modelos obligatorios vigentes, resoluciones y guías del SERCOP."
+    },
+    {
+     "sigla": "NEC",
+     "titulo": "Norma Ecuatoriana de la Construcción",
+     "url": "https://www.habitatyvivienda.gob.ec/documentos-normativos-nec-norma-ecuatoriana-de-la-construccion/",
+     "nota": "Base técnica para especificaciones de obra."
+    },
+    {
+     "sigla": "INEN",
+     "titulo": "Normas técnicas INEN",
+     "url": "https://www.normalizacion.gob.ec/",
+     "nota": "Normas de referencia para especificaciones de bienes y materiales."
+    },
+    {
+     "sigla": "INEC",
+     "titulo": "Índices de precios (INEC)",
+     "url": "https://www.ecuadorencifras.gob.ec/indice-de-precios-al-consumidor/",
+     "nota": "Para ajustar precios históricos por inflación en el estudio de mercado."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Elegir el procedimiento correcto",
+     "icono": "ruta",
+     "temas": [
+      {
+       "titulo": "Ruta de decisión: ¿qué procedimiento me toca?",
+       "resumen": "Primero define si el objeto es bien, servicio, obra o consultoría y su presupuesto referencial anual (sin IVA). Después sigue este orden: (1) si es bien o servicio, revisa el Catálogo Electrónico: si está catalogado, compras por catálogo; (2) si el monto anual es de hasta USD 10.000, ínfima cuantía (vale para bienes, servicios, obras y consultoría); (3) si supera USD 10.000 y es bien o servicio normalizado, subasta inversa electrónica; (4) si no es normalizado o es obra, licitación; (5) si es consultoría, concurso público; (6) si el objeto encaja en el régimen especial o en un procedimiento especial (emergencia, compras corporativas, inmuebles, EPC), se aplican sus reglas propias. Feria inclusiva es una opción preferente para bienes y servicios de productores nacionales y locales, y para obras solo cuando su monto entra en ínfima o licitación.",
+       "refs": [
+        "losncp:46",
+        "losncp:47",
+        "losncp:48",
+        "losncp:50",
+        "losncp:51",
+        "losncp:42",
+        "rglosncp:74"
+       ],
+       "guia": {
+        "titulo": "Matriz rápida (montos anuales sin IVA)",
+        "items": [
+         {
+          "t": "Bienes y servicios normalizados",
+          "d": "Catálogo electrónico si existe · ≤ USD 10.000: ínfima cuantía · > USD 10.000: subasta inversa electrónica (o feria inclusiva si aplica).",
+          "base": "LOSNCP 46, 47, 50, 51"
+         },
+         {
+          "t": "Bienes y servicios no normalizados",
+          "d": "≤ USD 10.000: ínfima cuantía · > USD 10.000: licitación (o feria inclusiva si aplica).",
+          "base": "LOSNCP 48, 50"
+         },
+         {
+          "t": "Obras",
+          "d": "≤ USD 10.000: ínfima cuantía de obras · > USD 10.000: licitación. Las obras no van por subasta inversa ni por catálogo.",
+          "base": "LOSNCP 48, 50; RGLOSNCP 273"
+         },
+         {
+          "t": "Consultoría",
+          "d": "≤ USD 10.000: ínfima cuantía · > USD 10.000: concurso público.",
+          "base": "LOSNCP 42"
+         },
+         {
+          "t": "Comisión técnica",
+          "d": "Obligatoria cuando el presupuesto referencial es ≥ USD 100.000; por debajo evalúa un servidor designado.",
+          "base": "RGLOSNCP 88"
+         },
+         {
+          "t": "Obras ≤ USD 100.000",
+          "d": "Licitación preferente: margen de puntaje para microempresas y profesionales del cantón.",
+          "base": "RGLOSNCP 268"
+         },
+         {
+          "t": "Obras ≥ USD 1.000.000",
+          "d": "Subcontratación preferente obligatoria y desagregación tecnológica.",
+          "base": "RGLOSNCP 266, 71"
+         }
+        ],
+        "nota": "Los montos son por objeto y por año fiscal: no fracciones una misma necesidad para bajar de umbral."
+       }
+      },
+      {
+       "titulo": "Subasta inversa o licitación: cómo decidir y motivarlo",
+       "resumen": "La subasta inversa sirve para bienes y servicios normalizados (sus características se pueden definir de forma estándar y objetiva) en los que el precio es lo que determina el mejor valor por dinero. Si la calidad, la experiencia, la metodología o el personal deben pesar en la evaluación, el procedimiento es licitación. El Reglamento exige que el análisis de mejor valor por dinero del informe de necesidad deje constancia de esta elección: explica por qué el bien o servicio es (o no es) normalizado y qué variables, además del precio, generan valor.",
+       "refs": [
+        "rglosncp:74",
+        "losncp:47",
+        "losncp:48",
+        "rglosncp:257",
+        "rglosncp:258"
+       ]
+      },
+      {
+       "titulo": "Lo que ya no existe: menor cuantía y cotización",
+       "resumen": "Con la reforma integral de la LOSNCP (R.O. 140-4S, 7-oct-2025) y el nuevo Reglamento (Decreto 193, reformado por el Decreto 461), los procedimientos comunes quedaron reducidos a catálogo, subasta inversa, licitación, ínfima cuantía, feria inclusiva y, para consultoría, concurso público. Ya no existen la menor cuantía, la cotización, la contratación directa ni la lista corta de consultoría. Cualquier informe, pliego o asesoría que todavía los mencione está desactualizado.",
+       "refs": [
+        "losncp:42",
+        "losncp:47",
+        "losncp:48",
+        "losncp:50",
+        "losncp:51"
+       ]
+      },
+      {
+       "titulo": "Catálogo electrónico: verificar antes que todo",
+       "resumen": "Antes de iniciar cualquier procedimiento para bienes o servicios, la entidad debe revisar el Catálogo Electrónico. Solo si no está catalogado se puede ir a otro procedimiento. La certificación de no catálogo se exige únicamente para bienes y servicios, no para obras ni para consultoría. La compra fuera de catálogo es excepcional y requiere autorización del SERCOP: el proveedor externo debe cumplir toda la ficha y mejorar el precio al menos en 5%, o las especificaciones requeridas deben ser distintas de las catalogadas.",
+       "refs": [
+        "losncp:44",
+        "losncp:46",
+        "rglosncp:66"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "2. Informe de necesidad (unidad requirente)",
+     "icono": "doc",
+     "temas": [
+      {
+       "titulo": "¿Quién lo elabora y por qué es tu responsabilidad?",
+       "resumen": "La necesidad la identifica el órgano administrativo requirente, es decir tu área técnica, de acuerdo con sus competencias, objetivos y metas. El informe de necesidad es el documento con el que la unidad requirente sustenta qué se necesita, por qué y cómo conviene contratarlo; con él arranca la fase preparatoria. La unidad de compras públicas, la financiera y la jurídica intervienen después con certificaciones, pliegos y contratos, pero no pueden reemplazar tu análisis técnico. Quien elabora y aprueba los estudios responde solidariamente por su validez.",
+       "refs": [
+        "losncp:22",
+        "losncp:23",
+        "rglosncp:61",
+        "rglosncp:62",
+        "rglosncp:65"
+       ]
+      },
+      {
+       "titulo": "Contenido obligatorio del informe de necesidad (Art. 65 RGLOSNCP)",
+       "resumen": "El Reglamento vigente fija los componentes mínimos: el análisis de beneficio, eficiencia y efectividad de la contratación; la justificación de la necesidad y de la capacidad institucional; el análisis preliminar de mejor valor por dinero; y la estrategia de contratación. Debes conectar la necesidad con la planificación (PAC, POA, plan estratégico) y respaldar cada afirmación con datos verificables: inventarios, diagnósticos, fotografías, informes de mantenimiento, estadísticas de demanda y normas técnicas.",
+       "refs": [
+        "rglosncp:65",
+        "rglosncp:63",
+        "rglosncp:64",
+        "losncp:22"
+       ],
+       "guia": {
+        "titulo": "Estructura sugerida del informe de necesidad",
+        "items": [
+         {
+          "t": "Antecedentes y base legal",
+          "d": "Competencia de la entidad y de tu unidad (estatuto orgánico), objetivo institucional al que aporta y normas aplicables.",
+          "base": "LOSNCP 22; RGLOSNCP 63"
+         },
+         {
+          "t": "Diagnóstico de la situación actual",
+          "d": "Qué problema existe hoy, con evidencia: estado de la infraestructura o del equipo, inventario, informes técnicos, fotografías, incidentes, estadísticas, población atendida.",
+          "base": "RGLOSNCP 65"
+         },
+         {
+          "t": "Justificación de la necesidad",
+          "d": "Por qué contratar es indispensable, qué pasa si no se contrata y por qué no se puede atender con recursos propios (capacidad institucional).",
+          "base": "RGLOSNCP 65"
+         },
+         {
+          "t": "Objeto de la contratación",
+          "d": "Descripción clara, precisa y sin marcas; tipo (bien, servicio, obra o consultoría) y código CPC a 9 dígitos.",
+          "base": "RGLOSNCP 72, 64"
+         },
+         {
+          "t": "Análisis de beneficio, eficiencia y efectividad",
+          "d": "Beneficios cuantificables (ahorro, cobertura, tiempos, seguridad), indicadores y metas que se lograrán.",
+          "base": "RGLOSNCP 65"
+         },
+         {
+          "t": "Análisis preliminar de mejor valor por dinero",
+          "d": "Alternativas evaluadas (comprar, arrendar, reparar, contratar el servicio), costo del ciclo de vida, calidad, vigencia tecnológica y sostenibilidad; por qué la opción elegida es la mejor.",
+          "base": "RGLOSNCP 65, 74, 68, 69"
+         },
+         {
+          "t": "Estrategia de contratación",
+          "d": "Procedimiento propuesto y su motivación (normalizado o no, monto, catálogo), si conviene dividir por lotes o ítems, adjudicación total o parcial, plazos, forma de pago y anticipo.",
+          "base": "RGLOSNCP 65, 74"
+         },
+         {
+          "t": "Planificación y presupuesto",
+          "d": "Constancia de que la contratación está en el PAC y en el POA, presupuesto referencial estimado y partida.",
+          "base": "LOSNCP 22, 24; RGLOSNCP 64, 66, 79"
+         },
+         {
+          "t": "Conclusiones y recomendación",
+          "d": "Pedido expreso de autorización a la máxima autoridad o su delegado para iniciar el procedimiento."
+         },
+         {
+          "t": "Anexos",
+          "d": "Estudio de mercado, especificaciones técnicas o TDR, estudios y diseños, APU (obras), evidencias del diagnóstico.",
+          "base": "LOSNCP 23; RGLOSNCP 67, 73"
+         }
+        ],
+        "nota": "Firma: elaborado por el técnico de la unidad requirente y aprobado por su director. La redacción y los datos son tuyos; esta guía solo ordena los contenidos que exige la norma."
+       }
+      },
+      {
+       "titulo": "Cómo fundamentar el mejor valor por dinero",
+       "resumen": "Mejor valor por dinero no es el precio más bajo: es la combinación óptima de costo, calidad, oportunidad y sostenibilidad durante todo el ciclo de vida. En el informe compara alternativas con cifras: costo de adquisición frente a operación, mantenimiento, consumo energético, repuestos y vida útil. Explica también por qué el procedimiento elegido maximiza ese valor (por ejemplo, subasta porque el bien es normalizado y su calidad está asegurada por la especificación). El SERCOP puede emitir una metodología específica: la app te avisará si se publica.",
+       "refs": [
+        "rglosncp:74",
+        "rglosncp:65",
+        "losncp:30",
+        "rglosncp:68",
+        "rglosncp:69"
+       ]
+      },
+      {
+       "titulo": "Planificación: PAC, CPC y consultas al mercado",
+       "resumen": "La necesidad debe constar en el Plan Anual de Contratación, publicado hasta el 15 de enero y reformable con resolución motivada. Cada línea del PAC lleva el CPC a 9 dígitos. Las ínfimas cuantías, las emergencias y los inmuebles no requieren PAC. Antes de cerrar especificaciones, puedes hacer consultas preliminares al mercado (RFI) para conocer la oferta real, los precios y la tecnología disponibles. Esto te protege frente a acusaciones de direccionamiento, porque demuestra que la especificación responde a lo que el mercado ofrece.",
+       "refs": [
+        "losncp:22",
+        "rglosncp:63",
+        "rglosncp:64",
+        "rglosncp:62.1",
+        "rglosncp:66"
+       ]
+      },
+      {
+       "titulo": "Certificaciones que se piden después del informe",
+       "resumen": "Con el informe de necesidad aprobado se tramitan: la certificación PAC; la verificación de no catálogo (solo bienes y servicios); y la certificación de disponibilidad de fondos (o la certificación plurianual), emitida por el área financiera. Sin fondos certificados no se convoca. El presupuesto se registra sin IVA.",
+       "refs": [
+        "rglosncp:66",
+        "rglosncp:79",
+        "losncp:24",
+        "rglosncp:75"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "3. Estudio de mercado y presupuesto referencial",
+     "icono": "calc",
+     "temas": [
+      {
+       "titulo": "Estudio de mercado para bienes y servicios",
+       "resumen": "El presupuesto referencial de bienes y servicios debe reflejar las condiciones reales del mercado y sale de un estudio de mercado. Según el Art. 73 del Reglamento, debe tener: a) análisis del bien o servicio, con sus EETT o TDR y, si se mezclan bienes y servicios, el monto de cada uno; b) revisión de contrataciones de objeto similar de la entidad y de otras entidades en los dos años anteriores; c) análisis de la contratación (ubicación, economías de escala), cuando la necesidad lo requiera; d) variación de precios e inflación, de ser el caso; y e) al menos tres proformas, que se procuran, con fecha, plazo y vigencia. Cada ítem debe ir detallado con su cantidad y precio unitario, y el CPC va solo en las EETT o TDR. En ínfima cuantía basta el literal e.",
+       "refs": [
+        "rglosncp:73",
+        "rglosncp:75",
+        "rglosncp:62.1"
+       ],
+       "guia": {
+        "titulo": "Pasos del estudio de mercado",
+        "items": [
+         {
+          "t": "Análisis del bien o servicio",
+          "d": "Características, oferta nacional y local, estacionalidad, proveedores habilitados en el RUP.",
+          "base": "RGLOSNCP 73"
+         },
+         {
+          "t": "Procesos similares (últimos 2 años)",
+          "d": "Busca en el Portal de Compras Públicas contratos con el mismo CPC; registra código del proceso, entidad, cantidad y precio unitario.",
+          "base": "RGLOSNCP 73"
+         },
+         {
+          "t": "Ajuste por inflación",
+          "d": "De ser el caso, actualiza los precios históricos con la inflación (índices del INEC).",
+          "base": "RGLOSNCP 73 lit. d"
+         },
+         {
+          "t": "Proformas",
+          "d": "Procura al menos tres, sobre las mismas especificaciones, con fecha de emisión, plazo de ejecución y vigencia; puedes obtenerlas con la herramienta del SERCOP de necesidades de contratación.",
+          "base": "RGLOSNCP 73 lit. e"
+         },
+         {
+          "t": "Desglose por ítem",
+          "d": "Cantidad y precio unitario de cada ítem; en contratos de tracto sucesivo, cantidad proyectada con base en los históricos.",
+          "base": "RGLOSNCP 73"
+         },
+         {
+          "t": "Determinación del presupuesto",
+          "d": "Elige promedio, mediana o el valor más conveniente y motiva por qué; sin IVA.",
+          "base": "RGLOSNCP 73, 75"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Presupuesto de obras: APU, cantidades y fórmula polinómica",
+       "resumen": "En obras, el presupuesto referencial se construye con cantidades de obra por rubro y análisis de precios unitarios (equipo, mano de obra, materiales, transporte y costos indirectos). Los APU forman parte de los estudios completos que exige la Ley y se publican con la licitación. Las Normas de Control Interno exigen que el presupuesto se base en los diseños definitivos, cantidades y precios actualizados, y que la programación y el plazo sean coherentes con él.",
+       "refs": [
+        "losncp:23",
+        "rglosncp:73",
+        "rglosncp:264",
+        "nci:408-12",
+        "nci:408-13"
+       ]
+      },
+      {
+       "titulo": "Presupuesto de consultoría",
+       "resumen": "En consultoría el presupuesto se calcula por costos directos (honorarios del personal por tiempo de participación, viajes, servicios) e indirectos (gastos generales y utilidad), conforme al Art. 164 del Reglamento. Deja constancia de cuántas personas, qué perfil y cuánto tiempo, porque eso se refleja en los TDR.",
+       "refs": [
+        "rglosncp:164",
+        "rglosncp:73"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Especificaciones técnicas (EETT) y Términos de referencia (TDR)",
+     "icono": "lista",
+     "temas": [
+      {
+       "titulo": "¿EETT o TDR? Definiciones",
+       "resumen": "Las especificaciones técnicas describen bienes y obras (y servicios normalizados): características físicas, funcionales y de desempeño que deben cumplirse. Los términos de referencia describen servicios y consultorías: el problema que se quiere resolver, el alcance, la metodología y los productos. Ambos los elabora la unidad requirente y deben responder a la necesidad y al presupuesto.",
+       "refs": [
+        "rglosncp:76",
+        "rglosncp:77",
+        "rglosncp:78"
+       ]
+      },
+      {
+       "titulo": "Reglas de oro de las especificaciones técnicas",
+       "resumen": "Deben ser claras, completas, objetivas y verificables, y garantizar la libre concurrencia. No se mencionan marcas, patentes ni fabricantes. Por excepción motivada (compatibilidad o repuestos), se pueden mencionar con la frase \"o equivalente\". Deben basarse en normas técnicas nacionales (INEN, NEC) y, a falta de ellas, internacionales. En obras se especifica por rubro y por material. Las condiciones que no puedes verificar o que no agregan valor solo restringen la competencia y pueden configurar direccionamiento.",
+       "refs": [
+        "rglosncp:77",
+        "rglosncp:68",
+        "rglosncp:69",
+        "rglosncp:72",
+        "losncp:3"
+       ],
+       "guia": {
+        "titulo": "Contenido mínimo de las especificaciones técnicas",
+        "items": [
+         {
+          "t": "Objeto y alcance",
+          "d": "Qué se contrata, cantidades, ubicación y límites del alcance.",
+          "base": "RGLOSNCP 72, 77"
+         },
+         {
+          "t": "Especificaciones por ítem o rubro",
+          "d": "Características técnicas, normas de referencia (INEN/NEC), tolerancias, materiales y métodos de prueba; en obras, por rubro.",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Plazo y cronograma",
+          "d": "Plazo total desde la fecha que se fije y los hitos de entrega.",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Personal técnico y equipo mínimo",
+          "d": "Solo lo indispensable y verificable; en obras es una obligación contractual, no un puntaje.",
+          "base": "RGLOSNCP 77, 108"
+         },
+         {
+          "t": "Lugar y condiciones de entrega o ejecución",
+          "d": "Dirección, horario y condiciones de acceso.",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Forma de pago y anticipo",
+          "d": "Contra entrega, por planillas o por hitos; anticipo entre 20% y 35% (obligatorio en obras salvo ínfima).",
+          "base": "RGLOSNCP 77, 352"
+         },
+         {
+          "t": "Garantías técnicas y vigencia tecnológica",
+          "d": "Plazo de garantía del fabricante, mantenimiento, reposición y soporte.",
+          "base": "LOSNCP 87; RGLOSNCP 69, 351"
+         },
+         {
+          "t": "Multas",
+          "d": "Por día de retraso, el 1 por mil de la obligación incumplida, u otra conducta proporcional.",
+          "base": "RGLOSNCP 375"
+         },
+         {
+          "t": "Obligaciones del contratista y de la entidad",
+          "d": "Qué entrega cada parte (información, permisos, accesos).",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Parámetros de evaluación",
+          "d": "Cumple/no cumple y, si corresponde, puntaje con criterios objetivos.",
+          "base": "RGLOSNCP 84, 105, 107"
+         },
+         {
+          "t": "Recepción y conformidad",
+          "d": "Cómo se verificará el cumplimiento (pruebas, actas, informes).",
+          "base": "LOSNCP 93; RGLOSNCP 364"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Contenido obligatorio de los términos de referencia",
+       "resumen": "Los TDR de servicios y consultorías deben contener como mínimo los antecedentes, los objetivos, el alcance, la metodología de trabajo, la información que dispone la entidad, los productos o servicios esperados, el plazo de ejecución, el personal técnico, la forma de pago, las multas, las obligaciones de las partes y los parámetros de evaluación. Los productos deben ser medibles, para que el administrador pueda aprobarlos o rechazarlos con objetividad.",
+       "refs": [
+        "rglosncp:78",
+        "rglosncp:76"
+       ],
+       "guia": {
+        "titulo": "Estructura sugerida de términos de referencia",
+        "items": [
+         {
+          "t": "Antecedentes",
+          "d": "Contexto institucional y problema a resolver.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Objetivos",
+          "d": "General y específicos, coherentes con el informe de necesidad.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Alcance",
+          "d": "Qué incluye y qué no; cobertura geográfica y temporal.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Metodología de trabajo",
+          "d": "Cómo se espera que se ejecute el servicio; en consultoría el oferente la propone y se evalúa.",
+          "base": "RGLOSNCP 78, 165"
+         },
+         {
+          "t": "Información que dispone la entidad",
+          "d": "Estudios previos, planos, bases de datos y accesos que se entregarán.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Productos o servicios esperados",
+          "d": "Entregables medibles, formato, contenido mínimo y fechas.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Plazo de ejecución",
+          "d": "Total y por producto.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Personal técnico / equipo de trabajo",
+          "d": "Perfiles, formación y experiencia mínima, sin requisitos desproporcionados.",
+          "base": "RGLOSNCP 78, 106"
+         },
+         {
+          "t": "Forma y condiciones de pago",
+          "d": "Por producto aprobado o por periodo.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Multas",
+          "d": "Proporcionales a la obligación incumplida.",
+          "base": "RGLOSNCP 375"
+         },
+         {
+          "t": "Obligaciones de las partes",
+          "d": "Contratista y entidad.",
+          "base": "RGLOSNCP 78"
+         },
+         {
+          "t": "Parámetros de evaluación",
+          "d": "Cumple/no cumple y criterios de puntaje.",
+          "base": "RGLOSNCP 84, 165"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Calidad, vigencia tecnológica y desagregación",
+       "resumen": "La especificación debe asegurar la calidad (normas técnicas y certificaciones pertinentes) y, para equipos e informática, la vigencia tecnológica: mantenimiento, reposición o recompra durante la vida útil. En obras de USD 1 millón o más se aplica la desagregación tecnológica para priorizar componentes nacionales. Justifica cada requisito de calidad con la norma o el riesgo que cubre.",
+       "refs": [
+        "rglosncp:68",
+        "rglosncp:69",
+        "rglosncp:70",
+        "rglosncp:71",
+        "losncp:87"
+       ]
+      },
+      {
+       "titulo": "Cómo evitar el direccionamiento (lo que más observa la Contraloría)",
+       "resumen": "Son señales de direccionamiento: copiar el catálogo de un fabricante; exigir dimensiones o capacidades exactas sin rango; pedir experiencia limitada a un territorio, a una marca o a montos desproporcionados; requerir certificados que solo tiene un proveedor; y fijar plazos imposibles. El Reglamento prohíbe expresamente la experiencia basada en delimitaciones geográficas, marcas, patentes o métricas exactas, y obliga a aceptar experiencia de tipología, escala o complejidad similar. Usa rangos, cita normas y deja escrita la razón de cada requisito.",
+       "refs": [
+        "rglosncp:106",
+        "rglosncp:77",
+        "rglosncp:104",
+        "losncp:3",
+        "rglosncp:62.1"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Obras: del estudio a la recepción",
+     "icono": "obra",
+     "temas": [
+      {
+       "titulo": "Estudios completos antes de contratar una obra",
+       "resumen": "Ninguna obra se contrata sin estudios y diseños completos, definitivos y actualizados: planos y cálculos, especificaciones técnicas, cantidades, APU, presupuesto referencial y los permisos que correspondan, aprobados por las instancias competentes. Las Normas de Control Interno detallan la secuencia: perfil, prefactibilidad, factibilidad, diseño definitivo, planos constructivos, especificaciones, presupuesto y programación. Si los estudios fallan, aparecen después los complementarios y las órdenes de trabajo, y quienes los elaboraron responden.",
+       "refs": [
+        "losncp:23",
+        "rglosncp:67",
+        "nci:408-03",
+        "nci:408-09",
+        "nci:408-10",
+        "nci:408-11"
+       ]
+      },
+      {
+       "titulo": "Especificaciones técnicas de obra por rubro",
+       "resumen": "En obras, cada rubro del presupuesto debe tener su especificación: descripción, materiales (con norma INEN o NEC), equipo mínimo, mano de obra, procedimiento constructivo, ensayos y control de calidad, unidad de medida y forma de pago. La medición y el pago se hacen por la unidad definida en la especificación, por lo que debe coincidir con los APU y con la tabla de cantidades.",
+       "refs": [
+        "rglosncp:77",
+        "nci:408-11",
+        "nci:408-22",
+        "nci:408-25"
+       ],
+       "guia": {
+        "titulo": "Ficha de especificación por rubro",
+        "items": [
+         {
+          "t": "Código y nombre del rubro",
+          "d": "El mismo que en la tabla de cantidades y en el APU."
+         },
+         {
+          "t": "Descripción y alcance",
+          "d": "Qué incluye el rubro y qué no.",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Materiales y normas",
+          "d": "Calidad mínima con referencia a INEN/NEC; nunca marcas.",
+          "base": "RGLOSNCP 77"
+         },
+         {
+          "t": "Equipo y herramienta mínima",
+          "d": ""
+         },
+         {
+          "t": "Procedimiento de ejecución",
+          "d": "Secuencia constructiva y condiciones."
+         },
+         {
+          "t": "Ensayos y control de calidad",
+          "d": "Pruebas, frecuencia y criterios de aceptación.",
+          "base": "NCI 408-22"
+         },
+         {
+          "t": "Medición y pago",
+          "d": "Unidad, forma de medir y qué incluye el precio.",
+          "base": "NCI 408-25"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Evaluación en obras: qué se califica y qué no",
+       "resumen": "En las obras, el personal técnico, el equipo, la metodología y el cronograma son obligaciones contractuales que el contratista asume con su oferta, no parámetros de puntaje en la fase precontractual. El APU del oferente se usa para el puntaje económico. Por eso, en tus especificaciones esos elementos van como condiciones de ejecución que el fiscalizador verificará, no como requisitos para descalificar ofertas.",
+       "refs": [
+        "rglosncp:108",
+        "rglosncp:265",
+        "rglosncp:84"
+       ]
+      },
+      {
+       "titulo": "Licitación de obras: preferencias y redistribución",
+       "resumen": "Toda obra de más de USD 10.000 va por licitación, con publicación de los APU. En obras de hasta USD 100.000 se aplica la licitación preferente (margen para microempresas y profesionales del cantón). En obras de USD 1 millón o más, la subcontratación preferente es obligatoria: el oferente se compromete a subcontratar al menos el 15% (y no más del 20%) con actores locales preferentes. Por redistribución, quien tenga una obra con la entidad sin recepción provisional no puede ganar otra licitación de obra en esa entidad.",
+       "refs": [
+        "losncp:48",
+        "losncp:49",
+        "rglosncp:264",
+        "rglosncp:266",
+        "rglosncp:268"
+       ]
+      },
+      {
+       "titulo": "Ínfima cuantía de obras",
+       "resumen": "Se puede contratar por ínfima cuantía una obra de hasta USD 10.000 en el año, aplicando las reglas de obras en lo pertinente: necesitas igual especificaciones, cantidades y presupuesto. Se prefiere a proveedores locales, artesanos y personas naturales dedicadas a la construcción. Debes analizar si las obras del mismo objeto se pueden consolidar; la suma anual no puede pasar de USD 10.000. En la ínfima de obras no es obligatorio el anticipo.",
+       "refs": [
+        "rglosncp:273",
+        "losncp:50",
+        "rglosncp:269",
+        "rglosncp:352"
+       ]
+      },
+      {
+       "titulo": "Administrador, fiscalizador, libro de obra y control",
+       "resumen": "Todo contrato tiene administrador; en las obras se designa además un fiscalizador (o un equipo de fiscalización) que controla la ejecución técnica en sitio y resuelve en primera instancia las disputas técnicas. Las NCI exigen mantener en obra los documentos contractuales, el libro de obra, el control del avance físico y financiero, y la medición de lo ejecutado antes de cada planilla.",
+       "refs": [
+        "losncp:92",
+        "rglosncp:359",
+        "rglosncp:361",
+        "rglosncp:362",
+        "nci:408-17",
+        "nci:408-18",
+        "nci:408-20",
+        "nci:408-21"
+       ]
+      },
+      {
+       "titulo": "Cambios durante la obra: cantidades, órdenes de trabajo y complementarios",
+       "resumen": "Diferencias en cantidades: hasta el 5% del contrato, sin contrato complementario. Órdenes de trabajo para rubros nuevos: hasta el 2%, por costo más porcentaje. Contratos complementarios: hasta el 8%. La suma de todo no puede pasar del 15% del contrato principal. Si se supera el 15%, quienes elaboraron los estudios deben informar en 15 días. Cada cambio necesita justificación técnica del administrador y del fiscalizador, y certificación de fondos.",
+       "refs": [
+        "losncp:99",
+        "losncp:101",
+        "losncp:102",
+        "losncp:103",
+        "losncp:23",
+        "rglosncp:398"
+       ]
+      },
+      {
+       "titulo": "Recepción provisional y definitiva",
+       "resumen": "En obras hay una recepción provisional al terminar y una definitiva al menos seis meses después. El administrador tiene 15 días para recibir o rechazar por escrito; el contratista tiene 10 días para subsanar. Si la entidad no se pronuncia en el plazo, puede operar la recepción de pleno derecho. En el acta se liquida el contrato.",
+       "refs": [
+        "losncp:93",
+        "rglosncp:364",
+        "rglosncp:365",
+        "losncp:94",
+        "nci:408-28"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "6. Servicios y consultoría",
+     "icono": "serv",
+     "temas": [
+      {
+       "titulo": "Servicio o consultoría: cómo distinguirlos",
+       "resumen": "La consultoría es la prestación de servicios profesionales especializados no normalizados: identificar, planificar, elaborar o evaluar proyectos, estudios, diseños, fiscalización, asesoría y auditoría técnica. Los demás servicios (limpieza, seguridad, mantenimiento, transporte) son servicios normalizados o no normalizados que van por catálogo, subasta, licitación o ínfima. Calificar mal el objeto cambia el procedimiento y puede viciar el proceso.",
+       "refs": [
+        "losncp:39",
+        "rglosncp:162",
+        "losncp:42"
+       ]
+      },
+      {
+       "titulo": "Concurso público de consultoría",
+       "resumen": "Toda consultoría que supere USD 10.000 va por concurso público. Se evalúa primero la calidad técnica (experiencia, personal, metodología) y solo pasan a la oferta económica quienes alcanzan 70 puntos. La selección final se hace por orden de prelación ponderado entre lo técnico y lo económico, con negociación posterior.",
+       "refs": [
+        "losncp:42",
+        "rglosncp:165",
+        "rglosncp:167",
+        "rglosncp:169",
+        "rglosncp:170",
+        "rglosncp:171",
+        "rglosncp:104"
+       ]
+      },
+      {
+       "titulo": "Servicios normalizados y no normalizados",
+       "resumen": "Si el servicio se puede describir de forma estándar y el precio define el mejor valor (por ejemplo, limpieza con frecuencias y superficies definidas), corresponde subasta inversa o catálogo. Si requiere valorar personal, metodología o experiencia, corresponde licitación. En ambos casos los TDR deben fijar indicadores de nivel de servicio para que las multas y la recepción sean objetivas.",
+       "refs": [
+        "rglosncp:74",
+        "losncp:47",
+        "losncp:48",
+        "rglosncp:78"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "7. Ínfima cuantía paso a paso",
+     "icono": "paso",
+     "temas": [
+      {
+       "titulo": "Procedimiento de ínfima cuantía",
+       "resumen": "La ínfima cuantía procede para bienes, servicios, obras y consultoría cuyo presupuesto anual sea de hasta USD 10.000. Ya no es una compra directa sin trámite. La unidad requirente justifica el requerimiento y levanta las especificaciones o los TDR, que autoriza la máxima autoridad o su delegado. Después se publica obligatoriamente un aviso público en la herramienta del SERCOP, con el proyecto de orden de compra, y se reciben proformas (se procuran mínimo tres; con una sola se puede continuar bajo responsabilidad de la entidad). Se selecciona el mejor valor por dinero, momento en el que se pide la certificación presupuestaria, y se suscribe la orden de compra. Por último, se reporta en el portal en máximo 5 días. No requiere pliego ni PAC: el estudio de mercado se tiene por hecho con las proformas.",
+       "refs": [
+        "losncp:50",
+        "rglosncp:269",
+        "rglosncp:270",
+        "rglosncp:271",
+        "rglosncp:64",
+        "rglosncp:80"
+       ],
+       "guia": {
+        "titulo": "Pasos de una ínfima cuantía",
+        "items": [
+         {
+          "t": "Requerimiento de la unidad requirente",
+          "d": "Justificación del requerimiento y especificaciones técnicas o TDR.",
+          "base": "RGLOSNCP 269 num. 1"
+         },
+         {
+          "t": "Verificación de catálogo y de monto anual",
+          "d": "Confirma que no está catalogado y que la suma anual del mismo objeto no supera USD 10.000.",
+          "base": "LOSNCP 46; RGLOSNCP 270"
+         },
+         {
+          "t": "Autorización",
+          "d": "De la máxima autoridad o su delegado.",
+          "base": "RGLOSNCP 269 num. 2"
+         },
+         {
+          "t": "Aviso público",
+          "d": "Publicación obligatoria en la herramienta del SERCOP con el requerimiento, el contacto, el término para proformas y el proyecto de orden de compra.",
+          "base": "RGLOSNCP 269 num. 4"
+         },
+         {
+          "t": "Proformas",
+          "d": "Se procuran al menos tres; se deja razón de las recibidas; aclaraciones de forma en 2 días.",
+          "base": "RGLOSNCP 269 num. 5"
+         },
+         {
+          "t": "Selección y certificación presupuestaria",
+          "d": "Mejor valor por dinero; verificación de inhabilidades; certificación de fondos.",
+          "base": "RGLOSNCP 269 num. 3 y 6"
+         },
+         {
+          "t": "Orden de compra y administrador",
+          "d": "Suscripción e inicio de la ejecución; designación de administrador.",
+          "base": "RGLOSNCP 269 num. 7; LOSNCP 92"
+         },
+         {
+          "t": "Reporte en el portal",
+          "d": "Término máximo de 5 días desde la orden de compra.",
+          "base": "RGLOSNCP 269 num. 9"
+         },
+         {
+          "t": "Recepción y pago",
+          "d": "Acta o informe de conformidad.",
+          "base": "LOSNCP 93"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Fraccionamiento: el riesgo más grave de la ínfima",
+       "resumen": "La entidad debe decidir al inicio del año si consolida un mismo bien, servicio u obra en una sola contratación o, justificadamente, en varias separadas. En ambos casos, la suma anual no puede pasar de USD 10.000. Partir una necesidad para evadir la subasta o la licitación es una infracción que la Contraloría sanciona; tu informe debe demostrar que la necesidad es distinta o imprevisible.",
+       "refs": [
+        "rglosncp:270",
+        "rglosncp:273",
+        "losncp:50"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "8. Subasta inversa electrónica",
+     "icono": "baja",
+     "temas": [
+      {
+       "titulo": "Cuándo procede y cómo funciona",
+       "resumen": "Para bienes y servicios normalizados de más de USD 10.000 que no estén en catálogo. Los oferentes que cumplen las especificaciones pujan hacia la baja en el portal; la oferta ganadora debe estar al menos 5% por debajo del presupuesto referencial. Si hay un solo oferente habilitado se negocia. Existen modalidades tradicional y simplificada. La calidad no se puntúa: se asegura con la especificación técnica, por eso debe ser completa y verificable.",
+       "refs": [
+        "losncp:47",
+        "rglosncp:257",
+        "rglosncp:258",
+        "rglosncp:259",
+        "rglosncp:260",
+        "rglosncp:261",
+        "rglosncp:262",
+        "rglosncp:263"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "9. Licitación",
+     "icono": "lic",
+     "temas": [
+      {
+       "titulo": "Licitación de bienes, servicios y obras",
+       "resumen": "Procede para bienes y servicios no normalizados y para obras de más de USD 10.000, y en general cuando la subasta no es idónea. La evaluación tiene dos etapas: cumple/no cumple sobre los requisitos mínimos y luego puntaje con criterios objetivos (experiencia, oferta económica y los que fije el pliego del SERCOP). La experiencia es propia de la licitación y debe definirse con precisión y sin restricciones indebidas.",
+       "refs": [
+        "losncp:48",
+        "rglosncp:264",
+        "rglosncp:265",
+        "rglosncp:105",
+        "rglosncp:106",
+        "rglosncp:107",
+        "rglosncp:84"
+       ]
+      },
+      {
+       "titulo": "Comisión técnica o servidor responsable",
+       "resumen": "Si el presupuesto referencial es de USD 100.000 o más, se conforma una comisión técnica: un profesional designado por la máxima autoridad (quien la preside), el titular del área requirente o su delegado, y un profesional afín al objeto. Decide por mayoría simple y el presidente tiene voto dirimente. Desde USD 500.000 participan además, con voz pero sin voto, los directores financiero y jurídico. Por debajo de USD 100.000 evalúa un servidor designado. Como director del área requirente, normalmente integrarás la comisión: tus especificaciones son la vara con la que se mide.",
+       "refs": [
+        "rglosncp:88",
+        "rglosncp:105",
+        "rglosncp:109"
+       ]
+      },
+      {
+       "titulo": "Causas de rechazo y descalificación",
+       "resumen": "Se rechaza al oferente si no está habilitado en el RUP, si hay vinculación o colusión, o si no presenta el formulario de integridad. Se descalifica la oferta si no convalida a tiempo, si incumple un requisito mínimo, si tiene errores no convalidables o si presenta documentos falsos. La comisión debe motivar cada rechazo en el acta. No pidas documentos notarizados o apostillados salvo que sea estrictamente necesario.",
+       "refs": [
+        "rglosncp:104",
+        "rglosncp:103",
+        "rglosncp:105"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "10. Feria inclusiva",
+     "icono": "feria",
+     "temas": [
+      {
+       "titulo": "Feria inclusiva: para quién y para qué",
+       "resumen": "Es un procedimiento con reserva de mercado para productores nacionales y locales: actores de la economía popular y solidaria, micro y pequeñas empresas, artesanos y emprendedores. Se usa para bienes y servicios con CPC que habilite el SERCOP; las obras solo van por licitación o ínfima. El ámbito territorial se fija según la localidad. Los participantes se adhieren a las especificaciones y al precio fijados por la entidad, por eso tu especificación y tu estudio de mercado deben ser realistas para estos proveedores.",
+       "refs": [
+        "losncp:51",
+        "rglosncp:274",
+        "rglosncp:275",
+        "rglosncp:276",
+        "rglosncp:277",
+        "rglosncp:278",
+        "rglosncp:279",
+        "rglosncp:280",
+        "rglosncp:281",
+        "losncp:35"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "11. Régimen especial y procedimientos especiales",
+     "icono": "esp",
+     "temas": [
+      {
+       "titulo": "Régimen especial",
+       "resumen": "Ciertas contrataciones (medicamentos y salud, seguridad y defensa, comunicación social, asesoría jurídica, contratación entre entidades públicas, sectores estratégicos, entre otras) siguen reglas propias del Reglamento. Se debe motivar por qué el objeto encaja en la causal. En régimen especial también cabe la ínfima cuantía, con las excepciones del Reglamento.",
+       "refs": [
+        "losncp:38",
+        "rglosncp:115",
+        "rglosncp:117"
+       ]
+      },
+      {
+       "titulo": "Emergencia",
+       "resumen": "Solo procede ante una situación concreta, inmediata, imprevista, probada y objetiva, declarada por resolución motivada e indelegable de la máxima autoridad, por un máximo de 60 días. No sirve para cubrir fallas de planificación ni para contrataciones que ya estaban planificadas, y el plazo del contrato no puede exceder la emergencia. Es uno de los procedimientos más auditados.",
+       "refs": [
+        "losncp:58",
+        "losncp:59",
+        "losncp:60"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "12. Ejecución del contrato",
+     "icono": "ejec",
+     "temas": [
+      {
+       "titulo": "Garantías",
+       "resumen": "Fiel cumplimiento: 5% del contrato (no se exige en compras con pago contra entrega ni en contratos de cuantía menor al umbral del Art. 85). En obras, si la oferta es 10% o más inferior al presupuesto, se incrementa con el 20% de la diferencia. Anticipo: por el 100% de lo entregado. Técnica: del fabricante o distribuidor para equipos y maquinaria. Las garantías son incondicionales y de cobro inmediato.",
+       "refs": [
+        "losncp:84",
+        "losncp:85",
+        "losncp:86",
+        "losncp:87",
+        "rglosncp:346",
+        "rglosncp:347"
+       ]
+      },
+      {
+       "titulo": "Anticipo",
+       "resumen": "El pliego fija el anticipo entre el 20% y el 35% del contrato. En obras es obligatorio, salvo en la ínfima cuantía. Se amortiza en cada planilla y el contratista puede renunciar a él motivadamente.",
+       "refs": [
+        "rglosncp:352",
+        "rglosncp:353",
+        "losncp:86"
+       ]
+      },
+      {
+       "titulo": "Multas",
+       "resumen": "Por cada día de retraso, el 1 por mil de la obligación incumplida; si no es cuantificable, el 1 por mil del contrato, con un máximo de USD 500 diarios. En obras se calculan sobre la planilla correspondiente. Las multas deben ser proporcionales, imponerse con debido proceso y por acto administrativo.",
+       "refs": [
+        "losncp:82",
+        "rglosncp:375",
+        "rglosncp:376",
+        "rglosncp:377"
+       ]
+      },
+      {
+       "titulo": "Recepción, liquidación y terminación",
+       "resumen": "En bienes y servicios (incluida la consultoría) hay una sola recepción, con efecto de definitiva; en obras, provisional y definitiva. El contrato termina por cumplimiento, mutuo acuerdo, sentencia, terminación unilateral u otras causas legales, y se liquida en el acta.",
+       "refs": [
+        "losncp:93",
+        "losncp:94",
+        "rglosncp:364",
+        "rglosncp:366",
+        "rglosncp:367",
+        "losncp:106",
+        "losncp:107",
+        "losncp:108"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "13. Errores frecuentes y cómo defender tu área",
+     "icono": "alerta",
+     "temas": [
+      {
+       "titulo": "Errores que te pueden atribuir y cómo blindarte",
+       "resumen": "1) Especificaciones con marca o copiadas de un catálogo. 2) Presupuesto sin respaldo (pocas proformas, sin procesos similares). 3) Fraccionar ínfimas. 4) Elegir subasta para algo no normalizado, o licitación sin motivar. 5) Exigir experiencia desproporcionada o localizada. 6) Obras sin estudios definitivos. 7) No incluir parámetros verificables de recepción. 8) Usar procedimientos que ya no existen. Defensa: cita en cada documento el artículo que lo sustenta (esta app te lo muestra), guarda las evidencias y pide por escrito los pronunciamientos que te contradigan.",
+       "refs": [
+        "losncp:23",
+        "rglosncp:65",
+        "rglosncp:73",
+        "rglosncp:77",
+        "rglosncp:106",
+        "rglosncp:270",
+        "losncp:112"
+       ]
+      },
+      {
+       "titulo": "Responsabilidades",
+       "resumen": "Los servidores que intervienen en la fase preparatoria y precontractual responden administrativa, civil y penalmente según el caso. El administrador y el fiscalizador responden por la ejecución. Quien elabora los estudios responde solidariamente por su validez. La Contraloría aplica las Normas de Control Interno en sus exámenes.",
+       "refs": [
+        "losncp:112",
+        "losncp:92",
+        "losncp:23",
+        "nci:408-16"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

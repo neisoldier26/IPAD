@@ -388,13 +388,13 @@
     if (!num) return { docId, d, fav, a: null };
     if (!d) return { docId, d, fav, a: null, num };
     const buscado = /^\d/.test(num) ? 'Art. ' + num : num;
-    const a = (d.articulos || []).find(x => x.num === buscado) || (d.articulos || []).find(x => norm(x.num) === norm(buscado));
+    const a = (d.articulos || []).find(x => x.num === buscado) || (d.articulos || []).find(x => x.num === num) || (d.articulos || []).find(x => norm(x.num) === norm(buscado));
     return { docId, d, fav, a, num };
   }
 
   function etiquetaRef(r) {
     const sig = (r.fav && r.fav.sigla) || (r.d && r.d.sigla) || r.docId;
-    return r.num ? `${sig} ${/^\d/.test(r.num) ? 'Art. ' + r.num : r.num}` : sig;
+    return r.num ? `${sig} ${r.a ? r.a.num : /^\d/.test(r.num) ? 'Art. ' + r.num : r.num}` : sig;
   }
 
   function temaHTML(m, b, t, ib, it) {
@@ -423,10 +423,18 @@
     }).join('');
     return `<details class="tema" id="tema-${clave}" data-clave="${clave}">
       <summary><span class="tema-t">${esc(t.titulo)}</span><span class="tema-n">${refs.length}</span></summary>
-      <div class="tema-cuerpo"><p class="tema-resumen">${esc(t.resumen)}</p><div class="chips">${chips}</div>${cuerpo}
+      <div class="tema-cuerpo"><p class="tema-resumen">${esc(t.resumen)}</p>${guiaHTML(t.guia)}<div class="chips">${chips}</div>${cuerpo}
       ${refs.some(r => r.a) ? `<div class="tema-compartir"><button class="btn peq" data-accion="tema-pdf">${icono.pdf} Todo el tema en PDF</button><button class="btn peq" data-accion="tema-img">${icono.img} Todo el tema en imagen</button></div>` : ''}
       <p class="tema-aviso">Resumen orientativo. Lo que rige es el texto oficial de cada artículo, mostrado arriba.</p></div>
     </details>`;
+  }
+
+  // Guía de contenido de un instrumento (informe de necesidad, EETT, TDR…): lista numerada copiable.
+  function guiaHTML(g) {
+    if (!g || !(g.items || []).length) return '';
+    return `<div class="guia"><div class="guia-cab"><b>${esc(g.titulo || 'Contenido')}</b><button class="btn peq" data-accion="guia-copiar">${icono.copiar} Copiar como borrador</button></div>
+      <ol>${g.items.map(x => `<li><b>${esc(x.t)}</b>${x.d ? `<span>${esc(x.d)}</span>` : ''}${x.base ? `<em>Base: ${esc(x.base)}</em>` : ''}</li>`).join('')}</ol>
+      ${g.nota ? `<p class="guia-nota">${esc(g.nota)}</p>` : ''}</div>`;
   }
 
   function vistaModulo(id, abrir) {
@@ -436,7 +444,7 @@
     const nov = novedadesModulo(m);
     const esLocal = n => /cant[oó]n|municip|gobierno aut[oó]nomo|parroqu|provincial|ordenanza/i.test(`${n.institucion} ${n.texto}`);
     const nac = nov.filter(n => !esLocal(n)), loc = nov.filter(esLocal);
-    const pendientes = (m.pendientes || []).map(p => ({ p, pub: E.novedades.find(n => new RegExp(p.patron, 'i').test(n.texto)) }));
+    const pendientes = (m.pendientes || []).map(p => ({ p, pub: E.novedades.find(n => (!p.desde || (n.fecha || '') >= p.desde) && new RegExp(p.patron, 'i').test(n.texto)) }));
     // Pronunciamientos de la Procuraduría que tratan el tema.
     const reTema = new RegExp(m.patronNovedades, 'i');
     const pge = [...E.docs.values()].filter(d => d.tipo === 'pge' && d.tipoUnidad === 'pronunciamiento')
@@ -1411,7 +1419,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 15 (7-dic-2026)';
+  const VERSION_APP = 'Versión 16 (7-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1575,6 +1583,14 @@
       return;
     }
     if ((acc === 'pdf' || acc === 'img') && clave) return exportar([fragDeClave(clave)], acc);
+    if (acc === 'guia-copiar') {
+      const g = b.closest('.guia');
+      const txt = [g.querySelector('.guia-cab b').textContent.toUpperCase(), '',
+        ...[...g.querySelectorAll('li')].map((li, i) => `${i + 1}. ${li.querySelector('b').textContent}\n${[...li.querySelectorAll('span,em')].map(x => '   ' + x.textContent).join('\n')}`),
+        '', 'Fuente: Normativa CP · verificar con el texto oficial vigente.'].join('\n');
+      try { await navigator.clipboard.writeText(txt); aviso('Borrador copiado: pégalo en tu documento'); } catch { aviso('No se pudo copiar'); }
+      return;
+    }
     if (acc === 'tema-pdf' || acc === 'tema-img') {
       const frags = [...b.closest('.tema').querySelectorAll('.ref-art[data-clave]')].map(x => fragDeClave(x.dataset.clave)).filter(Boolean);
       return exportar(frags, acc === 'tema-pdf' ? 'pdf' : 'img');
