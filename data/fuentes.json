@@ -2048,6 +2048,1559 @@
      ]
     }
    ]
+  },
+  {
+   "id": "administracion",
+   "sigla": "ADM",
+   "titulo": "Administración de contratos y fiscalización de obras",
+   "corto": "Administración",
+   "descripcion": "Guía completa de la fase de ejecución: competencias del administrador, del fiscalizador y de la máxima autoridad; qué pedir al contratista y en qué orden; libro de obra, planillas y pagos; multas con su procedimiento; estructura de los informes; prórrogas, suspensiones, complementarios y demás actos administrativos; recepciones, garantías, terminación, publicación en el portal y cierre. Según la LOSNCP reformada (2025), el RGLOSNCP con las reformas del Decreto 461 (2026) y las Normas de Control Interno de la Contraloría.",
+   "pregunta": "¿Cuál es el procedimiento para imponer una multa al contratista de obra y qué debe contener el informe?",
+   "placeholder": "Buscar: multa, planilla, prórroga, libro de obra, recepción…",
+   "documentos": [
+    "losncp",
+    "rglosncp",
+    "nci"
+   ],
+   "patronNovedades": "administraci[oó]n de(l)? contratos?|administrador(es)? de(l)? contratos?|fiscalizaci[oó]n de obras?|fiscalizador|contratos? complementarios?|reajuste de precios|normas de control interno|registro de incumplimientos|juntas? de resoluci[oó]n de disputas|\\bSERCOP\\b|LOSNCP",
+   "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|talento humano|estatuto org[aá]nico|se designa|disuelt|liquidad[ao]|se convoca|deport|\\bclub\\b|fiscalizaci[oó]n tributaria|\\bSRI\\b",
+   "pendientes": [
+    {
+     "desde": "2025-10-08",
+     "patron": "(modelos? de (pliegos?|contratos?)|normativa secundaria)[^.]{0,100}(SERCOP|contrataci[oó]n p[uú]blica)",
+     "titulo": "Modelos de contrato y normativa del SERCOP tras la reforma",
+     "texto": "Las cláusulas de multas, comunicaciones, transferencia de riesgo (RGLOSNCP 365.1) y sustitución del fiscalizador (RGLOSNCP 362) dependen de los modelos obligatorios del SERCOP. La app no ha detectado modelos publicados en el Registro Oficial después de la reforma; aparecerán aquí cuando se publiquen."
+    },
+    {
+     "desde": "2025-10-08",
+     "patron": "normas de control interno|reforma[^.]{0,60}(acuerdo|normas)[^.]{0,40}contralor[ií]a",
+     "titulo": "Reforma a las Normas de Control Interno",
+     "texto": "Si la Contraloría reforma las NCI (en especial la sección 408 de obras), aparecerá aquí."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "SERCOP",
+     "titulo": "Portal de Compras Públicas (SOCE)",
+     "url": "https://www.compraspublicas.gob.ec/",
+     "nota": "Registro de la fase contractual y cierre de procesos."
+    },
+    {
+     "sigla": "MANUAL",
+     "titulo": "Manuales y normativa del SERCOP",
+     "url": "https://portal.compraspublicas.gob.ec/sercop/",
+     "nota": "Manuales de usuario de la fase contractual y modelos de contrato vigentes."
+    },
+    {
+     "sigla": "INEC",
+     "titulo": "Índices de precios de la construcción (IPCO)",
+     "url": "https://www.ecuadorencifras.gob.ec/indice-de-precios-de-la-construccion/",
+     "nota": "Para las fórmulas de reajuste."
+    },
+    {
+     "sigla": "CGE",
+     "titulo": "Contraloría General del Estado",
+     "url": "https://www.contraloria.gob.ec/",
+     "nota": "Normas de Control Interno y solicitud de informe para complementarios de hasta el 35%."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Quién es quién: competencias",
+     "temas": [
+      {
+       "titulo": "Matriz de competencias: quién hace qué",
+       "resumen": "En la ejecución de un contrato intervienen varias personas, y cada una tiene un ámbito propio. Confundirlos es la causa más común de glosas de la Contraloría. El administrador vela por el cumplimiento de todo el contrato, toma las decisiones administrativas, impone multas, tramita pagos y suscribe las actas. El fiscalizador (solo en obras) controla en sitio la ejecución técnica, la calidad, el avance y las cantidades, aprueba planillas y calcula multas, pero no impone multas ni interviene en las recepciones. La máxima autoridad o su delegado designa al administrador y al fiscalizador y emite los actos que superan al administrador (complementarios, suspensión, prórroga que afecta el plazo total, terminación). El área financiera hace el control previo y paga. El administrador responde por sus actos administrativos, no por la ejecución técnica.",
+       "refs": [
+        "losncp:92",
+        "losncp:81",
+        "rglosncp:359",
+        "rglosncp:361",
+        "rglosncp:362",
+        "rglosncp:364",
+        "nci:408-17",
+        "nci:408-18"
+       ],
+       "guia": {
+        "titulo": "Matriz de competencias en un contrato de obra",
+        "items": [
+         {
+          "t": "Máxima autoridad o delegado",
+          "d": "Designa al administrador y al fiscalizador; califica las causas de los contratos complementarios; autoriza prórrogas que afectan el plazo total; declara la suspensión, la recepción presunta a favor de la entidad y la terminación unilateral; firma los contratos complementarios.",
+          "base": "RGLOSNCP 357, 358, 359, 373, 398; LOSNCP 109"
+         },
+         {
+          "t": "Administrador del contrato",
+          "d": "Coordina toda la ejecución; notifica la disponibilidad del anticipo y autoriza por escrito el inicio; verifica el uso del anticipo; aprueba o niega cambios de personal; impone multas; tramita los pagos; autoriza prórrogas dentro del plazo total; suscribe las actas de recepción; publica en el portal; arma el expediente.",
+          "base": "RGLOSNCP 355, 357, 361, 364, 376; LOSNCP 81"
+         },
+         {
+          "t": "Fiscalizador / jefe de fiscalización",
+          "d": "Controla en sitio la calidad, el avance físico y el avance financiero; lleva el libro de obra; revisa, cuantifica y aprueba las planillas y los reajustes; calcula las multas y las informa al administrador; aprueba materiales y equipos; resuelve en primera instancia las dudas técnicas; emite los informes mensuales. No interviene en las recepciones.",
+          "base": "LOSNCP 92; RGLOSNCP 362, 364, 376; NCI 408-18"
+         },
+         {
+          "t": "Área financiera / tesorería",
+          "d": "Certifica los fondos; hace el control previo al devengado y al pago; custodia las garantías y controla sus vencimientos.",
+          "base": "NCI 402-03, 403-08, 403-12; RGLOSNCP 378"
+         },
+         {
+          "t": "Contratista",
+          "d": "Ejecuta conforme al contrato, los pliegos y su oferta; presenta planillas con respaldos; acata las instrucciones de fiscalización; mantiene vigentes las garantías y cumple las obligaciones laborales, del IESS y ambientales.",
+          "base": "RGLOSNCP 341, 362; NCI 408-17"
+         },
+         {
+          "t": "Guardalmacén (bienes)",
+          "d": "Interviene con el administrador en la recepción de bienes.",
+          "base": "RGLOSNCP 364, 367"
+         }
+        ],
+        "nota": "Regla práctica: el fiscalizador mide y recomienda; el administrador decide y notifica; la máxima autoridad resuelve lo que modifica el contrato."
+       }
+      },
+      {
+       "titulo": "Designación del administrador: aptitud, objeción y notificación",
+       "resumen": "La máxima autoridad o su delegado designa al administrador en la resolución de adjudicación, en el contrato o en una comunicación posterior, y debe notificarlo formalmente. Debe ser una persona apta para el objeto; si la entidad no tiene a nadie apto, puede contratar la administración de forma motivada. El designado puede objetar la designación dentro de 3 días si tiene conflicto de intereses, causa de excusa o falta de aptitud. En contratos muy técnicos, el administrador puede pedir que se sumen profesionales o áreas de apoyo.",
+       "refs": [
+        "rglosncp:359",
+        "losncp:92",
+        "losncp:81",
+        "nci:408-17"
+       ]
+      },
+      {
+       "titulo": "Atribuciones del administrador (Art. 361 RGLOSNCP)",
+       "resumen": "El Reglamento enumera 17 atribuciones del administrador, además de las de la Ley. Las que más se olvidan son: verificar los movimientos de la cuenta bancaria del contratista para comprobar el uso del anticipo; verificar permisos ambientales, laborales y de seguridad; reportar incumplimientos laborales; publicar en el portal toda la información relevante; armar el expediente para auditoría; y pedir a quienes hicieron los estudios que se pronuncien cuando los cambios superen el 15%.",
+       "refs": [
+        "rglosncp:361",
+        "losncp:81",
+        "losncp:92"
+       ],
+       "guia": {
+        "titulo": "Lista de control de atribuciones del administrador",
+        "items": [
+         {
+          "t": "Coordinar la ejecución",
+          "d": "Todas las acciones para la debida ejecución; instrucciones al contratista.",
+          "base": "RGLOSNCP 361 num. 1 y 7"
+         },
+         {
+          "t": "Anticipo",
+          "d": "Notificar su disponibilidad (con el área financiera) y verificar los movimientos de la cuenta del contratista.",
+          "base": "RGLOSNCP 361 num. 5 y 6"
+         },
+         {
+          "t": "Personal",
+          "d": "Pedir motivadamente el reemplazo de personal incompetente; autorizar cambios solo por personal de igual o mejor perfil.",
+          "base": "RGLOSNCP 361 num. 8 y 9"
+         },
+         {
+          "t": "Permisos y obligaciones legales",
+          "d": "Ambientales, de seguridad y salud ocupacional, laborales; reportar incumplimientos patronales.",
+          "base": "RGLOSNCP 361 num. 10 y 11"
+         },
+         {
+          "t": "Participación nacional y transferencia tecnológica",
+          "d": "Verificar lo ofertado.",
+          "base": "RGLOSNCP 361 num. 12"
+         },
+         {
+          "t": "Multas",
+          "d": "Imponerlas con el debido proceso.",
+          "base": "RGLOSNCP 361 num. 2; 376"
+         },
+         {
+          "t": "Reportes a la máxima autoridad",
+          "d": "Cualquier aspecto que pueda afectar el cumplimiento.",
+          "base": "RGLOSNCP 361 num. 3"
+         },
+         {
+          "t": "Recepciones",
+          "d": "Elaborar e intervenir en las actas.",
+          "base": "RGLOSNCP 361 num. 13"
+         },
+         {
+          "t": "Portal",
+          "d": "Publicar la información relevante de la fase contractual.",
+          "base": "RGLOSNCP 361 num. 14; 22"
+         },
+         {
+          "t": "Expediente",
+          "d": "Organizar la evidencia documental para auditoría.",
+          "base": "RGLOSNCP 361 num. 15; LOSNCP 81"
+         },
+         {
+          "t": "Cambios > 15%",
+          "d": "Pedir a los autores de los estudios que informen en 15 días.",
+          "base": "RGLOSNCP 361 num. 16; LOSNCP 23"
+         },
+         {
+          "t": "Pagos",
+          "d": "Tramitar y dar seguimiento; su criterio prima frente al control previo.",
+          "base": "LOSNCP 81; RGLOSNCP 378"
+         },
+         {
+          "t": "Peticiones del contratista",
+          "d": "Responder por escrito en máximo 10 días término.",
+          "base": "LOSNCP 81; RGLOSNCP 363"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Funciones del fiscalizador (Ley, Reglamento y NCI 408-18)",
+       "resumen": "En toda obra se designa un fiscalizador o un equipo de fiscalización encabezado por un jefe. Su misión principal es controlar la calidad, el avance físico y el avance financiero, y asegurar que la obra se construya según los diseños definitivos y las especificaciones. Antes de iniciar debe revisar los pliegos y los planos para detectar errores u omisiones. Custodia el libro de obra, aprueba las planillas en máximo 15 días, calcula reajustes y multas, aprueba materiales y equipos, califica al personal del contratista y prepara informes mensuales. Sus instrucciones en obra son obligatorias: si el contratista discrepa, decide el administrador. Debe tener al menos el mismo perfil que el residente del contratista. Si incumple sus funciones, es sustituido de inmediato.",
+       "refs": [
+        "losncp:92",
+        "rglosncp:362",
+        "nci:408-18",
+        "nci:408-20"
+       ],
+       "guia": {
+        "titulo": "Funciones del fiscalizador según la NCI 408-18",
+        "items": [
+         {
+          "t": "Revisión previa de documentos",
+          "d": "Detectar errores, omisiones o imprevisiones en planos, especificaciones y pliegos, y proponer soluciones.",
+          "base": "NCI 408-18 lit. a"
+         },
+         {
+          "t": "Control del programa",
+          "d": "Evaluar cada mes el cumplimiento del cronograma; identificar causas de desvío y proponer correctivos.",
+          "base": "NCI 408-18 lit. b; 408-21"
+         },
+         {
+          "t": "Replanteo",
+          "d": "Ubicar en el terreno las referencias necesarias.",
+          "base": "NCI 408-18 lit. c"
+         },
+         {
+          "t": "Cantidades y reajustes",
+          "d": "Verificar las cantidades de las planillas con sus respaldos y calcular los reajustes.",
+          "base": "NCI 408-18 lit. d; RGLOSNCP 362"
+         },
+         {
+          "t": "Calidad",
+          "d": "Ensayos de laboratorio y de campo bajo su supervisión, según las especificaciones.",
+          "base": "NCI 408-18 lit. e; 408-22"
+         },
+         {
+          "t": "Dudas técnicas",
+          "d": "Resolver la interpretación de planos y especificaciones.",
+          "base": "NCI 408-18 lit. f"
+         },
+         {
+          "t": "Libro de obra",
+          "d": "Anotar el proceso, las observaciones e instrucciones.",
+          "base": "NCI 408-18 lit. g; 408-20"
+         },
+         {
+          "t": "Modificaciones",
+          "d": "Justificarlas técnicamente, coordinar con los diseñadores y calcular su costo.",
+          "base": "NCI 408-18 lit. h, i, j"
+         },
+         {
+          "t": "Planos de registro",
+          "d": "Registrar las modificaciones para los planos finales.",
+          "base": "NCI 408-18 lit. k; 408-27"
+         },
+         {
+          "t": "Materiales, equipos y personal",
+          "d": "Aprobar materiales y equipos; calificar al personal y recomendar su reemplazo; vigilar maquinaria.",
+          "base": "NCI 408-18 lit. l, m, n"
+         },
+         {
+          "t": "Permisos y leyes",
+          "d": "Verificar permisos y exigir el cumplimiento de las normas ambientales, laborales, de seguridad social e industrial.",
+          "base": "NCI 408-18 lit. o, r"
+         },
+         {
+          "t": "Informes mensuales",
+          "d": "Con el contenido mínimo de la NCI.",
+          "base": "NCI 408-18 lit. t"
+         },
+         {
+          "t": "Recepciones y liquidación",
+          "d": "Entregar la información para las recepciones y hacer la liquidación económica de la obra.",
+          "base": "NCI 408-18 lit. u, v"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Cambio de administrador: entrega del expediente",
+       "resumen": "La máxima autoridad puede cambiar al administrador de forma motivada, de oficio o a pedido de parte, y debe notificar al saliente, al entrante, al contratista, al fiscalizador y al usuario del portal. El administrador saliente tiene 5 días término para entregar el expediente y emitir un informe de su gestión, y debe publicar en el portal lo relevante de su periodo. Es tu protección: deja constancia de lo hecho y de lo pendiente.",
+       "refs": [
+        "rglosncp:360",
+        "rglosncp:359"
+       ],
+       "guia": {
+        "titulo": "Informe de entrega del administrador saliente",
+        "items": [
+         {
+          "t": "Resumen de actividades",
+          "d": "Ejecutadas hasta la fecha de entrega.",
+          "base": "RGLOSNCP 360 num. 1"
+         },
+         {
+          "t": "Actividades pendientes",
+          "d": "Las relevantes que debe considerar el administrador entrante: plazos que corren, multas en trámite, planillas, garantías por vencer.",
+          "base": "RGLOSNCP 360 num. 2"
+         },
+         {
+          "t": "Conclusiones y recomendaciones",
+          "d": "",
+          "base": "RGLOSNCP 360 num. 3"
+         },
+         {
+          "t": "Anexos",
+          "d": "Toda la documentación de respaldo, que pasa a custodia del entrante.",
+          "base": "RGLOSNCP 360 num. 4"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Fiscalización contratada: cómo se paga y se vincula con la obra",
+       "resumen": "Cuando la fiscalización se contrata, su pago es mensual y proporcional al avance de la obra (valor del contrato de fiscalización ÷ valor del contrato de obra × planilla mensual). Si no hay avance, se paga lo efectivamente empleado según el informe aprobado por el administrador. Las suspensiones, prórrogas y terminaciones de la obra deben reflejarse en el contrato de fiscalización. El informe mensual del fiscalizador debe mostrar el avance frente al cronograma y los recursos que efectivamente asignó.",
+       "refs": [
+        "rglosncp:362",
+        "rglosncp:379"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "2. Antes de empezar: firma, anticipo e inicio",
+     "temas": [
+      {
+       "titulo": "Requisitos para suscribir el contrato",
+       "resumen": "El contrato se firma dentro de 15 días hábiles desde que la adjudicación causa estado (15 adicionales si es un compromiso de consorcio), ampliables hasta 7 días por fuerza mayor. Antes de firmar, el adjudicatario debe presentar las garantías, acreditar su capacidad legal y presentar ante notario la declaración juramentada de integridad. Si no firma por su culpa, se lo declara adjudicatario fallido. Nunca se puede iniciar la ejecución sin el contrato firmado.",
+       "refs": [
+        "losncp:79",
+        "losncp:80",
+        "rglosncp:342",
+        "rglosncp:343",
+        "rglosncp:346",
+        "rglosncp:355"
+       ],
+       "guia": {
+        "titulo": "Lista de control previa a la firma",
+        "items": [
+         {
+          "t": "Adjudicación ejecutoriada",
+          "d": "Que haya causado estado; conteo de los 15 días hábiles.",
+          "base": "RGLOSNCP 342"
+         },
+         {
+          "t": "Garantías",
+          "d": "Fiel cumplimiento (5%, o más si la oferta es ≥10% menor al presupuesto en obras) y buen uso del anticipo, incondicionales y de cobro inmediato; revisa emisor, monto, beneficiario y vigencia.",
+          "base": "LOSNCP 84, 85, 86; RGLOSNCP 343, 346"
+         },
+         {
+          "t": "Capacidad legal",
+          "d": "Nombramiento vigente del representante; todos los miembros si es consorcio.",
+          "base": "RGLOSNCP 343"
+         },
+         {
+          "t": "Declaración juramentada de integridad",
+          "d": "Ante notario.",
+          "base": "RGLOSNCP 343 num. 3"
+         },
+         {
+          "t": "Disponibilidad presupuestaria",
+          "d": "Certificación vigente.",
+          "base": "LOSNCP 79 num. 3"
+         },
+         {
+          "t": "Condiciones adicionales del pliego",
+          "d": "Las propias del objeto o del adjudicatario.",
+          "base": "RGLOSNCP 343 num. 4"
+         },
+         {
+          "t": "Protocolización",
+          "d": "Solo si el contrato es de USD 5 millones o más.",
+          "base": "RGLOSNCP 341"
+         },
+         {
+          "t": "Designación del administrador y del fiscalizador",
+          "d": "Notificada formalmente.",
+          "base": "RGLOSNCP 359; LOSNCP 92"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Qué integra el contrato y qué cláusulas son obligatorias",
+       "resumen": "El contrato está formado por el documento, los pliegos y la oferta ganadora, más los documentos expresamente señalados. Supletoriamente aplica el Código Civil. Las cláusulas obligatorias incluyen las de integridad, administración del contrato, garantías (con el plazo de pago del anticipo), multas, prórrogas y suspensión, comunicaciones, y pagos con sus requisitos y plazos. Antes de administrar, lee todo el contrato y la oferta: lo que el contratista ofertó (personal, equipo, plazos) es exigible.",
+       "refs": [
+        "rglosncp:341",
+        "losncp:82",
+        "rglosncp:345",
+        "rglosncp:356",
+        "rglosncp:363",
+        "rglosncp:378"
+       ]
+      },
+      {
+       "titulo": "Anticipo e inicio del plazo",
+       "resumen": "En obras, el anticipo es obligatorio (entre el 20% y el 35%), salvo en las ínfimas cuantías. El plazo de una obra corre desde el día siguiente a la autorización escrita de inicio que da el administrador, la cual requiere notificar previamente la disponibilidad del anticipo en la cuenta del contratista. Por excepción, y solo si el contratista lo pide por escrito, se puede autorizar el inicio sin anticipo: en ese caso asume el riesgo y no podrá alegar luego la mora de la entidad. El administrador debe verificar que el anticipo se use solo en actividades del contrato.",
+       "refs": [
+        "rglosncp:352",
+        "rglosncp:355",
+        "rglosncp:361",
+        "losncp:86",
+        "rglosncp:353"
+       ],
+       "guia": {
+        "titulo": "Secuencia de inicio de una obra",
+        "items": [
+         {
+          "t": "Contrato suscrito y garantías recibidas",
+          "d": "Tesorería registra y custodia las garantías.",
+          "base": "LOSNCP 80; NCI 403-12"
+         },
+         {
+          "t": "Pago del anticipo",
+          "d": "En la cuenta indicada por el contratista.",
+          "base": "RGLOSNCP 352"
+         },
+         {
+          "t": "Notificación de la disponibilidad del anticipo",
+          "d": "La hace el administrador, por escrito.",
+          "base": "RGLOSNCP 355 num. 3; 361 num. 5"
+         },
+         {
+          "t": "Reunión de preconstrucción",
+          "d": "Con el contratista y el fiscalizador: formatos de planillas y respaldos, cronograma, personal, comunicaciones.",
+          "base": "NCI 408-25"
+         },
+         {
+          "t": "Autorización escrita de inicio",
+          "d": "El plazo corre desde el día siguiente.",
+          "base": "RGLOSNCP 355 num. 3"
+         },
+         {
+          "t": "Apertura del libro de obra",
+          "d": "Fecha de inicio, nombres y firmas de los profesionales.",
+          "base": "NCI 408-20"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Qué pedir al contratista al inicio de la obra",
+       "resumen": "Antes de que empiecen los trabajos, deja todo exigido por escrito. Las Normas de Control Interno indican qué documentos deben permanecer en la obra y la reunión de preconstrucción define los formatos de planillas y respaldos. Pide desde el primer día lo que después tendrás que verificar en cada planilla.",
+       "refs": [
+        "nci:408-19",
+        "nci:408-25",
+        "rglosncp:361",
+        "nci:408-18",
+        "losncp:81"
+       ],
+       "guia": {
+        "titulo": "Requerimiento inicial al contratista (oficio)",
+        "items": [
+         {
+          "t": "Programa de ejecución y cronograma valorado",
+          "d": "Actualizado a la fecha de inicio, con ruta crítica y recursos por actividad.",
+          "base": "NCI 408-19, 408-21"
+         },
+         {
+          "t": "Personal técnico y equipo ofertado",
+          "d": "Nombres, títulos y disponibilidad del residente y especialistas; listado de equipo con su estado.",
+          "base": "RGLOSNCP 361 num. 8 y 9; NCI 408-18"
+         },
+         {
+          "t": "Permisos y licencias",
+          "d": "Ambientales, municipales, de seguridad y salud ocupacional.",
+          "base": "RGLOSNCP 361 num. 10; NCI 408-18 lit. o"
+         },
+         {
+          "t": "Afiliación al IESS del personal",
+          "d": "Y su certificado de estar al día, que se exigirá en cada planilla.",
+          "base": "NCI 408-17; RGLOSNCP 361 num. 11"
+         },
+         {
+          "t": "Cuenta bancaria del anticipo",
+          "d": "Y el compromiso de entregar los estados de cuenta cuando se le pidan.",
+          "base": "RGLOSNCP 361 num. 6; 378"
+         },
+         {
+          "t": "Plan de calidad y de ensayos",
+          "d": "Laboratorio, frecuencia y normas.",
+          "base": "NCI 408-22"
+         },
+         {
+          "t": "Documentos que deben estar en obra",
+          "d": "Contrato, planos, especificaciones, programa, libro de obra, oferta, memorias, normas técnicas.",
+          "base": "NCI 408-19"
+         },
+         {
+          "t": "Formato de planillas y respaldos",
+          "d": "Acordado en la reunión de preconstrucción.",
+          "base": "NCI 408-25"
+         },
+         {
+          "t": "Correo y canal de comunicaciones",
+          "d": "Según la cláusula de comunicaciones.",
+          "base": "RGLOSNCP 363"
+         }
+        ],
+        "nota": "Todo pedido al contratista debe hacerse por escrito (LOSNCP 81)."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "3. Durante la ejecución: control de la obra",
+     "temas": [
+      {
+       "titulo": "Libro de obra: cómo se lleva",
+       "resumen": "Es la memoria oficial de la construcción y lo custodia el fiscalizador. Al inicio se anota la fecha de inicio y los nombres, cargos y firmas de los profesionales. Cada anotación empieza con la fecha y termina con la firma. Se registran diariamente el avance, las instrucciones, los problemas de calidad y cómo se corrigieron, los ensayos, la lluvia y los cambios de personal. Al final se anota la fecha de terminación y que los sistemas funcionan. Debe guardar relación con las planillas.",
+       "refs": [
+        "rglosncp:362",
+        "nci:408-20",
+        "nci:408-24",
+        "nci:408-19"
+       ],
+       "guia": {
+        "titulo": "Qué anotar en el libro de obra",
+        "items": [
+         {
+          "t": "Apertura",
+          "d": "Fecha de inicio; nombre, cargo y firma de los profesionales del contratista, de la fiscalización y de la entidad.",
+          "base": "NCI 408-20"
+         },
+         {
+          "t": "Reseña diaria",
+          "d": "Actividades por rubro, frentes de trabajo, personal y equipo presentes.",
+          "base": "RGLOSNCP 362; NCI 408-20"
+         },
+         {
+          "t": "Instrucciones y observaciones",
+          "d": "Del fiscalizador al contratista, con plazo para cumplirlas.",
+          "base": "NCI 408-18 lit. g"
+         },
+         {
+          "t": "Calidad",
+          "d": "Problemas detectados, ensayos, acciones correctivas y su resultado.",
+          "base": "NCI 408-20, 408-22"
+         },
+         {
+          "t": "Atrasos",
+          "d": "Advertencias cuando se supera la holgura, y el pedido de un programa de recuperación.",
+          "base": "NCI 408-21"
+         },
+         {
+          "t": "Lluvia",
+          "d": "Fecha, hora, duración, trabajos suspendidos y por qué; firmado por ambas partes.",
+          "base": "NCI 408-24"
+         },
+         {
+          "t": "Cambios de personal",
+          "d": "De cualquiera de las partes.",
+          "base": "NCI 408-20"
+         },
+         {
+          "t": "Cierre",
+          "d": "Fecha de finalización, características principales y funcionamiento de los equipos.",
+          "base": "NCI 408-20"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Control del avance físico y del cronograma",
+       "resumen": "La fiscalización mide el avance cada semana junto con el contratista y lo evalúa contra el programa cada mes. Si una actividad no crítica se atrasa más allá de su holgura, lo anota en el libro y exige al contratista un nuevo programa de recursos para recuperar el plazo. Si el atraso afecta la ruta crítica, informa de inmediato al administrador para las acciones y multas. Las prórrogas solo proceden por causas no imputables al contratista que afecten actividades críticas.",
+       "refs": [
+        "nci:408-21",
+        "nci:408-26",
+        "rglosncp:362",
+        "rglosncp:390"
+       ]
+      },
+      {
+       "titulo": "Control de calidad: ensayos y trabajos mal ejecutados",
+       "resumen": "La fiscalización no puede aceptar rubros que no cumplan las especificaciones. Si hay desviaciones, las anota en el libro y ordena corregirlas de inmediato, sin cambiar diseños ni costar más a la entidad. Si no se pueden corregir, la parte mal hecha se derroca y reconstruye a costa del contratista. Si el contratista no acata, se aplican las sanciones del contrato. Los ensayos de laboratorio deben estar en la estadística de obra y respaldar las planillas.",
+       "refs": [
+        "nci:408-22",
+        "nci:408-18",
+        "nci:408-19",
+        "rglosncp:362"
+       ]
+      },
+      {
+       "titulo": "Control financiero y uso del anticipo",
+       "resumen": "El jefe de fiscalización evalúa cada mes el avance financiero contra el físico, con las mismas fechas de corte, y lleva el saldo presupuestario disponible. El administrador verifica los movimientos de la cuenta del contratista para comprobar que el anticipo se destina al contrato, y puede pedir los estados de cuenta en cualquier momento. Mientras el anticipo no esté amortizado, el contratista no puede alegar mora de la entidad.",
+       "refs": [
+        "nci:408-23",
+        "rglosncp:361",
+        "rglosncp:378",
+        "losncp:109",
+        "rglosncp:353"
+       ]
+      },
+      {
+       "titulo": "Personal, equipo, permisos y obligaciones laborales",
+       "resumen": "El personal y el equipo de la oferta son obligaciones contractuales. Solo se reemplazan con autorización del administrador y por perfiles iguales o mejores. El administrador puede exigir el reemplazo motivado de personal incompetente o negligente. Debe verificar los permisos ambientales, de seguridad y laborales, y denunciar los incumplimientos patronales. En cada planilla se exige el certificado del IESS al día.",
+       "refs": [
+        "rglosncp:361",
+        "nci:408-18",
+        "nci:408-17",
+        "rglosncp:108"
+       ]
+      },
+      {
+       "titulo": "Subcontratación y cesión",
+       "resumen": "El contratista puede subcontratar parte del contrato, previa autorización de la entidad, con proveedores habilitados en el RUP, hasta el 30% del monto reajustado, y sigue siendo el único responsable. El subcontrato se publica en el portal. En obras de USD 1 millón o más hay subcontratación preferente obligatoria, que el fiscalizador verifica. Ceder el contrato está prohibido.",
+       "refs": [
+        "losncp:91",
+        "rglosncp:354",
+        "rglosncp:266",
+        "losncp:90"
+       ]
+      },
+      {
+       "titulo": "Comunicaciones y plazos de respuesta",
+       "resumen": "Toda comunicación debe ir por escrito y por el medio fijado en la cláusula de comunicaciones. El administrador debe responder las peticiones del contratista en máximo 10 días término; el fiscalizador, en máximo 15 días término sus pronunciamientos y la revisión de planillas. No responder a tiempo puede generar responsabilidades y, en las recepciones, la recepción de pleno derecho a favor del contratista.",
+       "refs": [
+        "losncp:81",
+        "rglosncp:363",
+        "rglosncp:362",
+        "rglosncp:372"
+       ]
+      },
+      {
+       "titulo": "Lluvia y prórrogas por clima",
+       "resumen": "La lluvia solo justifica prórroga si consta en el libro de obra con fecha, hora, duración y trabajos afectados, firmado por el fiscalizador y el residente. Los datos de estaciones meteorológicas o las noticias no sirven como respaldo. Si el contratista ya previó en su programa la temporada invernal, no cabe prórroga por ese motivo.",
+       "refs": [
+        "nci:408-24",
+        "nci:408-26",
+        "rglosncp:357"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Planillas y pagos",
+     "temas": [
+      {
+       "titulo": "Planilla de avance: qué debe contener y en qué orden se revisa",
+       "resumen": "El contratista mide lo ejecutado hasta la fecha de corte y presenta su planilla con los respaldos; el fiscalizador hace su propia medición, las coteja y aprueba en máximo 15 días. Con la planilla aprobada, el administrador arma el expediente de pago y lo envía al área financiera. Solo se paga lo efectivamente ejecutado a los precios unitarios del contrato.",
+       "refs": [
+        "nci:408-25",
+        "nci:408-17",
+        "rglosncp:362",
+        "rglosncp:381",
+        "rglosncp:378"
+       ],
+       "guia": {
+        "titulo": "Expediente de pago de una planilla (en este orden)",
+        "items": [
+         {
+          "t": "Solicitud de pago del contratista",
+          "d": "Con la planilla del periodo.",
+          "base": "NCI 408-17"
+         },
+         {
+          "t": "Planilla aprobada por el fiscalizador",
+          "d": "Rubros, cantidades del periodo y acumuladas, precios unitarios, descuento de la amortización del anticipo y multas notificadas.",
+          "base": "NCI 408-17, 408-25; RGLOSNCP 362"
+         },
+         {
+          "t": "Respaldos",
+          "d": "Memorias de medición y cálculo, ensayos de laboratorio, registro fotográfico (estado inicial, durante y final), copia del libro de obra del periodo.",
+          "base": "NCI 408-17, 408-25"
+         },
+         {
+          "t": "Informe de aprobación del fiscalizador",
+          "d": "Avance físico y financiero frente al cronograma, calidad y observaciones.",
+          "base": "NCI 408-17"
+         },
+         {
+          "t": "Planilla de reajuste",
+          "d": "Provisional o definitiva, con los índices del INEC.",
+          "base": "RGLOSNCP 362, 382"
+         },
+         {
+          "t": "Informe del administrador",
+          "d": "Conformidad, multas aplicadas y autorización de pago.",
+          "base": "NCI 408-17"
+         },
+         {
+          "t": "Factura",
+          "d": "",
+          "base": "NCI 408-17"
+         },
+         {
+          "t": "Certificado del IESS",
+          "d": "Al día en aportes y fondos de reserva.",
+          "base": "NCI 408-17"
+         },
+         {
+          "t": "Otros que exija el contrato",
+          "d": "Por ejemplo, garantías renovadas.",
+          "base": "NCI 408-17"
+         }
+        ],
+        "nota": "Sin respaldos, el responsable del pago no debe cancelar la planilla (NCI 408-25)."
+       }
+      },
+      {
+       "titulo": "Plazo de pago, control previo y retención indebida",
+       "resumen": "La entidad debe pagar en máximo 2 meses desde que se cumplen los requisitos de la cláusula de pago. El control previo del área financiera debe ser oportuno y coordinado con el administrador; si hay discrepancias, prima el criterio del administrador, que debe dejarlo por escrito y publicarlo en el portal. Retener o retrasar indebidamente un pago acarrea la destitución y una multa a quien lo cause, incluidos el administrador y el fiscalizador.",
+       "refs": [
+        "losncp:114",
+        "losncp:81",
+        "rglosncp:378",
+        "nci:402-03",
+        "nci:403-08"
+       ]
+      },
+      {
+       "titulo": "Reajuste de precios",
+       "resumen": "Los contratos a precios unitarios se reajustan con la fórmula polinómica del contrato y los índices del INEC: los del mes 30 días antes de la presentación de ofertas frente a los del mes de pago. Si el atraso es culpa del contratista, la obra atrasada se reajusta con los índices del mes en que debió ejecutarse; si la entidad paga tarde, se reajusta hasta la fecha de pago. Con los índices definitivos se liquida el reajuste.",
+       "refs": [
+        "losncp:96",
+        "losncp:97",
+        "rglosncp:382",
+        "rglosncp:386",
+        "rglosncp:390"
+       ]
+      },
+      {
+       "titulo": "Amortización del anticipo",
+       "resumen": "El anticipo se descuenta de cada planilla en el mismo porcentaje en que se entregó. La garantía de buen uso del anticipo se reduce en la misma proporción. El contratista puede demostrar que el anticipo está devengado, con los mismos efectos que la amortización.",
+       "refs": [
+        "losncp:86",
+        "rglosncp:352",
+        "rglosncp:353",
+        "losncp:89"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Multas: cómo se imponen y sustentan",
+     "temas": [
+      {
+       "titulo": "Cuándo procede una multa y cómo se calcula",
+       "resumen": "La multa busca que el contratista corrija su conducta sin terminar el contrato. Por retraso, es el 1 por mil diario de la obligación incumplida. Si no se puede cuantificar, es el 1 por mil del monto del contrato, con un máximo de USD 500 diarios. En obras se calcula sobre la planilla afectada por el retraso. El pliego puede tipificar otras conductas con multas proporcionales. No procede por caso fortuito o fuerza mayor comprobados. Si la suma de las multas supera la garantía de fiel cumplimiento, cabe la terminación unilateral.",
+       "refs": [
+        "losncp:82",
+        "rglosncp:375",
+        "rglosncp:376",
+        "losncp:108"
+       ]
+      },
+      {
+       "titulo": "Procedimiento obligatorio para imponer multas",
+       "resumen": "Una multa sin este procedimiento es inválida y no puede cobrarse. Tampoco puede imponerse después de terminado el contrato si no se notificó a tiempo. En obras, el fiscalizador calcula la multa y la informa al administrador, que es quien la impone. Los plazos son en días término (hábiles).",
+       "refs": [
+        "rglosncp:376",
+        "rglosncp:375",
+        "losncp:82",
+        "rglosncp:362"
+       ],
+       "guia": {
+        "titulo": "Pasos y estructura del informe de multa",
+        "items": [
+         {
+          "t": "Detección y cálculo (obra)",
+          "d": "El fiscalizador identifica el incumplimiento con el libro de obra, el cronograma o los ensayos, calcula la multa y la informa al administrador.",
+          "base": "RGLOSNCP 376; 362"
+         },
+         {
+          "t": "Informe motivado del administrador (máximo 7 días desde el hecho)",
+          "d": "Antecedentes, cláusula incumplida, hechos con fechas y pruebas del expediente, cálculo detallado (base × 1/1000 × días) y valor.",
+          "base": "RGLOSNCP 376 num. 1; 375"
+         },
+         {
+          "t": "Notificación al contratista",
+          "d": "Con el informe, para su defensa.",
+          "base": "RGLOSNCP 376 num. 2"
+         },
+         {
+          "t": "Defensa (5 días)",
+          "d": "El contratista presenta descargos.",
+          "base": "RGLOSNCP 376"
+         },
+         {
+          "t": "Acto administrativo de imposición (máximo 7 días después)",
+          "d": "Analiza los descargos, motiva la decisión y fija el valor; se notifica.",
+          "base": "RGLOSNCP 376"
+         },
+         {
+          "t": "Cobro",
+          "d": "Se descuenta del pago correspondiente o se cobra con la garantía de fiel cumplimiento.",
+          "base": "RGLOSNCP 375, 376; LOSNCP 85"
+         },
+         {
+          "t": "Publicación",
+          "d": "Comunicaciones y acto de multa en el portal.",
+          "base": "RGLOSNCP 22 num. 27"
+         }
+        ],
+        "nota": "Las multas se siguen calculando durante el trámite de terminación unilateral, si fueron notificadas a tiempo."
+       }
+      },
+      {
+       "titulo": "Impugnación de multas",
+       "resumen": "El contratista puede impugnar la multa en sede administrativa con el recurso de apelación, ante la Junta de Resolución de Disputas o en sede judicial. La multa notificada se presume legítima y se ejecuta aunque esté impugnada; si después se deja sin efecto, se devuelve lo cobrado.",
+       "refs": [
+        "rglosncp:377",
+        "rglosncp:424",
+        "losncp:82",
+        "rglosncp:422"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "6. Informes: estructura y contenido",
+     "temas": [
+      {
+       "titulo": "Informe mensual de fiscalización",
+       "resumen": "Las NCI fijan el contenido mínimo del informe mensual y el Reglamento exige, para pagar la fiscalización contratada, que muestre el avance frente al cronograma y los recursos empleados. Es la pieza que respalda las planillas, las prórrogas y las multas.",
+       "refs": [
+        "nci:408-18",
+        "rglosncp:379",
+        "nci:408-21",
+        "nci:408-23"
+       ],
+       "guia": {
+        "titulo": "Estructura del informe mensual de fiscalización",
+        "items": [
+         {
+          "t": "Datos generales",
+          "d": "Contrato, contratista, monto, plazo, fechas de inicio y de terminación vigente, periodo informado."
+         },
+         {
+          "t": "Avance físico y económico",
+          "d": "Programado frente a ejecutado (parcial y acumulado), curva de avance, ruta crítica, con sus cálculos.",
+          "base": "NCI 408-18 lit. t; 408-21, 408-23"
+         },
+         {
+          "t": "Estado financiero",
+          "d": "Planillas presentadas, aprobadas y pagadas; amortización del anticipo; reajustes; saldo presupuestario.",
+          "base": "NCI 408-23; RGLOSNCP 362"
+         },
+         {
+          "t": "Calidad",
+          "d": "Resultados de los ensayos de laboratorio con comentarios; no conformidades y correcciones.",
+          "base": "NCI 408-18 lit. t; 408-22"
+         },
+         {
+          "t": "Equipo y maquinaria",
+          "d": "Cantidad y calidad frente a lo ofertado; recomendaciones.",
+          "base": "NCI 408-18 lit. t"
+         },
+         {
+          "t": "Personal técnico del contratista",
+          "d": "Frente a la oferta; cambios.",
+          "base": "NCI 408-18 lit. t"
+         },
+         {
+          "t": "Clima",
+          "d": "Precipitación e incidencia en los trabajos, según el libro de obra.",
+          "base": "NCI 408-18 lit. t; 408-24"
+         },
+         {
+          "t": "Correspondencia",
+          "d": "Referencia a los oficios cruzados con el contratista.",
+          "base": "NCI 408-18 lit. t"
+         },
+         {
+          "t": "Problemas y recomendaciones",
+          "d": "Atrasos, multas sugeridas, cambios necesarios, decisiones que debe tomar el administrador.",
+          "base": "RGLOSNCP 362; NCI 408-18 lit. i"
+         },
+         {
+          "t": "Recursos de la fiscalización (si es contratada)",
+          "d": "Personal, equipos y servicios efectivamente asignados.",
+          "base": "RGLOSNCP 379 num. 2"
+         },
+         {
+          "t": "Anexos",
+          "d": "Fotografías, ensayos, mediciones, copia del libro de obra.",
+          "base": "NCI 408-25"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Informe del administrador del contrato",
+       "resumen": "El administrador emite informes para el pago de cada planilla, para multas, prórrogas, suspensiones, complementarios, recepciones y terminación. Todos deben estar motivados: hechos con fecha y prueba, la norma o cláusula aplicable y una conclusión o pedido concreto. El administrador decide con base en lo que consta documentalmente en el expediente.",
+       "refs": [
+        "nci:408-17",
+        "rglosncp:361",
+        "rglosncp:375",
+        "losncp:81"
+       ],
+       "guia": {
+        "titulo": "Estructura base de un informe del administrador",
+        "items": [
+         {
+          "t": "Antecedentes",
+          "d": "Contrato, partes, objeto, monto, plazo, garantías, designación del administrador y del fiscalizador."
+         },
+         {
+          "t": "Objeto del informe",
+          "d": "Qué se informa o qué se pide (pago, multa, prórroga, recepción…)."
+         },
+         {
+          "t": "Hechos",
+          "d": "Cronología con fechas y referencia a documentos del expediente: oficios, libro de obra, informes del fiscalizador, actas.",
+          "base": "RGLOSNCP 375"
+         },
+         {
+          "t": "Análisis técnico y económico",
+          "d": "Cumplimiento frente al contrato, cálculos y montos."
+         },
+         {
+          "t": "Base legal y contractual",
+          "d": "Cláusulas del contrato y artículos de la LOSNCP, del RGLOSNCP y de las NCI."
+         },
+         {
+          "t": "Conclusiones",
+          "d": ""
+         },
+         {
+          "t": "Recomendación o decisión",
+          "d": "Lo que el administrador resuelve o lo que pide a la máxima autoridad.",
+          "base": "RGLOSNCP 361 num. 3"
+         },
+         {
+          "t": "Anexos",
+          "d": "Documentos de respaldo.",
+          "base": "RGLOSNCP 361 num. 15"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Informe técnico-económico para prórrogas, suspensiones o terminación",
+       "resumen": "Las decisiones que afectan el plazo o la vigencia del contrato exigen informes técnicos y económicos: la prórroga que afecta el plazo total, la suspensión temporal (con el informe favorable del fiscalizador en obras), la terminación por mutuo acuerdo y la terminación unilateral (informes técnico y económico notificados con 10 días de anticipación). Deben cuantificar el avance, los valores pagados y por pagar, el anticipo por amortizar y el impacto en plazo.",
+       "refs": [
+        "rglosncp:357",
+        "rglosncp:358",
+        "rglosncp:407",
+        "losncp:109",
+        "rglosncp:410"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "7. Actos administrativos y cambios al contrato",
+     "temas": [
+      {
+       "titulo": "Prórroga de plazo",
+       "resumen": "Solo procede a pedido motivado del contratista por circunstancias ajenas a su voluntad e imprevisibles, probadas, que afecten directamente la ejecución, y si no existen medios alternativos. El pedido se presenta al administrador (con copia al fiscalizador) dentro de 15 días desde los hechos. Se concede por el tiempo que duró la causa. Nunca sirve para ampliar o modificar el objeto.",
+       "refs": [
+        "rglosncp:356",
+        "rglosncp:357",
+        "nci:408-26",
+        "nci:408-24"
+       ],
+       "guia": {
+        "titulo": "Trámite de una prórroga",
+        "items": [
+         {
+          "t": "Solicitud del contratista",
+          "d": "Escrita, motivada, con pruebas, dentro de 15 días de los hechos; justifica que no hay alternativas.",
+          "base": "RGLOSNCP 357 num. 1"
+         },
+         {
+          "t": "Verificación",
+          "d": "El administrador (con el fiscalizador y el libro de obra) comprueba los hechos y el nexo causal con el atraso; la ruta crítica.",
+          "base": "RGLOSNCP 357 num. 2; NCI 408-26"
+         },
+         {
+          "t": "Decisión en 5 días",
+          "d": "Si no afecta el plazo total, la autoriza el administrador. Si lo afecta, emite informe favorable y resuelve la máxima autoridad mediante resolución motivada.",
+          "base": "RGLOSNCP 357 num. 3"
+         },
+         {
+          "t": "Rechazo motivado",
+          "d": "Si no se prueba, es extemporánea o hay alternativas.",
+          "base": "RGLOSNCP 357"
+         },
+         {
+          "t": "Cronograma reprogramado",
+          "d": "Aprobado, para reajustes y multas.",
+          "base": "RGLOSNCP 390"
+         },
+         {
+          "t": "Publicación",
+          "d": "Todos los documentos en el portal.",
+          "base": "RGLOSNCP 357; 22 num. 26"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Suspensión temporal del plazo",
+       "resumen": "La suspensión es excepcional y la declara la entidad cuando no conviene continuar la ejecución. Interrumpe el plazo desde la notificación. Si dura más de 60 días continuos, se debe terminar el contrato. Si la entidad no la levanta en ese plazo, sin fuerza mayor, el contratista puede demandar la resolución.",
+       "refs": [
+        "rglosncp:356",
+        "rglosncp:358",
+        "losncp:110"
+       ],
+       "guia": {
+        "titulo": "Trámite de la suspensión temporal",
+        "items": [
+         {
+          "t": "Informe técnico-económico motivado del administrador",
+          "d": "Causas, impacto temporal, medidas de custodia; en obras, con el informe previo y favorable del fiscalizador.",
+          "base": "RGLOSNCP 358 num. 1"
+         },
+         {
+          "t": "Resolución de la máxima autoridad",
+          "d": "Declara la suspensión.",
+          "base": "RGLOSNCP 358 num. 2"
+         },
+         {
+          "t": "Notificación en 3 días",
+          "d": "Al contratista y al fiscalizador.",
+          "base": "RGLOSNCP 358 num. 3"
+         },
+         {
+          "t": "Acta del estado de ejecución",
+          "d": "Avance, inventario y estado de bienes y frentes de obra.",
+          "base": "RGLOSNCP 358 num. 4"
+         },
+         {
+          "t": "Resolución de levantamiento",
+          "d": "Reanuda el plazo; se notifica en 3 días.",
+          "base": "RGLOSNCP 358 num. 5"
+         },
+         {
+          "t": "Más de 60 días",
+          "d": "Terminación del contrato, previa liquidación.",
+          "base": "RGLOSNCP 356, 358"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Diferencias en cantidades y órdenes de trabajo",
+       "resumen": "Diferencias en cantidades de obra: hasta el 5% del contrato, sin contrato complementario, con un documento suscrito por las partes y sin cambiar el objeto. Órdenes de trabajo para rubros nuevos: hasta el 2%, por costo más porcentaje, con equipo, personal y materiales aprobados antes por el fiscalizador, registros completos y certificación de fondos.",
+       "refs": [
+        "losncp:102",
+        "losncp:103",
+        "rglosncp:398",
+        "losncp:104"
+       ]
+      },
+      {
+       "titulo": "Contratos complementarios",
+       "resumen": "Proceden para ampliar, modificar o complementar una obra o servicio por causas imprevistas o técnicas, con el mismo contratista y a los precios del contrato reajustados. Los rubros nuevos se pagan a los precios referenciales de la entidad o por acuerdo. Las causas las califica la máxima autoridad con el informe del administrador. Límites: complementarios hasta el 8%. En obras, la suma de complementarios, órdenes de trabajo y diferencias no puede pasar del 15% del contrato principal (35% por excepción, con informe favorable de la Contraloría). En consultoría, hasta el 15%. No caben en la adquisición de bienes ni en las obras integrales por precio fijo o EPC.",
+       "refs": [
+        "losncp:99",
+        "losncp:100",
+        "losncp:101",
+        "losncp:104",
+        "rglosncp:398",
+        "rglosncp:399",
+        "rglosncp:401",
+        "losncp:23"
+       ],
+       "guia": {
+        "titulo": "Expediente de un contrato complementario de obra",
+        "items": [
+         {
+          "t": "Informe técnico del fiscalizador",
+          "d": "Causa imprevista o técnica, cuadro de rubros que aumentan, disminuyen, se suprimen o se crean, con planos.",
+          "base": "RGLOSNCP 401; NCI 408-18 lit. h, j"
+         },
+         {
+          "t": "Informe motivado del administrador",
+          "d": "Necesidad, porcentajes acumulados y monto.",
+          "base": "RGLOSNCP 398; LOSNCP 99"
+         },
+         {
+          "t": "APU y especificaciones de los rubros nuevos",
+          "d": "Con el informe sobre los precios referenciales de la entidad.",
+          "base": "LOSNCP 100; RGLOSNCP 401"
+         },
+         {
+          "t": "Si se supera el 15%",
+          "d": "Informe en 15 días de quienes elaboraron los estudios.",
+          "base": "LOSNCP 23; RGLOSNCP 361 num. 16"
+         },
+         {
+          "t": "Certificación presupuestaria",
+          "d": "Previa.",
+          "base": "LOSNCP 101, 104"
+         },
+         {
+          "t": "Calificación de la máxima autoridad",
+          "d": "De las causas.",
+          "base": "RGLOSNCP 398"
+         },
+         {
+          "t": "Informe de la Contraloría",
+          "d": "Solo si se busca llegar al 35%.",
+          "base": "LOSNCP 101; RGLOSNCP 399, 400, 401"
+         },
+         {
+          "t": "Suscripción, garantías adicionales y publicación",
+          "d": "",
+          "base": "LOSNCP 101; RGLOSNCP 22 num. 24"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Contratos modificatorios y adendas",
+       "resumen": "El contrato modificatorio corrige errores manifiestos de hecho, de transcripción o de cálculo cometidos de buena fe. La adenda modificatoria adecúa otros aspectos por causas imprevistas o técnicas que dificultan la ejecución, siempre de mutuo acuerdo. Ninguna de las dos puede cambiar el objeto o el alcance, aumentar el precio o el plazo, ni subsanar nulidades.",
+       "refs": [
+        "losncp:83",
+        "rglosncp:345"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "8. Recepciones",
+     "temas": [
+      {
+       "titulo": "Recepción provisional de la obra",
+       "resumen": "Al terminar la obra, el contratista pide por escrito la recepción provisional al administrador. El administrador tiene 15 días término para formalizarla o rechazarla por escrito, indicando exactamente qué corregir. El contratista tiene 10 días para subsanar, sin multa; después se le aplica multa diaria de al menos el 1 por mil de la última planilla. El fiscalizador no interviene en la recepción, pero entrega la información y coordina las pruebas finales. Si no respondes a tiempo, opera la recepción de pleno derecho a favor del contratista.",
+       "refs": [
+        "rglosncp:364",
+        "rglosncp:365",
+        "losncp:93",
+        "nci:408-28",
+        "nci:408-18",
+        "rglosncp:372"
+       ],
+       "guia": {
+        "titulo": "Pasos de la recepción provisional",
+        "items": [
+         {
+          "t": "Solicitud escrita del contratista",
+          "d": "Marca el inicio del término de 15 días.",
+          "base": "RGLOSNCP 365 num. 1"
+         },
+         {
+          "t": "Informe del fiscalizador previo a la recepción",
+          "d": "Obra terminada según planos y especificaciones, pruebas finales, planos de registro, liquidación de cantidades.",
+          "base": "NCI 408-18 lit. k, u, v; 408-27; RGLOSNCP 22 num. 30"
+         },
+         {
+          "t": "Inspección del administrador",
+          "d": "Con la comisión o los técnicos que se designen.",
+          "base": "RGLOSNCP 365"
+         },
+         {
+          "t": "Rechazo escrito y motivado (si procede)",
+          "d": "Lista precisa de observaciones; término de 10 días para corregir.",
+          "base": "RGLOSNCP 365 num. 2; 371"
+         },
+         {
+          "t": "Acta de entrega recepción provisional",
+          "d": "Con el contenido del Art. 374.",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Publicación del acta en el portal",
+          "d": "",
+          "base": "RGLOSNCP 22 num. 30"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Recepción definitiva y vicios ocultos",
+       "resumen": "Al menos 6 meses después de la última recepción provisional, el administrador coordina la recepción definitiva. Si hay observaciones, el contratista tiene 10 días para corregirlas, con multa si no lo hace. El acta definitiva incluye la liquidación final. La garantía de fiel cumplimiento se mantiene hasta la recepción definitiva. El contratista responde por vicios ocultos durante 10 años desde la recepción provisional.",
+       "refs": [
+        "rglosncp:365",
+        "losncp:94",
+        "losncp:89",
+        "rglosncp:374"
+       ]
+      },
+      {
+       "titulo": "Contenido de las actas de entrega recepción",
+       "resumen": "Las actas las suscriben el contratista y el administrador (y el guardalmacén en bienes). El contratista no puede negarse a firmar porque no está de acuerdo con la liquidación: se deja constancia de su inconformidad y la recepción se perfecciona.",
+       "refs": [
+        "rglosncp:374",
+        "losncp:94",
+        "rglosncp:373"
+       ],
+       "guia": {
+        "titulo": "Estructura del acta de entrega recepción",
+        "items": [
+         {
+          "t": "Comparecientes",
+          "d": "Contratista y administrador; guardalmacén si son bienes.",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Antecedentes",
+          "d": "Contrato, complementarios, prórrogas, suspensiones; en parciales, las recepciones anteriores.",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Condiciones generales de ejecución",
+          "d": "",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Condiciones operativas",
+          "d": "Funcionamiento, pruebas, manuales, capacitación.",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Liquidación económica",
+          "d": "Valor contratado y ejecutado, planillas pagadas, anticipo amortizado, multas, reajustes pagados y pendientes, saldos.",
+          "base": "RGLOSNCP 374; LOSNCP 94"
+         },
+         {
+          "t": "Liquidación de plazos",
+          "d": "Plazo contractual, prórrogas, suspensiones, fecha real de terminación, días de atraso.",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Constancia de la recepción",
+          "d": "",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Cumplimiento de las obligaciones contractuales",
+          "d": "",
+          "base": "RGLOSNCP 374"
+         },
+         {
+          "t": "Otras circunstancias",
+          "d": "Inconformidades, garantías por devolver, garantía técnica.",
+          "base": "RGLOSNCP 374, 373"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Recepción en bienes, servicios, consultoría e ínfima",
+       "resumen": "Bienes: el administrador y el guardalmacén reciben dentro de 10 días término desde la solicitud, en un acta única y definitiva. Servicios: el contratista avisa 2 días laborables antes de terminar y el administrador recibe dentro de 10 días. Consultoría: el administrador revisa el informe final en 15 días (de 5 a 30 según los TDR), el consultor corrige en 15 días y luego se firma el acta. Ínfima cuantía: basta un acta que diga que se recibió a entera satisfacción.",
+       "refs": [
+        "rglosncp:366",
+        "rglosncp:367",
+        "rglosncp:369",
+        "rglosncp:370",
+        "losncp:93"
+       ]
+      },
+      {
+       "titulo": "Recepción presunta o de pleno derecho",
+       "resumen": "Si la entidad no responde en los términos fijados, el contratista puede obtener la recepción de pleno derecho ante un notario o un juez, con los mismos efectos de una recepción normal. Los servidores que la causen responden personalmente. A la inversa, si el contratista no pide la recepción o no firma el acta dentro de 10 días desde el requerimiento, la máxima autoridad declara la recepción presunta a favor de la entidad.",
+       "refs": [
+        "losncp:93",
+        "rglosncp:372",
+        "rglosncp:373"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "9. Garantías",
+     "temas": [
+      {
+       "titulo": "Vigencia, renovación y devolución de garantías",
+       "resumen": "La garantía de fiel cumplimiento rige hasta la recepción definitiva. La de buen uso del anticipo se reduce a medida que se amortiza y rige hasta su total amortización. La técnica rige desde la entrega recepción por el plazo del contrato. Tesorería controla los vencimientos y coordina con el administrador su renovación o ejecución. Cumplidos los requisitos, se devuelven de inmediato. No se exigen las de fiel cumplimiento ni de anticipo en contratos interadministrativos, salvo excepciones.",
+       "refs": [
+        "losncp:85",
+        "losncp:86",
+        "losncp:87",
+        "losncp:89",
+        "rglosncp:346",
+        "rglosncp:347",
+        "rglosncp:349",
+        "nci:403-12"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "10. Terminación del contrato",
+     "temas": [
+      {
+       "titulo": "Formas de terminación",
+       "resumen": "El contrato termina por cumplimiento, por mutuo acuerdo, por sentencia o laudo, por terminación unilateral de la entidad, por colusión comprobada, o por muerte o disolución del contratista. La terminación no extingue por sí sola las obligaciones: solo la liquidación y el pago efectivo de los valores liquidados ponen fin al negocio jurídico.",
+       "refs": [
+        "losncp:106",
+        "losncp:94",
+        "losncp:95",
+        "rglosncp:414",
+        "rglosncp:411",
+        "rglosncp:412"
+       ]
+      },
+      {
+       "titulo": "Terminación por mutuo acuerdo",
+       "resumen": "Procede cuando, por causas imprevistas, técnicas, económicas o de fuerza mayor, no es posible o conveniente continuar. El administrador elabora el informe, la máxima autoridad lo autoriza y las partes firman el acuerdo con la liquidación técnica, económica y de plazos. Si no hay acuerdo en la liquidación, igual se termina. Lo pendiente puede contratarse de forma directa, pero no con el mismo contratista, en máximo 2 meses.",
+       "refs": [
+        "losncp:107",
+        "rglosncp:407"
+       ]
+      },
+      {
+       "titulo": "Terminación unilateral: causales y procedimiento",
+       "resumen": "Causales: incumplimiento; quiebra; multas que superan la garantía de fiel cumplimiento; suspensión de trabajos por el contratista por más de 60 días; contrato contra prohibición legal; información falsa; cambios no notificados en su propiedad; y otras del contrato. Es el acto más impugnado, por lo que el procedimiento debe seguirse al pie de la letra.",
+       "refs": [
+        "losncp:108",
+        "losncp:109",
+        "rglosncp:408",
+        "rglosncp:409",
+        "rglosncp:410",
+        "rglosncp:371"
+       ],
+       "guia": {
+        "titulo": "Pasos de la terminación unilateral",
+        "items": [
+         {
+          "t": "Informes técnico y económico (y jurídico)",
+          "d": "Del administrador, con el fiscalizador en obras: incumplimientos concretos, avance físico, valores pagados, anticipo por amortizar.",
+          "base": "LOSNCP 109; RGLOSNCP 371; 22 num. 31"
+         },
+         {
+          "t": "Notificación de la intención de terminar",
+          "d": "Con 10 días término de anticipación, junto con los informes, señalando el incumplimiento y advirtiendo que debe remediarlo.",
+          "base": "LOSNCP 109"
+         },
+         {
+          "t": "Evaluación de la respuesta",
+          "d": "Si justifica o remedia, no se termina.",
+          "base": "LOSNCP 109"
+         },
+         {
+          "t": "Resolución de la máxima autoridad",
+          "d": "Dentro de un mes; con los requisitos del Art. 99 del COA, avance físico, liquidación financiera y contable, y declaratoria de contratista incumplido.",
+          "base": "LOSNCP 109; RGLOSNCP 409, 410"
+         },
+         {
+          "t": "Notificación al contratista y a la aseguradora o banco",
+          "d": "Pago en 10 días; si no paga, ejecución de las garantías con intereses.",
+          "base": "RGLOSNCP 410"
+         },
+         {
+          "t": "Publicación y registro de incumplido",
+          "d": "En el portal; envío al SERCOP en 5 días para la suspensión del RUP por 5 años.",
+          "base": "RGLOSNCP 409, 415; LOSNCP 111"
+         },
+         {
+          "t": "Nueva contratación",
+          "d": "Directa, del saldo pendiente.",
+          "base": "LOSNCP 109"
+         }
+        ],
+        "nota": "Las multas notificadas a tiempo se siguen calculando hasta la resolución (RGLOSNCP 376)."
+       }
+      },
+      {
+       "titulo": "Terminación por causas imputables a la entidad",
+       "resumen": "El contratista puede demandar la resolución del contrato si la entidad incumple por más de 60 días, si suspende los trabajos más de 60 días sin fuerza mayor, si los diseños son inejecutables, o si la entidad no aceptó terminar por mutuo acuerdo ante causas imprevistas. Mientras el anticipo no esté devengado, la entidad no está en mora.",
+       "refs": [
+        "losncp:110",
+        "rglosncp:358"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "11. Portal de Compras Públicas y cierre",
+     "temas": [
+      {
+       "titulo": "Qué publicar en el portal durante la ejecución",
+       "resumen": "El administrador es el usuario responsable de la fase contractual en el portal: el creador del proceso debe habilitarlo. La información se publica preferentemente en el momento en que se genera. Lo registrado en el portal tiene plena validez jurídica y valor probatorio.",
+       "refs": [
+        "rglosncp:22",
+        "rglosncp:17",
+        "rglosncp:361",
+        "rglosncp:360"
+       ],
+       "guia": {
+        "titulo": "Información relevante de la fase contractual (RGLOSNCP Art. 22)",
+        "items": [
+         {
+          "t": "Contrato y garantías",
+          "d": "Con la protocolización si aplica.",
+          "base": "num. 22, 23"
+         },
+         {
+          "t": "Complementarios, modificatorios y adendas",
+          "d": "",
+          "base": "num. 24"
+         },
+         {
+          "t": "Autorización de subcontratación",
+          "d": "",
+          "base": "num. 25"
+         },
+         {
+          "t": "Suspensiones y prórrogas",
+          "d": "Actas y documentos.",
+          "base": "num. 26"
+         },
+         {
+          "t": "Multas",
+          "d": "Comunicaciones y actos de imposición.",
+          "base": "num. 27"
+         },
+         {
+          "t": "Cronogramas de ejecución y de pagos",
+          "d": "",
+          "base": "num. 28"
+         },
+         {
+          "t": "Comprobantes de pago",
+          "d": "",
+          "base": "num. 29"
+         },
+         {
+          "t": "Informes previos a la recepción y actas",
+          "d": "Provisional y definitiva; o actos de terminación.",
+          "base": "num. 30"
+         },
+         {
+          "t": "Terminación unilateral",
+          "d": "Informes, notificaciones y resolución.",
+          "base": "num. 31"
+         },
+         {
+          "t": "Terminación por mutuo acuerdo",
+          "d": "Acuerdo e informes.",
+          "base": "num. 32"
+         },
+         {
+          "t": "Obras",
+          "d": "Orden de inicio, órdenes de cambio, diferencias de cantidades, rubros nuevos, certificaciones y decisiones de la JRD.",
+          "base": "num. 34"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Cierre del proceso en el portal",
+       "resumen": "El proceso se cierra en el portal cuando se ha publicado la información de toda la fase contractual, en especial el acta de entrega recepción definitiva (o el acto de terminación) con la liquidación. Los pasos operativos están en los manuales de usuario del SERCOP para la fase contractual. Si los responsables ya no trabajan en la entidad, la máxima autoridad designa a un servidor para el cierre administrativo, que puede reponer el expediente con copias certificadas. Si falta documentación, informa a los órganos de control. Un proceso abierto indefinidamente es una observación recurrente de auditoría.",
+       "refs": [
+        "rglosncp:17",
+        "rglosncp:22",
+        "rglosncp:361",
+        "losncp:34",
+        "losncp:95"
+       ],
+       "guia": {
+        "titulo": "Lista de control de cierre",
+        "items": [
+         {
+          "t": "Acta de entrega recepción definitiva",
+          "d": "Firmada y con la liquidación económica y de plazos.",
+          "base": "RGLOSNCP 365, 374; LOSNCP 94"
+         },
+         {
+          "t": "Liquidación pagada",
+          "d": "Saldos, reajustes definitivos y multas.",
+          "base": "LOSNCP 95; RGLOSNCP 386"
+         },
+         {
+          "t": "Devolución de garantías",
+          "d": "Excepto la técnica.",
+          "base": "LOSNCP 89; RGLOSNCP 346"
+         },
+         {
+          "t": "Planos de registro y manuales",
+          "d": "Entregados a la unidad de operación y mantenimiento.",
+          "base": "NCI 408-27, 408-29"
+         },
+         {
+          "t": "Publicación de la fase contractual completa",
+          "d": "Revisa que no falte ningún documento del Art. 22.",
+          "base": "RGLOSNCP 22"
+         },
+         {
+          "t": "Registro del acta y finalización en el portal",
+          "d": "Según el manual de usuario del SERCOP.",
+          "base": "RGLOSNCP 361 num. 14"
+         },
+         {
+          "t": "Expediente físico y electrónico",
+          "d": "Completo y archivado para auditoría.",
+          "base": "LOSNCP 34; RGLOSNCP 46"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Expediente del contrato para auditoría",
+       "resumen": "Cada contratación tiene un expediente físico y uno electrónico, con todos los hechos relevantes: pagos, complementarios, terminación, garantías, multas, sanciones y recepciones. El administrador lo organiza. Es lo primero que pide la Contraloría y lo único con lo que podrás defender tus decisiones.",
+       "refs": [
+        "losncp:34",
+        "losncp:81",
+        "rglosncp:46",
+        "rglosncp:361"
+       ]
+      },
+      {
+       "titulo": "Después de la obra: operación, mantenimiento y evaluación",
+       "resumen": "Al terminar, el administrador entrega los planos de registro y la información a la unidad que operará la obra. Durante la operación se evalúa si se obtienen los beneficios previstos (evaluación ex post), cuyos resultados sirven para futuros proyectos. El SERCOP también evalúa ex post las contrataciones con fines estadísticos.",
+       "refs": [
+        "nci:408-27",
+        "nci:408-29",
+        "nci:408-32",
+        "rglosncp:428"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "12. Controversias, responsabilidades y errores frecuentes",
+     "temas": [
+      {
+       "titulo": "Solución de controversias",
+       "resumen": "Los actos de la fase de ejecución (multas, negativa de prórroga, instrucciones técnicas) pueden apelarse ante la entidad según el COA. No cabe apelación contra actos de la máxima autoridad. En obras se puede acudir a la Junta de Resolución de Disputas, cuyas decisiones son vinculantes y que no suspende el contrato. También caben la mediación y el arbitraje si están pactados.",
+       "refs": [
+        "losncp:116",
+        "losncp:117",
+        "rglosncp:421",
+        "rglosncp:422",
+        "rglosncp:424"
+       ]
+      },
+      {
+       "titulo": "Responsabilidades del administrador y del fiscalizador",
+       "resumen": "El administrador y el fiscalizador responden administrativa, civil y penalmente por la ejecución. El administrador responde por sus actuaciones administrativas y no por la ejecución técnica, salvo que exceda sus atribuciones. Retener pagos indebidamente, dejar operar una recepción presunta por no responder, o imponer multas sin procedimiento generan responsabilidad personal.",
+       "refs": [
+        "losncp:92",
+        "losncp:81",
+        "losncp:112",
+        "losncp:114",
+        "rglosncp:372",
+        "rglosncp:362"
+       ]
+      },
+      {
+       "titulo": "Errores frecuentes en la administración y fiscalización",
+       "resumen": "1) Dar instrucciones verbales: todo por escrito. 2) No responder en 10 días: genera responsabilidad y, en recepciones, la recepción presunta. 3) Multas sin informe, sin derecho a defensa o fuera de plazo: son nulas. 4) Aprobar planillas sin respaldos de medición, ensayos o IESS. 5) Libro de obra incompleto o sin firmas. 6) Prórrogas por lluvia sin registro en el libro. 7) Pedir a la fiscalización que firme actas de recepción, lo cual está prohibido. 8) Cambios al objeto mediante adendas o prórrogas. 9) Superar los porcentajes de cambios sin los estudios ni el informe de la Contraloría. 10) No verificar el uso del anticipo. 11) No publicar en el portal o dejar procesos sin cerrar.",
+       "refs": [
+        "losncp:81",
+        "rglosncp:363",
+        "rglosncp:376",
+        "nci:408-17",
+        "nci:408-20",
+        "nci:408-24",
+        "rglosncp:364",
+        "losncp:83",
+        "losncp:101",
+        "rglosncp:361",
+        "rglosncp:22"
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

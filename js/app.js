@@ -1560,7 +1560,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 17 (7-dic-2026)';
+  const VERSION_APP = 'Versión 18 (7-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
