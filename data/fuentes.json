@@ -3618,6 +3618,1707 @@
      ]
     }
    ]
+  },
+  {
+   "id": "ofertas",
+   "sigla": "OFE",
+   "titulo": "Ofertas: presentación y revisión",
+   "corto": "Ofertas",
+   "descripcion": "Guía completa para presentar ofertas como proveedor y para revisarlas como comisión técnica o responsable: requisitos para participar (RUP, inhabilidades, firma electrónica, integridad, consorcios y preferencias), lectura del pliego y plazos, patrimonio y experiencia exigibles con sus tablas, armado de la oferta, qué presentar y qué revisar en ínfima cuantía, subasta inversa, licitación, consultoría y feria inclusiva, convalidación de errores, causas de rechazo y descalificación, informe de recomendación, adjudicación, firma del contrato, reclamos y recursos. Según la LOSNCP reformada (2025), el RGLOSNCP con las reformas del Decreto 461 (2026) y el COA.",
+   "pregunta": "¿Qué errores de mi oferta se pueden convalidar y cuáles hacen que me descalifiquen?",
+   "placeholder": "Buscar: convalidación, RUP, experiencia, patrimonio, puja, consorcio…",
+   "documentos": [
+    "losncp",
+    "rglosncp",
+    "coa"
+   ],
+   "patronNovedades": "ofertas?|oferentes?|pliegos?|convalidaci[oó]n|registro [uú]nico de proveedores|\\bRUP\\b|subasta inversa|licitaci[oó]n|concurso p[uú]blico|feria inclusiva|[ií]nfima cuant[ií]a|perfil de integridad|m[aá]rgenes? de preferencia|producci[oó]n nacional|\\bSERCOP\\b|LOSNCP",
+   "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|talento humano|estatuto org[aá]nico|se designa|disuelt|liquidad[ao]|deport|\\bclub\\b|oferta acad[eé]mica|oferta de empleo",
+   "pendientes": [
+    {
+     "desde": "2026-07-31",
+     "patron": "(modelos? de pliegos?|formularios?|perfil de integridad)[^.]{0,120}(SERCOP|contrataci[oó]n p[uú]blica)",
+     "titulo": "Modelos de pliegos y formulario de perfil de integridad",
+     "texto": "La reforma del Decreto 461 (2026) exige el formulario de perfil de integridad del proveedor y remite a los modelos obligatorios de pliegos del SERCOP. Cuando el SERCOP publique en el Registro Oficial nuevos modelos o el formato del perfil de integridad, aparecerán aquí."
+    },
+    {
+     "desde": "2026-07-31",
+     "patron": "m[aá]rgenes? de preferencia|umbrales? de producci[oó]n nacional",
+     "titulo": "Márgenes de preferencia y umbrales de producción nacional",
+     "texto": "Los márgenes de preferencia y los umbrales de producción nacional por CPC los fija el SERCOP (RGLOSNCP 49 y 258). Si se publica una resolución que los actualice, aparecerá aquí."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "SERCOP",
+     "titulo": "Portal de Compras Públicas (SOCE)",
+     "url": "https://www.compraspublicas.gob.ec/",
+     "nota": "Búsqueda de procesos, preguntas, presentación de ofertas, reclamos y consulta del RUP."
+    },
+    {
+     "sigla": "MODELOS",
+     "titulo": "Normativa y modelos de pliegos del SERCOP",
+     "url": "https://portal.compraspublicas.gob.ec/sercop/",
+     "nota": "Modelos obligatorios de pliegos y formularios vigentes por procedimiento."
+    },
+    {
+     "sigla": "SUPERCIAS",
+     "titulo": "Superintendencia de Compañías: beneficiario final",
+     "url": "https://www.supercias.gob.ec/",
+     "nota": "Consulta de socios, accionistas y beneficiario final."
+    },
+    {
+     "sigla": "FIRMA",
+     "titulo": "FirmaEC: validación de firmas electrónicas",
+     "url": "https://www.firmadigital.gob.ec/",
+     "nota": "Aplicativo oficial para firmar y validar documentos."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Antes de ofertar: requisitos para participar",
+     "temas": [
+      {
+       "titulo": "RUP: inscripción, habilitación y cuándo te lo verifican",
+       "resumen": "Para ofertar debes estar inscrito y habilitado en el Registro Único de Proveedores (RUP); si ofertas en compromiso de consorcio, cada integrante debe estarlo. La entidad solo puede verificar tu estado en el RUP en tres momentos: en la apertura de ofertas (si no estás habilitado te rechazan sin convalidación), en la adjudicación (si ya no lo estás, adjudican al siguiente) y en la suscripción del contrato (si no lo estás, te declaran adjudicatario fallido). No pueden rechazarte por estar inhabilitado en otro momento. Lo mismo aplica a los socios o accionistas mayoritarios de una persona jurídica. Tu RUP puede estar habilitado, suspendido o cancelado: suspendido o cancelado no puedes recibir invitaciones ni ofertar. Debes actualizar cualquier cambio en 10 días o te suspenden. La ínfima cuantía no exige RUP.",
+       "refs": [
+        "losncp:17",
+        "losncp:18",
+        "losncp:19",
+        "losncp:20",
+        "rglosncp:26",
+        "rglosncp:27",
+        "rglosncp:32",
+        "rglosncp:34",
+        "rglosncp:35"
+       ],
+       "guia": {
+        "titulo": "Lista de control del RUP antes de cada oferta",
+        "items": [
+         {
+          "t": "Estado «Habilitado»",
+          "d": "Revisa tu estado el día de la presentación y el de la apertura. Si eres persona jurídica, revisa también el de tus socios o accionistas mayoritarios (51% o más).",
+          "base": "RGLOSNCP 26 y 35; RGLOSNCP 3 num. 1"
+         },
+         {
+          "t": "Consorcio",
+          "d": "Todos los integrantes del compromiso de consorcio deben estar habilitados.",
+          "base": "LOSNCP 19; RGLOSNCP 26 y 29"
+         },
+         {
+          "t": "Información actualizada",
+          "d": "Cualquier cambio (representante, domicilio, socios, actividad del RUC) se actualiza en 10 días; si no, te suspenden hasta que actualices.",
+          "base": "LOSNCP 19; RGLOSNCP 32 y 34"
+         },
+         {
+          "t": "Obligaciones al día",
+          "d": "SRI, IESS, Superintendencias y obligaciones con el SERCOP: deber valores en firme es causa de suspensión.",
+          "base": "LOSNCP 20 num. 4"
+         },
+         {
+          "t": "Categorías de preferencia",
+          "d": "Si quieres una preferencia (MIPYME, AEPS, artesano, productor nacional, joven, mujer emprendedora), debes constar en esa categoría del RUP.",
+          "base": "RGLOSNCP 28 num. 3 y 48"
+         },
+         {
+          "t": "Códigos CPC",
+          "d": "Elige los CPC a 5 dígitos que correspondan a las actividades de tu RUC. La entidad no puede descalificarte por no tener un CPC específico.",
+          "base": "RGLOSNCP 30"
+         }
+        ],
+        "nota": "La entidad tampoco puede pedirte en la oferta documentos que ya están en el RUP ni los de tu identificación (RGLOSNCP 32; LOSNCP 18)."
+       }
+      },
+      {
+       "titulo": "Inhabilidades: quién no puede contratar con el Estado",
+       "resumen": "Antes de ofertar verifica que ni tú ni tus socios mayoritarios estén inhabilitados. Inhabilidades generales: incapacidades del Código Civil; Presidente, Vicepresidente, ministros, legisladores, prefectos, alcaldes, autoridades de entidades contratantes y sus cónyuges y parientes hasta el cuarto grado de consanguinidad y segundo de afinidad; servidores que intervinieron en el procedimiento o tienen información privilegiada; suspendidos en el RUP; deudores morosos del Estado. Inhabilidades especiales frente a la entidad: consejeros, concejales y vocales parroquiales en su jurisdicción y sus parientes; quienes hicieron los estudios, diseños o especificaciones (salvo fiscalización o actualización de estudios); miembros de la comisión técnica y sus parientes; servidores de la fase preparatoria o precontractual y sus parientes; quienes elaboraron o aprobaron los pliegos; y los oferentes vinculados. Si se comprueba la intervención de un oferente inhábil, queda eliminado sin derecho a reclamo.",
+       "refs": [
+        "losncp:75",
+        "losncp:76",
+        "rglosncp:337",
+        "rglosncp:338",
+        "rglosncp:35",
+        "losncp:77"
+       ],
+       "guia": {
+        "titulo": "Autoverificación de inhabilidades (oferente) o verificación (comisión)",
+        "items": [
+         {
+          "t": "¿Hiciste los estudios, diseños o especificaciones?",
+          "d": "Si tú o una empresa vinculada elaboró los estudios o las especificaciones de esta contratación, no puedes ofertar, salvo que el contrato sea de fiscalización, supervisión o actualización de esos estudios.",
+          "base": "LOSNCP 76 num. 2"
+         },
+         {
+          "t": "¿Parentesco con autoridades o con la comisión?",
+          "d": "Cónyuge o parientes hasta el 4.º grado de consanguinidad o 2.º de afinidad de la autoridad de la entidad, de los miembros de la comisión técnica o de los servidores que intervinieron.",
+          "base": "LOSNCP 75 num. 2; 76 num. 3 y 4"
+         },
+         {
+          "t": "¿Eres o fuiste servidor de la entidad en este proceso?",
+          "d": "Aunque hayas renunciado, si interviniste en la fase preparatoria o precontractual y puedes resultar favorecido, estás inhabilitado (también tus empresas y parientes).",
+          "base": "LOSNCP 75 num. 3; 76 num. 4"
+         },
+         {
+          "t": "Socios mayoritarios",
+          "d": "La entidad revisa también a los socios o accionistas con el 51% o más de la persona jurídica oferente.",
+          "base": "RGLOSNCP 337"
+         },
+         {
+          "t": "Deudores morosos",
+          "d": "Solo cuentan los que constan como morosos en el RUP por interoperabilidad.",
+          "base": "RGLOSNCP 337; LOSNCP 75 num. 6"
+         },
+         {
+          "t": "Consecuencia",
+          "d": "Oferente inhábil: queda eliminado del proceso sin derecho a reclamo; si llega a firmar, la entidad puede terminar el contrato sin indemnización.",
+          "base": "LOSNCP 76 último inciso; 77"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Firma electrónica: qué se firma y cómo",
+       "resumen": "Las ofertas se firman electrónicamente con un certificado vigente emitido por una entidad acreditada. Bastará con firmar los formularios del modelo de pliego. Los anexos y la documentación de respaldo se digitalizan y basta tu firma electrónica en el último documento del archivo; esa firma implica que declaras que todo es auténtico y veraz. Un documento que ya trae la firma electrónica de un tercero (por ejemplo un certificado) no se debe consolidar con otros archivos para volverlo a firmar: cualquier modificación invalida la firma del tercero. Si la entidad puede verificar el documento en un repositorio web oficial, no necesita tu firma. En la feria inclusiva se admite firma manuscrita, y en la ínfima cuantía la firma electrónica es discrecional. Si firmaste con un certificado no autorizado, o te faltó firmar un anexo, es un error convalidable; pero no firmar el formulario único de la oferta es un error no convalidable.",
+       "refs": [
+        "rglosncp:41",
+        "rglosncp:42",
+        "rglosncp:43",
+        "rglosncp:44",
+        "rglosncp:47",
+        "rglosncp:100",
+        "rglosncp:102"
+       ]
+      },
+      {
+       "titulo": "Integridad, origen de recursos y beneficiario final",
+       "resumen": "Con la reforma de 2025-2026 la integridad del proveedor es un requisito central. Al ofertar debes: declarar el origen lícito de tus recursos y la nómina de socios o accionistas (hasta llegar a personas naturales); declarar el beneficiario final en el formulario de la oferta; y presentar el formulario de perfil de integridad del proveedor. No presentar el perfil de integridad, o presentarlo con errores, omisiones o sin firma, es causa de rechazo y no se puede convalidar. En cambio, la omisión o error en el beneficiario final sí es convalidable. Antes de firmar el contrato, el adjudicatario presenta una declaración juramentada de integridad ante notario. Todos los proveedores del RUP están sujetos al acuerdo de integridad y a las normas de cumplimiento (no ofrecer beneficios a servidores, presentar ofertas independientes, no tener conflictos de intereses).",
+       "refs": [
+        "rglosncp:86",
+        "rglosncp:87",
+        "rglosncp:99",
+        "rglosncp:102",
+        "rglosncp:104",
+        "rglosncp:343",
+        "rglosncp:33",
+        "rglosncp:53",
+        "losncp:82"
+       ],
+       "guia": {
+        "titulo": "Documentos de integridad que no pueden faltar",
+        "items": [
+         {
+          "t": "Formulario de perfil de integridad del proveedor",
+          "d": "Obligatorio, completo y firmado. Si falta, tiene errores u omisiones o no está firmado, la oferta se rechaza y no hay convalidación.",
+          "base": "RGLOSNCP 99, 102 num. 3 y 104"
+         },
+         {
+          "t": "Declaración de origen lícito de recursos y nómina de socios",
+          "d": "Identifica a los socios o accionistas mayoritarios y, si son personas jurídicas, a los suyos, hasta llegar a personas naturales. No aplica a entidades públicas, empresas que cotizan en bolsa ni personas naturales.",
+          "base": "RGLOSNCP 86"
+         },
+         {
+          "t": "Beneficiario final (en el formulario de la oferta)",
+          "d": "Aceptas que el beneficiario final es el que consta en la herramienta de la Superintendencia de Compañías (persona jurídica) o tú mismo (persona natural). Si consideras que es otro, lo detallas. Su omisión o error sí es convalidable.",
+          "base": "RGLOSNCP 87"
+         },
+         {
+          "t": "Declaración juramentada de integridad (solo el adjudicatario)",
+          "d": "Ante notario, como requisito previo a firmar el contrato.",
+          "base": "RGLOSNCP 343 num. 3"
+         },
+         {
+          "t": "Certificado de cumplimiento UAFE (solo en ejecución)",
+          "d": "Si tu actividad está sujeta a reporte de la UAFE, lo presentas dentro de 30 días de firmado el contrato. No se exige en la oferta.",
+          "base": "RGLOSNCP 53 num. 9 y 60"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Ofertar en consorcio o compromiso de consorcio",
+       "resumen": "Puedes ofertar solo o con otros proveedores mediante compromiso de consorcio. El consorcio no es una persona jurídica: todos responden de forma solidaria e indivisible por la oferta y el contrato. Para calificar se suman los patrimonios y la experiencia de los partícipes; todos deben cumplir el tiempo de existencia legal; la preferencia por tamaño se asigna según el partícipe de mayor tamaño; y la de localidad, si el de mayor participación, que además es procurador común, está domiciliado en el lugar. No se puede ofertar en consorcio cuando la invitación es directa a proveedores específicos, salvo que todos los miembros hayan sido invitados. Si resultas adjudicado, tienes hasta 30 días desde que la adjudicación causa estado para protocolizar el consorcio por escritura pública y firmar el contrato.",
+       "refs": [
+        "losncp:25",
+        "rglosncp:54",
+        "rglosncp:55",
+        "rglosncp:56",
+        "rglosncp:57",
+        "rglosncp:58",
+        "rglosncp:95",
+        "rglosncp:342"
+       ],
+       "guia": {
+        "titulo": "Formulario de compromiso de consorcio: contenido obligatorio",
+        "items": [
+         {
+          "t": "Partícipes",
+          "d": "Identificación, domicilio y lugar de notificaciones de cada uno, con su capacidad y representación.",
+          "base": "RGLOSNCP 56 num. 1"
+         },
+         {
+          "t": "Procurador común",
+          "d": "Uno de los consorciados, con poder suficiente para la fase precontractual.",
+          "base": "RGLOSNCP 56 num. 2; 55 num. 6"
+         },
+         {
+          "t": "Aportes valorados",
+          "d": "En dinero, en especie o intangibles.",
+          "base": "RGLOSNCP 56 num. 3"
+         },
+         {
+          "t": "Obligaciones en la ejecución",
+          "d": "Qué hará cada parte si resultan adjudicados.",
+          "base": "RGLOSNCP 56 num. 4"
+         },
+         {
+          "t": "Porcentaje de participación",
+          "d": "De cada consorciado.",
+          "base": "RGLOSNCP 56 num. 5"
+         },
+         {
+          "t": "Código del procedimiento",
+          "d": "Identificación precisa del proceso en el que participan.",
+          "base": "RGLOSNCP 56 num. 6"
+         },
+         {
+          "t": "Responsabilidad solidaria e indivisible",
+          "d": "Con renuncia a los beneficios de orden y excusión.",
+          "base": "RGLOSNCP 56 num. 7"
+         },
+         {
+          "t": "Obligación y plazo",
+          "d": "Compromiso de constituir el consorcio en el plazo de la norma o del pliego; vigencia que cubra la fase precontractual hasta la escritura y 90 días más.",
+          "base": "RGLOSNCP 56 num. 8 y 9"
+         }
+        ],
+        "nota": "Al adjudicarse: escritura pública del consorcio (con objeto exclusivo y plazo igual al del contrato más 90 días), RUC del consorcio, formulario de registro en el RUP y acuerdo de responsabilidad firmados por el procurador común (RGLOSNCP 57)."
+       }
+      },
+      {
+       "titulo": "Preferencias: cuáles hay y cómo acceder",
+       "resumen": "La Ley prioriza a los actores de la economía popular y solidaria, artesanos, micro y pequeñas empresas, agricultura familiar campesina y emprendimientos de mujeres; luego a las medianas empresas. El Reglamento reconoce 17 preferencias: subcontratación preferente y desagregación tecnológica en licitación de obras de 1 millón o más; margen para microempresas y profesionales individuales en licitación de obras de hasta USD 100.000; y preferencias por localidad, producción nacional, MIPYMES, AEPS, artesanos, agricultura familiar, jóvenes, mujeres emprendedoras, integridad del proveedor, Amazonía, Galápagos, Esmeraldas y Manabí, economía circular y economía de los conocimientos, en licitación, subasta y consultoría. Cada proveedor recibe una sola preferencia, la más ventajosa. Para acceder debes constar en la categoría correspondiente del RUP. Eres proveedor local si tienes domicilio en el cantón o provincia de ejecución desde al menos 6 meses antes de la convocatoria. En subasta inversa la preferencia se aplica como un precio ajustado para comparar, sin cambiar tu precio real. Declarar falsamente una condición de preferencia se sanciona.",
+       "refs": [
+        "losncp:35",
+        "losncp:36",
+        "losncp:37",
+        "rglosncp:48",
+        "rglosncp:49",
+        "rglosncp:50",
+        "rglosncp:51",
+        "rglosncp:258",
+        "rglosncp:266",
+        "rglosncp:268"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "2. Leer el pliego y preguntar a tiempo",
+     "temas": [
+      {
+       "titulo": "Qué revisar en el pliego antes de decidir ofertar",
+       "resumen": "El pliego contiene todo lo necesario para participar: convocatoria, presupuesto referencial, requisitos mínimos, especificaciones técnicas o términos de referencia, cronograma, parámetros de calificación y metodología, tipo de adjudicación, multas, proyecto de contrato, subcontratación, forma de pago, garantías y solución de controversias. Las condiciones del pliego no pueden contradecir los modelos del SERCOP ni la Ley; si lo hacen, se tienen por no escritas. Los requisitos mínimos deben estar motivados y no pueden limitar la concurrencia. Lee el pliego completo antes de la fecha límite de preguntas: es tu única oportunidad de pedir aclaraciones o cambios, porque si no preguntas no podrás reclamar después sobre el pliego.",
+       "refs": [
+        "losncp:26",
+        "losncp:28",
+        "rglosncp:80",
+        "rglosncp:82",
+        "rglosncp:83",
+        "rglosncp:84"
+       ],
+       "guia": {
+        "titulo": "Lista de lectura del pliego (oferente)",
+        "items": [
+         {
+          "t": "Objeto, CPC y presupuesto referencial",
+          "d": "¿Puedes cumplir todo el objeto? El presupuesto referencial no incluye impuestos.",
+          "base": "RGLOSNCP 72, 75 y 83"
+         },
+         {
+          "t": "Cronograma",
+          "d": "Anota la fecha límite de preguntas, de entrega de ofertas, de convalidación y de adjudicación.",
+          "base": "RGLOSNCP 83 num. 5"
+         },
+         {
+          "t": "Requisitos mínimos (cumple / no cumple)",
+          "d": "Son los que te pueden descalificar. Verifica que cada uno esté motivado y sea proporcional.",
+          "base": "LOSNCP 26; RGLOSNCP 104"
+         },
+         {
+          "t": "Parámetros por puntaje",
+          "d": "No te pueden descalificar, pero definen quién gana. Prepara tu mejor puntaje.",
+          "base": "RGLOSNCP 104 y 265"
+         },
+         {
+          "t": "Experiencia, patrimonio e índices",
+          "d": "Compara lo exigido con los topes del Reglamento (tablas de los Arts. 93 y 106).",
+          "base": "RGLOSNCP 93, 94 y 106"
+         },
+         {
+          "t": "Especificaciones técnicas o TDR",
+          "d": "No deben citar marcas sin «o equivalente» ni exigir lo que la industria nacional no puede cumplir sin motivación.",
+          "base": "RGLOSNCP 77, 78 y 82"
+         },
+         {
+          "t": "Forma de pago, anticipo y garantías",
+          "d": "Calcula tu flujo de caja y el costo de las pólizas.",
+          "base": "RGLOSNCP 83 num. 11 y 12; LOSNCP 85 y 86"
+         },
+         {
+          "t": "Multas y proyecto de contrato",
+          "d": "Revisa el coeficiente de multas y las obligaciones que asumirás.",
+          "base": "RGLOSNCP 83 num. 8 y 9"
+         },
+         {
+          "t": "Cobro por el pliego",
+          "d": "Solo puede cobrarse al adjudicado el costo de reproducción, nunca un porcentaje del presupuesto ni derechos de inscripción.",
+          "base": "LOSNCP 28; RGLOSNCP 82"
+         }
+        ],
+        "nota": "Si encuentras una condición restrictiva o contradictoria, pregúntala formalmente en el Portal: es la base para reclamar luego."
+       }
+      },
+      {
+       "titulo": "Preguntas, respuestas y aclaraciones: plazos y efectos",
+       "resumen": "Las preguntas se formulan solo por el Portal, dentro del término que fija el pliego, que no puede ser menor a 2 días (presupuesto de más de USD 10.000 hasta 100.000), 4 días (de más de 100.000 hasta 500.000) o 6 días (más de 500.000), contados desde la convocatoria. La comisión o el responsable responde en un término de 2 a 6 días desde el cierre de preguntas. Las respuestas y aclaraciones pueden modificar el pliego, pero nunca el objeto, el plazo ni el presupuesto referencial, y se notifican a todos. La entidad debe dar respuestas claras y motivadas: remitirse al pliego no cuenta como respuesta. Si usas la sección de preguntas para reclamar o denunciar, la entidad debe responderte de forma motivada. Quien no pregunta en esta etapa no puede reclamar después sobre el pliego.",
+       "refs": [
+        "losncp:28",
+        "rglosncp:90",
+        "rglosncp:91",
+        "rglosncp:92",
+        "rglosncp:97",
+        "coa:159"
+       ],
+       "guia": {
+        "titulo": "Términos mínimos del procedimiento según el presupuesto referencial",
+        "items": [
+         {
+          "t": "Preguntas (desde la convocatoria)",
+          "d": "Más de USD 10.000 hasta 100.000: 2 días · más de 100.000 hasta 500.000: 4 días · más de 500.000: 6 días.",
+          "base": "RGLOSNCP 91 (tabla, R.O. 153-9S, 28-oct-2025)"
+         },
+         {
+          "t": "Respuestas y aclaraciones",
+          "d": "Mínimo 2 y máximo 6 días desde la fecha límite de preguntas.",
+          "base": "RGLOSNCP 91"
+         },
+         {
+          "t": "Entrega de ofertas (desde el cierre de respuestas)",
+          "d": "Más de USD 10.000 hasta 100.000: no menos de 2 días · más de 100.000 hasta 500.000: 4 días · más de 500.000 hasta 1.000.000: 6 días · desde 1.000.000: 10 días.",
+          "base": "RGLOSNCP 96 (tabla, R.O. 153-9S, 28-oct-2025)"
+         },
+         {
+          "t": "Consultoría (concurso público)",
+          "d": "Ofertas técnica y económica simultáneas entre 15 y 30 días hábiles desde la publicación.",
+          "base": "RGLOSNCP 168"
+         },
+         {
+          "t": "Apertura",
+          "d": "Una hora después del cierre de recepción.",
+          "base": "RGLOSNCP 98"
+         },
+         {
+          "t": "Convalidación de errores",
+          "d": "Entre 2 y 5 días desde la notificación.",
+          "base": "RGLOSNCP 100"
+         },
+         {
+          "t": "Calificación",
+          "d": "Hasta 30 días desde la apertura.",
+          "base": "RGLOSNCP 109"
+         },
+         {
+          "t": "Adjudicación",
+          "d": "No antes de 3 días desde el informe de calificación, puja o negociación; publicación en 1 día.",
+          "base": "RGLOSNCP 111"
+         },
+         {
+          "t": "Modificación del cronograma",
+          "d": "Solo hasta la fecha límite de la etapa de preguntas, con resolución motivada.",
+          "base": "RGLOSNCP 97"
+         }
+        ],
+        "nota": "Los términos se cuentan en días hábiles: se excluyen sábados, domingos y feriados (COA 159)."
+       }
+      },
+      {
+       "titulo": "Existencia legal y patrimonio mínimo (personas jurídicas)",
+       "resumen": "En los procedimientos de régimen común (excepto catálogo, ínfima cuantía, emergencia y los regímenes especiales de los num. 2 y 6 del Art. 38 LOSNCP), la entidad verifica dos reglas de participación. Existencia legal: no se exige tiempo mínimo si el presupuesto es de hasta USD 500.000; si es mayor, mínimo 3 años. Patrimonio: debe ser igual o superior al que resulta de la tabla del Reglamento según el presupuesto y el tipo de contratación; se verifica con la declaración del impuesto a la renta del último ejercicio. En contratos de tracto sucesivo de más de un año, se calcula sobre el presupuesto dividido para los años de ejecución. En consorcio se suman los patrimonios.",
+       "refs": [
+        "rglosncp:93",
+        "rglosncp:55",
+        "rglosncp:94"
+       ],
+       "guia": {
+        "titulo": "Tabla de patrimonio mínimo exigible (RGLOSNCP 93)",
+        "items": [
+         {
+          "t": "Bienes y servicios: hasta USD 500.000",
+          "d": "5% sobre el exceso de USD 250.000. Ejemplo: presupuesto de 400.000 → patrimonio mínimo 7.500. Hasta 250.000 no se exige patrimonio.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Bienes y servicios: más de 500.000 hasta 1.000.000",
+          "d": "15.000 + 10% del exceso sobre 500.000. Ejemplo: 800.000 → 45.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Bienes y servicios: más de 1.000.000 hasta 5.000.000",
+          "d": "75.000 + 12,5% del exceso sobre 1.000.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Bienes y servicios: más de 5.000.000 hasta 10.000.000",
+          "d": "625.000 + 15% del exceso sobre 5.000.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Bienes y servicios: más de 10.000.000",
+          "d": "1.500.000 + 17,5% del exceso sobre 10.000.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Obras: hasta USD 200.000",
+          "d": "No aplica (no se exige patrimonio).",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Obras: más de 200.000 hasta 500.000",
+          "d": "3.000 + 5% del exceso sobre 200.000. Ejemplo: 300.000 → 8.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Obras: más de 500.000 hasta 1.000.000",
+          "d": "15.000 + 10% del exceso sobre 500.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Obras: más de 1.000.000 hasta 5.000.000",
+          "d": "75.000 + 12,5% del exceso sobre 1.000.000.",
+          "base": "RGLOSNCP 93 (tabla)"
+         },
+         {
+          "t": "Obras: más de 5.000.000 hasta 10.000.000 / más de 10.000.000",
+          "d": "625.000 + 15% del exceso / 1.500.000 + 17,5% del exceso.",
+          "base": "RGLOSNCP 93 (tabla)"
+         }
+        ],
+        "nota": "Índices financieros (solvencia ≥ 1,0 y endeudamiento < 1,5 son los recomendados): su incumplimiento NO es causa de rechazo (RGLOSNCP 94)."
+       }
+      },
+      {
+       "titulo": "Experiencia general y específica: cuánto pueden exigir y cómo se acredita",
+       "resumen": "Por regla general, la experiencia es propia de la licitación; en otros procedimientos solo si el modelo de pliego lo prevé (la subasta inversa no puede pedir requisitos del sujeto). La experiencia general se acredita con contratos del mismo CPC a nivel 4 u otros que la demuestren; la específica, con contratos relacionados con la naturaleza técnica y complejidad del objeto. La entidad no puede exigir experiencia por zona geográfica, marcas, patentes o métricas exactas, y debe aceptar experiencia de tipología, escala o complejidad similar. Se cuenta la experiencia de los últimos 20 años hasta la fecha de ofertas. Se acepta la obtenida como subcontratista, la de consorcios por el monto total del contrato, y en obras la de residente o superintendente al 40% del valor del contrato. Puedes acreditarla con el enlace del Portal donde consta. Los exservidores que fueron administradores, fiscalizadores o directores técnicos no pueden acreditar esa experiencia como constructores.",
+       "refs": [
+        "rglosncp:106",
+        "rglosncp:105",
+        "rglosncp:28",
+        "rglosncp:55",
+        "rglosncp:258"
+       ],
+       "guia": {
+        "titulo": "Tabla de experiencia mínima exigible (RGLOSNCP 106)",
+        "items": [
+         {
+          "t": "Presupuesto de USD 10.000 a 250.000",
+          "d": "Experiencia general: no mayor al 20% del presupuesto · específica: no mayor al 10% · monto mínimo por contrato: no mayor al 10%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "De 250.000 a 500.000",
+          "d": "General ≤ 30% · específica ≤ 15% · por contrato ≤ 15%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "De 500.000 a 1.000.000",
+          "d": "General ≤ 40% · específica ≤ 20% · por contrato ≤ 20%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "De 1.000.000 a 7.000.000",
+          "d": "General ≤ 50% · específica ≤ 25% · por contrato ≤ 25%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "De 7.000.000 a 140.000.000",
+          "d": "General ≤ 60% · específica ≤ 30% · por contrato ≤ 30%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "Más de 140.000.000",
+          "d": "General ≤ 70% · específica ≤ 40% · por contrato ≤ 30%.",
+          "base": "RGLOSNCP 106 (tabla)"
+         },
+         {
+          "t": "Cómo se cuenta",
+          "d": "No importa el número de contratos, sino que sumen los montos mínimos. Un contrato de experiencia específica que alcance el monto de la general vale para ambas.",
+          "base": "RGLOSNCP 106"
+         },
+         {
+          "t": "Temporalidad",
+          "d": "Últimos 20 años hasta la fecha límite de ofertas (en obras, al menos 20 años).",
+          "base": "RGLOSNCP 106"
+         },
+         {
+          "t": "Experiencia en el extranjero",
+          "d": "Solo si la entidad motiva que no existe experiencia suficiente en el Ecuador y lo autoriza la máxima autoridad.",
+          "base": "RGLOSNCP 106"
+         }
+        ],
+        "nota": "Ejemplo: presupuesto de USD 300.000 → la entidad puede pedir como máximo 90.000 de experiencia general y 45.000 de específica. Si el pliego pide más, pregúntalo y reclama."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "3. Armar y presentar la oferta (oferente)",
+     "temas": [
+      {
+       "titulo": "Estructura de la oferta: qué documentos van",
+       "resumen": "La oferta se presenta en los formularios obligatorios del SERCOP, que ni la entidad ni el oferente pueden modificar. La entidad verificará tres cosas en la integridad: el formulario único de la oferta, los documentos y requisitos mínimos del pliego y el formulario de perfil de integridad del proveedor. No adjuntes lo que ya está en el RUP ni tu identificación: la entidad no puede pedírtelo. Solo pueden exigirse documentos notarizados, traducidos o apostillados si el pliego lo prevé de forma expresa y es estrictamente necesario. Todo lo que declares en el formulario debe tener respaldo adjunto y referenciado, porque la convalidación solo permite aclarar con documentos que ya estaban en la oferta.",
+       "refs": [
+        "rglosncp:95",
+        "rglosncp:99",
+        "rglosncp:32",
+        "rglosncp:86",
+        "rglosncp:87",
+        "rglosncp:104",
+        "rglosncp:42"
+       ],
+       "guia": {
+        "titulo": "Armado de la oferta paso a paso",
+        "items": [
+         {
+          "t": "1. Descarga el pliego y los formularios vigentes",
+          "d": "Usa exactamente los formularios del modelo del SERCOP para ese procedimiento.",
+          "base": "RGLOSNCP 95; LOSNCP 26"
+         },
+         {
+          "t": "2. Formulario único de la oferta",
+          "d": "Datos del oferente, declaraciones, beneficiario final, origen lícito de recursos y nómina de socios, cumplimiento de cada requisito mínimo con referencia al documento de respaldo, y oferta económica.",
+          "base": "RGLOSNCP 86, 87 y 99"
+         },
+         {
+          "t": "3. Formulario de perfil de integridad",
+          "d": "Llénalo completo y fírmalo. Es insubsanable.",
+          "base": "RGLOSNCP 99, 102 y 104"
+         },
+         {
+          "t": "4. Respaldos de cada requisito mínimo",
+          "d": "Contratos o actas de experiencia (o el enlace del Portal), certificados, fichas técnicas, catálogos y muestras si el pliego lo pide. Cada uno referenciado en el formulario.",
+          "base": "RGLOSNCP 100 num. 4 y 5; 105"
+         },
+         {
+          "t": "5. Oferta económica",
+          "d": "Tabla de cantidades y precios (en obras con los APU), en letras y números, sin errores aritméticos.",
+          "base": "RGLOSNCP 101"
+         },
+         {
+          "t": "6. Compromisos",
+          "d": "En obras: compromiso de personal, equipo, metodología y cronograma, y adhesión a las especificaciones técnicas; en licitación de obras de 1 millón o más, compromiso de desagregación tecnológica y, si aplica, subcontratación preferente.",
+          "base": "RGLOSNCP 71, 108 y 266"
+         },
+         {
+          "t": "7. Compromiso de consorcio",
+          "d": "Si ofertas asociado.",
+          "base": "RGLOSNCP 56"
+         },
+         {
+          "t": "8. Firma electrónica",
+          "d": "Formularios firmados; anexos digitalizados con tu firma en el último documento; no reconsolides archivos firmados por terceros.",
+          "base": "RGLOSNCP 42 y 44"
+         },
+         {
+          "t": "9. Revisión final contra el pliego",
+          "d": "Repasa cada requisito mínimo: ¿consta, está firmado, legible, vigente a la fecha de ofertas y referenciado?",
+          "base": "RGLOSNCP 100 y 102"
+         },
+         {
+          "t": "10. Sube la oferta al Portal con tiempo",
+          "d": "Solo por el Portal y antes de la hora límite: el sistema cierra automáticamente.",
+          "base": "RGLOSNCP 95 y 168"
+         }
+        ],
+        "nota": "Una vez presentada, no puedes retirar la oferta ni desistir (RGLOSNCP 95)."
+       }
+      },
+      {
+       "titulo": "Presentación de la oferta: reglas y prohibiciones",
+       "resumen": "La oferta se presenta solo por el Portal hasta la fecha y hora límite, firmada electrónicamente. Se exceptúan la feria inclusiva, la emergencia, la adquisición y el arrendamiento de inmuebles y el giro específico del negocio. Cada oferta debe ser independiente, sin vinculación explícita ni oculta con otros participantes; las ofertas vinculadas quedan inhabilitadas. Una vez presentada, se prohíbe retirarla o desistir. La apertura es pública, una hora después del cierre. La oferta está vigente el tiempo que diga el pliego, o hasta la firma del contrato si no lo dice, y la entidad puede prorrogarla.",
+       "refs": [
+        "rglosncp:95",
+        "rglosncp:98",
+        "losncp:29",
+        "rglosncp:3",
+        "losncp:21"
+       ]
+      },
+      {
+       "titulo": "Oferta económica: errores aritméticos, APU y garantía adicional",
+       "resumen": "Los errores aritméticos los corrige el propio oferente a pedido de la entidad. En obras, el precio unitario válido es el del Análisis de Precios Unitarios (APU), que prevalece sobre la tabla de cantidades y precios. Si las unidades o cantidades ofertadas difieren del pliego, prevalecen las del pliego. Si las letras y los números no coinciden, prevalecen las letras. Si tus APU tienen salarios inferiores a los mínimos publicados por la Contraloría, te pedirán corregirlos sin cambiar el monto total. Antes de bajar mucho el precio, recuerda que en obras (y servicios que determine el Reglamento) si tu oferta es inferior en 10% o más al presupuesto referencial, la garantía de fiel cumplimiento aumenta en el 20% de la diferencia. Puedes renunciar al anticipo y así no rendir su garantía.",
+       "refs": [
+        "rglosncp:101",
+        "rglosncp:100",
+        "rglosncp:108",
+        "losncp:85",
+        "losncp:86",
+        "rglosncp:75"
+       ],
+       "guia": {
+        "titulo": "Cálculo de garantías que deberás rendir si ganas",
+        "items": [
+         {
+          "t": "Fiel cumplimiento",
+          "d": "5% del valor del contrato. No se exige si la cuantía es menor al coeficiente 0,000002 del Presupuesto Inicial del Estado, ni en compraventa de bienes que se entregan al pagar.",
+          "base": "LOSNCP 85"
+         },
+         {
+          "t": "Incremento por precio bajo",
+          "d": "Si tu oferta es 10% o más inferior al presupuesto referencial: + 20% de la diferencia entre presupuesto y contrato. Ejemplo: presupuesto 500.000, oferta 420.000 → 21.000 + 16.000 = 37.000.",
+          "base": "LOSNCP 85; RGLOSNCP 347"
+         },
+         {
+          "t": "Buen uso del anticipo",
+          "d": "Por el 100% del anticipo; se reduce a medida que se amortiza. Puedes renunciar al anticipo.",
+          "base": "LOSNCP 86; RGLOSNCP 346"
+         },
+         {
+          "t": "Técnica",
+          "d": "En equipos, maquinaria, vehículos u obras que los incluyan: garantía del fabricante o distribuidor; si no, una garantía por el valor del bien.",
+          "base": "LOSNCP 87; RGLOSNCP 350 y 351"
+         },
+         {
+          "t": "Formas",
+          "d": "Garantía bancaria, póliza de seguros o certificado de depósito, incondicionales, irrevocables y de cobro inmediato, en dólares. Pueden combinarse según el pliego.",
+          "base": "LOSNCP 84; RGLOSNCP 348"
+         }
+        ],
+        "nota": "Consulta antes que la aseguradora no esté en el registro de incumplimientos (RGLOSNCP 420)."
+       }
+      },
+      {
+       "titulo": "Ofertas de obra: lo que no se evalúa y los compromisos",
+       "resumen": "En obras, el personal técnico mínimo y su experiencia, el equipo mínimo, la metodología y el cronograma se exigen como obligación de ejecución: no se verifican ni evalúan en la fase precontractual. Basta con el formulario de compromiso. Después de firmar, y antes de iniciar la obra, el contratista los presenta al fiscalizador; si no cumple, puede ser declarado contratista incumplido. Los APU solo sirven para puntuar la oferta económica, no para descalificar. Declaras tu adhesión a las especificaciones técnicas, que prevalecen sobre el detalle de tus APU. En licitación de obras de 1 millón o más hay desagregación tecnológica (compromiso, sin puntaje) y subcontratación preferente: obtienes todo el puntaje si te comprometes a subcontratar al menos el 15% (y no más del 20%) con proveedores preferentes locales. Hasta USD 100.000 hay margen preferente para microempresas y profesionales del cantón. Quien ya ganó una licitación de obra en la misma entidad no puede ganar otra hasta obtener la recepción provisional de la anterior.",
+       "refs": [
+        "rglosncp:108",
+        "rglosncp:71",
+        "rglosncp:266",
+        "rglosncp:267",
+        "rglosncp:268",
+        "losncp:49",
+        "rglosncp:264",
+        "losncp:48"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Qué presentar según el procedimiento (oferente)",
+     "temas": [
+      {
+       "titulo": "Ínfima cuantía: la proforma es tu oferta",
+       "resumen": "Hasta USD 10.000 en el año por objeto (bienes, servicios, consultoría u obras no catalogados). La entidad publica un aviso en la herramienta del SERCOP con lo que necesita, el término para proformas, la vigencia mínima y el proyecto de orden de compra. Tú envías la proforma por esa herramienta y tiene efectos de oferta. No necesitas RUP ni declaración de beneficiario final, y la firma electrónica es discrecional. La entidad puede pedirte aclaraciones de forma en 2 días y elige directamente al proveedor con el mejor valor por dinero, verificando que no estés inhabilitado. Con el seleccionado firma la orden de compra.",
+       "refs": [
+        "losncp:50",
+        "rglosncp:269",
+        "rglosncp:270",
+        "rglosncp:273",
+        "rglosncp:27",
+        "rglosncp:47",
+        "rglosncp:87"
+       ],
+       "guia": {
+        "titulo": "Proforma de ínfima cuantía: contenido",
+        "items": [
+         {
+          "t": "Fecha de emisión, plazo de ejecución y vigencia",
+          "d": "La vigencia debe ser al menos la que fija la entidad en el aviso.",
+          "base": "RGLOSNCP 73 lit. e; 269 num. 4"
+         },
+         {
+          "t": "Detalle por ítem",
+          "d": "Cada bien o servicio con cantidad y precio unitario.",
+          "base": "RGLOSNCP 73"
+         },
+         {
+          "t": "Cumplimiento de las especificaciones o TDR",
+          "d": "Ajústate exactamente a lo publicado.",
+          "base": "RGLOSNCP 269"
+         },
+         {
+          "t": "Envío por la herramienta del SERCOP",
+          "d": "Dentro del término del aviso.",
+          "base": "RGLOSNCP 269 num. 5"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Subasta inversa electrónica: oferta técnica, económica inicial y puja",
+       "resumen": "Para bienes y servicios estandarizados de más de USD 10.000 no catalogados, cuando el precio más bajo es el mejor valor por dinero. En la modalidad tradicional presentas primero la oferta técnica, que se califica con cumple / no cumple y solo sobre el bien o servicio: no pueden pedirte requisitos del sujeto (experiencia, patrimonio). Las ofertas y la calificación son confidenciales hasta que termine la puja. Si calificas, ingresas la oferta económica inicial, que te obliga aunque no pujes. La puja dura entre 15 y 60 minutos y cada postura debe respetar el rango mínimo de variación. Se necesitan al menos 2 oferentes; si no los hay, el Portal reprograma una sola vez en 24 horas. La oferta ganadora debe ser al menos 5% inferior al presupuesto referencial; si no lo es, la entidad negocia. Con una sola oferta calificada hay una sesión única de negociación en la que debes rebajar al menos el 5% del presupuesto. Las preferencias se aplican como precio ajustado.",
+       "refs": [
+        "losncp:47",
+        "rglosncp:257",
+        "rglosncp:258",
+        "rglosncp:259",
+        "rglosncp:260",
+        "rglosncp:261",
+        "rglosncp:262",
+        "rglosncp:263",
+        "rglosncp:107",
+        "rglosncp:112"
+       ],
+       "guia": {
+        "titulo": "Estrategia del oferente en subasta inversa",
+        "items": [
+         {
+          "t": "Oferta técnica impecable",
+          "d": "Solo se evalúa el cumplimiento del bien o servicio. Respalda cada característica con fichas o catálogos.",
+          "base": "RGLOSNCP 258 num. 6; 107"
+         },
+         {
+          "t": "Oferta económica inicial realista",
+          "d": "Te obliga aunque no participes en la puja.",
+          "base": "RGLOSNCP 259"
+         },
+         {
+          "t": "Conoce el rango de variación",
+          "d": "Cada lance debe bajar al menos ese porcentaje respecto de la postura anterior.",
+          "base": "RGLOSNCP 259"
+         },
+         {
+          "t": "Meta del 5%",
+          "d": "Ningún precio ganador puede quedar por encima del 95% del presupuesto: o pujas, o negocias.",
+          "base": "RGLOSNCP 258 num. 7 y 8; 260"
+         },
+         {
+          "t": "Reprogramación",
+          "d": "Si se reprograma, tu nueva postura debe ser inferior a la más baja de la puja inicial.",
+          "base": "RGLOSNCP 259"
+         },
+         {
+          "t": "Modalidad simplificada",
+          "d": "Te adhieres electrónicamente aceptando todo el pliego; solo el ganador presenta los respaldos, y si no cumple se pasa al siguiente.",
+          "base": "RGLOSNCP 263"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Licitación de bienes y servicios: dos etapas",
+       "resumen": "Se usa para bienes y servicios no normalizados (y obras) de más de USD 10.000 cuando la subasta no es idónea. La evaluación tiene dos etapas. Primero cumple / no cumple sobre los requisitos mínimos del pliego. Después, solo con los calificados, puntaje según los parámetros publicados. Nada de lo que se evalúa por puntaje puede descalificarte. Gana la oferta de mejor valor por dinero, sin que el precio sea el único criterio (también calidad, sostenibilidad, innovación o costo del ciclo de vida, si están en el pliego). El pliego puede prever adjudicación parcial o por ítems. La experiencia es atributo propio de la licitación, dentro de los topes de la tabla.",
+       "refs": [
+        "losncp:48",
+        "rglosncp:264",
+        "rglosncp:265",
+        "rglosncp:107",
+        "rglosncp:112",
+        "rglosncp:84",
+        "rglosncp:106"
+       ]
+      },
+      {
+       "titulo": "Concurso público de consultoría: calidad y costo",
+       "resumen": "Para consultorías de más de USD 10.000; las de menor valor van por ínfima cuantía. Solo compiten consultores de la misma naturaleza: consultores individuales (con título de tercer nivel registrado), firmas consultoras (con la consultoría en su objeto social) u organismos (universidades, fundaciones). Presentas dos sobres en el Portal al mismo tiempo: la oferta técnica (capacidad técnica y administrativa, experiencia, personal, plan de trabajo y metodología, equipos) y la oferta económica. Si no alcanzas 70 puntos en la técnica, te descalifican y no se abre tu económica. La económica se puntúa de forma inversamente proporcional: Pei = (precio más bajo × 100) / tu precio. El puntaje total pondera la técnica con un coeficiente de 0,80 a 0,90 y la económica de 0,10 a 0,20. Con el primero se negocia hasta 5 días; si no hay acuerdo, se pasa al siguiente. Tu precio se estructura en costos directos, indirectos y honorarios (solo personas jurídicas).",
+       "refs": [
+        "losncp:39",
+        "losncp:40",
+        "losncp:41",
+        "losncp:42",
+        "rglosncp:162",
+        "rglosncp:164",
+        "rglosncp:165",
+        "rglosncp:167",
+        "rglosncp:168",
+        "rglosncp:169",
+        "rglosncp:170",
+        "rglosncp:171",
+        "rglosncp:172",
+        "rglosncp:104"
+       ],
+       "guia": {
+        "titulo": "Oferta de consultoría: lista de control",
+        "items": [
+         {
+          "t": "Naturaleza correcta",
+          "d": "Verifica si el concurso es para consultores individuales, firmas u organismos; los consorcios también deben ser de igual naturaleza.",
+          "base": "RGLOSNCP 162"
+         },
+         {
+          "t": "Sobre 1: oferta técnica",
+          "d": "Experiencia general y específica, hojas de vida y títulos del personal, plan de trabajo y metodología, conocimiento de las condiciones del proyecto, instrumentos y equipos.",
+          "base": "RGLOSNCP 165"
+         },
+         {
+          "t": "Mínimo 70 puntos",
+          "d": "Por debajo, la oferta se descalifica.",
+          "base": "RGLOSNCP 104 num. 5"
+         },
+         {
+          "t": "Sobre 2: oferta económica",
+          "d": "Costos directos (remuneraciones, cargas sociales, viajes, subcontratos, equipos, suministros), indirectos y honorarios o utilidad (solo firmas).",
+          "base": "RGLOSNCP 164"
+         },
+         {
+          "t": "Ponderación",
+          "d": "Técnica: 0,80 a 0,90; económica: 0,10 a 0,20 (nunca más del 20%).",
+          "base": "RGLOSNCP 170 (márgenes, R.O. 153-9S); 112"
+         },
+         {
+          "t": "Desempate",
+          "d": "Gana el mayor puntaje técnico; luego experiencia específica, del personal, general, plan de trabajo y equipos; al final, sorteo del Portal.",
+          "base": "RGLOSNCP 170"
+         },
+         {
+          "t": "Negociación",
+          "d": "Prepárate para ajustes técnicos y económicos; el acta de negociación se publica y es la base de la adjudicación.",
+          "base": "RGLOSNCP 171"
+         },
+         {
+          "t": "Subcontratación",
+          "d": "Solo de servicios de apoyo previstos en el pliego y en la oferta.",
+          "base": "LOSNCP 91; RGLOSNCP 166"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Feria inclusiva: adhesión y capacidad",
+       "resumen": "Solo participan proveedores locales que sean productores nacionales, en este orden: organizaciones de la economía popular y solidaria, unidades económicas populares, artesanos, agricultura familiar campesina, emprendedores (con énfasis en mujeres) y micro y pequeñas empresas (sus socios también deben ser micro o pequeños). Deben estar domiciliados en el cantón donde se entrega o se produce, salvo ampliación provincial. La entidad fija el precio unitario. Tú te adhieres electrónicamente a las especificaciones y al precio, y registras tu capacidad máxima de producción; si la entidad lo pide, entregas la oferta física. Se verifica con cumple / no cumple y luego se puntúa con criterios de inclusión. Se admite firma manuscrita. Si el pliego prevé anticipo, este va del 30% al 50% del contrato.",
+       "refs": [
+        "losncp:51",
+        "rglosncp:274",
+        "rglosncp:275",
+        "rglosncp:276",
+        "rglosncp:277",
+        "rglosncp:278",
+        "rglosncp:279",
+        "rglosncp:280",
+        "rglosncp:281",
+        "rglosncp:42",
+        "rglosncp:95"
+       ]
+      },
+      {
+       "titulo": "Catálogo electrónico: cómo vender por catálogo",
+       "resumen": "El catálogo no es un concurso de cada entidad: el SERCOP selecciona periódicamente proveedores que cumplan los requisitos y firma con ellos convenios marco. Luego las entidades compran directamente con una orden de compra. Si quieres vender por catálogo, debes participar en esos procedimientos de selección del SERCOP. Como proveedor catalogado te obligas a mantener el plazo, precio, calidad, lugar de entrega y garantía durante el convenio, y puedes mejorar las condiciones según el convenio. Los artesanos, AEPS, micro y pequeñas empresas tienen el catálogo dinámico inclusivo.",
+       "refs": [
+        "losncp:43",
+        "losncp:44",
+        "losncp:45",
+        "losncp:46",
+        "losncp:35",
+        "rglosncp:50"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Revisión de ofertas: quién y cómo (comisión o responsable)",
+     "temas": [
+      {
+       "titulo": "Comisión técnica o responsable: integración y reglas",
+       "resumen": "Si el presupuesto es de USD 100.000 o más, la fase precontractual la lleva una comisión técnica; si es menor, un servidor designado. La comisión se conforma en la misma resolución que aprueba los pliegos y la integran un profesional designado por la máxima autoridad, que la preside (con su alterno), el titular del área requirente o su delegado, y un profesional afín al objeto. Desde USD 500.000 intervienen con voz y sin voto el director financiero y el jurídico. Sesiona con al menos dos miembros, uno de ellos el presidente, que tiene voto dirimente; decide por mayoría simple. Designa un secretario de fuera de su seno. Puede crear subcomisiones de apoyo, pero debe analizar y avalar o rectificar sus informes, porque la responsabilidad es suya. Sus miembros, sus cónyuges y parientes no pueden ser oferentes.",
+       "refs": [
+        "rglosncp:88",
+        "losncp:27",
+        "losncp:76",
+        "rglosncp:262",
+        "rglosncp:89"
+       ],
+       "guia": {
+        "titulo": "Antes de abrir la primera oferta (comisión)",
+        "items": [
+         {
+          "t": "Verifica tu designación",
+          "d": "Resolución de inicio con la conformación de la comisión, el alterno del presidente y el secretario.",
+          "base": "RGLOSNCP 88"
+         },
+         {
+          "t": "Revisa conflictos de interés",
+          "d": "Si tienes parentesco o vínculo con algún oferente, exclúyete: la ley lo inhabilita y te genera responsabilidad.",
+          "base": "LOSNCP 76 num. 3"
+         },
+         {
+          "t": "Domina el pliego",
+          "d": "Los parámetros publicados son los que se aplican; no se pueden agregar ni cambiar.",
+          "base": "RGLOSNCP 84 y 103"
+         },
+         {
+          "t": "Cronograma interno",
+          "d": "Calificación en máximo 30 días desde la apertura (ajustado en el pliego).",
+          "base": "RGLOSNCP 109"
+         },
+         {
+          "t": "Confidencialidad",
+          "d": "En subasta tradicional, la calificación y las ofertas son reservadas hasta el fin de la puja.",
+          "base": "RGLOSNCP 262"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Revisión paso a paso: de la apertura a la recomendación",
+       "resumen": "La revisión sigue un orden que no conviene alterar: abrir, verificar el RUP y la integridad, revisar inhabilidades y vinculación, evaluar con cumple / no cumple, pedir la convalidación de errores de forma, calificar, puntuar (si corresponde) y emitir el informe con la recomendación. Cada paso deja constancia en un acta publicada en el Portal y motivada.",
+       "refs": [
+        "rglosncp:98",
+        "rglosncp:26",
+        "rglosncp:99",
+        "rglosncp:100",
+        "rglosncp:102",
+        "rglosncp:104",
+        "rglosncp:105",
+        "rglosncp:107",
+        "rglosncp:109",
+        "rglosncp:112"
+       ],
+       "guia": {
+        "titulo": "Ruta de revisión de ofertas",
+        "items": [
+         {
+          "t": "1. Apertura",
+          "d": "Acto público una hora después del cierre; acta de apertura con la lista de oferentes.",
+          "base": "RGLOSNCP 98"
+         },
+         {
+          "t": "2. RUP habilitado a la apertura",
+          "d": "Si no lo está (incluidos socios mayoritarios y consorciados): rechazo sin convalidación.",
+          "base": "RGLOSNCP 26 num. 1; 104"
+         },
+         {
+          "t": "3. Integridad de la oferta",
+          "d": "Formulario único, documentos y requisitos mínimos del pliego y formulario de perfil de integridad. Identifica errores convalidables y no convalidables.",
+          "base": "RGLOSNCP 99"
+         },
+         {
+          "t": "4. Inhabilidades y vinculación",
+          "d": "Socios mayoritarios, beneficiario final, parentescos, autores de estudios, vínculos entre oferentes.",
+          "base": "LOSNCP 75 y 76; RGLOSNCP 86, 87, 95 y 337"
+         },
+         {
+          "t": "5. Cumple / no cumple",
+          "d": "Requisito por requisito, con lo exigido en el pliego y nada más.",
+          "base": "RGLOSNCP 104 y 107"
+         },
+         {
+          "t": "6. Convalidación",
+          "d": "Pide la convalidación de todos los errores de forma, en un solo pedido notificado a todos, con un término de 2 a 5 días. Ante la duda, pide convalidar.",
+          "base": "RGLOSNCP 100 y 103"
+         },
+         {
+          "t": "7. Calificación final",
+          "d": "Descalifica, motivando, a quien no convalidó, no cumple un mínimo, tiene errores de fondo o documentación falsa.",
+          "base": "RGLOSNCP 104"
+         },
+         {
+          "t": "8. Puntaje (régimen común)",
+          "d": "Solo con los calificados, según los parámetros publicados.",
+          "base": "RGLOSNCP 107 y 265"
+         },
+         {
+          "t": "9. Informe de recomendación",
+          "d": "Resumen de evaluación, calificación y orden de prelación, con recomendación expresa de adjudicar, declarar desierto o cancelar.",
+          "base": "RGLOSNCP 88 y 112"
+         },
+         {
+          "t": "10. Plazos",
+          "d": "Todo esto en máximo 30 días desde la apertura; la adjudicación, no antes de 3 días después del informe.",
+          "base": "RGLOSNCP 109 y 111"
+         }
+        ],
+        "nota": "Si hay un reclamo en el SERCOP o una supervisión notificada, no se adjudica hasta que termine el control (RGLOSNCP 111)."
+       }
+      },
+      {
+       "titulo": "Integridad de la oferta y errores no convalidables",
+       "resumen": "Tras la apertura, la entidad verifica la integridad: que la oferta contenga el formulario único de la oferta, los documentos y requisitos mínimos del pliego y el formulario de perfil de integridad. Con eso separas los errores convalidables de los que no admiten convalidación. Solo cuatro errores son sustanciales o de fondo: falta de información o documentación que no tenga ninguna referencia en la oferta; incumplimiento de requerimientos técnicos del pliego; no presentar el perfil de integridad o presentarlo con errores, omisiones o sin firma; y no firmar el formulario único de la oferta. Todo lo demás debe analizarse como posible error de forma.",
+       "refs": [
+        "rglosncp:99",
+        "rglosncp:102",
+        "rglosncp:104"
+       ]
+      },
+      {
+       "titulo": "Convalidación de errores: qué se puede pedir y qué no",
+       "resumen": "Las ofertas no pueden modificarse, pero los errores de forma o puramente materiales, que no afecten el fondo ni den ventaja, deben convalidarse. La entidad notifica el pedido a todos los oferentes por el Portal y fija un término de 2 a 5 días. Ante la duda sobre si un error es de forma, la comisión debe pedir la convalidación. En la convalidación no se puede pedir información o documentos que no estén referenciados en la oferta, ni condiciones que no estaban en el pliego, ni hacer aclaraciones o nuevos requerimientos sobre el pliego o sobre las capacidades del oferente. La convalidación es obligatoria en los pliegos y busca proteger la concurrencia y la buena fe.",
+       "refs": [
+        "rglosncp:100",
+        "rglosncp:103",
+        "losncp:28",
+        "rglosncp:51"
+       ],
+       "guia": {
+        "titulo": "Los 10 tipos de error convalidable y cómo se convalidan (RGLOSNCP 100)",
+        "items": [
+         {
+          "t": "1. Tipográficos, gramaticales o de organización",
+          "d": "Aclaración, corrección o reorganización de la oferta.",
+          "base": "num. 1"
+         },
+         {
+          "t": "2. Certificación de documentos de capacidad legal, técnica o económica",
+          "d": "Presentar el documento de la entidad competente, si el hecho existía antes de la fecha de ofertas. No permite suplir falta de experiencia ni incumplimientos sustanciales.",
+          "base": "num. 2"
+         },
+         {
+          "t": "3. Datos del formulario único",
+          "d": "Formulario corregido o completado usando solo los respaldos que ya estaban en la oferta. No puede cambiar el objeto, las especificaciones ni el monto total.",
+          "base": "num. 3"
+         },
+         {
+          "t": "4. Omisión, ilegibilidad o imperfección documental",
+          "d": "Documento completo, legible o corregido, siempre que existiera antes de la fecha de ofertas y estuviera referenciado en la oferta. No vale lo emitido después.",
+          "base": "num. 4"
+         },
+         {
+          "t": "5. Contradicciones entre el formulario y los respaldos",
+          "d": "Aclarar o completar con los respaldos adjuntos. Los respaldos adjuntos no referenciados también se evalúan.",
+          "base": "num. 5"
+         },
+         {
+          "t": "6. Anexos sin firmar",
+          "d": "Firmarlos electrónicamente.",
+          "base": "num. 6"
+         },
+         {
+          "t": "7. Firma con certificado no autorizado",
+          "d": "Volver a firmar con un certificado autorizado, sin cambiar el contenido; la fecha de firma puede ser posterior.",
+          "base": "num. 7"
+         },
+         {
+          "t": "8. Muestras que difieren de la oferta",
+          "d": "Nueva muestra conforme a lo ofertado, sin alterar la oferta.",
+          "base": "num. 8"
+         },
+         {
+          "t": "9. APU con salarios bajo los mínimos de la Contraloría",
+          "d": "Corregir el APU sin modificar el monto total ofertado.",
+          "base": "num. 9"
+         },
+         {
+          "t": "10. Otros del modelo de pliego del SERCOP",
+          "d": "Según el modelo vigente.",
+          "base": "num. 10"
+         }
+        ],
+        "nota": "No convalidar en el tiempo y la forma pedidos es causa de descalificación (RGLOSNCP 104)."
+       }
+      },
+      {
+       "titulo": "Rechazo del oferente y descalificación de la oferta",
+       "resumen": "El rechazo afecta al oferente y procede solo por tres causas: no estar habilitado en el RUP en la apertura; estar vinculado o en presunta colusión con otro oferente del mismo proceso; o no presentar el perfil de integridad (o presentarlo con errores, omisiones o sin firma). La descalificación afecta a la oferta y procede por: no convalidar a tiempo y en forma; incumplir un requisito mínimo cumple / no cumple; tener errores no convalidables; presentar documentación falsa o no válida al verificarla con su fuente; y, en consultoría, no alcanzar 70 puntos técnicos. Ambas solo pueden ocurrir en la etapa de evaluación y deben motivarse en el acta. En régimen común, ningún parámetro por puntaje puede ser causa de rechazo o descalificación, y el incumplimiento de los índices financieros tampoco.",
+       "refs": [
+        "rglosncp:104",
+        "rglosncp:26",
+        "rglosncp:94",
+        "rglosncp:114.1",
+        "rglosncp:265"
+       ],
+       "guia": {
+        "titulo": "Causales: rechazo vs. descalificación",
+        "items": [
+         {
+          "t": "Rechazo · RUP",
+          "d": "No habilitado al momento de la apertura (sin convalidación).",
+          "base": "RGLOSNCP 104 y 26"
+         },
+         {
+          "t": "Rechazo · vinculación o colusión",
+          "d": "Con otro oferente del mismo procedimiento.",
+          "base": "RGLOSNCP 104; 95"
+         },
+         {
+          "t": "Rechazo · perfil de integridad",
+          "d": "No presentado, con errores u omisiones, o sin firma.",
+          "base": "RGLOSNCP 104 y 102"
+         },
+         {
+          "t": "Descalificación · no convalidar",
+          "d": "En el término y la forma dispuestos.",
+          "base": "RGLOSNCP 104"
+         },
+         {
+          "t": "Descalificación · requisito mínimo",
+          "d": "Incumplir un requisito cumple / no cumple del pliego.",
+          "base": "RGLOSNCP 104"
+         },
+         {
+          "t": "Descalificación · error de fondo",
+          "d": "Cualquiera de los 4 errores no convalidables.",
+          "base": "RGLOSNCP 102 y 104"
+         },
+         {
+          "t": "Descalificación · documento falso o no válido",
+          "d": "Verificado con la entidad emisora. Además, notificar al SERCOP en 3 días y denunciar en Fiscalía si hay indicios de delito.",
+          "base": "RGLOSNCP 104 y 114.1"
+         },
+         {
+          "t": "Descalificación · consultoría < 70 puntos",
+          "d": "No se abre la oferta económica.",
+          "base": "RGLOSNCP 104 num. 5"
+         },
+         {
+          "t": "NO son causa",
+          "d": "Parámetros por puntaje, índices financieros, CPC del RUP, falta de documentos que constan en registros públicos o en el RUP.",
+          "base": "RGLOSNCP 104, 94, 30 y 32"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Evaluar la experiencia y la capacidad sin arbitrariedad",
+       "resumen": "La comisión examina las capacidades técnicas, económico-financieras y jurídicas exclusivamente con los parámetros del pliego. Reglas que deben respetarse: la experiencia de un consorcio se reconoce por el monto total del contrato, sin importar el porcentaje de participación; el oferente puede acreditar experiencia solo con el enlace del Portal; se acepta la experiencia como subcontratista y la de tipología, escala o complejidad similar; en obras, la de residente o superintendente al 40%; no importa el número de contratos sino que se alcancen los montos. La metodología cumple / no cumple sirve para verificar mínimos; la de puntaje, para premiar mejores condiciones entre quienes ya cumplieron los mínimos.",
+       "refs": [
+        "rglosncp:105",
+        "rglosncp:106",
+        "rglosncp:107",
+        "rglosncp:84",
+        "rglosncp:55"
+       ]
+      },
+      {
+       "titulo": "Producción nacional y validación documental",
+       "resumen": "Si hay contradicciones entre el RUP, la oferta y los respaldos de un oferente que se declaró productor nacional, la entidad puede verificar su línea de producción durante la convalidación. Para ello le pide documentos de propiedad de instalaciones, maquinaria y mano de obra. Debe emitir y publicar un informe motivado; si la condición de productor no es real o el oferente no responde, lo descalifica. La validación del porcentaje de producción nacional corresponde al SERCOP y al Ministerio de Producción. Si cualquier documento, contrastado con su emisor, resulta falso o no válido, se descalifica la oferta; si se descubre después de adjudicar, se analiza declarar adjudicatario fallido, y si es después de firmar, la terminación unilateral. En todos los casos se notifica al SERCOP en 3 días y, si hay indicios de delito, se denuncia en la Fiscalía.",
+       "refs": [
+        "rglosncp:51",
+        "rglosncp:52",
+        "rglosncp:114.1",
+        "losncp:119",
+        "losncp:35"
+       ]
+      },
+      {
+       "titulo": "Vinculación y colusión entre oferentes",
+       "resumen": "Las ofertas deben ser independientes. Hay vinculación cuando existe un nexo económico, tecnológico, societario, comercial, familiar (hasta el cuarto grado de consanguinidad o segundo de afinidad), asociativo, laboral, personal o social entre actores del procedimiento. Las ofertas vinculadas quedan inhabilitadas y el oferente es rechazado. La colusión (acuerdos o prácticas para impedir o falsear la competencia) la determina la Superintendencia de Competencia Económica; si se confirma, el contrato se termina. Señales a revisar: mismas direcciones, correos, teléfonos o representantes; documentos con el mismo formato o los mismos errores; socios comunes; precios escalonados; ofertas presentadas desde el mismo equipo.",
+       "refs": [
+        "rglosncp:3",
+        "rglosncp:95",
+        "rglosncp:104",
+        "rglosncp:110",
+        "rglosncp:436",
+        "losncp:76",
+        "losncp:119"
+       ]
+      },
+      {
+       "titulo": "Informe de evaluación y recomendación: estructura",
+       "resumen": "El informe de la comisión o del responsable se dirige a la máxima autoridad o su delegado. Incluye el análisis del proceso, el resumen de la evaluación y calificación, el orden de prelación de los calificados y la recomendación expresa de adjudicar, declarar desierto o cancelar. Debe garantizar que el adjudicatario recomendado cumple el pliego y que su oferta es el mejor valor por dinero. Cada rechazo o descalificación debe estar motivado en el acta.",
+       "refs": [
+        "rglosncp:88",
+        "rglosncp:112",
+        "rglosncp:104",
+        "rglosncp:109",
+        "losncp:30"
+       ],
+       "guia": {
+        "titulo": "Estructura del acta o informe de calificación y recomendación",
+        "items": [
+         {
+          "t": "1. Antecedentes",
+          "d": "Código del proceso, objeto, presupuesto referencial, resolución de inicio y designación de la comisión o el responsable.",
+          "base": "RGLOSNCP 59 y 88"
+         },
+         {
+          "t": "2. Cronograma cumplido",
+          "d": "Fechas de preguntas, respuestas, entrega, apertura, convalidación y calificación.",
+          "base": "RGLOSNCP 83 y 109"
+         },
+         {
+          "t": "3. Oferentes",
+          "d": "Lista de ofertas recibidas en la apertura.",
+          "base": "RGLOSNCP 98"
+         },
+         {
+          "t": "4. Verificación RUP e integridad",
+          "d": "Por oferente: RUP habilitado, formulario único, requisitos mínimos, perfil de integridad.",
+          "base": "RGLOSNCP 26 y 99"
+         },
+         {
+          "t": "5. Convalidación",
+          "d": "Errores detectados, pedido notificado, término concedido y respuesta de cada oferente.",
+          "base": "RGLOSNCP 100"
+         },
+         {
+          "t": "6. Evaluación cumple / no cumple",
+          "d": "Cuadro requisito por requisito y oferente por oferente, con la evidencia revisada.",
+          "base": "RGLOSNCP 107"
+         },
+         {
+          "t": "7. Rechazos y descalificaciones motivados",
+          "d": "Causal exacta, hecho y norma.",
+          "base": "RGLOSNCP 104"
+         },
+         {
+          "t": "8. Puntaje",
+          "d": "Por parámetro y oferente, con su cálculo.",
+          "base": "RGLOSNCP 107 y 112"
+         },
+         {
+          "t": "9. Orden de prelación",
+          "d": "De los oferentes calificados.",
+          "base": "RGLOSNCP 112"
+         },
+         {
+          "t": "10. Recomendación expresa",
+          "d": "Adjudicar (a quién y por cuánto), declarar desierto o cancelar, con su fundamento.",
+          "base": "RGLOSNCP 88 y 112; LOSNCP 30 y 31"
+         },
+         {
+          "t": "11. Firmas y publicación",
+          "d": "Firma de los miembros y publicación en el Portal.",
+          "base": "RGLOSNCP 41; LOSNCP 21"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "6. Qué revisar según el procedimiento (revisor)",
+     "temas": [
+      {
+       "titulo": "Revisar una ínfima cuantía",
+       "resumen": "No hay pliego ni comisión. La unidad requirente justifica y levanta las especificaciones; la autoridad autoriza; se publica el aviso público con el proyecto de orden de compra; se reciben proformas por la herramienta del SERCOP (procurando tres, pero se puede seguir con una sola, bajo responsabilidad); y se deja razón de las recibidas. Si hay imprecisiones de forma, se piden aclaraciones en 2 días. Se selecciona al proveedor con el mejor valor por dinero, verificando que no esté inhabilitado, y se reporta la contratación en el Portal en máximo 5 días desde la orden de compra. Lo más importante es controlar que la suma anual del mismo objeto no supere USD 10.000.",
+       "refs": [
+        "rglosncp:269",
+        "rglosncp:270",
+        "rglosncp:271",
+        "rglosncp:273",
+        "losncp:50"
+       ],
+       "guia": {
+        "titulo": "Lista de revisión de ínfima cuantía",
+        "items": [
+         {
+          "t": "Necesidad y especificaciones",
+          "d": "Firmadas por la unidad requirente y autorizadas.",
+          "base": "RGLOSNCP 269 num. 1 y 2"
+         },
+         {
+          "t": "Aviso público",
+          "d": "Publicado con el término de proformas, la vigencia mínima y el proyecto de orden de compra.",
+          "base": "RGLOSNCP 269 num. 4"
+         },
+         {
+          "t": "Proformas",
+          "d": "Razón de las recibidas; cada una con fecha, plazo, vigencia y precio por ítem.",
+          "base": "RGLOSNCP 269 num. 5; 73"
+         },
+         {
+          "t": "Selección",
+          "d": "Mejor valor por dinero, motivado; verificación de inhabilidades.",
+          "base": "RGLOSNCP 269 num. 6"
+         },
+         {
+          "t": "Certificación presupuestaria",
+          "d": "Al seleccionar la proforma.",
+          "base": "RGLOSNCP 269 num. 3"
+         },
+         {
+          "t": "Suma anual",
+          "d": "La consolidada o la suma de las separadas del mismo objeto: hasta USD 10.000 en el año, salvo los casos especiales.",
+          "base": "RGLOSNCP 270, 271 y 273"
+         },
+         {
+          "t": "Reporte en el Portal",
+          "d": "En máximo 5 días desde la orden de compra.",
+          "base": "RGLOSNCP 269 num. 9"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Revisar una subasta inversa",
+       "resumen": "En la modalidad tradicional la comisión califica las ofertas técnicas antes de la puja con cumple / no cumple y únicamente sobre el bien o servicio: no puede pedir requisitos del oferente. La calificación y las ofertas son confidenciales hasta que termine la puja. Los informes de descalificación deben tener todo el sustento jurídico, técnico y comercial, y se debe procurar tener al menos dos ofertas calificadas para que haya puja. Las subastas que terminan en negociación son las que más revisa la Contraloría, que también mira cuántas veces los miembros han descalificado a participantes. En la negociación (puja sin el 5% de rebaja o un solo oferente) se exige rebajar al menos el 5% del presupuesto; si no hay acuerdo, se declara desierto. De la negociación se levanta acta, que no equivale a adjudicación.",
+       "refs": [
+        "rglosncp:258",
+        "rglosncp:259",
+        "rglosncp:260",
+        "rglosncp:261",
+        "rglosncp:262",
+        "rglosncp:107",
+        "rglosncp:112"
+       ]
+      },
+      {
+       "titulo": "Revisar una licitación de obras",
+       "resumen": "En obras no se verifican en la fase precontractual el personal técnico, su experiencia, el equipo, la metodología ni el cronograma: basta el formulario de compromiso. Exigirlos o evaluarlos es un error. Los APU solo se usan para puntuar la oferta económica, no para cumple / no cumple. Si un APU tiene salarios por debajo de los mínimos de la Contraloría, se pide su corrección sin cambiar el monto total. Si un APU no coincide con la tabla, prevalece el APU; si el detalle del APU no coincide con las especificaciones, prevalecen las especificaciones. Verifica también la redistribución: un oferente que ya ganó una licitación de obra en la entidad y no tiene la recepción provisional no puede ser adjudicado. En obras de 1 millón o más se verifica el compromiso de subcontratación preferente (puntaje completo) y de desagregación tecnológica (sin puntaje). En obras de hasta USD 100.000 se aplica el margen preferente para microempresas y profesionales del cantón.",
+       "refs": [
+        "rglosncp:108",
+        "rglosncp:101",
+        "rglosncp:100",
+        "losncp:49",
+        "rglosncp:266",
+        "rglosncp:71",
+        "rglosncp:268",
+        "rglosncp:264"
+       ]
+      },
+      {
+       "titulo": "Revisar un concurso de consultoría",
+       "resumen": "Se verifica que todos los participantes sean de igual naturaleza. Primero se califica la oferta técnica sobre 100 puntos con los criterios del pliego: capacidad, experiencia, personal, plan de trabajo y metodología, equipos y, si hay asociación con extranjeros, la transferencia de tecnología. Quien no llega a 70 puntos queda descalificado. Luego se abren las ofertas económicas de los calificados (puede ser otro día, hasta 10 días término después) y se puntúan con Pei = (POEm × 100) / POEi. El total es PTO = c1 × técnica + c2 × económica, con c1 entre 0,80 y 0,90 y c2 entre 0,10 y 0,20. Se negocia con el primero hasta 5 días; si no hay acuerdo, se pasa al siguiente. El acta de negociación se publica y es la base de la adjudicación. Con un solo oferente se puede adjudicar si cumple y hay acuerdo.",
+       "refs": [
+        "rglosncp:162",
+        "rglosncp:165",
+        "rglosncp:168",
+        "rglosncp:169",
+        "rglosncp:170",
+        "rglosncp:171",
+        "rglosncp:104",
+        "rglosncp:112"
+       ]
+      },
+      {
+       "titulo": "Revisar una feria inclusiva",
+       "resumen": "En la apertura se verifican los requisitos mínimos del pliego con cumple / no cumple y se pueden pedir convalidaciones de forma. Hay que confirmar que cada participante sea de las categorías permitidas, local (cantón o provincia si se amplió) y productor nacional de todos los bienes o servicios, y que la feria no se use como intermediación. Las ofertas que cumplen se puntúan con los criterios de inclusión del modelo del SERCOP; la puntuación surte efecto al calificar. Se adjudica por orden de puntaje, y si son varios proveedores, el monto se reparte según su capacidad de producción y entrega.",
+       "refs": [
+        "rglosncp:275",
+        "rglosncp:276",
+        "rglosncp:279",
+        "rglosncp:280",
+        "rglosncp:281",
+        "losncp:51"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "7. Adjudicación, desierto y firma del contrato",
+     "temas": [
+      {
+       "titulo": "Adjudicación: plazos y requisitos",
+       "resumen": "La máxima autoridad o su delegado adjudica mediante resolución motivada, sobre la base del informe de recomendación, al oferente que representa el mejor valor por dinero entre los calificados. En subasta es el precio más bajo; en régimen común, las mejores condiciones sin que el precio sea el único criterio; en consultoría, calidad y costo. La resolución se emite no antes de 3 días desde el informe de calificación, puja o negociación, y se publica en el Portal en 1 día. Al adjudicar se verifica otra vez el RUP: si el seleccionado ya no está habilitado, se adjudica al siguiente. La adjudicación surte efecto desde su notificación.",
+       "refs": [
+        "losncp:30",
+        "rglosncp:111",
+        "rglosncp:112",
+        "rglosncp:26",
+        "rglosncp:261"
+       ]
+      },
+      {
+       "titulo": "Declaratoria de desierto y cancelación",
+       "resumen": "Se declara desierto, total o parcialmente, cuando no hubo ofertas, todas fueron descalificadas, todas son inconvenientes (con razones económicas, técnicas o jurídicas motivadas), el adjudicatario presentó información inexacta y no hay otra oferta conveniente, o el adjudicatario no firmó y no se puede adjudicar al siguiente. Después se puede archivar o reabrir. La cancelación procede entre la convocatoria y 24 horas antes de la presentación de ofertas: si ya no existe la necesidad, si hay que cambiar sustancialmente el objeto o por violación sustancial del procedimiento. Ni el desierto ni la cancelación dan derecho a indemnización.",
+       "refs": [
+        "losncp:31",
+        "losncp:32",
+        "rglosncp:114",
+        "rglosncp:113"
+       ]
+      },
+      {
+       "titulo": "Firma del contrato: qué presentar y en qué plazo",
+       "resumen": "Cuando la adjudicación causa estado, el adjudicatario tiene 15 días hábiles para firmar el contrato. Si es un compromiso de consorcio, tiene 15 días adicionales, y debe protocolizar el consorcio por escritura pública dentro de los 30 días. Por caso fortuito o fuerza mayor puede pedir, antes de que venza, una ampliación de hasta 7 días. Antes de firmar presenta las garantías, acredita su capacidad legal (nombramiento del representante; en consorcio, de todos sus miembros) y entrega la declaración juramentada de integridad ante notario. La entidad verifica la capacidad legal sin pedir lo que consta en registros públicos. Si la entidad no firma, el adjudicatario la requiere por escrito para que lo haga en 10 días.",
+       "refs": [
+        "losncp:79",
+        "losncp:80",
+        "rglosncp:342",
+        "rglosncp:343",
+        "rglosncp:344",
+        "rglosncp:346",
+        "rglosncp:57",
+        "rglosncp:341"
+       ],
+       "guia": {
+        "titulo": "Lista del adjudicatario para firmar",
+        "items": [
+         {
+          "t": "Garantías",
+          "d": "Fiel cumplimiento (5% más el incremento si la oferta fue 10% o más inferior al presupuesto) y buen uso del anticipo, si no renunciaste a él.",
+          "base": "LOSNCP 85 y 86; RGLOSNCP 346"
+         },
+         {
+          "t": "Capacidad legal",
+          "d": "Nombramiento vigente del representante legal; en consorcio, de todos los miembros.",
+          "base": "RGLOSNCP 343 num. 2"
+         },
+         {
+          "t": "Declaración juramentada de integridad",
+          "d": "Ante notario público.",
+          "base": "RGLOSNCP 343 num. 3"
+         },
+         {
+          "t": "Consorcio",
+          "d": "Escritura pública, RUC del consorcio, registro en el RUP y acuerdo de responsabilidad.",
+          "base": "RGLOSNCP 57 y 58"
+         },
+         {
+          "t": "RUP habilitado",
+          "d": "A la fecha de la firma, o te declaran adjudicatario fallido.",
+          "base": "RGLOSNCP 26 num. 3"
+         },
+         {
+          "t": "Condiciones adicionales del pliego",
+          "d": "Las propias del objeto o de tu situación jurídica.",
+          "base": "RGLOSNCP 343 num. 4"
+         },
+         {
+          "t": "Protocolización",
+          "d": "Solo contratos de USD 5 millones o más.",
+          "base": "RGLOSNCP 341"
+         }
+        ],
+        "nota": "El contrato lo integran el documento firmado, el pliego y tu oferta ganadora: todo lo que ofertaste te obliga (RGLOSNCP 341)."
+       }
+      },
+      {
+       "titulo": "Adjudicatario fallido: consecuencias",
+       "resumen": "Si el adjudicatario no firma por causas que le son imputables (sin caso fortuito o fuerza mayor comprobados), incluido no rendir las garantías o no estar habilitado en el RUP al firmar, la máxima autoridad lo declara adjudicatario fallido. Queda inhabilitado en el RUP por 3 años. La entidad puede adjudicar al segundo en orden de prelación, que debe mantener su oferta; si este tampoco firma, se declara desierto. La entidad remite la declaratoria al SERCOP en 5 días desde su notificación para el registro de incumplimientos; si el adjudicatario es un consorcio, la sanción alcanza al procurador común y a todos los miembros.",
+       "refs": [
+        "losncp:33",
+        "rglosncp:113",
+        "losncp:20",
+        "rglosncp:415",
+        "rglosncp:416",
+        "rglosncp:346"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "8. Reclamos, recursos y sanciones",
+     "temas": [
+      {
+       "titulo": "Reclamo ante el SERCOP",
+       "resumen": "Quien tenga interés directo y se considere afectado por actuaciones de la entidad en la fase precontractual puede presentar un reclamo fundamentado de hecho y de derecho, solo por el Portal, dentro de 3 días desde la notificación o publicación de la actuación. Pasado ese término, el derecho precluye para esa etapa. El SERCOP verifica la admisibilidad en 7 días; si encuentra presuntos incumplimientos, notifica a la entidad, que tiene 7 días para sus descargos; y se pronuncia en 15 días. Puede suspender provisionalmente el procedimiento y recomendar retrotraerlo o declararlo desierto. Mientras haya un reclamo notificado, la entidad no puede adjudicar ni firmar. Recuerda: si no preguntaste en la etapa de preguntas, no puedes reclamar sobre el pliego.",
+       "refs": [
+        "losncp:115",
+        "rglosncp:433",
+        "rglosncp:435",
+        "rglosncp:111",
+        "losncp:28"
+       ],
+       "guia": {
+        "titulo": "Reclamo ante el SERCOP: requisitos",
+        "items": [
+         {
+          "t": "Formulario del Portal",
+          "d": "Identifica al reclamante, el procedimiento y la actuación impugnada, con documentación de sustento.",
+          "base": "RGLOSNCP 433 num. 3 lit. a"
+         },
+         {
+          "t": "Fundamentación",
+          "d": "Describe de forma clara los incumplimientos y cómo te afectan directamente con relación a tu oferta.",
+          "base": "RGLOSNCP 433 num. 1 y 3 lit. b"
+         },
+         {
+          "t": "Término",
+          "d": "3 días desde la notificación o publicación de la actuación.",
+          "base": "RGLOSNCP 433 num. 2; LOSNCP 115"
+         },
+         {
+          "t": "Suspensión",
+          "d": "Puedes pedir la suspensión provisional del procedimiento.",
+          "base": "LOSNCP 115; RGLOSNCP 435"
+         },
+         {
+          "t": "Cuidado",
+          "d": "Un reclamo de mala fe, temerario o para dilatar baja tu valoración de integridad y puede sancionarse.",
+          "base": "RGLOSNCP 427"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Recurso de apelación en contratación pública",
+       "resumen": "Contra los actos administrativos de la fase precontractual se puede interponer un recurso de apelación ante la entidad, dentro de 3 días desde la notificación del acto. La entidad debe resolverlo en un término máximo de 7 días. El recurso no suspende el acto, pero si la entidad no resuelve a tiempo, el procedimiento se suspende en el Portal hasta que lo resuelva. No cabe apelación contra los actos de la máxima autoridad o su delegado, como la adjudicación o la declaratoria de desierto: esos solo se impugnan en vía judicial, ante el Tribunal Contencioso Administrativo. El SERCOP no conoce apelaciones.",
+       "refs": [
+        "coa:231",
+        "coa:219",
+        "rglosncp:424",
+        "losncp:116",
+        "losncp:118",
+        "coa:220"
+       ]
+      },
+      {
+       "titulo": "Denuncias ante el SERCOP",
+       "resumen": "Cualquier persona, aunque no tenga interés directo, puede denunciar ante el SERCOP la vulneración de principios o normas o posibles actos de corrupción, mediante el formulario del Portal o los canales institucionales. Debe identificarse, identificar el procedimiento y describir con claridad los hechos con documentación de sustento. El SERCOP protege la identidad del denunciante, pero no admite denuncias anónimas. Si la denuncia resulta fundada, mejora la valoración de integridad del denunciante en el RUP; si fue de mala fe, la disminuye y se sanciona.",
+       "refs": [
+        "rglosncp:434",
+        "rglosncp:427",
+        "rglosncp:432"
+       ]
+      },
+      {
+       "titulo": "Infracciones y sanciones a los proveedores",
+       "resumen": "Son infracciones del proveedor: dar información o documentación falsa o declaraciones erróneas (incluida la condición de productor nacional), aunque sea por culpa; usar el Portal para fines distintos (acceso no autorizado, manipulación de datos, suplantación, uso de información privilegiada); estar vinculado con proveedores suspendidos para beneficiarlos; y la deshonestidad en las certificaciones del SERCOP. Se sancionan con suspensión en el RUP de 60 a 180 días, y la reincidencia en 3 años, de 181 a 360 días. El SERCOP notifica y da 10 días para justificar, y resuelve en 10 días. La suspensión no impide seguir ejecutando los contratos ya firmados. Aparte, el adjudicatario fallido queda inhabilitado 3 años y el contratista incumplido 5 años.",
+       "refs": [
+        "losncp:119",
+        "losncp:120",
+        "losncp:121",
+        "rglosncp:437",
+        "rglosncp:25",
+        "losncp:20",
+        "rglosncp:114.1"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "9. Errores frecuentes",
+     "temas": [
+      {
+       "titulo": "Errores que hacen perder una oferta",
+       "resumen": "La mayoría de ofertas se pierden por detalles evitables, no por precio. Revisa esta lista antes de subir cualquier oferta.",
+       "refs": [
+        "rglosncp:102",
+        "rglosncp:104",
+        "rglosncp:100",
+        "rglosncp:26",
+        "rglosncp:95",
+        "losncp:28"
+       ],
+       "guia": {
+        "titulo": "Los 12 errores más costosos del oferente",
+        "items": [
+         {
+          "t": "No firmar el formulario único de la oferta",
+          "d": "Error de fondo: no se puede convalidar.",
+          "base": "RGLOSNCP 102 num. 4"
+         },
+         {
+          "t": "Olvidar o llenar mal el perfil de integridad",
+          "d": "Rechazo directo, sin convalidación.",
+          "base": "RGLOSNCP 102 num. 3 y 104"
+         },
+         {
+          "t": "RUP suspendido el día de la apertura",
+          "d": "Por no actualizar datos en 10 días o por deudas en firme. Rechazo sin convalidación.",
+          "base": "RGLOSNCP 26 y 34; LOSNCP 20"
+         },
+         {
+          "t": "Declarar algo sin adjuntar ni referenciar el respaldo",
+          "d": "Lo que no tiene ninguna referencia en la oferta no se puede convalidar.",
+          "base": "RGLOSNCP 102 num. 1; 100 num. 4"
+         },
+         {
+          "t": "Respaldos emitidos después de la fecha de ofertas",
+          "d": "No sirven para convalidar.",
+          "base": "RGLOSNCP 100 num. 2 y 4"
+         },
+         {
+          "t": "No responder la convalidación a tiempo",
+          "d": "Descalificación.",
+          "base": "RGLOSNCP 104"
+         },
+         {
+          "t": "Incumplir una especificación técnica",
+          "d": "Error de fondo.",
+          "base": "RGLOSNCP 102 num. 2"
+         },
+         {
+          "t": "Reconsolidar PDFs firmados por terceros",
+          "d": "Se invalida la firma del tercero.",
+          "base": "RGLOSNCP 44"
+         },
+         {
+          "t": "No preguntar sobre un requisito abusivo",
+          "d": "Pierdes el derecho a reclamar sobre el pliego.",
+          "base": "LOSNCP 28"
+         },
+         {
+          "t": "Subir la oferta a última hora",
+          "d": "El Portal cierra automáticamente a la hora límite.",
+          "base": "RGLOSNCP 95 y 168"
+         },
+         {
+          "t": "Bajar el precio sin calcular la garantía adicional",
+          "d": "Desde 10% bajo el presupuesto, la garantía sube.",
+          "base": "LOSNCP 85"
+         },
+         {
+          "t": "Ofertar estando inhabilitado o vinculado",
+          "d": "Eliminación, sanción en el RUP y posible terminación del contrato.",
+          "base": "LOSNCP 76 y 119; RGLOSNCP 95"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Errores del evaluador que observa la Contraloría o el SERCOP",
+       "resumen": "Las observaciones más frecuentes a las comisiones técnicas tienen que ver con descalificar sin base, pedir lo que no se puede pedir o no motivar. Estos errores generan reclamos, suspensiones del SERCOP, nulidades y responsabilidades personales.",
+       "refs": [
+        "rglosncp:103",
+        "rglosncp:104",
+        "rglosncp:108",
+        "rglosncp:106",
+        "rglosncp:32",
+        "rglosncp:30",
+        "rglosncp:100",
+        "rglosncp:258",
+        "rglosncp:112",
+        "rglosncp:109"
+       ],
+       "guia": {
+        "titulo": "Lo que la comisión NO debe hacer",
+        "items": [
+         {
+          "t": "Descalificar por un parámetro de puntaje",
+          "d": "En régimen común nada de lo que se puntúa puede descalificar.",
+          "base": "RGLOSNCP 104 y 265"
+         },
+         {
+          "t": "Pedir en la convalidación documentos no referenciados o requisitos nuevos",
+          "d": "Está prohibido.",
+          "base": "RGLOSNCP 103"
+         },
+         {
+          "t": "No pedir convalidación ante la duda",
+          "d": "Si hay duda sobre si un error es de forma, se debe pedir convalidar.",
+          "base": "RGLOSNCP 100"
+         },
+         {
+          "t": "Evaluar personal, equipo, metodología o APU con cumple / no cumple en obras",
+          "d": "Son compromisos de ejecución; los APU solo valen para el puntaje económico.",
+          "base": "RGLOSNCP 108"
+         },
+         {
+          "t": "Exigir experiencia geográfica, de marca o métricas exactas",
+          "d": "Es restrictivo salvo la excepción motivada; hay que aceptar tipologías similares.",
+          "base": "RGLOSNCP 106"
+         },
+         {
+          "t": "Exigir experiencia por encima de los topes de la tabla",
+          "d": "La tabla es obligatoria.",
+          "base": "RGLOSNCP 106"
+         },
+         {
+          "t": "Pedir documentos que están en el RUP o en registros públicos",
+          "d": "Prohibido; tampoco notarizados o apostillados sin previsión expresa y necesidad estricta.",
+          "base": "RGLOSNCP 32 y 104"
+         },
+         {
+          "t": "Descalificar por el CPC del RUP o por índices financieros",
+          "d": "No son causa de descalificación.",
+          "base": "RGLOSNCP 30 y 94"
+         },
+         {
+          "t": "Pedir requisitos del oferente en subasta",
+          "d": "Solo se evalúa el bien o servicio.",
+          "base": "RGLOSNCP 258 num. 6"
+         },
+         {
+          "t": "Rechazar por RUP fuera de los tres momentos permitidos",
+          "d": "Solo en la apertura, la adjudicación y la suscripción.",
+          "base": "RGLOSNCP 26"
+         },
+         {
+          "t": "No motivar el acta",
+          "d": "Cada rechazo o descalificación debe tener causal, hecho y norma.",
+          "base": "RGLOSNCP 104 y 112"
+         },
+         {
+          "t": "Exceder los 30 días de calificación o adjudicar antes de 3 días",
+          "d": "Incumple los términos del Reglamento.",
+          "base": "RGLOSNCP 109 y 111"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
   }
  ]
 }
