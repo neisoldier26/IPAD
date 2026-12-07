@@ -1,9 +1,9 @@
 {
- "actualizado": "2026-12-07T14:29:31+00:00",
+ "actualizado": "2026-12-07T14:46:45+00:00",
  "fuentes": {
   "registro_oficial": {
    "ok": true,
-   "items": 1339
+   "items": 1328
   },
   "contraloria": {
    "ok": true,
@@ -16,6 +16,7 @@
   "sercop": {
    "ok": true,
    "documentos": [
+    "coa",
     "constitucion",
     "ctrabajo",
     "lopd",
