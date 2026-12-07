@@ -223,6 +223,58 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     return { texto, usados: [...usados.values()] };
   }
 
+  // ------------------------------------------------------------ actualización de temas por reforma
+  // Recibe un tema de un módulo y los artículos citados que cambiaron; devuelve una propuesta
+  // de resumen y guía ajustados al texto vigente (el usuario la revisa antes de aplicarla).
+  const ESQUEMA_PROPUESTA = {
+    type: 'object',
+    properties: {
+      cambios: { type: 'string', description: 'Qué cambió en la norma y cómo afecta al tema, en 1 a 3 frases. Si no afecta, dilo.' },
+      resumen: { type: 'string', description: 'Resumen del tema actualizado, un solo párrafo en español.' },
+      guia: {
+        type: ['object', 'null'],
+        description: 'Guía de contenido actualizada, o null si el tema no tenía guía y no la necesita.',
+        properties: {
+          titulo: { type: 'string' },
+          items: { type: 'array', items: { type: 'object', properties: { t: { type: 'string' }, d: { type: 'string' }, base: { type: 'string' } }, required: ['t', 'd', 'base'] } },
+          nota: { type: 'string' },
+        },
+        required: ['titulo', 'items'],
+      },
+    },
+    required: ['cambios', 'resumen', 'guia'],
+  };
+
+  N.proponerTema = async function (m, t, cambios, otros) {
+    const api = cliente();
+    const sistema = `Eres un editor jurídico experto en la normativa del Ecuador. Mantienes al día una guía práctica para servidores públicos (módulo "${m.titulo}"). Uno de sus temas cita artículos que fueron reformados. Tu tarea es actualizar el resumen y, si existe, la guía de contenido del tema para que reflejen fielmente el texto vigente.
+Reglas:
+- Usa solo los textos que recibes. No inventes requisitos, montos ni plazos.
+- Conserva el estilo, el tono práctico y una extensión similar. Cambia solo lo que la reforma obliga a cambiar; si la reforma no afecta al contenido, devuelve el mismo texto y explícalo en "cambios".
+- Puedes agregar, quitar o reordenar elementos de la guía si la reforma lo exige. En "base" cita artículos con el formato "LOSNCP 50; RGLOSNCP 269".
+- Si un artículo ya no consta (derogado o renumerado), elimina o corrige las afirmaciones que dependían de él e indícalo.
+- Responde únicamente llamando a la herramienta guardar_propuesta.`;
+    const contenido = `TEMA ACTUAL\nTítulo: ${t.titulo}\nResumen: ${t.resumen}\nGuía: ${t.guia ? JSON.stringify(t.guia) : '(sin guía)'}\n\n` +
+      `ARTÍCULOS QUE CAMBIARON\n${cambios.map(c => `### ${c.cita}${c.titulo ? ' · ' + c.titulo : ''}\n[Texto anterior]\n${c.anterior}\n[Texto vigente]\n${c.vigente}`).join('\n\n')}\n\n` +
+      `OTROS ARTÍCULOS CITADOS POR EL TEMA (texto vigente, sin cambios)\n${otros.map(o => `### ${o.cita}${o.titulo ? ' · ' + o.titulo : ''}\n${o.texto}`).join('\n\n') || '(ninguno)'}`;
+    const msg = await api.messages.create({
+      model: MODELO,
+      max_tokens: 12000,
+      system: sistema,
+      tools: [{ name: 'guardar_propuesta', description: 'Guarda la propuesta de tema actualizado.', input_schema: ESQUEMA_PROPUESTA }],
+      tool_choice: { type: 'tool', name: 'guardar_propuesta' },
+      messages: [{ role: 'user', content: contenido }],
+    });
+    if (msg.stop_reason === 'refusal') throw new Error('el modelo no generó la propuesta');
+    if (msg.stop_reason === 'max_tokens') throw new Error('la propuesta quedó incompleta');
+    const uso = msg.content.find(b => b.type === 'tool_use');
+    const p = uso && uso.input;
+    if (!p || typeof p.resumen !== 'string' || !p.resumen.trim()) throw new Error('respuesta sin resumen');
+    if (p.guia && !(Array.isArray(p.guia.items) && p.guia.items.every(x => x && typeof x.t === 'string'))) throw new Error('guía con formato inválido');
+    if (p.guia && !p.guia.items.length) p.guia = null;
+    return p;
+  };
+
   // ------------------------------------------------------------ Markdown seguro y citas enlazadas
   function enlazarCitas(html) {
     const siglas = {};

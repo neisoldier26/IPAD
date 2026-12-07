@@ -114,6 +114,8 @@
     E.oficial = await json('data/oficial.json').catch(() => ({}));
     E.versiones = await json('data/versiones.json').catch(() => ({}));
     E.fuentes = fuentes; E.novedades = nov.items || []; E.contraloria = cge.items || []; E.meta = meta;
+    // Texto de cada artículo citado en los módulos tal como estaba al redactar los resúmenes.
+    json('data/modulos-base.json').then(b => { E.base = b; if (/^#\/(modulo|inicio)|^#?$/.test(location.hash)) render(); }).catch(() => {});
     for (const f of fuentes.favoritos) {
       if (f.modo === 'automatico' && f.archivo) {
         try {
@@ -397,8 +399,145 @@
     return r.num ? `${sig} ${r.a ? r.a.num : /^\d/.test(r.num) ? 'Art. ' + r.num : r.num}` : sig;
   }
 
-  function temaHTML(m, b, t, ib, it) {
+  // ------------------------------------------------------------ reformas en los temas de los módulos
+  // Compara el texto vigente de cada artículo citado con el que había cuando se redactó el tema.
+  const huella = t => norm((t || '').split('\n').filter(l => !/^Nota:/.test(l.trim())).join(' ')).replace(/[^a-z0-9ñ]+/g, '');
+  function textoBase(ref) {
+    const loc = LS.get('baseLocal', {});
+    if (loc[ref] != null) return loc[ref];
+    const b = E.base && E.base.refs[ref];
+    return b ? b.texto : null;
+  }
+  function cambiosTema(t) {
+    if (!E.base) return [];
+    return t.refs.map(ref => {
+      const viejo = textoBase(ref);
+      if (viejo == null || viejo === '') return null;
+      const r = resolverRef(ref);
+      if (!r.d) return null;
+      if (!r.a) return { ref, r, viejo, nuevo: '', tipo: 'falta' };
+      return huella(r.a.texto) === huella(viejo) ? null : { ref, r, viejo, nuevo: r.a.texto, tipo: 'cambio' };
+    }).filter(Boolean);
+  }
+  const claveTema = (m, t) => m.id + '::' + t.titulo;
+  function temaAjustado(m, t) {
+    const aj = LS.get('temasAjustados', {})[claveTema(m, t)];
+    return aj ? { ...t, resumen: aj.resumen, guia: aj.guia || undefined, ajustado: aj.fecha } : { ...t, ajustado: t.actualizado };
+  }
+  function temasReformados(m) {
+    return m.bloques.flatMap(b => b.temas).filter(t => cambiosTema(t).length).length;
+  }
+
+  // Diferencias palabra por palabra (LCS sobre la parte distinta).
+  function diffHTML(a, b) {
+    const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+    let i0 = 0; while (i0 < A.length && i0 < B.length && A[i0] === B[i0]) i0++;
+    let fa = A.length, fb = B.length; while (fa > i0 && fb > i0 && A[fa - 1] === B[fb - 1]) { fa--; fb--; }
+    const x = A.slice(i0, fa), y = B.slice(i0, fb);
+    const pre = A.slice(Math.max(0, i0 - 40), i0).join(''), pos = A.slice(fa, fa + 40).join('');
+    let medio = '';
+    if (x.length * y.length > 3e6) medio = `<del>${esc(x.join(''))}</del><ins>${esc(y.join(''))}</ins>`;
+    else {
+      const n = x.length, m = y.length, L = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) L[i][j] = x[i] === y[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+      let i = 0, j = 0; const out = [];
+      const push = (k, v) => { if (out.length && out[out.length - 1][0] === k) out[out.length - 1][1] += v; else out.push([k, v]); };
+      while (i < n && j < m) { if (x[i] === y[j]) { push('=', x[i]); i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) push('-', x[i++]); else push('+', y[j++]); }
+      while (i < n) push('-', x[i++]); while (j < m) push('+', y[j++]);
+      medio = out.map(([k, v]) => k === '=' ? esc(v) : k === '-' ? `<del>${esc(v)}</del>` : `<ins>${esc(v)}</ins>`).join('');
+    }
+    return `${i0 > 40 ? '… ' : ''}${esc(pre)}${medio}${esc(pos)}${fa + 40 < A.length ? ' …' : ''}`;
+  }
+
+  // Marca los artículos como revisados: la nueva redacción pasa a ser la base de comparación.
+  function marcarRevisado(cambios) {
+    const loc = LS.get('baseLocal', {});
+    for (const c of cambios) loc[c.ref] = c.tipo === 'falta' ? '' : c.nuevo;
+    LS.set('baseLocal', loc);
+  }
+  async function publicarBase(cambios, sigla) {
+    await escribirJSONRepo(repositorio(), 'data/modulos-base.json', B => {
+      B = B || { refs: {} };
+      for (const c of cambios) {
+        if (c.tipo === 'falta') delete B.refs[c.ref];
+        else B.refs[c.ref] = { num: c.r.a.num, version: c.r.d.version || '', texto: c.nuevo };
+      }
+      return B;
+    }, `Revisión de artículos reformados citados en ${sigla}`);
+  }
+  function propuestaHTML(p) {
+    return `<div class="propuesta"><b>Propuesta de actualización</b>
+      <p class="ia-cambios">${esc(p.cambios || '')}</p>
+      <p class="tema-resumen">${esc(p.resumen)}</p>${guiaHTML(p.guia)}
+      <div class="acc-reforma"><button class="btn peq primario" data-accion="ia-aplicar">Aplicar en este equipo</button>${LS.get('tokenGitHub', '') ? '<button class="btn peq oro" data-accion="ia-publicar">Publicar en todos mis equipos</button>' : ''}<button class="btn peq" data-accion="ia-descartar">Descartar</button></div>
+      <p class="tema-aviso">Revisa la propuesta antes de aplicarla: compárala con el texto oficial de abajo.</p></div>`;
+  }
+  async function accionReforma(acc, b) {
+    const el = b.closest('.tema');
+    const m = moduloPorId(el.dataset.mod);
+    const t = m.bloques[+el.dataset.ib].temas[+el.dataset.it];
+    const cambios = cambiosTema(t);
+    const caja = el.querySelector('.propuesta-ia');
+    const clave = claveTema(m, t);
+    const reabrir = () => vistaModulo(m.id, el.dataset.clave);
+    const token = !!LS.get('tokenGitHub', '');
+    if (acc === 'tema-revisado') {
+      marcarRevisado(cambios);
+      if (token) publicarBase(cambios, m.sigla).then(() => aviso('Revisión registrada en todos tus equipos')).catch(e => aviso('Quedó registrada solo en este equipo: ' + e.message, 7000));
+      else aviso('Marcado como revisado en este equipo');
+      return reabrir();
+    }
+    if (acc === 'tema-ia') {
+      if (!window.NCP.proponerTema) return aviso('El asistente no está disponible.');
+      b.disabled = true;
+      caja.innerHTML = '<div class="info-caja">Analizando la reforma y redactando la propuesta… (puede tardar un minuto)</div>';
+      try {
+        const otros = t.refs.map(resolverRef).filter(r => r.a && !cambios.some(c => c.r.a === r.a)).map(r => ({ cita: etiquetaRef(r), titulo: r.a.titulo || '', texto: r.a.texto.slice(0, 5000) }));
+        const p = await window.NCP.proponerTema(m, temaAjustado(m, t), cambios.map(c => ({ cita: etiquetaRef(c.r), titulo: (c.r.a && c.r.a.titulo) || '', anterior: c.viejo, vigente: c.tipo === 'falta' ? '(ya no consta en la versión vigente: derogado o renumerado)' : c.nuevo })), otros);
+        E.propuestas = E.propuestas || {}; E.propuestas[clave] = p;
+        caja.innerHTML = propuestaHTML(p);
+      } catch (e) {
+        caja.innerHTML = `<div class="alerta-caja">No se pudo generar la propuesta: ${esc(e.message)}${/clave/i.test(e.message) ? ' <a href="#/preguntar">Configurar</a>' : ''}</div>`;
+      }
+      b.disabled = false; return;
+    }
+    const p = (E.propuestas || {})[clave];
+    if (acc === 'ia-descartar' || !p) { caja.innerHTML = ''; return; }
+    if (acc === 'ia-aplicar') {
+      const aj = LS.get('temasAjustados', {}); aj[clave] = { resumen: p.resumen, guia: p.guia || null, fecha: hoyISO() }; LS.set('temasAjustados', aj);
+      marcarRevisado(cambios); aviso('Tema actualizado en este equipo'); return reabrir();
+    }
+    if (acc === 'ia-publicar') {
+      b.disabled = true; aviso('Publicando…');
+      try {
+        const aplicar = F => {
+          const tt = (F.modulos.find(x => x.id === m.id) || { bloques: [] }).bloques.flatMap(x => x.temas).find(x => x.titulo === t.titulo);
+          if (!tt) throw new Error('no se encontró el tema en el repositorio');
+          tt.resumen = p.resumen; if (p.guia) tt.guia = p.guia; else delete tt.guia; tt.actualizado = hoyISO();
+          return F;
+        };
+        await escribirJSONRepo(repositorio(), 'data/fuentes.json', aplicar, `Actualizar tema "${t.titulo}" de ${m.sigla} por reforma`);
+        await publicarBase(cambios, m.sigla);
+        aplicar(E.fuentes); marcarRevisado(cambios);
+        const aj = LS.get('temasAjustados', {}); delete aj[clave]; LS.set('temasAjustados', aj);
+        aviso('Publicado: en unos minutos estará en todos tus equipos', 6000); return reabrir();
+      } catch (e) { b.disabled = false; aviso('No se pudo publicar: ' + e.message, 8000); }
+    }
+  }
+
+  function avisoReforma(m, t, cambios) {
+    if (!cambios.length) return '';
+    const fecha = E.base && E.base.generado ? fechaCorta(E.base.generado) : '';
+    return `<div class="alerta-caja cambio-tema"><b>▲ Este tema cita artículos que cambiaron</b> desde que se redactó su resumen${fecha ? ' (' + fecha + ')' : ''}: ${cambios.map(c => esc(etiquetaRef(c.r)) + (c.tipo === 'falta' ? ' (ya no consta: derogado o renumerado)' : '')).join(', ')}. El texto oficial que ves abajo ya es el vigente; el resumen y la guía podrían necesitar ajuste.
+      <details class="cambios"><summary>Ver qué cambió</summary>${cambios.map(c => `<div class="diff-art"><b>${esc(etiquetaRef(c.r))}</b><div class="diff">${c.tipo === 'falta' ? `<del>${esc(c.viejo)}</del>` : diffHTML(c.viejo, c.nuevo)}</div></div>`).join('')}</details>
+      <div class="acc-reforma"><button class="btn peq oro" data-accion="tema-ia">Actualizar el resumen con IA</button><button class="btn peq" data-accion="tema-revisado">Ya lo revisé: sin cambios</button></div>
+      <div class="propuesta-ia"></div></div>`;
+  }
+
+  function temaHTML(m, b, t0, ib, it) {
     const clave = `${ib}-${it}`;
+    const t = temaAjustado(m, t0);
+    const cambios = cambiosTema(t0);
     const refs = t.refs.map(resolverRef);
     const chips = refs.map(r => `<a class="chip ref" href="#/doc/${esc(r.docId)}${r.a ? '/' + esc(r.a.id) : ''}">${esc(etiquetaRef(r))}</a>`).join('');
     const cuerpo = refs.map(r => {
@@ -421,9 +560,9 @@
         ${nota ? `<div class="reforma"><b>${esc(nota.titulo)}</b> · ${esc(nota.texto)}${nota.url ? ` <a href="${esc(nota.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>` : ''}
         <a class="ref-ir" href="#/doc/${esc(r.docId)}/${esc(r.a.id)}">Ver en el documento →</a></div>`;
     }).join('');
-    return `<details class="tema" id="tema-${clave}" data-clave="${clave}">
-      <summary><span class="tema-t">${esc(t.titulo)}</span><span class="tema-n">${refs.length}</span></summary>
-      <div class="tema-cuerpo"><p class="tema-resumen">${esc(t.resumen)}</p>${guiaHTML(t.guia)}<div class="chips">${chips}</div>${cuerpo}
+    return `<details class="tema" id="tema-${clave}" data-clave="${clave}" data-mod="${esc(m.id)}" data-ib="${ib}" data-it="${it}">
+      <summary><span class="tema-t">${esc(t.titulo)}${cambios.length ? ' <span class="tema-reforma">▲ Reformado</span>' : ''}${t.ajustado ? ' <span class="tema-ajustado">Actualizado ' + esc(fechaCorta(t.ajustado)) + '</span>' : ''}</span><span class="tema-n">${refs.length}</span></summary>
+      <div class="tema-cuerpo">${avisoReforma(m, t, cambios)}<p class="tema-resumen">${esc(t.resumen)}</p>${guiaHTML(t.guia)}<div class="chips">${chips}</div>${cuerpo}
       ${refs.some(r => r.a) ? `<div class="tema-compartir"><button class="btn peq" data-accion="tema-pdf">${icono.pdf} Todo el tema en PDF</button><button class="btn peq" data-accion="tema-img">${icono.img} Todo el tema en imagen</button></div>` : ''}
       <p class="tema-aviso">Resumen orientativo. Lo que rige es el texto oficial de cada artículo, mostrado arriba.</p></div>
     </details>`;
@@ -457,6 +596,7 @@
         <p>${esc(m.descripcion)}</p>
         <div class="acciones"><a class="btn peq" href="#modulo-docs">Documentos</a><a class="btn peq" href="#modulo-nov">Novedades (${nov.length})</a><a class="btn peq oro" href="#/preguntar?q=${encodeURIComponent(m.pregunta || '¿Qué dice la normativa sobre ' + m.titulo.toLowerCase() + '?')}">Preguntar sobre el tema</a></div>
       </div>
+      ${(n => n ? `<div class="alerta-caja"><b>${n} ${n === 1 ? 'tema cita' : 'temas citan'} artículos reformados</b> desde que se redactaron. Están marcados con ▲ Reformado: ábrelos para ver qué cambió y actualizar su resumen con un toque.</div>` : '')(temasReformados(m))}
       ${est.est.filter(x => x.st.clase === 'alerta').map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0] ? st.alertas[0].texto + ' (' + fechaCorta(st.alertas[0].fecha) + ')' : st.texto)}. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       ${pendientes.map(({ p, pub }) => pub
         ? `<div class="info-caja"><b>Publicado: ${esc(p.titulo)}</b> · ${esc(pub.edicion)} (${fechaCorta(pub.fecha)}). ${pub.pdf ? `<a href="${esc(pub.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a>` : `<a href="${esc(pub.url)}" target="_blank" rel="noopener">Ver ↗</a>`}</div>`
@@ -515,6 +655,7 @@
       </div>
       ${E.acceso && E.acceso.admin ? `<div id="aviso-solicitudes">${cajaSolicitudes()}</div>` : ''}
       ${alertas.filter(x => x.st.pendiente).map(({ f }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> hay una versión nueva del documento pendiente de tu verificación. Se sigue usando la vigente hasta que la revises. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
+      ${E.base ? E.fuentes.modulos.map(m => ({ m, n: temasReformados(m) })).filter(x => x.n).map(({ m, n }) => `<div class="alerta-caja"><b>${esc(m.titulo)}:</b> ${n} ${n === 1 ? 'tema cita' : 'temas citan'} artículos reformados. <a href="#/modulo/${m.id}">Revisar y actualizar</a></div>`).join('') : ''}
       ${alertas.filter(x => x.st.alertas.length).map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0].texto)} (${fechaCorta(st.alertas[0].fecha)}). Tu copia podría no incluir esta reforma. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       <form class="tarjeta pregunta-inicio" id="form-pregunta">
         <div><b>Pregunta a la normativa</b><span>Respuestas fundamentadas con artículos de la LOSNCP, el Reglamento y las NCI.</span></div>
@@ -1419,7 +1560,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 16 (7-dic-2026)';
+  const VERSION_APP = 'Versión 17 (7-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1583,6 +1724,7 @@
       return;
     }
     if ((acc === 'pdf' || acc === 'img') && clave) return exportar([fragDeClave(clave)], acc);
+    if (['tema-revisado', 'tema-ia', 'ia-aplicar', 'ia-publicar', 'ia-descartar'].includes(acc)) return accionReforma(acc, b);
     if (acc === 'guia-copiar') {
       const g = b.closest('.guia');
       const txt = [g.querySelector('.guia-cab b').textContent.toUpperCase(), '',
