@@ -86,5 +86,16 @@
   "descargado": "2026-12-06T21:41:52+00:00",
   "verificado": "2026-12-06T21:41:52+00:00",
   "pendientes": 0
+ },
+ "coa": {
+  "url": "https://www.contraloria.gob.ec/WFDescarga.aspx?id=962&tipo=nor",
+  "sha256": "feb3e779aeff69db01958f1b2105dbd138b4bc191ed907261b9dfe6c10fedc60",
+  "bytes": 516371,
+  "archivo": "data/oficial/coa.pdf",
+  "origen": "Contraloría",
+  "reforma": "2026-01-13",
+  "descargado": "2026-12-07T14:38:41+00:00",
+  "verificado": "2026-12-07T14:38:41+00:00",
+  "pendientes": 0
  }
 }
