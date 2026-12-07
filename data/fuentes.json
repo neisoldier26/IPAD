@@ -688,10 +688,10 @@
     "nec-hs-au"
    ],
    "patronNovedades": "vivienda|h[aá]bitat|ordenamiento territorial,? uso y gesti[oó]n|gesti[oó]n de(l)? suelo|propiedad horizontal|norma ecuatoriana de la construcci[oó]n|\\bNEC[- ]|asentamientos humanos|mejoramiento integral de barrios|m[ií]nimos habitacionales",
-   "excluirNovedades": "disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\\bclub\\b|embajad|c[oó]nsul",
+   "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|\\bse delega|delegaci[oó]n de (atribuciones|funciones)|delegan|talento humano|transparencia|plan institucional|estatuto org[aá]nico|se designa|disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\\bclub\\b|embajad|c[oó]nsul",
    "pendientes": [
     {
-     "patron": "reformatoria a la ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}ley org[aá]nica de ordenamiento territorial,? uso y gesti[oó]n",
+     "patron": "^(?!.*(objeci[oó]n|\\bcaso\\b|dictamen|avoca)).*(reformatoria a la ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}ley org[aá]nica de ordenamiento territorial,? uso y gesti[oó]n)",
      "titulo": "Ley reformatoria a la LOOTUGS (suelo y ordenamiento territorial)",
      "texto": "La Asamblea aprobó la reforma en marzo de 2026 y la Corte Constitucional (Dictamen 1-26-OP/26, 25-jun-2026) aceptó parcialmente la objeción del Presidente. Aún no aparece publicada en el Registro Oficial; la app la mostrará aquí en cuanto se publique."
     },
