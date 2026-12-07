@@ -12,13 +12,23 @@
     seleccion: new Map(),  // clave -> fragmento
     visitaAnterior: null,
     filtroNov: 'todo',
+    subOtros: 'todo',
     textoNov: '',
     limiteNov: 40,
     importPendiente: null,
   };
   const CATS = {
-    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades', disc: 'Discapacidad'
+    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades', disc: 'Discapacidad', gen: 'Otros'
   };
+  // «Otros»: el resto de lo publicado en el Registro Oficial (solo para estar enterado, últimos 30 días).
+  const SUB_OTROS = [
+    ['todo', 'Todo'],
+    ['leyes', 'Leyes y decretos', n => /decreto|^ley|reglamento|asamblea|presidencia/i.test(`${n.tipo} ${n.institucion}`)],
+    ['resol', 'Resoluciones y acuerdos', n => /resoluci|acuerdo/i.test(n.tipo)],
+    ['orden', 'Ordenanzas', n => /ordenanza/i.test(`${n.tipo} ${n.texto}`)],
+    ['sent', 'Sentencias y dictámenes', n => /sentencia|dictamen|corte constitucional/i.test(`${n.tipo} ${n.institucion}`)],
+  ];
+  const esPrincipal = n => n.categoria !== 'gen';
   const vista = document.getElementById('vista');
   const LS = {
     get(k, d) { try { const v = localStorage.getItem('ncp.' + k); return v === null ? d : JSON.parse(v); } catch { return d; } },
@@ -485,7 +495,7 @@
   }
 
   function vistaInicio() {
-    const nuevas = E.novedades.filter(esNueva);
+    const nuevas = E.novedades.filter(n => esPrincipal(n) && esNueva(n));
     const saludo = (() => { const h = new Date().getHours(); return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches'; })();
     const alertas = E.fuentes.favoritos.map(f => ({ f, st: estadoFav(f) })).filter(x => x.st.clase === 'alerta');
     vista.innerHTML = `
@@ -504,7 +514,7 @@
       <h2 class="seccion">Favoritos</h2>
       ${tarjetasFavoritos()}
       <h2 class="seccion">Novedades del Registro Oficial ${nuevas.length ? `<span class="cuenta">${nuevas.length} nuevas</span>` : ''}</h2>
-      <div class="chips" id="filtros-nov" style="margin-bottom:12px"></div>
+      <div class="chips" id="filtros-nov" style="margin-bottom:12px"></div><div id="sub-otros"></div>
       <div class="buscador" style="margin-bottom:14px">${icono.buscar}<input id="txt-nov" type="search" placeholder="Filtrar novedades (código, tema, entidad…)" value="${esc(E.textoNov)}" autocomplete="off"></div>
       <div class="tarjeta novedades" id="lista-nov"></div>`;
     pintarFiltrosNov();
@@ -520,7 +530,9 @@
   function novFiltradas() {
     const q = norm(E.textoNov).split(/\s+/).filter(Boolean);
     return E.novedades.filter(n => {
+      if ((E.filtroNov === 'todo' || E.filtroNov === 'nuevas') && !esPrincipal(n)) return false;
       if (E.filtroNov === 'nuevas' && !esNueva(n)) return false;
+      if (E.filtroNov === 'gen' && E.subOtros !== 'todo') { const f = SUB_OTROS.find(x => x[0] === E.subOtros); if (f && !f[2](n)) return false; }
       if (E.filtroNov !== 'todo' && E.filtroNov !== 'nuevas' && n.categoria !== E.filtroNov) return false;
       if (q.length) { const t = norm(`${n.texto} ${n.institucion} ${n.codigo} ${n.edicion} ${n.tipo}`); return q.every(w => t.includes(w)); }
       return true;
@@ -529,9 +541,17 @@
 
   function pintarFiltrosNov() {
     const cuenta = c => E.novedades.filter(n => n.categoria === c).length;
-    const opciones = [['todo', 'Todo', E.novedades.length], ['nuevas', 'Solo nuevas', E.novedades.filter(esNueva).length], ...Object.entries(CATS).map(([k, v]) => [k, v, cuenta(k)])];
+    const princ = E.novedades.filter(esPrincipal);
+    const opciones = [['todo', 'Todo', princ.length], ['nuevas', 'Solo nuevas', princ.filter(esNueva).length], ...Object.entries(CATS).map(([k, v]) => [k, v, cuenta(k)])];
     const cont = document.getElementById('filtros-nov');
+    const gen = E.novedades.filter(n => n.categoria === 'gen');
     cont.innerHTML = opciones.map(([k, t, n]) => `<button class="chip" data-filtro="${k}" aria-pressed="${E.filtroNov === k}">${esc(t)} <span class="n">${n}</span></button>`).join('');
+    const sub = document.getElementById('sub-otros');
+    sub.innerHTML = (E.filtroNov === 'gen' ? `<div class="sub-otros"><p>Todo lo demás publicado en el Registro Oficial en los últimos 30 días, solo para estar enterado.</p>${SUB_OTROS.map(([k, t, f]) => `<button class="chip peq" data-sub="${k}" aria-pressed="${E.subOtros === k}">${esc(t)} <span class="n">${f ? gen.filter(f).length : gen.length}</span></button>`).join('')}</div>` : '');
+    sub.onclick = e => {
+      const s2 = e.target.closest('[data-sub]'); if (!s2) return;
+      E.subOtros = s2.dataset.sub; E.limiteNov = 40; pintarFiltrosNov(); pintarNovedades();
+    };
     cont.onclick = e => {
       const b = e.target.closest('[data-filtro]'); if (!b) return;
       E.filtroNov = b.dataset.filtro; E.limiteNov = 40; pintarFiltrosNov(); pintarNovedades();
@@ -1390,7 +1410,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 13 (6-dic-2026)';
+  const VERSION_APP = 'Versión 14 (7-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
