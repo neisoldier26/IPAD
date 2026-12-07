@@ -146,6 +146,10 @@
 
     for (let i = 0; i < lineas.length; i++) {
       const { l, p } = lineas[i];
+      // Dentro de una disposición reformatoria, los artículos y encabezados citados
+      // (texto que reforma otra ley) son parte de la disposición, no unidades propias.
+      // (Las generales y transitorias van antes que las reformatorias: si aparecen aquí, son citadas.)
+      if (disp === 'DR' && actual && (RE_ART.test(l) || RE_GRUPO.test(l) || /^DISPOSICI[OÓ]N(?:ES)?\s+(GENERAL|TRANSITORIA)/i.test(l))) { actual.lineas.push(l); continue; }
       const mg = l.match(RE_GRUPO);
       // Encabezados: "CAPÍTULO I DEL ..." en mayúsculas, o la etiqueta sola ("Capítulo I", "CAPÍTULO I.-")
       // con el nombre en la línea siguiente, en mayúsculas o no.
@@ -269,6 +273,6 @@
   }
 
   // Subir cuando cambie la forma de dividir: los documentos guardados se vuelven a dividir solos.
-  const FORMATO = 8;
+  const FORMATO = 9;
   window.Importador = { leerPDF, dividir, detectarReforma, interpretarFecha, unirParrafos, FORMATO };
 })();

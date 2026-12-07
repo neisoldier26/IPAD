@@ -50,6 +50,22 @@
    "corto": "Control Interno"
   },
   {
+   "id": "coa",
+   "sigla": "COA",
+   "titulo": "Código Orgánico Administrativo",
+   "emisor": "Asamblea Nacional (Segundo Suplemento del R.O. 31, 07-jul-2017)",
+   "modo": "importar",
+   "pagina": "https://www.contraloria.gob.ec/Normatividad/BaseLegal",
+   "corto": "COA",
+   "contraloria": {
+    "ambito": "2",
+    "titulo": "Código Orgánico Administrativo",
+    "exacto": true
+   },
+   "alertaReforma": "(reforma|reformatoria)[^.]{0,160}c[oó]digo org[aá]nico administrativo|c[oó]digo org[aá]nico administrativo[^.]{0,100}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento|ordenanza|cant[oó]n"
+  },
+  {
    "id": "pge",
    "sigla": "PGE",
    "titulo": "Pronunciamientos de la Procuraduría",
@@ -2060,7 +2076,8 @@
    "documentos": [
     "losncp",
     "rglosncp",
-    "nci"
+    "nci",
+    "coa"
    ],
    "patronNovedades": "administraci[oó]n de(l)? contratos?|administrador(es)? de(l)? contratos?|fiscalizaci[oó]n de obras?|fiscalizador|contratos? complementarios?|reajuste de precios|normas de control interno|registro de incumplimientos|juntas? de resoluci[oó]n de disputas|\\bSERCOP\\b|LOSNCP",
    "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|talento humano|estatuto org[aá]nico|se designa|disuelt|liquidad[ao]|se convoca|deport|\\bclub\\b|fiscalizaci[oó]n tributaria|\\bSRI\\b",
