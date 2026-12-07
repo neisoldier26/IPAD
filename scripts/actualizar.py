@@ -51,7 +51,9 @@ RO_CONSULTAS = [
     "Personas con Discapacidad",
     "sustitutos",
     "discapacidad",
+    None,  # Todas las ediciones (pestaña «Otros»: lo demás que se publica, solo para estar enterado)
 ]
+RO_DIAS_OTROS = 30           # cuántos días se conservan las publicaciones de «Otros»
 RO_PAGINAS_MAX = 12          # 20 ediciones por página
 RO_DESDE = "2024-01-01"      # historial mínimo en la primera carga
 
@@ -261,11 +263,17 @@ def actualizar_registro_oficial() -> list[dict]:
     previas = {n["id"]: n for n in leer("novedades.json", {}).get("items", [])}
     nuevas: dict[str, dict] = {}
     primera_carga = not previas
+    limite_otros = (datetime.now(timezone.utc) - timedelta(days=RO_DIAS_OTROS)).date().isoformat()
+    urls_otros = {v["url"] for v in previas.values() if v.get("categoria") == "gen"}
     for consulta in RO_CONSULTAS:
-        for pagina in range(1, RO_PAGINAS_MAX + 1):
-            q = urllib.parse.urlencode({"s": consulta, "feed": "rss2", **({"paged": pagina} if pagina > 1 else {})})
+        general = consulta is None
+        for pagina in range(1, (40 if general else RO_PAGINAS_MAX) + 1):
+            if general:
+                url_feed = RO_BASE + "feed/" + (f"?paged={pagina}" if pagina > 1 else "")
+            else:
+                url_feed = RO_BASE + "?" + urllib.parse.urlencode({"s": consulta, "feed": "rss2", **({"paged": pagina} if pagina > 1 else {})})
             try:
-                xml = descargar(RO_BASE + "?" + q).decode("utf-8", errors="ignore")
+                xml = descargar(url_feed).decode("utf-8", errors="ignore")
             except Exception as e:  # noqa: BLE001
                 log(f"  ! {consulta} p{pagina}: {e}")
                 break
@@ -274,16 +282,21 @@ def actualizar_registro_oficial() -> list[dict]:
                 break
             mas_antigua = "9999"
             conocidas = 0
+            ya_vistas = 0
             for it in items:
                 titulo = limpiar(re.search(r"<title>(.*?)</title>", it, re.S).group(1))
                 enlace = re.search(r"<link>(.*?)</link>", it).group(1).strip()
                 fecha = parsedate_to_datetime(re.search(r"<pubDate>(.*?)</pubDate>", it).group(1))
                 fecha_iso = fecha.astimezone(timezone.utc).date().isoformat()
                 mas_antigua = min(mas_antigua, fecha_iso)
+                # Las ediciones jurídicas solo listan números de juicios: no se incluyen en «Otros».
+                if general and (fecha_iso < limite_otros or enlace in urls_otros or titulo.lower().startswith("edición jurídica")):
+                    ya_vistas += 1
+                    continue
                 m = re.search(r"<content:encoded><!\[CDATA\[(.*?)\]\]>", it, re.S)
                 contenido = m.group(1) if m else ""
                 for e in entradas_sumario(contenido):
-                    cat = categoria(e["institucion"], e["texto"])
+                    cat = categoria(e["institucion"], e["texto"]) or ("gen" if general else None)
                     if not cat:
                         continue
                     ident = hashlib.sha1((enlace + "|" + e["texto"]).encode()).hexdigest()[:14]
@@ -301,14 +314,21 @@ def actualizar_registro_oficial() -> list[dict]:
                         "texto": e["texto"],
                     }
             # Corta el recorrido cuando ya se alcanzó lo conocido o la fecha mínima.
+            if general:
+                if mas_antigua < limite_otros or ya_vistas == len(items):
+                    break
+                time.sleep(1)
+                continue
             if mas_antigua < RO_DESDE or (not primera_carga and conocidas and pagina >= 2):
                 break
             time.sleep(1)
-        log(f"  {consulta}: {len(nuevas)} entradas acumuladas")
+        log(f"  {consulta or 'Todas las ediciones'}: {len(nuevas)} entradas acumuladas")
     # Las ediciones leídas en esta ejecución reemplazan por completo sus entradas anteriores.
     urls_vistas = {n["url"] for n in nuevas.values()}
     combinado = {k: v for k, v in previas.items() if v["url"] not in urls_vistas}
     combinado.update(nuevas)
+    # «Otros» es solo para estar enterado: se conservan las de los últimos días.
+    combinado = {k: v for k, v in combinado.items() if v.get("categoria") != "gen" or v["fecha"] >= limite_otros}
     ahora = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for ident, item in combinado.items():
         item.setdefault("detectado", previas.get(ident, {}).get("detectado") or ahora)

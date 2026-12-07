@@ -429,3 +429,6 @@ a.cita:hover { outline: 1px solid var(--oro); }
   .barra-inferior a { min-width: 0; flex: 1 1 0; position: relative; }
   .barra-inferior .cuenta.punto { position: absolute; top: 0; right: calc(50% - 22px); min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px; line-height: 18px; border-radius: 9px; background: #c0392b; color: #fff; }
 }
+.sub-otros { margin-bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; padding: 10px 12px; border-radius: 12px; background: var(--fondo); border: 1px solid var(--borde); }
+.sub-otros p { flex-basis: 100%; margin: 0 0 4px; font-size: 13.5px; color: var(--texto-2); }
+.sub-otros .chip { font-size: 13px; padding: 5px 10px; }
