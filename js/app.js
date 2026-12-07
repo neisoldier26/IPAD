@@ -18,7 +18,7 @@
     importPendiente: null,
   };
   const CATS = {
-    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades', disc: 'Discapacidad', gen: 'Otros'
+    sercop: 'SERCOP', ley: 'Leyes y decretos', pge: 'Procuraduría', cge: 'Contraloría', otros: 'Otras entidades', disc: 'Discapacidad', viv: 'Vivienda', gen: 'Otros'
   };
   // «Otros»: el resto de lo publicado en el Registro Oficial (solo para estar enterado, últimos 30 días).
   const SUB_OTROS = [
@@ -254,7 +254,7 @@
     const re = new RegExp(fav.alertaReforma, 'i');
     const ex = fav.excluirAlerta ? new RegExp(fav.excluirAlerta, 'i') : null;
     return E.novedades.filter(n => n.fecha > version && re.test(n.texto) && !(ex && ex.test(n.texto))
-      && ['ley', 'sercop', 'cge', 'otros', 'disc'].includes(n.categoria));
+      && ['ley', 'sercop', 'cge', 'otros', 'disc', 'viv'].includes(n.categoria));
   }
 
   function estadoFav(fav) {
@@ -447,13 +447,13 @@
         <div class="sigla">Módulo · ${esc(m.sigla)}</div>
         <h1>${esc(m.titulo)}</h1>
         <p>${esc(m.descripcion)}</p>
-        <div class="acciones"><a class="btn peq" href="#modulo-docs">Documentos</a><a class="btn peq" href="#modulo-nov">Novedades (${nov.length})</a><a class="btn peq oro" href="#/preguntar?q=${encodeURIComponent('Como padre sustituto de una hija con discapacidad, ¿cuáles son mis derechos laborales?')}">Preguntar sobre el tema</a></div>
+        <div class="acciones"><a class="btn peq" href="#modulo-docs">Documentos</a><a class="btn peq" href="#modulo-nov">Novedades (${nov.length})</a><a class="btn peq oro" href="#/preguntar?q=${encodeURIComponent(m.pregunta || '¿Qué dice la normativa sobre ' + m.titulo.toLowerCase() + '?')}">Preguntar sobre el tema</a></div>
       </div>
       ${est.est.filter(x => x.st.clase === 'alerta').map(({ f, st }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> ${esc(st.alertas[0] ? st.alertas[0].texto + ' (' + fechaCorta(st.alertas[0].fecha) + ')' : st.texto)}. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
       ${pendientes.map(({ p, pub }) => pub
         ? `<div class="info-caja"><b>Publicado: ${esc(p.titulo)}</b> · ${esc(pub.edicion)} (${fechaCorta(pub.fecha)}). ${pub.pdf ? `<a href="${esc(pub.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a>` : `<a href="${esc(pub.url)}" target="_blank" rel="noopener">Ver ↗</a>`}</div>`
         : `<div class="info-caja"><b>Pendiente: ${esc(p.titulo)}.</b> ${esc(p.texto)}</div>`).join('')}
-      <div class="buscador" style="margin:18px 0 6px">${icono.buscar}<input id="buscar-mod" type="search" placeholder="Buscar un tema (permiso, despido, IVA, certificado…)" value="${esc(filtro)}" autocomplete="off"></div>
+      <div class="buscador" style="margin:18px 0 6px">${icono.buscar}<input id="buscar-mod" type="search" placeholder="${esc(m.placeholder || 'Buscar un tema…')}" value="${esc(filtro)}" autocomplete="off"></div>
       <div id="bloques">${m.bloques.map((b, ib) => `<section class="bloque" data-b="${ib}"><h2 class="seccion">${esc(b.titulo)}</h2><div class="tarjeta temas">${b.temas.map((t, it) => temaHTML(m, b, t, ib, it)).join('')}</div></section>`).join('')}</div>
       <div id="sin-temas" class="vacio" hidden>${icono.buscar}<div>Ningún tema coincide. <a href="#/buscar?q=${encodeURIComponent(filtro)}" id="ir-buscador">Buscar en todos los textos →</a></div></div>
       <h2 class="seccion" id="modulo-docs">Documentos del módulo</h2>
@@ -461,6 +461,7 @@
         const st = estadoFav(f); const d = st.doc;
         return `<a class="fila" href="#/doc/${f.id}"><span class="sigla-mini">${esc(f.sigla)}</span><div class="grow"><div class="t">${esc(f.titulo)}</div><div class="s">${esc(f.emisor || '')}${d ? ' · ' + (d.articulos || []).length + (d.tipoUnidad === 'pagina' ? ' páginas' : ' artículos') : ''}</div></div><span class="etiqueta ${st.clase}">${st.clase === 'ok' ? '●' : st.clase === 'alerta' ? '▲' : '○'} ${esc(st.texto)}</span></a>`;
       }).join('')}</div>
+      ${(m.enlaces || []).length ? `<h2 class="seccion">Normas técnicas y manuales (sitios oficiales)</h2><div class="tarjeta lista">${m.enlaces.map(l => `<a class="fila" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="sigla-mini">${esc(l.sigla || '↗')}</span><div class="grow"><div class="t">${esc(l.titulo)}</div><div class="s">${esc(l.nota || '')}</div></div><span class="etiqueta">${icono.externo}</span></a>`).join('')}</div>` : ''}
       <p class="nota-mod">Cada documento se revisa automáticamente dos veces al día en la Contraloría y en el Registro Oficial. Si aparece una versión nueva o una reforma, la verás marcada aquí.</p>
       ${pge.length ? `<h2 class="seccion">Pronunciamientos de la Procuraduría sobre el tema</h2><div class="tarjeta lista">${pge.slice(0, 30).map(({ d, a }) => `<a class="res" href="#/doc/${esc(d.id)}/${esc(a.id)}"><div class="t"><span class="num">${esc(a.num)}</span> ${esc(a.titulo)}</div><div class="s">${esc([a.consultante, a.fechaOficio].filter(Boolean).join(' · '))}</div></a>`).join('')}</div>` : ''}
       <h2 class="seccion" id="modulo-nov">Novedades del Registro Oficial sobre el tema ${nac.filter(esNueva).length ? `<span class="cuenta">${nac.filter(esNueva).length} nuevas</span>` : ''}</h2>
@@ -823,7 +824,7 @@
   function vistaBuscar(q) {
     const rapidas = E.fuentes.consultasRapidas || [];
     vista.innerHTML = `
-      <div class="encabezado"><div><h1>Buscador</h1><p>Busca en la LOSNCP, el Reglamento, las NCI, el módulo de discapacidad, los documentos importados y las novedades. Usa comillas para frases exactas.</p></div></div>
+      <div class="encabezado"><div><h1>Buscador</h1><p>Busca en la LOSNCP, el Reglamento, las NCI, los módulos de discapacidad y vivienda, los documentos importados y las novedades. Usa comillas para frases exactas.</p></div></div>
       <div class="buscador">${icono.buscar}<input id="q" type="search" placeholder="Ej.: administrador del contrato, “términos de referencia”, multas…" value="${esc(q)}" autocomplete="off" enterkeyhint="search"></div>
       <div class="chips" style="margin:14px 0 6px">${rapidas.map(r => `<button class="chip" data-q="${esc(r)}">${esc(r)}</button>`).join('')}</div>
       <div id="resultados" style="margin-top:18px"></div>`;
@@ -1410,7 +1411,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 14 (7-dic-2026)';
+  const VERSION_APP = 'Versión 15 (7-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
