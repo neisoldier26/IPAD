@@ -25,6 +25,7 @@ import tempfile
 import time
 import unicodedata
 import urllib.parse
+import http.client
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -91,7 +92,8 @@ def descargar(url: str, datos: bytes | None = None, cabeceras: dict | None = Non
                 signal.alarm(0)
         except Exception as e:  # noqa: BLE001
             ultimo = e
-            time.sleep(2 + 3 * n)
+            # Una descarga cortada a medias (IncompleteRead) suele ser un corte pasajero del servidor.
+            time.sleep(5 + 10 * n if isinstance(e, http.client.IncompleteRead) else 2 + 3 * n)
     raise RuntimeError(f"No se pudo descargar {url}: {ultimo}")
 
 
@@ -1032,7 +1034,7 @@ def documentos_oficiales(fuentes: dict, novedades: list[dict]) -> dict:
         for origen, url in candidatos_pdf(fav):
             log(f"{fav['sigla']} ({origen}): {url}")
             try:
-                datos = descargar(url, intentos=1 if origen == "SERCOP" else 3, timeout=40 if origen == "SERCOP" else 120)
+                datos = descargar(url, intentos=1 if origen == "SERCOP" else 5, timeout=40 if origen == "SERCOP" else 120)
             except Exception as e:  # noqa: BLE001
                 log(f"  ! {e}")
                 continue
