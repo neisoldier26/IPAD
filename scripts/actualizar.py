@@ -26,6 +26,7 @@ import time
 import unicodedata
 import urllib.parse
 import http.client
+import shutil
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -92,6 +93,18 @@ def descargar(url: str, datos: bytes | None = None, cabeceras: dict | None = Non
                 signal.alarm(0)
         except Exception as e:  # noqa: BLE001
             ultimo = e
+            # Algunos servidores (la Contraloría con el COA) cortan siempre a Python en el mismo byte;
+            # curl sí recibe el archivo completo.
+            if isinstance(e, http.client.IncompleteRead) and datos is None and shutil.which("curl"):
+                try:
+                    cmd = ["curl", "-sSfL", "--max-time", str(timeout + 60), "-A", UA]
+                    for k, v in (cabeceras or {}).items():
+                        cmd += ["-H", f"{k}: {v}"]
+                    r = subprocess.run(cmd + ["--", url], capture_output=True, timeout=timeout + 90, check=True)
+                    if r.stdout and len(r.stdout) >= e.expected + len(e.partial):
+                        return r.stdout
+                except Exception as e2:  # noqa: BLE001
+                    ultimo = e2
             # Una descarga cortada a medias (IncompleteRead) suele ser un corte pasajero del servidor.
             time.sleep(5 + 10 * n if isinstance(e, http.client.IncompleteRead) else 2 + 3 * n)
     raise RuntimeError(f"No se pudo descargar {url}: {ultimo}")
