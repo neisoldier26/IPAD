@@ -610,7 +610,7 @@
         return `<a class="fila" href="#/doc/${f.id}"><span class="sigla-mini">${esc(f.sigla)}</span><div class="grow"><div class="t">${esc(f.titulo)}</div><div class="s">${esc(f.emisor || '')}${d ? ' · ' + (d.articulos || []).length + (d.tipoUnidad === 'pagina' ? ' páginas' : ' artículos') : ''}</div></div><span class="etiqueta ${st.clase}">${st.clase === 'ok' ? '●' : st.clase === 'alerta' ? '▲' : '○'} ${esc(st.texto)}</span></a>`;
       }).join('')}</div>
       ${(m.enlaces || []).length ? `<h2 class="seccion">Normas técnicas y manuales (sitios oficiales)</h2><div class="tarjeta lista">${m.enlaces.map(l => `<a class="fila" href="${esc(l.url)}" target="_blank" rel="noopener"><span class="sigla-mini">${esc(l.sigla || '↗')}</span><div class="grow"><div class="t">${esc(l.titulo)}</div><div class="s">${esc(l.nota || '')}</div></div><span class="etiqueta">${icono.externo}</span></a>`).join('')}</div>` : ''}
-      <p class="nota-mod">Cada documento se revisa automáticamente dos veces al día en la Contraloría y en el Registro Oficial. Si aparece una versión nueva o una reforma, la verás marcada aquí.</p>
+      <p class="nota-mod">Cada documento se revisa automáticamente 4 veces al día (7:00, 12:00, 17:00 y 21:30) en la Contraloría y en el Registro Oficial. Si aparece una versión nueva o una reforma, la verás marcada aquí.</p>
       ${pge.length ? `<h2 class="seccion">Pronunciamientos de la Procuraduría sobre el tema</h2><div class="tarjeta lista">${pge.slice(0, 30).map(({ d, a }) => `<a class="res" href="#/doc/${esc(d.id)}/${esc(a.id)}"><div class="t"><span class="num">${esc(a.num)}</span> ${esc(a.titulo)}</div><div class="s">${esc([a.consultante, a.fechaOficio].filter(Boolean).join(' · '))}</div></a>`).join('')}</div>` : ''}
       <h2 class="seccion" id="modulo-nov">Novedades del Registro Oficial sobre el tema ${nac.filter(esNueva).length ? `<span class="cuenta">${nac.filter(esNueva).length} nuevas</span>` : ''}</h2>
       <div class="tarjeta novedades">${nac.length ? nac.slice(0, 60).map(n => itemNovedad(n, esc)).join('') : `<div class="vacio">Todavía no hay publicaciones registradas. Se agregan solas cuando aparecen en el Registro Oficial.</div>`}</div>
@@ -916,7 +916,7 @@
     if (fav.modulo) {
       const cargando = !!(E.oficial || {})[fav.id];
       vista.innerHTML = `<div class="tarjeta doc-cab"><div class="sigla">${esc(fav.sigla)}</div><h1>${esc(fav.titulo)}</h1><p>${esc(fav.emisor || '')}</p></div>
-        <div class="info-caja"><b>${cargando ? 'Cargando el texto oficial…' : 'El texto oficial llegará en la próxima actualización automática.'}</b> ${cargando ? 'La app descarga el PDF vigente y lo divide en artículos. Tarda unos segundos la primera vez; no necesitas hacer nada.' : 'La app revisa las fuentes oficiales dos veces al día y descargará este documento sola.'}</div>
+        <div class="info-caja"><b>${cargando ? 'Cargando el texto oficial…' : 'El texto oficial llegará en la próxima actualización automática.'}</b> ${cargando ? 'La app descarga el PDF vigente y lo divide en artículos. Tarda unos segundos la primera vez; no necesitas hacer nada.' : 'La app revisa las fuentes oficiales 4 veces al día y descargará este documento sola.'}</div>
         <div class="chips"><a class="chip" href="#/modulo/${esc(fav.modulo)}">← Volver al módulo</a>${fav.pagina ? `<a class="chip" href="${esc(fav.pagina)}" target="_blank" rel="noopener">Ver la fuente oficial ↗</a>` : ''}</div>`;
       return;
     }
@@ -1560,7 +1560,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 20 (7-dic-2026)';
+  const VERSION_APP = 'Versión 21 (8-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1792,6 +1792,25 @@
   window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, vistas: {} };
 
   // ------------------------------------------------------------ arranque
+  // Si la app queda abierta (o vuelve del fondo) se entera sola de la última
+  // actualización automática: compara meta.json y recarga los datos sin perder la vista.
+  let revisando = false;
+  async function revisarDatosNuevos() {
+    if (revisando || document.visibilityState !== 'visible' || !E.meta) return;
+    revisando = true;
+    try {
+      const m = await json('data/meta.json');
+      if (m && m.actualizado && m.actualizado !== E.meta.actualizado) {
+        await cargar();
+        pintarMenu();
+        render();
+        sincronizarOficiales();
+        aviso('Normativa actualizada con la última revisión automática', 4000);
+      }
+    } catch (e) { console.warn('revisarDatosNuevos', e); }
+    finally { revisando = false; }
+  }
+
   (async function iniciar() {
     vista.innerHTML = '<div class="vacio">Cargando normativa…</div>';
     registrarVisita();
@@ -1804,7 +1823,8 @@
     sincronizarOficiales();
     sincronizarFragmentos();
     cargarExtractosPGE();
-    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') sincronizarFragmentos(); });
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { sincronizarFragmentos(); revisarDatosNuevos(); } });
+    setInterval(revisarDatosNuevos, 30 * 60 * 1000);
     if ('serviceWorker' in navigator && location.protocol !== 'file:') {
       navigator.serviceWorker.register('sw.js').catch(err => console.warn('SW', err));
     }

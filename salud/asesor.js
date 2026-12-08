@@ -1,7 +1,7 @@
 /* Salud Familiar: asesor médico interno (gratuito, sin IA, funciona sin conexión).
    Combina el expediente de cada niña con reglas de guías clínicas (guias.js, refs.js, engine.js)
    y con la base de temas de salud de MedlinePlus en español (conocimiento/temas.json),
-   que GitHub actualiza automáticamente dos veces al día. */
+   que GitHub actualiza automáticamente 4 veces al día. */
 window.instalarAsesor = function (S) {
   'use strict';
   const { E, R, ST, fF, fN, recsDe, esc, ic, md, guardar, borrar, calcRef, toast, $ } = S;

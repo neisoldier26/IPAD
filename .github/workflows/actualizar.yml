@@ -2,9 +2,13 @@ name: Actualizar normativa y publicar
 
 on:
   schedule:
-    # 06:17 y 18:17 hora de Ecuador (UTC-5)
-    - cron: '17 11 * * *'
-    - cron: '17 23 * * *'
+    # 4 veces al día en hora de Ecuador (UTC-5): 07:07, 12:07, 17:07 y 21:37.
+    # La última va media hora antes de las 22:00 porque GitHub suele demorar
+    # unos minutos el arranque de las tareas programadas.
+    - cron: '7 12 * * *'
+    - cron: '7 17 * * *'
+    - cron: '7 22 * * *'
+    - cron: '37 2 * * *'
   workflow_dispatch:
   push:
     branches: [main]
