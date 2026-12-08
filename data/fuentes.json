@@ -277,6 +277,45 @@
    "corto": "NEC Accesibilidad",
    "alertaReforma": "NEC-HS-AU|(norma ecuatoriana de la construcci[oó]n|\\bNEC\\b)[^.]{0,100}accesibilidad",
    "excluirAlerta": "ordenanza|cant[oó]n"
+  },
+  {
+   "id": "lootugs",
+   "sigla": "LOOTUGS",
+   "titulo": "Ley Orgánica de Ordenamiento Territorial, Uso y Gestión de Suelo",
+   "emisor": "Asamblea Nacional · Suplemento del R.O. 790, 5-jul-2016 · reformada hasta el 4S R.O. 320, 7-jul-2026",
+   "modo": "automatico",
+   "modulo": "urbano",
+   "archivo": "data/docs/lootugs.json",
+   "pagina": "https://ame.gob.ec/wp-content/uploads/2025/04/LEY-ORGANICA-DE-ORDENAMIENTO-TERRITORIAL-USO-Y-GESTION-DE-SUELO-LOTUS.pdf",
+   "corto": "LOOTUGS",
+   "alertaReforma": "(reforma|reformatoria|deroga|interpretativa)[^.]{0,160}ley org[aá]nica de ordenamiento territorial|ley org[aá]nica de ordenamiento territorial[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento|ordenanza|cant[oó]n|gobierno aut[oó]nomo|objeci[oó]n|dictamen|\\bcaso\\b|avoca"
+  },
+  {
+   "id": "rlootugs",
+   "sigla": "RLOOTUGS",
+   "titulo": "Reglamento a la Ley Orgánica de Ordenamiento Territorial, Uso y Gestión del Suelo",
+   "emisor": "Decreto Ejecutivo 680 · Suplemento del R.O. 460, 3-abr-2019 · reformado hasta el Decreto 445 (2024)",
+   "modo": "automatico",
+   "modulo": "urbano",
+   "archivo": "data/docs/rlootugs.json",
+   "pagina": "https://ame.gob.ec/wp-content/uploads/2025/04/REGLAMENTO-A-LA-LEY-ORGANICA-DE-ORDENAMIENTO-TERRITORIAL-USO-Y-GESTION-DEL-SUELO.pdf",
+   "corto": "Reglamento LOOTUGS",
+   "alertaReforma": "reglamento[^.]{0,100}ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}reglamento[^.]{0,80}ordenamiento territorial,? uso y gesti[oó]n",
+   "excluirAlerta": "ordenanza|cant[oó]n|gobierno aut[oó]nomo"
+  },
+  {
+   "id": "cootad",
+   "sigla": "COOTAD",
+   "titulo": "Código Orgánico de Organización Territorial, Autonomía y Descentralización",
+   "emisor": "Asamblea Nacional · Suplemento del R.O. 303, 19-oct-2010 · reformado hasta el 6S R.O. 229, 23-feb-2026",
+   "modo": "automatico",
+   "modulo": "urbano",
+   "archivo": "data/docs/cootad.json",
+   "pagina": "https://ame.gob.ec/wp-content/uploads/2025/04/CODIGO-ORGANICO-DE-ORGANIZACION-TERRITORIAL-AUTONOMIA-Y-DESCENTRALIZACION-2.pdf",
+   "corto": "COOTAD",
+   "alertaReforma": "(reforma|reformatoria|deroga|interpretativa)[^.]{0,160}(c[oó]digo org[aá]nico de organizaci[oó]n territorial|\\bCOOTAD\\b)|(c[oó]digo org[aá]nico de organizaci[oó]n territorial|\\bCOOTAD\\b)[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento|ordenanza|cant[oó]n|gobierno aut[oó]nomo (descentralizado )?(municipal|parroquial|provincial) de|objeci[oó]n|dictamen|\\bcaso\\b"
   }
  ],
  "enlaces": [
@@ -698,6 +737,7 @@
     "constitucion",
     "lovis",
     "rvis",
+    "lootugs",
     "mit-26-05",
     "mit-26-57",
     "dec-440",
@@ -706,11 +746,6 @@
    "patronNovedades": "vivienda|h[aá]bitat|ordenamiento territorial,? uso y gesti[oó]n|gesti[oó]n de(l)? suelo|propiedad horizontal|norma ecuatoriana de la construcci[oó]n|\\bNEC[- ]|asentamientos humanos|mejoramiento integral de barrios|m[ií]nimos habitacionales",
    "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|\\bse delega|delegaci[oó]n de (atribuciones|funciones)|delegan|talento humano|transparencia|plan institucional|estatuto org[aá]nico|se designa|disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\\bclub\\b|embajad|c[oó]nsul",
    "pendientes": [
-    {
-     "patron": "^(?!.*(objeci[oó]n|\\bcaso\\b|dictamen|avoca)).*(reformatoria a la ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}ley org[aá]nica de ordenamiento territorial,? uso y gesti[oó]n)",
-     "titulo": "Ley reformatoria a la LOOTUGS (suelo y ordenamiento territorial)",
-     "texto": "La Asamblea aprobó la reforma en marzo de 2026 y la Corte Constitucional (Dictamen 1-26-OP/26, 25-jun-2026) aceptó parcialmente la objeción del Presidente. Aún no aparece publicada en el Registro Oficial; la app la mostrará aquí en cuanto se publique."
-    },
     {
      "patron": "est[aá]ndares de calidad constructiva|normativa t[eé]cnica[^.]{0,80}vivienda de inter[eé]s social",
      "titulo": "Normativa técnica de calidad constructiva (Decreto 441)",
@@ -5312,6 +5347,1331 @@
           "t": "Exceder los 30 días de calificación o adjudicar antes de 3 días",
           "d": "Incumple los términos del Reglamento.",
           "base": "RGLOSNCP 109 y 111"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "urbano",
+   "sigla": "URB",
+   "titulo": "Catastro, planificación urbana y expropiaciones",
+   "corto": "Catastro y suelo",
+   "descripcion": "Todo lo necesario para manejar el catastro y la planificación de una ciudad: PDOT y PUGS (componentes, vigencia y causales de modificación), planes parciales (cuándo son obligatorios, contenidos mínimos y paso a paso de aprobación), planes complementarios, clasificación del suelo y tratamientos, instrumentos de gestión (UAU, reajuste, COD, bancos de suelo, ZEIS), anuncio del proyecto, declaratoria de utilidad pública y expropiación con plazos, catastro, avalúos e impuesto predial, fraccionamientos y cesiones, asentamientos de hecho, derechos urbanísticos adquiridos y control de la Superintendencia. Según la LOOTUGS con la reforma de julio de 2026, su Reglamento con el Decreto 445 (2024), el COOTAD, la LOSNCP y su Reglamento.",
+   "pregunta": "¿Cuándo es obligatorio un plan parcial y qué debe contener?",
+   "placeholder": "Buscar: plan parcial, anuncio, utilidad pública, avalúo, PUGS, COD…",
+   "documentos": [
+    "lootugs",
+    "rlootugs",
+    "cootad",
+    "losncp",
+    "rglosncp",
+    "constitucion",
+    "coa"
+   ],
+   "patronNovedades": "ordenamiento territorial|uso y gesti[oó]n (del? )?suelo|\\bLOOTUGS\\b|\\bPUGS\\b|\\bPDOT\\b|plan(es)? parcial(es)?|plan(es)? de desarrollo y ordenamiento|plan(es)? maestros?|utilidad p[uú]blica|expropia|anuncio del proyecto|catastr(o|os|al|ales)\\b|aval[uú]os?|plano del valor|impuesto predial|predios? (urbanos?|rurales?)|plusval[ií]a|concesi[oó]n onerosa|asentamientos? humanos?|regularizaci[oó]n de (asentamientos|predios|excedentes)|excedentes? (o diferencias )?de (terreno|[aá]rea)|fraccionamiento|urbanizaci[oó]n|l[ií]mite urbano|suelo (urbano|rural)|Superintendencia de Ordenamiento Territorial|Consejo T[eé]cnico de Uso y Gesti[oó]n",
+   "excluirNovedades": "vi[aá]ticos|comisi[oó]n de servicios|\\bse delega|delegaci[oó]n de (atribuciones|funciones)|delegan|talento humano|transparencia|plan institucional|estatuto org[aá]nico|se designa|disuelt|liquidaci[oó]n|liquidad[ao]|se convoca|deport|\\bclub\\b|embajad|c[oó]nsul|catastr[oó]fic|bovino|bufalino|ganad|agrocalidad|deducibilidad",
+   "pendientes": [
+    {
+     "desde": "2026-07-07",
+     "patron": "reglamento[^.]{0,80}ley org[aá]nica de ordenamiento territorial|reforma[^.]{0,80}reglamento[^.]{0,80}ordenamiento territorial,? uso y gesti[oó]n",
+     "titulo": "Nuevo Reglamento de la LOOTUGS",
+     "texto": "La reforma de julio de 2026 ordenó al Presidente actualizar el Reglamento de la LOOTUGS en tres meses (hasta el 7-oct-2026). Cuando el decreto se publique en el Registro Oficial, aparecerá aquí y en las novedades."
+    },
+    {
+     "desde": "2026-07-07",
+     "patron": "(directrices?|resoluci[oó]n)[^.]{0,120}catastr(o|al)\\b[^.]{0,80}(nacional|superintendencia)|sistema nacional de catastro",
+     "titulo": "Directrices del Sistema Nacional de Catastro (Superintendencia)",
+     "texto": "La Superintendencia de Ordenamiento Territorial debía emitir en 30 días las directrices técnicas para el levantamiento, actualización e interoperabilidad del catastro, y el sistema debe estar implementado hasta julio de 2027. Cuando se publiquen, aparecerán aquí."
+    },
+    {
+     "desde": "2026-07-07",
+     "patron": "(consejo t[eé]cnico de uso y gesti[oó]n|CTUGS)[^.]{0,200}(resoluci[oó]n|norma|regulaci[oó]n|protocolo)|procedimiento (administrativo )?simplificado[^.]{0,80}vivienda de inter[eé]s social",
+     "titulo": "Regulaciones del Consejo Técnico (VIS simplificado y protocolo de asistencia)",
+     "texto": "El Consejo Técnico debía emitir en 90 días la norma del procedimiento simplificado para proyectos VIS, y en seis meses el protocolo de asistencia técnica a los GAD y la metodología de derechos urbanísticos adquiridos. Cuando se publiquen, aparecerán aquí."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "SOT",
+     "titulo": "Superintendencia de Ordenamiento Territorial, Uso y Gestión del Suelo",
+     "url": "https://www.sot.gob.ec/",
+     "nota": "Control de PDOT y PUGS, directrices de catastro, resoluciones y registro de planes."
+    },
+    {
+     "sigla": "MIDUVI",
+     "titulo": "Ministerio de Desarrollo Urbano y Vivienda (ente rector y CTUGS)",
+     "url": "https://www.habitatyvivienda.gob.ec/",
+     "nota": "Regulaciones del Consejo Técnico de Uso y Gestión del Suelo, guías de PUGS y planes parciales."
+    },
+    {
+     "sigla": "AME",
+     "titulo": "Asociación de Municipalidades Ecuatorianas: normativa",
+     "url": "https://ame.gob.ec/",
+     "nota": "Textos codificados de la LOOTUGS, el COOTAD y su Reglamento, y asistencia a municipios."
+    },
+    {
+     "sigla": "SNP",
+     "titulo": "Secretaría Nacional de Planificación: PDOT",
+     "url": "https://www.planificacion.gob.ec/",
+     "nota": "Lineamientos para la formulación y actualización de los PDOT y el sistema de información de los GAD."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Marco legal y competencias del municipio",
+     "temas": [
+      {
+       "titulo": "Qué normas rigen el catastro, la planificación y el suelo",
+       "resumen": "La planificación urbana y el catastro municipal descansan en cinco normas que se leen juntas: la Constitución (derecho a la ciudad, función social de la propiedad, competencias exclusivas del municipio para planificar el desarrollo cantonal, regular el uso y la ocupación del suelo y formar los catastros); el COOTAD (competencias, procedimiento de ordenanzas, catastro y avalúos, impuesto predial, declaratoria de utilidad pública, fraccionamientos, cesiones y partición administrativa); la LOOTUGS, reformada en julio de 2026 (PDOT, PUGS, planes parciales, instrumentos de gestión del suelo, anuncio del proyecto, catastro nacional, control y sanciones); su Reglamento (Decreto 680 de 2019, reformado por los Decretos 780, 279 y 445); y la LOSNCP y su Reglamento, que regulan el procedimiento y el precio de la expropiación. El COA se aplica a los procedimientos administrativos (notificaciones, recursos, sanciones) en lo no previsto.",
+       "refs": [
+        "constitucion:31",
+        "constitucion:264",
+        "constitucion:321",
+        "constitucion:323",
+        "constitucion:375",
+        "constitucion:376",
+        "constitucion:415",
+        "lootugs:1",
+        "lootugs:2",
+        "cootad:55"
+       ],
+       "guia": {
+        "titulo": "Qué norma consultar según el trámite",
+        "items": [
+         {
+          "t": "PDOT y PUGS: contenido, vigencia y aprobación",
+          "d": "LOOTUGS 27-30 y Reglamento 7-14; la ordenanza la aprueba el concejo (COOTAD 57).",
+          "base": "LOOTUGS 27-30; RLOOTUGS 7-14"
+         },
+         {
+          "t": "Planes parciales y planes complementarios",
+          "d": "LOOTUGS 31-38 y Reglamento 17 y 30-34.",
+          "base": "LOOTUGS 31-38; RLOOTUGS 30-34"
+         },
+         {
+          "t": "Instrumentos de gestión del suelo",
+          "d": "LOOTUGS 44-76 y Reglamento 35-47.",
+          "base": "LOOTUGS 44-76"
+         },
+         {
+          "t": "Anuncio del proyecto",
+          "d": "LOOTUGS 66; es adjunto obligatorio de la declaratoria cuando se trata de obras (LOSNCP 61).",
+          "base": "LOOTUGS 66; LOSNCP 61"
+         },
+         {
+          "t": "Declaratoria de utilidad pública y expropiación",
+          "d": "COOTAD 446-458 y 596 (requisitos municipales) + LOSNCP 61-72 y RGLOSNCP 310-319 (procedimiento y precio).",
+          "base": "COOTAD 447; LOSNCP 61-63"
+         },
+         {
+          "t": "Catastro, avalúos e impuesto predial",
+          "d": "COOTAD 139, 494-504 y 514-526; LOOTUGS 100-101; Reglamento 48-55.",
+          "base": "COOTAD 139 y 494-496"
+         },
+         {
+          "t": "Control, infracciones y sanciones",
+          "d": "LOOTUGS 95-115 (Superintendencia y GAD) y Reglamento 65-75.",
+          "base": "LOOTUGS 102-115"
+         }
+        ],
+        "nota": "Esta app trae los textos codificados de la LOOTUGS, el COOTAD y el Reglamento, con las reformas de 2024 y 2026 incorporadas, y los marca si sale otra reforma en el Registro Oficial."
+       }
+      },
+      {
+       "titulo": "Competencias exclusivas del municipio en suelo y catastro",
+       "resumen": "La Constitución y el COOTAD asignan al gobierno municipal, de forma exclusiva: planificar el desarrollo cantonal y formular los planes de ordenamiento territorial articulados con los otros niveles de gobierno; ejercer el control sobre el uso y la ocupación del suelo; formar y administrar los catastros inmobiliarios urbanos y rurales; preservar el patrimonio arquitectónico, cultural y natural; y gestionar los servicios y el espacio público. Al concejo municipal le corresponde aprobar el PDOT y el PUGS por ordenanza, regular y controlar el uso del suelo, expedir las ordenanzas de cesiones, fraccionamientos y tributos, y aprobar los planes complementarios. El alcalde ejecuta, dicta los actos administrativos (incluida la declaratoria de utilidad pública) y preside el consejo cantonal de planificación. En distritos metropolitanos rigen las atribuciones equivalentes del concejo metropolitano.",
+       "refs": [
+        "constitucion:264",
+        "cootad:54",
+        "cootad:55",
+        "cootad:57",
+        "cootad:60",
+        "cootad:87",
+        "lootugs:9",
+        "lootugs:11"
+       ]
+      },
+      {
+       "titulo": "Principios: función social y ambiental de la propiedad y derecho a la ciudad",
+       "resumen": "Toda actuación urbanística parte de los principios de la LOOTUGS: sustentabilidad, equidad territorial, autonomía, derecho a la ciudad, función pública del urbanismo, distribución justa de cargas y beneficios, coherencia con la realidad y la función social y ambiental de la propiedad. Esto significa que el propietario debe usar su suelo conforme al plan, ceder lo que corresponde a cargas, y que el municipio puede intervenir el suelo (reajustes, expropiaciones, desarrollo prioritario, captura de plusvalía) sin que la mera regulación urbanística genere derecho a indemnización. El derecho a edificar es una concesión pública que se ejerce conforme al plan y a la licencia. Con la reforma de 2026, los derechos urbanísticos adquiridos tienen protección expresa (artículos 39.1 a 39.5).",
+       "refs": [
+        "lootugs:5",
+        "lootugs:6",
+        "lootugs:7",
+        "lootugs:8",
+        "lootugs:39",
+        "constitucion:30",
+        "constitucion:31",
+        "constitucion:321"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "2. PDOT: Plan de Desarrollo y Ordenamiento Territorial",
+     "temas": [
+      {
+       "titulo": "Qué es el PDOT y cómo se relaciona con el PUGS",
+       "resumen": "El PDOT es el instrumento de planificación del desarrollo del cantón: contiene el diagnóstico, la propuesta y el modelo de gestión, y su componente de ordenamiento territorial define el modelo territorial deseado. El PUGS es parte del PDOT en lo que toca a la clasificación, subclasificación, uso y gestión del suelo; ambos se aprueban en la misma ordenanza. Los planes de los GAD deben articularse con el Plan Nacional de Desarrollo y con los de los otros niveles de gobierno (provincial y parroquial) y cumplir las regulaciones nacionales que emita el Consejo Técnico de Uso y Gestión del Suelo.",
+       "refs": [
+        "lootugs:9",
+        "lootugs:10",
+        "lootugs:11",
+        "lootugs:12",
+        "lootugs:13",
+        "lootugs:14",
+        "rlootugs:6",
+        "rlootugs:7"
+       ]
+      },
+      {
+       "titulo": "Formulación y actualización del PDOT (al inicio de cada gestión)",
+       "resumen": "El Reglamento fija el proceso general: preparación, diagnóstico, propuesta, modelo de gestión, participación ciudadana (consejo cantonal de planificación, asamblea y audiencias), informe del consejo de planificación y aprobación por el concejo. Los PDOT se actualizan obligatoriamente en el primer año de cada periodo de gestión de las autoridades, y además cuando lo exija un cambio de los planes de otros niveles, un desastre o un proyecto nacional de carácter estratégico. El PDOT y el PUGS vigentes deben registrarse ante la Superintendencia de Ordenamiento Territorial (SOT), que controla su cumplimiento.",
+       "refs": [
+        "rlootugs:7",
+        "rlootugs:8",
+        "rlootugs:9",
+        "rlootugs:68",
+        "cootad:57",
+        "lootugs:11"
+       ],
+       "guia": {
+        "titulo": "Ruta para actualizar el PDOT y el PUGS",
+        "items": [
+         {
+          "t": "Resolución de inicio y equipo técnico",
+          "d": "La dirección de planificación prepara el cronograma, el mapeo de actores y la información base (catastro, riesgos, censos, planes de otros niveles).",
+          "base": "RLOOTUGS 7"
+         },
+         {
+          "t": "Diagnóstico estratégico",
+          "d": "Por componentes (biofísico, económico, sociocultural, asentamientos humanos, movilidad, político-institucional) y problemas y potencialidades georreferenciados.",
+          "base": "RLOOTUGS 7"
+         },
+         {
+          "t": "Propuesta y modelo territorial deseado",
+          "d": "Visión, objetivos, metas, programas y proyectos; categorías de ordenamiento territorial; clasificación y subclasificación del suelo para el PUGS.",
+          "base": "LOOTUGS 11 y 27-28"
+         },
+         {
+          "t": "PUGS: componentes estructurante y urbanístico",
+          "d": "Se formula a la par y se aprueba en la misma ordenanza.",
+          "base": "RLOOTUGS 10-14"
+         },
+         {
+          "t": "Participación ciudadana",
+          "d": "Consejo cantonal de planificación, socialización, audiencias; el consejo emite resolución favorable sobre las prioridades estratégicas.",
+          "base": "COOTAD 300-302 (participación); LOOTUGS 38"
+         },
+         {
+          "t": "Aprobación por el concejo",
+          "d": "Ordenanza en dos debates; publicación en el Registro Oficial y en la gaceta municipal.",
+          "base": "COOTAD 57; RLOOTUGS 11"
+         },
+         {
+          "t": "Registro y reporte",
+          "d": "Remitir el PDOT y el PUGS a la Superintendencia y al sistema de información; reportar el cumplimiento de metas.",
+          "base": "RLOOTUGS 60 y 68"
+         }
+        ],
+        "nota": "La DT Tercera del Reglamento (reformada por el Decreto 445 de 2024) amplió hasta el 31-mar-2025 el plazo para adecuar los PDOT y los PUGS; vencido ese plazo, la falta de adecuación es controlable por la Superintendencia."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "3. PUGS: Plan de Uso y Gestión del Suelo",
+     "temas": [
+      {
+       "titulo": "Qué contiene el PUGS: componente estructurante y urbanístico",
+       "resumen": "El PUGS es el instrumento que regula el uso y el aprovechamiento del suelo del cantón. Tiene dos componentes. El estructurante (vigente 12 años) fija la estructura urbano-rural de largo plazo: clasificación del suelo (urbano y rural), subclasificación (consolidado, no consolidado, de protección; rural de producción, aprovechamiento extractivo, expansión urbana y protección), los sistemas públicos de soporte y el límite urbano. El urbanístico define los polígonos de intervención territorial, los tratamientos, los usos y su compatibilidad, la edificabilidad básica y máxima, la ocupación, los estándares urbanísticos, los instrumentos de gestión que se aplicarán y dónde deben formularse planes parciales.",
+       "refs": [
+        "lootugs:27",
+        "lootugs:28",
+        "lootugs:29",
+        "rlootugs:10",
+        "rlootugs:13",
+        "rlootugs:14",
+        "rlootugs:19",
+        "rlootugs:22",
+        "rlootugs:25"
+       ]
+      },
+      {
+       "titulo": "Vigencia y modificación del PUGS (incluida la reforma de 2026)",
+       "resumen": "El componente estructurante rige 12 años; el urbanístico puede actualizarse al inicio de cada periodo de gestión, justificado técnica y legalmente. Antes de cumplirse los 12 años, el componente estructurante solo puede modificarse por las causales taxativas del Reglamento (Decreto 445 de 2024): 1) medidas de reparación dispuestas por la Superintendencia en un sancionador; 2) compromiso de remediación aceptado por la Superintendencia; 3) un Proyecto Nacional de Carácter Estratégico o informe técnico-jurídico de entes rectores (áreas naturales, patrimonio, actividades estratégicas); 4) amenaza activa o latente o desastre (para restringir la urbanización de zonas de riesgo); 5) decisión sobre conflictos limítrofes. La reforma de 2026 añadió que, aprobado un plan parcial de expansión urbana, puede actualizarse la clasificación y subclasificación del suelo según el plan. Toda modificación debe mantener la coherencia con el PDOT y con el Plan Nacional de Desarrollo, y la Superintendencia sanciona las modificaciones fuera de causal.",
+       "refs": [
+        "lootugs:30",
+        "rlootugs:12",
+        "lootugs:34",
+        "lootugs:96"
+       ],
+       "guia": {
+        "titulo": "Antes de modificar el PUGS, verifica",
+        "items": [
+         {
+          "t": "¿Qué componente cambia?",
+          "d": "Urbanístico: al inicio de la gestión, con justificación técnica y legal. Estructurante: solo por causal del Reglamento o por plan parcial de expansión aprobado.",
+          "base": "LOOTUGS 30; RLOOTUGS 12"
+         },
+         {
+          "t": "Causal y su soporte",
+          "d": "Resolución de la Superintendencia, informe técnico-jurídico del ente rector, informe de riesgos o resolución limítrofe, según la causal.",
+          "base": "RLOOTUGS 12 num. 1-5"
+         },
+         {
+          "t": "Coherencia con el PDOT",
+          "d": "Si el cambio no afecta el PDOT, no obliga a reformarlo.",
+          "base": "RLOOTUGS 12"
+         },
+         {
+          "t": "Procedimiento participativo y ordenanza",
+          "d": "Mismos procedimientos técnicos y participativos que la aprobación.",
+          "base": "RLOOTUGS 11"
+         },
+         {
+          "t": "Derechos urbanísticos adquiridos",
+          "d": "Si la modificación afecta de forma singular derechos consolidados, hay que prever compensación (transferencia de aprovechamiento, reasignación o indemnización).",
+          "base": "LOOTUGS 39.1-39.5"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Clasificación y subclasificación del suelo; límite urbano",
+       "resumen": "Todo el suelo del cantón se clasifica en urbano o rural, independientemente de la asignación político-administrativa de parroquia urbana o rural. El suelo urbano se subclasifica en consolidado, no consolidado y de protección; el rural en producción, aprovechamiento extractivo, expansión urbana y protección. El suelo rural de expansión urbana es el que podrá ser habilitado para uso urbano según el PUGS, colindante con el urbano y nunca en zonas de protección o de alto valor agroproductivo sin autorización. El Reglamento da los criterios para delimitar el suelo urbano y el de expansión, y exige plan parcial para transformar el de expansión en urbano. La reforma de 2026 obliga a aplicar la Concesión Onerosa de Derechos (COD) en toda transformación de suelo rural a expansión urbana o urbano.",
+       "refs": [
+        "lootugs:16",
+        "lootugs:17",
+        "lootugs:18",
+        "lootugs:19",
+        "rlootugs:15",
+        "rlootugs:16",
+        "rlootugs:17",
+        "lootugs:72.1"
+       ]
+      },
+      {
+       "titulo": "Tratamientos urbanísticos, polígonos de intervención y estándares",
+       "resumen": "Los polígonos de intervención territorial son las áreas homogéneas del PUGS a las que se asigna un tratamiento: en suelo urbano consolidado, conservación, sostenimiento o renovación; en no consolidado, mejoramiento integral, consolidación o desarrollo; en suelo de protección, conservación; en rural, conservación, recuperación, promoción productiva o mitigación; y en rural de expansión, desarrollo. Los estándares urbanísticos fijan los mínimos de espacio público, equipamientos, áreas verdes, vías y accesibilidad; los establece el Consejo Técnico y el municipio puede hacerlos más exigentes.",
+       "refs": [
+        "lootugs:4",
+        "lootugs:40",
+        "lootugs:41",
+        "lootugs:42",
+        "lootugs:43",
+        "rlootugs:18",
+        "rlootugs:29"
+       ]
+      },
+      {
+       "titulo": "Norma urbanística: usos, compatibilidades y edificabilidad",
+       "resumen": "La norma urbanística del PUGS asigna a cada polígono los usos (principal, complementario, restringido y prohibido) y sus compatibilidades, la forma de ocupación, el lote mínimo, los retiros, las alturas y la edificabilidad. La edificabilidad básica es la que se concede sin contraprestación; la edificabilidad máxima solo se otorga mediante un instrumento de gestión (normalmente la Concesión Onerosa de Derechos) y su diferencia con la básica es el aprovechamiento que el propietario paga. Los usos y la norma para bienes y servicios públicos y privados se definen por separado.",
+       "refs": [
+        "rlootugs:19",
+        "rlootugs:20",
+        "rlootugs:21",
+        "rlootugs:22",
+        "rlootugs:23",
+        "rlootugs:24",
+        "rlootugs:25",
+        "rlootugs:26",
+        "rlootugs:27",
+        "lootugs:71"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Planes parciales",
+     "temas": [
+      {
+       "titulo": "Qué es un plan parcial y para qué sirve",
+       "resumen": "El plan parcial es el instrumento de planificación detallada para un polígono de intervención territorial en suelo urbano o en suelo rural de expansión urbana. Determina: la normativa urbanística específica conforme a los estándares; los programas y proyectos de intervención física (sistemas públicos de soporte, asentamientos de hecho, vivienda de interés social); la selección y aplicación de los instrumentos de gestión del suelo y, si se necesita, la delimitación de las unidades de actuación urbanística; y la infraestructura de agua segura y saneamiento. Si el plan no delimita unidades de actuación urbanística, debe fijar la metodología de financiamiento o captura de plusvalía mediante Concesión Onerosa de Derechos, cuyo monto no puede ser menor al que resulte del método del valor residual del suelo. Se usa para: desarrollar o consolidar áreas urbanas vacantes o incompletas; incorporar suelo de expansión; grandes proyectos de vivienda o VIS y regularización de asentamientos; y renovación, rehabilitación o regeneración urbana.",
+       "refs": [
+        "lootugs:31",
+        "lootugs:32",
+        "lootugs:33",
+        "rlootugs:30",
+        "rlootugs:31"
+       ]
+      },
+      {
+       "titulo": "Cuándo el plan parcial es obligatorio (reforma de 2026)",
+       "resumen": "Desde la reforma de julio de 2026, los planes parciales son de aplicación obligatoria en suelo urbano y en suelo rural de expansión urbana y deben contener la selección de instrumentos de gestión y, si hace falta, las unidades de actuación urbanística. Son obligatorios, en particular: cuando se aplica reajuste de terrenos, integración inmobiliaria o cooperación entre partícipes con reparto de cargas y beneficios; cuando se modifican usos del suelo; y cuando se autoriza un mayor aprovechamiento del suelo. En expansión urbana, la autorización de transformación de suelo rural a urbano debe obtenerse antes de aprobar el plan; aprobado el plan, el municipio puede actualizar la cartografía de los componentes estructurante y urbanístico del PUGS. Si el plan parcial cambia contenidos del componente urbanístico del PUGS, debe justificarlo.",
+       "refs": [
+        "lootugs:34",
+        "lootugs:33",
+        "lootugs:30",
+        "rlootugs:17",
+        "lootugs:72.1"
+       ],
+       "guia": {
+        "titulo": "¿Necesito un plan parcial?",
+        "items": [
+         {
+          "t": "Incorporar suelo rural de expansión a urbano",
+          "d": "Sí, siempre. Primero la autorización de transformación y la COD obligatoria; luego el plan.",
+          "base": "LOOTUGS 34 y 72.1; RLOOTUGS 17"
+         },
+         {
+          "t": "Reajuste de terrenos, integración inmobiliaria o cooperación entre partícipes",
+          "d": "Sí, cuando hay reparto equitativo de cargas y beneficios.",
+          "base": "LOOTUGS 34, 55-58"
+         },
+         {
+          "t": "Cambio de uso de suelo",
+          "d": "Sí (reforma 2026).",
+          "base": "LOOTUGS 34"
+         },
+         {
+          "t": "Mayor aprovechamiento (más edificabilidad que la básica)",
+          "d": "Sí (reforma 2026); con COD o con unidad de actuación.",
+          "base": "LOOTUGS 32 y 34"
+         },
+         {
+          "t": "Regularizar un asentamiento de hecho",
+          "d": "Plan parcial de interés social: su aprobación por ordenanza es el único mecanismo de regularización, titulación y registro de los lotes.",
+          "base": "RLOOTUGS 33; LOOTUGS 74-76"
+         },
+         {
+          "t": "Gran proyecto de vivienda o VIS, renovación o regeneración urbana",
+          "d": "Es el instrumento previsto para esos sectores.",
+          "base": "RLOOTUGS 31"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Contenidos mínimos de un plan parcial (Reglamento, art. 32)",
+       "resumen": "El plan parcial debe articularse con el PDOT y el PUGS e incluir como mínimo: 1) Diagnóstico: delimitación del área; valor del suelo según el uso actual y sin la expectativa que genera el propio plan; condiciones físicas y ambientales; estructura predial; suelos públicos y vacantes; sistema público de soporte; redes de servicios y su capacidad; determinantes de planes superiores; amenazas y riesgos. 2) Modelo de ocupación y norma urbanística: objetivos y directrices; afectaciones (ríos, quebradas, riesgos, líneas de alta tensión, vías); trazado de espacio público, áreas verdes, vías y redes; mejoramiento o renovación; usos, densidades, edificabilidad y formas de ocupación. 3) Al menos un mecanismo de gestión del suelo. 4) Delimitación de unidades de actuación urbanística. 5) Mecanismos de financiación calculados con el valor inicial del suelo, el costo de infraestructura, el valor de venta del suelo urbanizado y del aprovechamiento, el suelo público a ceder y el valor residual. 6) Participación ciudadana y coordinación público-privada, programas, plazos y costos. 7) Mecanismos de asociación.",
+       "refs": [
+        "rlootugs:32",
+        "rlootugs:42",
+        "lootugs:32"
+       ],
+       "guia": {
+        "titulo": "Lista de control del expediente del plan parcial",
+        "items": [
+         {
+          "t": "Delimitación georreferenciada del ámbito",
+          "d": "Polígono, predios incluidos, estructura predial y propietarios según el catastro.",
+          "base": "RLOOTUGS 32 num. 1 a) y d)"
+         },
+         {
+          "t": "Avalúo del suelo sin expectativa del plan",
+          "d": "Valor según uso actual, para el reparto de cargas y beneficios y la captura de plusvalía.",
+          "base": "RLOOTUGS 32 num. 1 b)"
+         },
+         {
+          "t": "Riesgos y afectaciones",
+          "d": "Informe de gestión de riesgos; franjas de protección de ríos y quebradas, derechos de vía, líneas de transmisión.",
+          "base": "RLOOTUGS 32 num. 1 i) y 2 b)"
+         },
+         {
+          "t": "Factibilidad de servicios",
+          "d": "Capacidad y disponibilidad de agua potable, alcantarillado y energía; previsión de redes.",
+          "base": "RLOOTUGS 32 num. 1 g); LOOTUGS 32 num. 4"
+         },
+         {
+          "t": "Modelo de ocupación y norma urbanística",
+          "d": "Usos, densidades, edificabilidad básica y máxima, lote mínimo, forma de ocupación.",
+          "base": "RLOOTUGS 32 num. 2"
+         },
+         {
+          "t": "Cesiones y estándares",
+          "d": "Áreas verdes, equipamientos y vías conforme a estándares; mínimo 15% de cesión de área útil (hasta 35%) en fraccionamientos.",
+          "base": "COOTAD 424; LOOTUGS 43"
+         },
+         {
+          "t": "Instrumentos de gestión y UAU",
+          "d": "Al menos un mecanismo; unidades de actuación o, si no hay, metodología de COD con piso en el valor residual.",
+          "base": "RLOOTUGS 32 num. 2 c) y d); LOOTUGS 32"
+         },
+         {
+          "t": "Modelo financiero de cargas y beneficios",
+          "d": "Valor inicial, costos de urbanización, valor de venta, suelo a ceder, valor residual; adscripción de cargas locales y generales.",
+          "base": "RLOOTUGS 32 num. 2 e) y 42"
+         },
+         {
+          "t": "Participación ciudadana y fase de consultas",
+          "d": "Socialización con propietarios y comunidad; consulta a otros niveles de gobierno.",
+          "base": "LOOTUGS 38; RLOOTUGS 32 num. 2 f)"
+         },
+         {
+          "t": "Cronograma, etapas y vigencia",
+          "d": "La vigencia se fija al aprobarlo y puede exceder la del PUGS.",
+          "base": "LOOTUGS 35"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Paso a paso: formular y aprobar un plan parcial",
+       "resumen": "Los planes parciales son de iniciativa pública o mixta (público-privada); su aplicación debe estar prevista en el PUGS y sus determinaciones obligan a las autoridades y a los particulares. Los aprueba el concejo municipal mediante ordenanza, según la ordenanza que regule el procedimiento de los planes complementarios, que debe garantizar participación ciudadana y una fase de consultas con otros niveles de gobierno. Su vigencia se fija al aprobarlo y puede exceder la del PUGS. Si el plan parcial es de expansión urbana, primero se obtiene la autorización de transformación del suelo con la COD obligatoria.",
+       "refs": [
+        "lootugs:35",
+        "lootugs:38",
+        "rlootugs:31",
+        "rlootugs:17",
+        "lootugs:72.1",
+        "cootad:57",
+        "cootad:322"
+       ],
+       "guia": {
+        "titulo": "Procedimiento recomendado",
+        "items": [
+         {
+          "t": "1. Verificar que el PUGS lo prevé",
+          "d": "El PUGS debe identificar el polígono y la necesidad del plan parcial; si no, primero se ajusta el componente urbanístico.",
+          "base": "RLOOTUGS 31; LOOTUGS 33"
+         },
+         {
+          "t": "2. Iniciativa",
+          "d": "Pública (de oficio) o mixta (propuesta de propietarios o promotores con el municipio).",
+          "base": "LOOTUGS 35"
+         },
+         {
+          "t": "3. Si es suelo de expansión: autorización de transformación y COD",
+          "d": "Informe técnico y jurídico motivado que fije el cambio de clasificación y el pago de la COD (en dinero o en especie), como condición previa.",
+          "base": "LOOTUGS 34 y 72.1"
+         },
+         {
+          "t": "4. Diagnóstico y propuesta técnica",
+          "d": "Con los contenidos mínimos del Reglamento (art. 32) y, si es de expansión, también los del art. 17.",
+          "base": "RLOOTUGS 17 y 32"
+         },
+         {
+          "t": "5. Modelo de reparto de cargas y beneficios",
+          "d": "Delimitar UAU o calcular la COD (piso: valor residual del suelo).",
+          "base": "LOOTUGS 32 y 47; RLOOTUGS 39-42"
+         },
+         {
+          "t": "6. Informes técnicos y jurídicos",
+          "d": "Planificación, riesgos, avalúos y catastros, empresas de servicios, procuraduría síndica.",
+          "base": "RLOOTUGS 32"
+         },
+         {
+          "t": "7. Participación y consulta",
+          "d": "Socialización, observaciones de propietarios y fase de consulta a otros niveles de gobierno.",
+          "base": "LOOTUGS 38"
+         },
+         {
+          "t": "8. Comisión y concejo",
+          "d": "Informe de la comisión de planificación y aprobación de la ordenanza en dos debates.",
+          "base": "COOTAD 57 y 322"
+         },
+         {
+          "t": "9. Publicación, actualización cartográfica y catastral",
+          "d": "Publicar la ordenanza, actualizar la cartografía del PUGS (si es de expansión) y el catastro, y registrar el plan en la Superintendencia.",
+          "base": "LOOTUGS 34; RLOOTUGS 68"
+         },
+         {
+          "t": "10. Ejecución",
+          "d": "Por unidades de actuación urbanística, con licencias y cobro de cargas o COD.",
+          "base": "LOOTUGS 49-53"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Planes parciales de interés social y regularización de asentamientos",
+       "resumen": "Los planes parciales para la gestión de suelo de interés social sirven para regularizar asentamientos informales conforme al PDOT y al PUGS. Su aprobación mediante ordenanza es el único mecanismo para la regularización, titulación y registro de los predios resultantes. Deben incluir al menos: la delimitación georreferenciada del asentamiento y su condición (afectaciones, riesgo mitigable y no mitigable, equipamientos, vías, espacio público, servicios, consolidación, loteo, norma); y la propuesta de regularización con ajustes y reajustes prediales, vialidad local y su conexión, zonas de reserva y protección, espacio público, norma, etapas, cronograma de obras y mecanismos de gestión del suelo y social. Los asentamientos en riesgo no mitigable se reubican.",
+       "refs": [
+        "rlootugs:33",
+        "lootugs:74",
+        "lootugs:75",
+        "lootugs:76",
+        "cootad:596",
+        "cootad:486"
+       ]
+      },
+      {
+       "titulo": "Planes maestros sectoriales y otros planes complementarios",
+       "resumen": "Además de los planes parciales, los planes urbanísticos complementarios incluyen los planes maestros sectoriales (que detallan las políticas de los sistemas públicos de soporte: movilidad, agua, saneamiento, equipamientos, espacio público) y otros instrumentos que el municipio cree por ordenanza (planes especiales de patrimonio, de centralidades, etc.). Están subordinados al PDOT y al PUGS y no pueden modificar el componente estructurante. La reforma de 2026 permite que el Presidente declare Proyectos Nacionales de Carácter Estratégico de Construcción de Vivienda; en ese caso el municipio debe emitir permisos e informes en máximo 30 días. Todos los planes complementarios se aprueban por el concejo con participación ciudadana y consulta a otros niveles de gobierno.",
+       "refs": [
+        "lootugs:31",
+        "lootugs:36",
+        "lootugs:36.1",
+        "lootugs:36.2",
+        "lootugs:37",
+        "lootugs:38",
+        "rlootugs:30",
+        "rlootugs:34"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Instrumentos de gestión del suelo",
+     "temas": [
+      {
+       "titulo": "Reparto equitativo de cargas y beneficios",
+       "resumen": "Los instrumentos de distribución equitativa de cargas y beneficios aseguran que quienes reciben aprovechamientos (más edificabilidad, cambio de uso, incorporación al suelo urbano) asuman cargas proporcionales: cesiones de suelo para vías, áreas verdes y equipamientos, construcción de infraestructura, pagos en dinero o en especie. Las cargas locales se adscriben al propio plan parcial; las generales (vías y parques de escala ciudad) pueden adscribirse con soporte técnico. Se calculan considerando el valor inicial del suelo (puede ser el catastral), los costos de urbanización, el valor de venta del suelo y del aprovechamiento, y el valor residual.",
+       "refs": [
+        "lootugs:44",
+        "lootugs:45",
+        "lootugs:46",
+        "lootugs:47",
+        "lootugs:48",
+        "rlootugs:35",
+        "rlootugs:37",
+        "rlootugs:38",
+        "rlootugs:39",
+        "rlootugs:40",
+        "rlootugs:42",
+        "rlootugs:43"
+       ]
+      },
+      {
+       "titulo": "Unidades de Actuación Urbanística (UAU)",
+       "resumen": "La UAU es el área delimitada en el plan parcial que se gestiona como una sola unidad para promover el uso racional del suelo y repartir cargas y beneficios entre los propietarios. Se delimita en el plan parcial; puede ejecutarse por los propietarios, por el municipio o de forma mixta, y su aprobación obliga a todos los propietarios incluidos (con mecanismos frente a los que no se adhieran, incluida la expropiación o la enajenación forzosa).",
+       "refs": [
+        "lootugs:49",
+        "lootugs:50",
+        "lootugs:51",
+        "lootugs:52",
+        "lootugs:53",
+        "rlootugs:36"
+       ]
+      },
+      {
+       "titulo": "Reajuste de terrenos, integración inmobiliaria, fraccionamiento y cooperación",
+       "resumen": "Son instrumentos para intervenir la morfología urbana y la estructura predial: el reajuste de terrenos agrupa predios para redistribuirlos ya urbanizados, con cesiones y reparto proporcional; la integración inmobiliaria reúne predios para renovar o redesarrollar; el fraccionamiento, partición o subdivisión se sujeta al lote mínimo y a cesiones; y la cooperación entre partícipes permite distribuir cargas cuando la estructura predial no requiere reajuste. Desde 2026 su aplicación con reparto de cargas exige plan parcial.",
+       "refs": [
+        "lootugs:54",
+        "lootugs:55",
+        "lootugs:56",
+        "lootugs:57",
+        "lootugs:58",
+        "lootugs:34",
+        "rlootugs:40"
+       ]
+      },
+      {
+       "titulo": "Concesión Onerosa de Derechos (COD) y captura de plusvalía",
+       "resumen": "La COD es el pago que hace el propietario o promotor por el mayor aprovechamiento concedido (edificabilidad sobre la básica, cambio de uso o transformación de suelo rural a urbano). Se paga en dinero, en suelo o en obras y se destina a infraestructura, espacio público y vivienda de interés social. Desde la reforma de 2026, la COD es obligatoria en toda transformación de suelo rural a suelo rural de expansión urbana o urbano, como condición previa a aprobar el cambio de clasificación, con informe técnico-jurídico; no se aplica al suelo rural de protección. Si un plan parcial no delimita UAU, la COD no puede ser menor que la calculada por el método del valor residual del suelo. Complementan la captura de plusvalía el impuesto a las utilidades en la transferencia de predios urbanos y plusvalía, y la contribución especial de mejoras.",
+       "refs": [
+        "lootugs:71",
+        "lootugs:72",
+        "lootugs:72.1",
+        "lootugs:73",
+        "lootugs:32",
+        "cootad:556",
+        "cootad:561",
+        "cootad:569",
+        "cootad:577",
+        "cootad:578"
+       ]
+      },
+      {
+       "titulo": "Derecho de adquisición preferente, desarrollo prioritario y ZEIS",
+       "resumen": "Instrumentos para regular el mercado del suelo: el derecho de adquisición preferente permite al municipio comprar con prioridad los predios identificados en el PUGS (el propietario debe notificar su intención de vender); la declaración de desarrollo prioritario obliga a urbanizar o edificar predios vacantes o subutilizados en el plazo fijado (no menor a tres años desde la notificación); si no lo hace, el municipio declara el incumplimiento e inicia la enajenación forzosa en subasta pública, sin perjuicio del impuesto al solar no edificado; el propietario que vende un predio sujeto a adquisición preferente sin notificar al municipio, o a otro precio, causa la nulidad del contrato; y las Zonas Especiales de Interés Social (ZEIS) reservan suelo para vivienda de interés social y reasentamientos.",
+       "refs": [
+        "lootugs:59",
+        "lootugs:60",
+        "lootugs:61",
+        "lootugs:62",
+        "lootugs:63",
+        "lootugs:64",
+        "lootugs:65"
+       ]
+      },
+      {
+       "titulo": "Afectaciones, derecho de superficie y bancos de suelo",
+       "resumen": "Las afectaciones son limitaciones al derecho de construir por obras públicas, protección de ríos y quebradas, riesgos, derechos de vía o protección ambiental o patrimonial; constan en el PUGS o en el plan parcial y deben inscribirse en el Registro de la Propiedad y anotarse en el catastro. El predio afectado puede enajenarse al municipio a un precio no mayor al avalúo catastral. El derecho de superficie es un derecho real por el cual el dueño del suelo (público o privado) faculta a un tercero a construir y explotar edificaciones por un plazo de hasta 99 años, mediante escritura pública inscrita. El banco de suelo es obligatorio para municipios con más de 50.000 habitantes y administra el suelo público para VIS, equipamientos y reasentamientos.",
+       "refs": [
+        "lootugs:67",
+        "lootugs:68",
+        "lootugs:69",
+        "lootugs:70",
+        "rlootugs:44",
+        "rlootugs:45",
+        "rlootugs:46",
+        "rlootugs:47"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "6. Anuncio del proyecto",
+     "temas": [
+      {
+       "titulo": "Anuncio del proyecto: qué es y qué efectos tiene",
+       "resumen": "El anuncio del proyecto es el instrumento que congela el avalúo de los inmuebles en la zona de influencia de una obra pública al valor de la fecha del anuncio, para no pagar sobreprecio en expropiaciones inmediatas o futuras. Es obligatorio y se hace por acto administrativo que se publica en un diario de amplia circulación del lugar y en la página web institucional, y se notifica al propietario, a la dependencia de avalúos y catastros del municipio y al Registrador de la Propiedad. El acto fija el área de influencia y el plazo de inicio de la obra, que no puede superar tres años desde la notificación. Si la obra no se inicia en ese plazo, el anuncio queda sin efecto de oficio y debe notificarse esa caducidad a catastros, propietarios y Registrador. En la expropiación, el precio se calcula sobre el avalúo del año anterior al anuncio del proyecto, descontando la plusvalía de obras públicas.",
+       "refs": [
+        "lootugs:66",
+        "losncp:61",
+        "losncp:62"
+       ],
+       "guia": {
+        "titulo": "Paso a paso del anuncio del proyecto",
+        "items": [
+         {
+          "t": "1. Definir la obra y su área de influencia",
+          "d": "Con el estudio o diseño, delimitar el área de influencia (predios afectados directa e indirectamente) sobre la cartografía catastral.",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "2. Fijar el plazo de inicio",
+          "d": "Máximo tres años desde la notificación.",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "3. Expedir el acto administrativo",
+          "d": "Resolución motivada de la máxima autoridad con la obra, el área de influencia, el listado de predios y el plazo.",
+          "base": "LOOTUGS 66; COA 99-100"
+         },
+         {
+          "t": "4. Publicar",
+          "d": "En un diario de amplia circulación del lugar de la obra y en la página electrónica institucional.",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "5. Notificar",
+          "d": "A cada propietario, a la dependencia de avalúos y catastros y al Registrador de la Propiedad.",
+          "base": "LOOTUGS 66; COA 164-165"
+         },
+         {
+          "t": "6. Catastro: congelar el avalúo",
+          "d": "Anotar en la ficha catastral la fecha del anuncio; ese avalúo (el del año anterior) es la base del precio en la expropiación.",
+          "base": "LOOTUGS 66; LOSNCP 62"
+         },
+         {
+          "t": "7. Controlar el plazo",
+          "d": "Si no se inicia la obra en tres años: el anuncio queda sin efecto de oficio; notificar a catastros, propietarios y Registrador.",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "8. Adjuntar a la declaratoria de utilidad pública",
+          "d": "En obras, el anuncio es un anexo obligatorio de la declaratoria.",
+          "base": "LOSNCP 61"
+         }
+        ],
+        "nota": "Errores frecuentes: anunciar sin delimitar el área de influencia, no notificar al Registrador o a catastros, dejar vencer los tres años y luego expropiar con el avalúo congelado, o declarar la utilidad pública para obras sin anuncio previo."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "7. Declaratoria de utilidad pública y expropiación",
+     "temas": [
+      {
+       "titulo": "Declaratoria de utilidad pública: quién la dicta y qué debe contener",
+       "resumen": "En los municipios, la máxima autoridad administrativa (el alcalde) declara de utilidad pública o de interés social, mediante acto motivado, la necesidad pública, la individualización del bien o bienes y los fines a los que se destinarán. El COOTAD exige adjuntar: 1) informe de la autoridad de planificación de que no hay oposición con el ordenamiento territorial; 2) certificado del Registrador de la Propiedad; 3) informe de valoración del bien (avalúo catastral municipal); y 4) certificación presupuestaria de la existencia y disponibilidad de recursos. La LOSNCP añade, para obras, el anuncio del proyecto. En las empresas públicas municipales declara el presidente del directorio; los gobiernos parroquiales piden la declaratoria al alcalde. La declaratoria se notifica en tres días término a propietarios, acreedores y Registrador; su inscripción libera el inmueble de gravámenes y bloquea cualquier otra transferencia o gravamen.",
+       "refs": [
+        "cootad:446",
+        "cootad:447",
+        "losncp:61",
+        "rglosncp:311",
+        "rglosncp:313",
+        "constitucion:323"
+       ],
+       "guia": {
+        "titulo": "Expediente de la declaratoria (municipio)",
+        "items": [
+         {
+          "t": "Informe de no oposición con la planificación",
+          "d": "De la dirección de planificación: el proyecto es compatible con el PDOT y el PUGS.",
+          "base": "COOTAD 447"
+         },
+         {
+          "t": "Certificado del Registro de la Propiedad",
+          "d": "Historia de dominio, gravámenes y propietarios actuales.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "Informe de valoración / avalúo catastral",
+          "d": "Avalúo de la dependencia de avalúos y catastros (para obras, el del año anterior al anuncio).",
+          "base": "COOTAD 447; LOSNCP 61-62"
+         },
+         {
+          "t": "Certificación presupuestaria",
+          "d": "Existencia y disponibilidad de recursos para pagar el precio.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "Anuncio del proyecto (si es obra)",
+          "d": "Acto publicado y notificado; vigente (no han pasado tres años).",
+          "base": "LOSNCP 61; LOOTUGS 66"
+         },
+         {
+          "t": "Acto motivado",
+          "d": "Necesidad pública, individualización de cada bien (clave catastral, linderos, área) y fines.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "Notificación en 3 días término",
+          "d": "Al propietario, a los acreedores y al Registrador; si no se conoce el domicilio, dos publicaciones en días distintos en un diario del lugar.",
+          "base": "LOSNCP 61; RGLOSNCP 313"
+         },
+         {
+          "t": "Inscripción",
+          "d": "El Registrador inscribe, cancela gravámenes en la parte correspondiente y se abstiene de inscribir otros actos.",
+          "base": "LOSNCP 61; RGLOSNCP 311"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Negociación, precio y acuerdo directo",
+       "resumen": "Notificada la declaratoria, hay un término máximo de 30 días para un acuerdo directo. El precio acordado no puede exceder en más del 10% el avalúo del catastro municipal sobre el que se pagó el predial del año anterior al anuncio del proyecto (obras) o a la declaratoria (otras adquisiciones), y de él se deduce la plusvalía causada por obras públicas u otras ajenas al propietario. Con acuerdo se otorga escritura pública de compraventa ante notario sorteado por el Consejo de la Judicatura, con autorización de ocupación inmediata, que procede previo pago (o sin pago previo si el propietario lo autoriza libremente en el acta o la escritura). El pago no puede exceder un mes desde la inscripción de la escritura. Los gastos y tributos de la escritura corren por cuenta de la entidad; los impuestos impagos del predio se descuentan del precio. Si en juicio se fija un valor mayor, se reliquidan los impuestos municipales de los últimos cinco años.",
+       "refs": [
+        "losncp:62",
+        "rglosncp:312",
+        "rglosncp:314",
+        "rglosncp:315",
+        "rglosncp:316",
+        "losncp:64",
+        "losncp:68"
+       ]
+      },
+      {
+       "titulo": "Sin acuerdo: acto de expropiación y juicio ante el Tribunal Contencioso",
+       "resumen": "Vencido el término de negociación sin acuerdo, la entidad emite el acto administrativo de expropiación tomando como precio el avalúo, y presenta la acción del COGEP (art. 326 num. 4 lit. e) ante el Tribunal Contencioso Administrativo, consignando el 100% del avalúo; en la calificación de la demanda el Tribunal autoriza la ocupación inmediata. El expropiado solo puede impugnar el justo precio, la indemnización y el pago dentro de ese juicio, y puede retirar lo consignado en cualquier momento. La sentencia protocolizada e inscrita es el título de dominio. Si la entidad no presenta la acción en 30 días término desde que terminó la negociación, el propietario puede pedir la reversión.",
+       "refs": [
+        "losncp:63",
+        "losncp:69",
+        "rglosncp:315",
+        "rglosncp:316"
+       ]
+      },
+      {
+       "titulo": "Paso a paso de la expropiación municipal con plazos",
+       "resumen": "Resumen del trámite completo, desde la planificación de la obra hasta la inscripción del bien a favor del municipio.",
+       "refs": [
+        "lootugs:66",
+        "cootad:447",
+        "losncp:61",
+        "losncp:62",
+        "losncp:63",
+        "losncp:69",
+        "rglosncp:313",
+        "rglosncp:314"
+       ],
+       "guia": {
+        "titulo": "Ruta completa",
+        "items": [
+         {
+          "t": "1. Planificación y anuncio del proyecto",
+          "d": "Obra prevista en el PDOT/PUGS o plan; anuncio publicado y notificado (congela el avalúo; plazo de inicio ≤ 3 años).",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "2. Informes previos",
+          "d": "No oposición con la planificación, certificado del Registro, avalúo catastral, certificación presupuestaria.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "3. Resolución de declaratoria",
+          "d": "Acto motivado del alcalde con individualización y fines.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "4. Notificación e inscripción (3 días término)",
+          "d": "Propietarios, acreedores, Registrador; publicaciones si no se ubica al propietario.",
+          "base": "LOSNCP 61; RGLOSNCP 313"
+         },
+         {
+          "t": "5. Negociación (30 días término)",
+          "d": "Precio ≤ avalúo + 10%, menos plusvalía; acta de acuerdo.",
+          "base": "LOSNCP 62; RGLOSNCP 314"
+         },
+         {
+          "t": "6a. Con acuerdo: escritura y pago (≤ 1 mes)",
+          "d": "Notario sorteado; ocupación inmediata previo pago (o autorizada sin pago previo).",
+          "base": "LOSNCP 62; RGLOSNCP 316"
+         },
+         {
+          "t": "6b. Sin acuerdo: acto de expropiación y demanda",
+          "d": "Ante el TCA con consignación del 100% del avalúo, dentro de 30 días término desde el fin de la negociación; ocupación inmediata en la calificación.",
+          "base": "LOSNCP 63 y 69 num. 3"
+         },
+         {
+          "t": "7. Sentencia e inscripción",
+          "d": "La sentencia protocolizada e inscrita es el título; gastos a cargo de la entidad.",
+          "base": "LOSNCP 63"
+         },
+         {
+          "t": "8. Catastro",
+          "d": "Actualizar la ficha catastral, el plano y el avalúo; dar de baja o fraccionar el predio.",
+          "base": "COOTAD 494; LOOTUGS 100"
+         },
+         {
+          "t": "9. Destinar el bien en 2 años",
+          "d": "Si no se destina a los fines declarados en 2 años desde la inscripción, procede la reversión (el propietario tiene 3 años para pedirla).",
+          "base": "LOSNCP 69"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Expropiación parcial, afectaciones económicas y ocupación temporal",
+       "resumen": "Si se expropia parte de un inmueble y queda al dueño menos del 15% (por extensión o precio), puede exigir que se expropie todo; y la entidad debe expropiar el remanente si no cumple el lote mínimo municipal. Si la expropiación afecta actividades industriales o económicas, se indemnizan con informe pericial. La ocupación temporal de inmuebles para obras requiere consignación. Los gravámenes se resuelven sobre el precio, y las adquisiciones entre entidades públicas se hacen por transferencia de dominio sin expropiación.",
+       "refs": [
+        "losncp:64",
+        "losncp:65",
+        "losncp:66",
+        "losncp:67",
+        "losncp:68",
+        "losncp:70",
+        "losncp:71",
+        "rglosncp:310",
+        "rglosncp:317",
+        "rglosncp:319"
+       ]
+      },
+      {
+       "titulo": "Reversión: cuándo el propietario recupera el bien",
+       "resumen": "Son causales de reversión: 1) que la entidad no destine el bien a los fines de la declaratoria dentro de dos años desde la inscripción de la transferencia (salvo otro fin de utilidad pública previamente declarado); 2) que no pague el precio en el plazo legal; 3) que no inicie la acción judicial en 30 días término desde el fin de la negociación. El expropiado puede pedirla ante el mismo órgano que declaró o ante el Tribunal Contencioso Administrativo, dentro de tres años desde que se configuró la causal.",
+       "refs": [
+        "losncp:69"
+       ]
+      },
+      {
+       "titulo": "Expropiación especial para regularizar asentamientos humanos",
+       "resumen": "Para regularizar asentamientos humanos de hecho en suelo urbano y de expansión urbana sobre predios privados, el concejo (no el alcalde) puede declararlos de utilidad pública e interés social para dotarlos de servicios y adjudicar los lotes a los posesionarios. Particularidades: ocupación inmediata administrativa sin consignación previa; el municipio fija cabida y linderos, hace un censo socioeconómico y verifica la posesión; el precio se paga a plazos y lo cubren los posesionarios adjudicatarios; se aplica una ordenanza local que defina asentamiento consolidado. Debe articularse con el plan parcial de interés social y con la LOOTUGS (declaratoria de regularización prioritaria). Los asentamientos en zonas de riesgo no mitigable se reubican.",
+       "refs": [
+        "cootad:596",
+        "lootugs:74",
+        "lootugs:75",
+        "lootugs:76",
+        "rlootugs:33",
+        "cootad:458"
+       ]
+      },
+      {
+       "titulo": "Bienes patrimoniales, invasiones y otros casos del COOTAD",
+       "resumen": "El COOTAD regula además: la forma de pago del precio (ordinariamente en dinero; con acuerdo, por permuta o con títulos de crédito negociables a no más de 25 años), descontando los tributos adeudados por el inmueble; que desde la notificación de la declaratoria no se generan tributos ni derechos de registro o inscripción sobre el bien; la expropiación de bienes de valor artístico, histórico o arqueológico; y la obligación de tomar las medidas administrativas y legales para evitar invasiones o asentamientos ilegales, con auxilio obligatorio de la fuerza pública, y de perseguir a los responsables. Varios artículos del procedimiento del COOTAD (448-451, 453-455 y 459) fueron derogados en 2017: ahora el procedimiento y el justo precio se rigen por la LOSNCP.",
+       "refs": [
+        "cootad:452",
+        "cootad:456",
+        "cootad:457",
+        "cootad:458"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "8. Catastro, avalúos e impuesto predial",
+     "temas": [
+      {
+       "titulo": "El catastro municipal: competencia y actualización",
+       "resumen": "Formar y administrar los catastros inmobiliarios urbanos y rurales es competencia exclusiva del municipio. El catastro debe actualizarse de forma permanente y los avalúos al menos cada dos años (bienio), con base en el plano del valor del suelo, los valores de las edificaciones y los factores de corrección. Los municipios deben mantener el inventario de predios, sus características físicas, jurídicas y económicas, y compartir la información con el sistema nacional. Las municipalidades pueden pedir asistencia técnica al ente rector y, desde 2026, a la Superintendencia.",
+       "refs": [
+        "cootad:139",
+        "cootad:494",
+        "cootad:495",
+        "cootad:496",
+        "cootad:497",
+        "constitucion:264"
+       ]
+      },
+      {
+       "titulo": "Avalúo de los predios: suelo, edificación y reposición",
+       "resumen": "El valor de la propiedad se establece sumando el valor del suelo, el de las edificaciones y el de reposición. El valor del suelo se fija con el plano del valor de la tierra (precios unitarios por sectores homogéneos, considerando servicios, uso, topografía, accesibilidad); las edificaciones por tipología, materiales, estado y depreciación. En suelo rural se consideran además la calidad del suelo, el riego y la accesibilidad. El concejo aprueba mediante ordenanza el plano del valor de la tierra, los factores de aumento o reducción y los parámetros de valoración de las edificaciones, y luego revisa las tarifas del impuesto para el bienio.",
+       "refs": [
+        "cootad:495",
+        "cootad:496",
+        "cootad:497",
+        "cootad:502",
+        "cootad:516"
+       ],
+       "guia": {
+        "titulo": "Ciclo de actualización catastral del bienio",
+        "items": [
+         {
+          "t": "1. Levantamiento y actualización de datos",
+          "d": "Fichas prediales (datos básicos, temáticos y cartográficos), cartografía base y modelo de datos nacional.",
+          "base": "RLOOTUGS 49-54"
+         },
+         {
+          "t": "2. Estudio de valores",
+          "d": "Investigación de mercado, sectores homogéneos, plano del valor de la tierra, tipologías constructivas y depreciación.",
+          "base": "COOTAD 495 y 502"
+         },
+         {
+          "t": "3. Ordenanza de valoración",
+          "d": "Aprobación por el concejo del plano de valor y de los parámetros para el bienio.",
+          "base": "COOTAD 496 y 502"
+         },
+         {
+          "t": "4. Revisión de tarifas",
+          "d": "El concejo ajusta la banda (urbano 0,25‰-5‰; rural 0,25‰-3‰) observando igualdad, proporcionalidad, progresividad y generalidad.",
+          "base": "COOTAD 497, 504 y 517"
+         },
+         {
+          "t": "5. Notificación y reclamos",
+          "d": "Notificar a los propietarios el nuevo avalúo; atender reclamos administrativos.",
+          "base": "COOTAD 496"
+         },
+         {
+          "t": "6. Interoperabilidad",
+          "d": "Reportar al Sistema Nacional de Catastro según las directrices de la Superintendencia.",
+          "base": "LOOTUGS 100-101; DT Primera (reforma 2026)"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Impuesto predial urbano y rural: bandas, recargos y exenciones",
+       "resumen": "El impuesto predial urbano se calcula aplicando al avalúo una tarifa de entre 0,25 por mil y 5 por mil que fija el concejo; el rural, entre 0,25 por mil y 3 por mil. Se pueden aplicar recargos a solares no edificados en zonas urbanizables, exenciones legales y estímulos por ordenanza. El avalúo catastral es también la base para la expropiación (más 10%), las COD, las afectaciones y la venta de predios afectados.",
+       "refs": [
+        "cootad:501",
+        "cootad:504",
+        "cootad:516",
+        "cootad:517",
+        "cootad:498",
+        "cootad:499"
+       ]
+      },
+      {
+       "titulo": "Catastro Nacional Integrado Georreferenciado y reforma de 2026",
+       "resumen": "La LOOTUGS crea el Catastro Nacional Integrado Georreferenciado, con información catastral de todos los municipios, interoperable con el Registro de la Propiedad. El Reglamento define sus componentes (datos básicos, temáticos y cartográficos), la cartografía con fines catastrales, el modelo de datos nacional y el Sistema Nacional de Catastro. La reforma de 2026 añadió tres sistemas a cargo de la Superintendencia: el Sistema Integrado de Información Geográfica para la Planificación Territorial (100.1), el Repositorio Nacional de Información del Registro de la Propiedad (100.2) y el Sistema Nacional de Registro de Autorizaciones de Habilitación del Suelo y Licencias Urbanísticas (100.3), a los que los municipios deben remitir su información; y dispuso que en el plazo máximo de un año se implemente el Sistema Nacional de Catastro; la Superintendencia lo estructura y coordina temporalmente y debía emitir las directrices técnicas y operativas en 30 días; además puede dar asistencia técnica a los municipios sin capacidad para levantar o modernizar su catastro, con apoyo del BDE y de cooperación.",
+       "refs": [
+        "lootugs:100",
+        "lootugs:100.1",
+        "lootugs:100.2",
+        "lootugs:100.3",
+        "lootugs:101",
+        "rlootugs:48",
+        "rlootugs:49",
+        "rlootugs:50",
+        "rlootugs:51",
+        "rlootugs:52",
+        "rlootugs:53",
+        "rlootugs:54",
+        "rlootugs:55",
+        "lootugs:DT Primera (reforma 2026)",
+        "lootugs:DT Segunda (reforma 2026)"
+       ]
+      },
+      {
+       "titulo": "Excedentes y diferencias de áreas, partición administrativa y fajas",
+       "resumen": "Cuando la medición municipal difiere de la escritura, el municipio regulariza excedentes o diferencias de terreno según su ordenanza (con error técnico aceptable) y emite la resolución que se protocoliza e inscribe. Los lotes y fajas municipales se adjudican a colindantes. La partición administrativa permite al municipio, de oficio o a petición, dividir predios en copropiedad dentro de procesos de regularización, con resolución que se inscribe como título.",
+       "refs": [
+        "cootad:481",
+        "cootad:481.1",
+        "cootad:486"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "9. Fraccionamientos, cesiones, habilitación y licencias",
+     "temas": [
+      {
+       "titulo": "Fraccionamiento, urbanización y cesión de áreas verdes",
+       "resumen": "En fraccionamientos y urbanizaciones el propietario cede gratuitamente al municipio, al menos, el 15% del área útil para áreas verdes y comunales (de ese porcentaje, al menos la mitad debe ser exclusivamente área verde), y el total de áreas verdes, comunitarias y vías no puede exceder el 35% del área útil. En predios de menos de 3.000 m² el municipio puede optar por compensación en dinero según el avalúo catastral. Se exceptúan las tierras rurales fraccionadas por herencia, donación o venta que no se destinen a urbanizar. El propietario debe dotar a los lotes de infraestructura básica y vías de acceso. El concejo puede autorizar fraccionamientos y reestructuraciones parcelarias; las ordenanzas fijan el lote mínimo. Desde 2026, cuando el fraccionamiento implica reajuste, integración o cooperación con reparto de cargas, se requiere plan parcial.",
+       "refs": [
+        "cootad:424",
+        "cootad:470",
+        "lootugs:57",
+        "lootugs:34",
+        "rlootugs:40"
+       ]
+      },
+      {
+       "titulo": "Habilitación del suelo, permisos y licencias",
+       "resumen": "La habilitación del suelo (urbanización) y la edificación requieren licencia municipal conforme al PUGS y al plan parcial. La reforma de 2026 dispuso que en seis meses los municipios expidan o actualicen las ordenanzas de licenciamiento de habilitación de suelo, construcción y actividades económicas con plazos para cada permiso, y que el Consejo Técnico emita en 90 días la normativa del procedimiento simplificado para proyectos de vivienda de interés social.",
+       "refs": [
+        "lootugs:77",
+        "lootugs:78",
+        "lootugs:79",
+        "lootugs:36.2",
+        "lootugs:100.3",
+        "lootugs:DT Sexta (reforma 2026)",
+        "lootugs:DT Séptima (reforma 2026)"
+       ]
+      },
+      {
+       "titulo": "Derechos urbanísticos adquiridos (reforma de 2026)",
+       "resumen": "La reforma de 2026 reconoce derechos urbanísticos adquiridos a partir de autorizaciones, licencias y actos administrativos (incluidos los catastrales, tributarios o de imposición de cargas) otorgados conforme a la norma vigente: por consolidación en proyectos de urbanización o habilitación con obras verificables; por consolidación urbana cuando el predio está en un entorno homogéneo y la nueva norma rompería la continuidad; y cuando hay cargas sin reconocimiento proporcional de aprovechamientos. Si un cambio de planificación afecta de forma directa y singular derechos consolidados, el municipio debe compensar (transferencia de aprovechamiento, reasignación de parámetros en otra zona o indemnización), con informe técnico. Todo retiro, modificación o extinción de derechos exige motivación reforzada; y, hasta que el municipio expida la ordenanza de procedimiento (plazo de seis meses), no puede ejecutar retiros, salvo por riesgo no mitigable, fuerza mayor o caso fortuito.",
+       "refs": [
+        "lootugs:39",
+        "lootugs:39.1",
+        "lootugs:39.2",
+        "lootugs:39.3",
+        "lootugs:39.4",
+        "lootugs:39.5",
+        "lootugs:DG Primera (reforma 2026)",
+        "lootugs:DT Quinta (reforma 2026)"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "10. Asentamientos de hecho y regularización",
+     "temas": [
+      {
+       "titulo": "Declaratoria de regularización prioritaria y reasentamiento",
+       "resumen": "Los asentamientos humanos de hecho son los que se han formado sin cumplir la normativa urbanística. El municipio debe identificarlos y, si tienen capacidad de integración urbana, declararlos de regularización prioritaria, delimitarlos en el PUGS y regularizarlos mediante plan parcial de interés social, reajuste de terrenos o expropiación especial. Si están en zonas de riesgo no mitigable o de protección, se reasientan. La regularización debe dotar de servicios, espacio público y titulación. El Decreto 445 de 2024 añadió una DT Cuarta al Reglamento sobre la inclusión de los asentamientos de hecho en el PUGS.",
+       "refs": [
+        "lootugs:74",
+        "lootugs:75",
+        "lootugs:76",
+        "rlootugs:33",
+        "rlootugs:DT Cuarta",
+        "cootad:596",
+        "cootad:486"
+       ],
+       "guia": {
+        "titulo": "Ruta de regularización",
+        "items": [
+         {
+          "t": "1. Identificación y diagnóstico",
+          "d": "Levantamiento georreferenciado, riesgo (mitigable o no), consolidación, censo y posesión.",
+          "base": "LOOTUGS 74; RLOOTUGS 33"
+         },
+         {
+          "t": "2. Declaratoria de regularización prioritaria",
+          "d": "En el PUGS o por ordenanza; si hay riesgo no mitigable, plan de reasentamiento.",
+          "base": "LOOTUGS 74-75"
+         },
+         {
+          "t": "3. Plan parcial de interés social",
+          "d": "Propuesta de regularización, vías, espacio público, norma y obras; aprobado por ordenanza.",
+          "base": "RLOOTUGS 33"
+         },
+         {
+          "t": "4. Adquisición del suelo si es privado",
+          "d": "Expropiación especial por el concejo, sin consignación previa, pago por los adjudicatarios a plazos.",
+          "base": "COOTAD 596"
+         },
+         {
+          "t": "5. Partición y adjudicación",
+          "d": "Partición administrativa y adjudicación de lotes; inscripción en el Registro.",
+          "base": "COOTAD 486; RLOOTUGS 33"
+         },
+         {
+          "t": "6. Catastro y obras",
+          "d": "Fichas catastrales por lote y cronograma de obras de urbanización.",
+          "base": "COOTAD 494"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "11. Rectoría, control, infracciones y sanciones",
+     "temas": [
+      {
+       "titulo": "Ente rector, Consejo Técnico y Superintendencia (SOT)",
+       "resumen": "El ministerio de hábitat y vivienda es el ente rector del hábitat y del uso y gestión del suelo; el Consejo Técnico de Uso y Gestión del Suelo (CTUGS) emite las regulaciones nacionales obligatorias (estándares, metodologías, procedimientos); y la Superintendencia de Ordenamiento Territorial, Uso y Gestión del Suelo vigila y controla a los GAD, puede pedir información, hacer inspecciones y exámenes especiales, y sancionar. Los GAD controlan a los particulares. La reforma de 2026 le dio un presupuesto propio (incluye parte de las multas), le encargó crear procedimientos abreviados para resolver retrasos o controversias injustificadas en aprobaciones de proyectos y permisos, y proponer cada semestre mejoras a la norma secundaria.",
+       "refs": [
+        "lootugs:90",
+        "lootugs:91",
+        "lootugs:92",
+        "lootugs:93",
+        "lootugs:94",
+        "lootugs:95",
+        "lootugs:95.1",
+        "lootugs:96",
+        "lootugs:96.1",
+        "lootugs:97",
+        "lootugs:98",
+        "rlootugs:58",
+        "rlootugs:59",
+        "rlootugs:62",
+        "rlootugs:65",
+        "rlootugs:66",
+        "lootugs:DG Segunda (reforma 2026)"
+       ]
+      },
+      {
+       "titulo": "Infracciones de los GAD y sanciones de la Superintendencia",
+       "resumen": "La Superintendencia sanciona a las autoridades de los GAD por infracciones leves (multa de 1 a 20 salarios básicos), graves (20 a 50) y muy graves (50 a 100 salarios básicos; algunas muy graves, con el 3% de la asignación presupuestaria anual del GAD), además de la obligación de reparar; el GAD sancionado tiene derecho de repetición contra los servidores responsables. Las multas se cobran por coactiva. Entre ellas: no actualizar el PDOT o el PUGS, aprobar planes o modificaciones fuera de causal, no aplicar los instrumentos obligatorios, autorizar urbanizaciones en zonas de riesgo o protección. El Reglamento regula el control (planificación, denuncias, inspecciones, informes) y el compromiso de remediación, que permite al GAD corregir antes de la resolución.",
+       "refs": [
+        "lootugs:102",
+        "lootugs:103",
+        "lootugs:104",
+        "lootugs:105",
+        "lootugs:106",
+        "lootugs:107",
+        "lootugs:108",
+        "lootugs:109",
+        "lootugs:110",
+        "rlootugs:69",
+        "rlootugs:70",
+        "rlootugs:71",
+        "rlootugs:72",
+        "rlootugs:73",
+        "rlootugs:74",
+        "rlootugs:75",
+        "rlootugs:Art. innumerado",
+        "rlootugs:93",
+        "rlootugs:94",
+        "rlootugs:95"
+       ]
+      },
+      {
+       "titulo": "Infracciones urbanísticas de los particulares",
+       "resumen": "El municipio sanciona a los particulares que urbanizan, fraccionan o construyen sin licencia o en contra de ella, que ocupan zonas de protección o de riesgo, o que incumplen la norma del PUGS: multas (las leves desde el 10% de un salario básico), además de suspensión, demolición, reposición y clausura según la ordenanza. El procedimiento y los recursos son los del COOTAD y, en lo no previsto, el COA.",
+       "refs": [
+        "lootugs:111",
+        "lootugs:112",
+        "lootugs:113",
+        "lootugs:114",
+        "lootugs:115",
+        "coa:248",
+        "coa:250"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "12. Reforma de 2026: plazos y obligaciones pendientes",
+     "temas": [
+      {
+       "titulo": "Qué cambió con la Ley Orgánica Reformatoria de la LOOTUGS (julio 2026)",
+       "resumen": "La ley publicada en el Cuarto Suplemento del R.O. 320 (7-jul-2026) reformó 41 artículos. Lo más relevante para un municipio: planes parciales obligatorios para cambios de uso y mayor aprovechamiento (art. 34); COD obligatoria en toda transformación de suelo rural (art. 72.1); actualización de la clasificación del suelo tras planes parciales de expansión (art. 30); protección de derechos urbanísticos adquiridos y compensaciones (39.1-39.5); proyectos nacionales de carácter estratégico de vivienda (36.1-36.2); sistemas nacionales de información geográfica, del Registro de la Propiedad y de licencias urbanísticas a cargo de la Superintendencia (100.1-100.3); responsabilidad de cinco años del consultor por vicios ocultos en los planes que elabore, y del constructor por vicios de la obra (84.1-84.2); y procedimientos abreviados de la Superintendencia para resolver retrasos injustificados de los municipios en aprobaciones y permisos (96.1).",
+       "refs": [
+        "lootugs:30",
+        "lootugs:34",
+        "lootugs:72.1",
+        "lootugs:39.1",
+        "lootugs:36.1",
+        "lootugs:100.1",
+        "lootugs:84.1",
+        "lootugs:84.2",
+        "lootugs:96.1"
+       ]
+      },
+      {
+       "titulo": "Plazos de las disposiciones transitorias de la reforma",
+       "resumen": "Contados desde el 7-jul-2026: el Presidente debía actualizar el Reglamento de la LOOTUGS en tres meses (hasta el 7-oct-2026); la Superintendencia debía emitir las directrices del Sistema Nacional de Catastro en 30 días, y el sistema debe estar implementado en un año; el CTUGS debía emitir la norma del procedimiento simplificado de VIS en 90 días; el CTUGS, la Superintendencia, el ente de planificación y la AME debían aprobar en seis meses el protocolo de asistencia técnica a los GAD; y los municipios tienen seis meses (hasta el 7-ene-2027) para expedir la ordenanza de procedimiento de retiro de derechos urbanísticos y actualizar las ordenanzas de licenciamiento con plazos por tipo de permiso.",
+       "refs": [
+        "lootugs:DT Primera (reforma 2026)",
+        "lootugs:DT Segunda (reforma 2026)",
+        "lootugs:DT Tercera (reforma 2026)",
+        "lootugs:DT Cuarta (reforma 2026)",
+        "lootugs:DT Quinta (reforma 2026)",
+        "lootugs:DT Sexta (reforma 2026)",
+        "lootugs:DT Séptima (reforma 2026)"
+       ],
+       "guia": {
+        "titulo": "Tareas del municipio derivadas de la reforma",
+        "items": [
+         {
+          "t": "Ordenanza de procedimiento para retiro de derechos urbanísticos",
+          "d": "Plazo: seis meses (7-ene-2027). Sin ella no se pueden ejecutar retiros (salvo riesgo no mitigable, fuerza mayor o caso fortuito).",
+          "base": "DT Quinta (reforma 2026)"
+         },
+         {
+          "t": "Ordenanzas de licenciamiento con plazos",
+          "d": "Habilitación de suelo, construcción y actividades económicas. Plazo: seis meses.",
+          "base": "DT Séptima (reforma 2026)"
+         },
+         {
+          "t": "COD en toda transformación de suelo rural",
+          "d": "Aplicación inmediata; condición previa al cambio de clasificación.",
+          "base": "LOOTUGS 72.1"
+         },
+         {
+          "t": "Planes parciales para cambios de uso y mayor aprovechamiento",
+          "d": "Aplicación inmediata.",
+          "base": "LOOTUGS 34"
+         },
+         {
+          "t": "Catastro: directrices de la Superintendencia",
+          "d": "Adecuar el catastro y su interoperabilidad; pedir asistencia técnica si no hay capacidad.",
+          "base": "DT Primera y Segunda (reforma 2026)"
+         },
+         {
+          "t": "Motivación reforzada",
+          "d": "En todo acto que retire, modifique o extinga derechos urbanísticos.",
+          "base": "DG Primera (reforma 2026)"
+         }
+        ],
+        "nota": "Cuando el nuevo Reglamento, las directrices catastrales o la normativa del CTUGS se publiquen en el Registro Oficial, aparecerán en las novedades de este módulo."
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "13. Errores frecuentes",
+     "temas": [
+      {
+       "titulo": "Errores frecuentes en planificación, catastro y expropiaciones",
+       "resumen": "Lista de errores que suelen anular actos, generar sanciones de la Superintendencia o encarecer las expropiaciones.",
+       "refs": [
+        "lootugs:30",
+        "lootugs:34",
+        "lootugs:66",
+        "lootugs:72.1",
+        "cootad:447",
+        "losncp:61",
+        "losncp:62",
+        "losncp:69",
+        "cootad:496"
+       ],
+       "guia": {
+        "titulo": "Evita",
+        "items": [
+         {
+          "t": "Modificar el componente estructurante del PUGS sin causal",
+          "d": "Solo por las causales del Reglamento o por plan parcial de expansión aprobado; si no, la Superintendencia sanciona.",
+          "base": "LOOTUGS 30; RLOOTUGS 12"
+         },
+         {
+          "t": "Aprobar cambios de uso o mayor edificabilidad sin plan parcial",
+          "d": "Desde julio de 2026 es obligatorio.",
+          "base": "LOOTUGS 34"
+         },
+         {
+          "t": "Ampliar el límite urbano sin COD",
+          "d": "La COD es condición previa obligatoria.",
+          "base": "LOOTUGS 72.1"
+         },
+         {
+          "t": "Plan parcial sin avalúo inicial ni modelo de cargas",
+          "d": "El Reglamento exige el valor del suelo sin expectativa y los mecanismos de financiación.",
+          "base": "RLOOTUGS 32"
+         },
+         {
+          "t": "Declarar la utilidad pública sin todos los adjuntos",
+          "d": "No oposición con la planificación, certificado del Registro, avalúo, certificación presupuestaria y, en obras, anuncio del proyecto.",
+          "base": "COOTAD 447; LOSNCP 61"
+         },
+         {
+          "t": "Pagar más del avalúo + 10% o no descontar la plusvalía",
+          "d": "Genera responsabilidad; el precio tiene tope legal.",
+          "base": "LOSNCP 62"
+         },
+         {
+          "t": "Usar el avalúo actual cuando hubo anuncio",
+          "d": "La base es el avalúo del año anterior al anuncio del proyecto.",
+          "base": "LOSNCP 62; LOOTUGS 66"
+         },
+         {
+          "t": "Dejar vencer el anuncio (3 años)",
+          "d": "Queda sin efecto de oficio; hay que notificar y, si se sigue, volver a anunciar.",
+          "base": "LOOTUGS 66"
+         },
+         {
+          "t": "No demandar en 30 días tras la negociación fallida",
+          "d": "Es causal de reversión.",
+          "base": "LOSNCP 69 num. 3"
+         },
+         {
+          "t": "No destinar el bien en 2 años",
+          "d": "Causal de reversión.",
+          "base": "LOSNCP 69 num. 1"
+         },
+         {
+          "t": "No actualizar avalúos cada bienio",
+          "d": "Incumple el COOTAD y distorsiona predial, expropiaciones y COD.",
+          "base": "COOTAD 494-496"
+         },
+         {
+          "t": "Retirar derechos urbanísticos sin ordenanza de procedimiento ni motivación reforzada",
+          "d": "Prohibido hasta expedir la ordenanza (reforma 2026).",
+          "base": "DG Primera y DT Quinta (reforma 2026)"
          }
         ]
        }
