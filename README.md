@@ -18,7 +18,7 @@ App web para iPad (se instala en la pantalla de inicio, sin App Store ni suscrip
 
 | Fuente | Cómo se obtiene |
 |---|---|
-| Registro Oficial (RSS de búsqueda) | Automático, dos veces al día (`scripts/actualizar.py`) |
+| Registro Oficial (RSS de búsqueda) | Automático, 4 veces al día (07:07, 12:07, 17:07 y 21:37, hora de Ecuador) (`scripts/actualizar.py`) |
 | Contraloría: normativa vigente y NCI | Automático; las NCI se dividen por norma y se aplican las reformas |
 | LOSNCP y RGLOSNCP (portal del SERCOP) | El portal del SERCOP solo responde desde Ecuador, así que el PDF oficial se importa desde el iPad (botón **Obtener del SERCOP** y luego **Importar PDF**). Se procesa en el dispositivo. |
 | Pronunciamientos de la PGE | Los extractos mensuales llegan desde el Registro Oficial; el texto completo se puede importar en PDF. |
