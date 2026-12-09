@@ -602,6 +602,7 @@
       ${pendientes.map(({ p, pub }) => pub
         ? `<div class="info-caja"><b>Publicado: ${esc(p.titulo)}</b> · ${esc(pub.edicion)} (${fechaCorta(pub.fecha)}). ${pub.pdf ? `<a href="${esc(pub.pdf)}" target="_blank" rel="noopener">Abrir documento (PDF) ↗</a>` : `<a href="${esc(pub.url)}" target="_blank" rel="noopener">Ver ↗</a>`}</div>`
         : `<div class="info-caja"><b>Pendiente: ${esc(p.titulo)}.</b> ${esc(p.texto)}</div>`).join('')}
+      ${window.NCP.extrasModulo[id] ? '<div id="mod-extra"></div>' : ''}
       <div class="buscador" style="margin:18px 0 6px">${icono.buscar}<input id="buscar-mod" type="search" placeholder="${esc(m.placeholder || 'Buscar un tema…')}" value="${esc(filtro)}" autocomplete="off"></div>
       <div id="bloques">${m.bloques.map((b, ib) => `<section class="bloque" data-b="${ib}"><h2 class="seccion">${esc(b.titulo)}</h2><div class="tarjeta temas">${b.temas.map((t, it) => temaHTML(m, b, t, ib, it)).join('')}</div></section>`).join('')}</div>
       <div id="sin-temas" class="vacio" hidden>${icono.buscar}<div>Ningún tema coincide. <a href="#/buscar?q=${encodeURIComponent(filtro)}" id="ir-buscador">Buscar en todos los textos →</a></div></div>
@@ -616,6 +617,7 @@
       <h2 class="seccion" id="modulo-nov">Novedades del Registro Oficial sobre el tema ${nac.filter(esNueva).length ? `<span class="cuenta">${nac.filter(esNueva).length} nuevas</span>` : ''}</h2>
       <div class="tarjeta novedades">${nac.length ? nac.slice(0, 60).map(n => itemNovedad(n, esc)).join('') : `<div class="vacio">Todavía no hay publicaciones registradas. Se agregan solas cuando aparecen en el Registro Oficial.</div>`}</div>
       ${loc.length ? `<details class="tarjeta locales"><summary>Ordenanzas municipales y provinciales (${loc.length})</summary><div class="novedades">${loc.slice(0, 80).map(n => itemNovedad(n, esc)).join('')}</div></details>` : ''}`;
+    if (window.NCP.extrasModulo[id]) { try { window.NCP.extrasModulo[id](document.getElementById('mod-extra'), m); } catch (e) { console.error(e); } }
     const inp = document.getElementById('buscar-mod');
     const filtrar = () => {
       const q = norm(inp.value).split(/\s+/).filter(Boolean);
@@ -1561,7 +1563,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 23 (9-dic-2026)';
+  const VERSION_APP = 'Versión 24 (9-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1790,7 +1792,7 @@
   window.addEventListener('offline', pintarMenu);
 
   // Interfaz compartida con el asistente de consultas (js/asistente.js).
-  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, vistas: {} };
+  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, resolverRef, etiquetaRef, vistas: {}, extrasModulo: {} };
 
   // ------------------------------------------------------------ arranque
   // Si la app queda abierta (o vuelve del fondo) se entera sola de la última

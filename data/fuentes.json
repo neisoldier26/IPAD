@@ -316,6 +316,45 @@
    "corto": "COOTAD",
    "alertaReforma": "(reforma|reformatoria|deroga|interpretativa)[^.]{0,160}(c[oó]digo org[aá]nico de organizaci[oó]n territorial|\\bCOOTAD\\b)|(c[oó]digo org[aá]nico de organizaci[oó]n territorial|\\bCOOTAD\\b)[^.]{0,120}(reforma|reformatoria)",
    "excluirAlerta": "reglamento|ordenanza|cant[oó]n|gobierno aut[oó]nomo (descentralizado )?(municipal|parroquial|provincial) de|objeci[oó]n|dictamen|\\bcaso\\b"
+  },
+  {
+   "id": "copfp",
+   "sigla": "COPFP",
+   "titulo": "Código Orgánico de Planificación y Finanzas Públicas",
+   "emisor": "Asamblea Nacional · 2S R.O. 306, 22-oct-2010 · reformado hasta el 6S R.O. 142, 13-oct-2025",
+   "modo": "automatico",
+   "modulo": "poa",
+   "archivo": "data/docs/copfp.json",
+   "pagina": "https://ire.finanzas.gob.ec/content/2026/legal/COPLAFIP_RO_142_2025.pdf",
+   "corto": "COPFP",
+   "alertaReforma": "(reforma|reformatoria|deroga|interpretativa)[^.]{0,160}c[oó]digo org[aá]nico de planificaci[oó]n y finanzas|c[oó]digo org[aá]nico de planificaci[oó]n y finanzas[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento|ordenanza|cant[oó]n|objeci[oó]n|dictamen|\\bcaso\\b"
+  },
+  {
+   "id": "rcopfp",
+   "sigla": "RCOPFP",
+   "titulo": "Reglamento General del Código Orgánico de Planificación y Finanzas Públicas",
+   "emisor": "Decreto Ejecutivo 489 · 2S R.O. 383, 26-nov-2014 · reformado hasta el D.E. 287 (3S R.O. 206, 19-ene-2026)",
+   "modo": "automatico",
+   "modulo": "poa",
+   "archivo": "data/docs/rcopfp.json",
+   "pagina": "https://ire.finanzas.gob.ec/content/2026/legal/RG_COPLAFIP_RO_206_2026.pdf",
+   "corto": "Reglamento COPFP",
+   "alertaReforma": "reglamento[^.]{0,60}c[oó]digo org[aá]nico de planificaci[oó]n y finanzas",
+   "excluirAlerta": "ordenanza|cant[oó]n"
+  },
+  {
+   "id": "loep",
+   "sigla": "LOEP",
+   "titulo": "Ley Orgánica de Empresas Públicas",
+   "emisor": "Asamblea Nacional · Suplemento del R.O. 48, 16-oct-2009 · codificación con reformas hasta el R.O. 118-S, 10-ene-2020",
+   "modo": "automatico",
+   "modulo": "poa",
+   "archivo": "data/docs/loep.json",
+   "pagina": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/LEY-ORGANICA-DE-EMPRESAS-PUBLICAS.pdf",
+   "corto": "LOEP",
+   "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}ley org[aá]nica de empresas p[uú]blicas|ley org[aá]nica de empresas p[uú]blicas[^.]{0,120}(reforma|reformatoria)",
+   "excluirAlerta": "reglamento interno|ordenanza|cant[oó]n|estatuto"
   }
  ],
  "enlaces": [
@@ -6672,6 +6711,781 @@
           "t": "Retirar derechos urbanísticos sin ordenanza de procedimiento ni motivación reforzada",
           "d": "Prohibido hasta expedir la ordenanza (reforma 2026).",
           "base": "DG Primera y DT Quinta (reforma 2026)"
+         }
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "poa",
+   "sigla": "POA",
+   "titulo": "Planificación y presupuesto: POA, PAC y reformas",
+   "corto": "POA y PAC",
+   "descripcion": "Para directores de áreas técnicas y requirentes: qué puedes y qué no puedes hacer con el POA, el PAC y el presupuesto según tu entidad (GAD, empresa pública o entidad del PGE) y según la fecha. Incluye quién aprueba cada tipo de reforma (traspasos, suplementos, reducciones), certificación y compromisos, fin de año, presupuesto prorrogado en el año de posesión (2027), restricciones electorales, proyectos de inversión, tu rol y casos frecuentes. Según el Código Orgánico de Planificación y Finanzas Públicas (reforma 2025) y su Reglamento (reforma 2026), el COOTAD (reforma 2026), la Ley Orgánica de Empresas Públicas, la LOSNCP y su Reglamento, y las NCI.",
+   "pregunta": "¿Quién aprueba un traspaso entre partidas de un mismo programa y qué debe contener mi informe?",
+   "placeholder": "Buscar: traspaso, suplemento, PAC, certificación, prorrogado, directorio…",
+   "documentos": [
+    "copfp",
+    "rcopfp",
+    "cootad",
+    "loep",
+    "losncp",
+    "rglosncp",
+    "nci",
+    "constitucion"
+   ],
+   "patronNovedades": "planificaci[oó]n y finanzas p[uú]blicas|\\bCOPLAFIP\\b|\\bCOPFP\\b|presupuest(o|aria|ario)|proforma|programaci[oó]n presupuestaria|plan anual de (contrataci[oó]n|inversiones)|\\bPAC\\b|\\bPAI\\b|plan operativo|reforma presupuestaria|modificaci[oó]n presupuestaria|certificaci[oó]n presupuestaria|clasificador presupuestario|empresas? p[uú]blicas?|regla(s)? fiscal(es)?|asignaci[oó]n m[ií]nima|directrices presupuestarias|cierre del ejercicio",
+   "excluirNovedades": "vi[aá]ticos|\\bse delega\\b|delegaci[oó]n de (atribuciones|funciones)|se designa|deport|\\bclub\\b|embajad|c[oó]nsul|bovino|ganad|agrocalidad",
+   "calendarioElectoral": [
+    {
+     "tipo": "seccionales",
+     "campana": [
+      "2026-11-12",
+      "2026-11-26"
+     ],
+     "votacion": "2026-11-29",
+     "posesion": "2027-05-14",
+     "nota": "Elecciones seccionales y CPCCS 2026 (adelantadas): periodo 2027-2031."
+    }
+   ],
+   "pendientes": [
+    {
+     "desde": "2026-06-01",
+     "patron": "(normas? t[eé]cnicas?|normativa t[eé]cnica)[^.]{0,80}(presupuesto|finanzas p[uú]blicas|SINFIP)",
+     "titulo": "Nueva normativa técnica de presupuesto del MEF",
+     "texto": "Las reglas detalladas de modificaciones presupuestarias del PGE están en las normas técnicas del MEF. Si se publica una actualización en el Registro Oficial, aparecerá aquí."
+    },
+    {
+     "desde": "2026-02-23",
+     "patron": "lineamientos[^.]{0,120}(anexo de cumplimiento|regla de asignaci[oó]n m[ií]nima)",
+     "titulo": "Lineamientos del MEF para el Anexo de Cumplimiento de la regla de asignación mínima (GAD)",
+     "texto": "La reforma del COOTAD de febrero de 2026 ordenó al MEF emitir en 90 días los lineamientos del Anexo de Cumplimiento. Cuando se publiquen en el Registro Oficial, aparecerán aquí."
+    }
+   ],
+   "enlaces": [
+    {
+     "sigla": "MEF",
+     "titulo": "Ministerio de Economía y Finanzas: normativa presupuestaria y directrices",
+     "url": "https://www.finanzas.gob.ec/",
+     "nota": "Normas técnicas de presupuesto, clasificador presupuestario, directrices de proforma (2027) y de cierre de ejercicio."
+    },
+    {
+     "sigla": "DIR27",
+     "titulo": "Directrices para la proforma 2027 y la programación cuatrianual 2027-2030",
+     "url": "https://www.finanzas.gob.ec/wp-content/uploads/2026/05/directrices_proforma_2027_vf.pdf",
+     "nota": "Incluye el apartado para GAD y empresas públicas (2027: presupuesto prorrogado por posesión de autoridades seccionales)."
+    },
+    {
+     "sigla": "NTP",
+     "titulo": "Normas Técnicas de Presupuesto (codificación MEF, 22-mar-2017)",
+     "url": "https://www.finanzas.gob.ec/wp-content/uploads/downloads/2017/03/Normativa-Presupuestaria-Codificada-22-de-marzo-de-2017.pdf",
+     "nota": "Competencias para modificaciones (institución, EOD, MEF), prohibición de pasar inversión a corriente y manejo de certificaciones. Verifica si hay una versión posterior en el sitio del MEF."
+    },
+    {
+     "sigla": "SNP",
+     "titulo": "Secretaría Nacional de Planificación",
+     "url": "https://www.planificacion.gob.ec/",
+     "nota": "Plan Anual de Inversiones, dictámenes de prioridad y normas de planificación institucional."
+    },
+    {
+     "sigla": "SERCOP",
+     "titulo": "Portal de Compras Públicas: PAC",
+     "url": "https://portal.compraspublicas.gob.ec/",
+     "nota": "Publicación y reforma del PAC; formatos y códigos CPC."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Qué norma te aplica según tu entidad",
+     "temas": [
+      {
+       "titulo": "Tres regímenes distintos: PGE, GAD y empresas públicas",
+       "resumen": "Antes de responder si una reforma al POA o al presupuesto es posible, hay que saber a qué régimen pertenece la entidad, porque cambian quién aprueba y los plazos. 1) Las entidades del Presupuesto General del Estado (ministerios, secretarías, agencias, Función Judicial, etc.) se rigen por el Código Orgánico de Planificación y Finanzas Públicas (COPFP), su Reglamento y las normas técnicas y directrices del Ministerio de Economía y Finanzas (MEF), que son obligatorias para ellas. 2) Los GAD (provincias, municipios, juntas parroquiales) se rigen por el COOTAD (formulación, aprobación, reformas y clausura del presupuesto, artículos 215 a 266) y, en lo que el COOTAD no regula, por el COPFP; las directrices del MEF son para ellos referenciales. 3) Las empresas públicas no forman parte del PGE (Constitución, art. 292): su presupuesto y su plan estratégico los aprueba el directorio (LOEP, art. 9), el gerente general prepara el presupuesto y aprueba el PAC (LOEP, art. 11), y las empresas de un GAD además se sujetan a los artículos 267 a 272 del COOTAD. Todas comparten las reglas comunes del COPFP: no hay compromiso sin certificación presupuestaria, no se compromete para una finalidad distinta, el presupuesto se clausura el 31 de diciembre y la responsabilidad recae en la máxima autoridad y en los servidores que manejan el presupuesto.",
+       "refs": [
+        "constitucion:292",
+        "constitucion:293",
+        "constitucion:315",
+        "copfp:96",
+        "copfp:101",
+        "copfp:112",
+        "cootad:215",
+        "cootad:267",
+        "cootad:268",
+        "loep:9",
+        "loep:11"
+       ],
+       "guia": {
+        "titulo": "Ubica tu entidad",
+        "items": [
+         {
+          "t": "Ministerio, secretaría, agencia u otra entidad del Estado central",
+          "d": "Régimen del PGE: COPFP, Reglamento, normas técnicas de presupuesto y directrices del MEF; reformas en el e-SIGEF.",
+          "base": "COPFP 96, 101, 114"
+         },
+         {
+          "t": "Municipio, prefectura o junta parroquial",
+          "d": "COOTAD 215-266 (presupuesto) y COPFP en lo no previsto; en provincias y municipios rige además la regla de asignación mínima a inversión (COOTAD 198.1 y siguientes).",
+          "base": "COOTAD 215 y 255-262"
+         },
+         {
+          "t": "Empresa pública de un municipio o prefectura (EP)",
+          "d": "Directorio aprueba el presupuesto; gerente prepara, ejecuta y autoriza traspasos dentro de un mismo programa; entre programas se requiere informe favorable del directorio. El presupuesto se anexa al del GAD y lo conoce el concejo.",
+          "base": "LOEP 9 y 11; COOTAD 267 y 271"
+         },
+         {
+          "t": "Empresa pública nacional (Función Ejecutiva)",
+          "d": "Directorio aprueba presupuesto y techos plurianuales; debe suscribir el convenio de excedentes con el MEF antes de ejecutar y enviar el presupuesto aprobado al MEF y a la Asamblea en 30 días.",
+          "base": "LOEP 9; RCOPFP 99 y 100; COPFP 112"
+         }
+        ],
+        "nota": "Si trabajas en una empresa pública, revisa también el reglamento interno de presupuesto aprobado por el directorio: puede delegar o detallar la autorización de reformas."
+       }
+      },
+      {
+       "titulo": "El POA, el presupuesto y el PAC son tres caras de lo mismo",
+       "resumen": "El plan operativo anual (POA) desagrega el plan estratégico o plurianual institucional en objetivos, indicadores, metas, programas, proyectos y actividades del año, y debe estar vinculado con el presupuesto para concretar lo planificado según la disponibilidad real de recursos (NCI 200-02). El presupuesto es la expresión financiera de ese plan: la programación presupuestaria debe reflejar la planificación institucional (Reglamento del COPFP, art. 80), y todo programa financiado con recursos públicos debe tener objetivos, metas y plazo para ser evaluado (Constitución, art. 297). El PAC es la parte del POA que se compra: se formula con el presupuesto correspondiente y debe guardar concordancia con la planificación (NCI 406-02; LOSNCP, art. 22). Por eso, una reforma presupuestaria que cambia los montos de un programa debe explicar cómo cambian sus metas, y si cambia lo que se va a contratar, también hay que reformar el PAC.",
+       "refs": [
+        "nci:200-02",
+        "rcopfp:80",
+        "constitucion:297",
+        "nci:406-02",
+        "losncp:22",
+        "copfp:97"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "2. El POA: formulación, contenido y plazos",
+     "temas": [
+      {
+       "titulo": "Qué debe contener el POA de tu dirección",
+       "resumen": "En los GAD, cada plan operativo anual debe contener la descripción de la magnitud e importancia de la necesidad pública que satisface, la especificación de sus objetivos y metas y la indicación de los recursos necesarios; los programas se formulan en función del PDOT y, para permitir la evaluación técnica, las dependencias deben presentar programas alternativos con objetivos de corto, mediano y largo plazo (COOTAD, art. 234). En cualquier entidad, el POA contiene objetivos, indicadores, metas, programas, proyectos y actividades del año, coordinados con el plan plurianual y vinculados al presupuesto (NCI 200-02). Las metas deben ser medibles y los proyectos de inversión deben contar con estudios y evaluación de viabilidad (COPFP, art. 56; NCI 408-01 y siguientes).",
+       "refs": [
+        "cootad:234",
+        "nci:200-02",
+        "copfp:56",
+        "nci:408-01",
+        "nci:408-03",
+        "constitucion:297"
+       ],
+       "guia": {
+        "titulo": "Lista de control del POA de una dirección técnica",
+        "items": [
+         {
+          "t": "Alineación",
+          "d": "Cada actividad o proyecto se vincula a un objetivo del PDOT o del plan estratégico y, por esa vía, al Plan Nacional de Desarrollo.",
+          "base": "COOTAD 215 y 234; NCI 200-02"
+         },
+         {
+          "t": "Metas e indicadores",
+          "d": "Cuantificables, con línea base y medio de verificación; son lo que se evalúa al final del año.",
+          "base": "CRE 297; NCI 200-02"
+         },
+         {
+          "t": "Recursos por actividad",
+          "d": "Monto, partida presupuestaria (ítem del clasificador) y fuente de financiamiento de cada actividad.",
+          "base": "COOTAD 228-229"
+         },
+         {
+          "t": "Necesidades de contratación",
+          "d": "Lo que se va a comprar o contratar en el año, con su presupuesto estimativo y cronograma: es la base del PAC.",
+          "base": "LOSNCP 22; NCI 406-02"
+         },
+         {
+          "t": "Proyectos de inversión",
+          "d": "Con estudios, viabilidad y, si corresponde, prioridad o dictamen vigente.",
+          "base": "COPFP 56 y 60"
+         },
+         {
+          "t": "Cronograma trimestral",
+          "d": "En los GAD, después de aprobado el presupuesto, los responsables de programas elaboran con planificación y financiero el calendario trimestral de ejecución.",
+          "base": "COOTAD 250"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Plazos del POA y del presupuesto en un GAD (y su empresa pública)",
+       "resumen": "El COOTAD fija un calendario rígido: hasta el 30 de julio, la dirección financiera estima provisionalmente los ingresos (art. 235); hasta el 15 de agosto, el ejecutivo fija el cálculo definitivo y comunica a cada dependencia sus límites de gasto (art. 237), que también se presentan a la asamblea local para priorizar la inversión (art. 238); antes del 10 de septiembre, todas las dependencias deben preparar su POA y su presupuesto para el año siguiente (art. 233); hasta el 30 de septiembre, presentan sus programas y proyectos justificados a la unidad financiera (art. 239); hasta el 20 de octubre, el financiero presenta el anteproyecto al ejecutivo (art. 240); hasta el 31 de octubre, el ejecutivo presenta el proyecto definitivo al legislativo (art. 242); hasta el 20 de noviembre, informa la comisión (art. 244); hasta el 10 de diciembre, el legislativo lo aprueba en dos sesiones, y si no lo hace entra en vigencia el proyecto (art. 245); hasta el 15 de diciembre, el ejecutivo puede vetar, y hasta el 20 de diciembre, el legislativo se pronuncia sobre el veto (art. 247). Las empresas públicas del GAD presentan su presupuesto, aprobado por su directorio, como anexo del presupuesto del GAD (art. 267). Las demás entidades fuera del PGE deben aprobar su presupuesto hasta el último día del año previo (COPFP, art. 106).",
+       "refs": [
+        "cootad:233",
+        "cootad:235",
+        "cootad:237",
+        "cootad:238",
+        "cootad:239",
+        "cootad:240",
+        "cootad:242",
+        "cootad:244",
+        "cootad:245",
+        "cootad:247",
+        "cootad:267",
+        "copfp:106"
+       ],
+       "guia": {
+        "titulo": "Calendario anual del GAD (año normal)",
+        "items": [
+         {
+          "t": "30 de julio",
+          "d": "Estimación provisional de ingresos (dirección financiera).",
+          "base": "COOTAD 235"
+         },
+         {
+          "t": "15 de agosto",
+          "d": "Cálculo definitivo de ingresos y límites de gasto por dependencia.",
+          "base": "COOTAD 237"
+         },
+         {
+          "t": "10 de septiembre",
+          "d": "Tu POA y tu presupuesto para el año siguiente, listos.",
+          "base": "COOTAD 233"
+         },
+         {
+          "t": "30 de septiembre",
+          "d": "Programas y proyectos justificados a la unidad financiera.",
+          "base": "COOTAD 239"
+         },
+         {
+          "t": "20 y 31 de octubre",
+          "d": "Anteproyecto al ejecutivo; proyecto definitivo al legislativo.",
+          "base": "COOTAD 240 y 242"
+         },
+         {
+          "t": "20 de noviembre y 10 de diciembre",
+          "d": "Informe de la comisión; aprobación del presupuesto en dos sesiones.",
+          "base": "COOTAD 244 y 245"
+         },
+         {
+          "t": "15 y 20 de diciembre",
+          "d": "Veto del ejecutivo y pronunciamiento del legislativo.",
+          "base": "COOTAD 247"
+         },
+         {
+          "t": "Hasta 15 de enero",
+          "d": "Publicación del PAC en el Portal.",
+          "base": "LOSNCP 22"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Reformar el POA: cuándo y cómo",
+       "resumen": "El POA es un instrumento de gestión que se puede ajustar durante el año, pero no de forma libre: toda reforma presupuestaria que cambie los montos de un programa debe explicitar el cambio en sus metas e indicadores, y la reforma debe estar justificada técnica y legalmente en cuanto a su necesidad, reprogramación y priorización (NCI 402-01). En la práctica, la reforma del POA la propone la dirección responsable del programa (tu dirección), con un informe técnico que explique qué cambia (actividades, metas, cronograma, montos) y por qué; la revisa la unidad de planificación y, si implica movimiento de recursos, la unidad financiera; y la aprueba la autoridad que corresponda a la reforma presupuestaria asociada. Si la reforma cambia lo que se va a contratar, hay que reformar también el PAC con resolución motivada. En las entidades del PGE, los proyectos de inversión no pueden cambiar sus objetivos al actualizar el dictamen de prioridad; solo ajustar metas, componentes o plazos (Reglamento, art. 106).",
+       "refs": [
+        "nci:402-01",
+        "nci:200-02",
+        "rcopfp:105",
+        "rcopfp:106",
+        "rglosncp:64",
+        "copfp:116"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "3. El PAC: elaboración, publicación y reformas",
+     "temas": [
+      {
+       "titulo": "Qué es el PAC, quién lo hace y hasta cuándo se publica",
+       "resumen": "El órgano requirente (la dirección técnica que necesita la obra, el bien o el servicio) identifica la necesidad de contratación para cumplir los objetivos, metas y demandas institucionales; con esas necesidades se formula el Plan Anual de Contratación, que se publica en el Portal de Contratación Pública hasta el 15 de enero de cada año (LOSNCP, art. 22). El PAC contiene: los procesos de contratación del año; la descripción del objeto con su código CPC de nueve dígitos; el presupuesto estimativo; y el cronograma de implementación (Reglamento, art. 64). Las contrataciones se ejecutan en la oportunidad prevista en el PAC y previa certificación de disponibilidad presupuestaria. No es obligatorio publicar en el PAC las ínfimas cuantías, las contrataciones de emergencia, el arrendamiento y la adquisición de inmuebles, ni lo que la ley declare reservado. El PAC lo aprueba la máxima autoridad (NCI 406-02); en una empresa pública, el gerente general (LOEP, art. 11, num. 7).",
+       "refs": [
+        "losncp:22",
+        "rglosncp:63",
+        "rglosncp:64",
+        "nci:406-02",
+        "loep:11"
+       ]
+      },
+      {
+       "titulo": "Reformar el PAC: requisitos y cuidados",
+       "resumen": "Las entidades pueden modificar el PAC mediante una resolución administrativa debidamente motivada, siempre que la reforma obedezca a una justificación técnica y económica o a caso fortuito o fuerza mayor debidamente sustentados (Reglamento, art. 64; LOSNCP, art. 22). En cada proceso se incluye la certificación de que la contratación está planificada y publicada en el PAC (Reglamento, art. 66). Una reforma al PAC no crea presupuesto: si la contratación nueva o ampliada no tiene partida con saldo suficiente, primero hay que tramitar la reforma presupuestaria y obtener la certificación. Tampoco sirve para fraccionar: el objeto de la contratación o la ejecución de un proyecto no se pueden subdividir en cuantías menores para eludir los procedimientos (LOSNCP, DG Tercera).",
+       "refs": [
+        "rglosncp:64",
+        "losncp:22",
+        "rglosncp:66",
+        "losncp:24",
+        "losncp:DG Tercera",
+        "rglosncp:271"
+       ],
+       "guia": {
+        "titulo": "Antes de pedir una reforma al PAC, tu dirección debe tener",
+        "items": [
+         {
+          "t": "Informe técnico de la dirección requirente",
+          "d": "Qué se incluye, modifica o elimina; por qué no se previó; cómo afecta las metas del POA.",
+          "base": "RLOSNCP 64 y 65"
+         },
+         {
+          "t": "Justificación económica",
+          "d": "Presupuesto estimativo actualizado y estudio de mercado si cambia el valor.",
+          "base": "RLOSNCP 64"
+         },
+         {
+          "t": "Disponibilidad presupuestaria",
+          "d": "Partida con saldo no comprometido o reforma presupuestaria aprobada; luego la certificación.",
+          "base": "LOSNCP 24; COPFP 115"
+         },
+         {
+          "t": "Código CPC y cronograma",
+          "d": "Con nueve dígitos y en concordancia con el objeto real.",
+          "base": "RLOSNCP 64"
+         },
+         {
+          "t": "Resolución motivada de la máxima autoridad o su delegado",
+          "d": "Publicada en el Portal junto con el PAC reformado.",
+          "base": "RLOSNCP 64"
+         }
+        ],
+        "nota": "Si la reforma responde a la necesidad de cubrir un faltante de otra dirección, deja constancia escrita de quién la solicita y del efecto en tus metas: el POA y el PAC reformados deben seguir siendo coherentes."
+       }
+      },
+      {
+       "titulo": "Tu informe de necesidad y la planificación de la compra",
+       "resumen": "Antes de iniciar cualquier procedimiento, la unidad requirente elabora un informe de necesidad que justifica la contratación, con el análisis de beneficio, eficiencia y efectividad, y un análisis preliminar de mejor valor por dinero (Reglamento, art. 65). Las contrataciones deben solicitarse, autorizarse y ejecutarse con anticipación suficiente y en cantidades apropiadas, considerando el consumo real, la capacidad de almacenamiento, la conveniencia financiera y el tiempo del trámite, y limitarse a las competencias institucionales (art. 63). Es tu documento: la máxima autoridad aprueba, pero el sustento técnico de por qué se necesita, cuánto y cuándo es responsabilidad del área requirente.",
+       "refs": [
+        "rglosncp:65",
+        "rglosncp:63",
+        "rglosncp:62",
+        "losncp:22"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Certificación, compromiso y devengado",
+     "temas": [
+      {
+       "titulo": "Sin certificación presupuestaria no hay compromiso ni contrato",
+       "resumen": "Ninguna entidad puede contraer compromisos, celebrar contratos ni autorizar o contraer obligaciones sin la certificación presupuestaria (COPFP, art. 115; Reglamento, art. 101). Antes del procedimiento precontractual se emite la certificación que garantiza la disponibilidad presente o futura de recursos para todas las fases de la contratación (LOSNCP, art. 24), y también antes de autorizar contratos complementarios, obras adicionales u órdenes de trabajo (LOSNCP, art. 104). El compromiso nace cuando la autoridad competente, por acto administrativo expreso, decide realizar el gasto, y nunca puede destinarse a una finalidad distinta de la prevista en el presupuesto (COPFP, art. 116). La obligación (devengado) se produce cuando se reciben las obras, bienes o servicios (art. 117). Contraer compromisos o contratos sin certificación, certificar sobre el techo o comprometer sin fuente de financiamiento son infracciones (art. 179).",
+       "refs": [
+        "copfp:115",
+        "copfp:116",
+        "copfp:117",
+        "rcopfp:101",
+        "rcopfp:102",
+        "rcopfp:103",
+        "losncp:24",
+        "losncp:104",
+        "copfp:179",
+        "nci:402-02",
+        "nci:402-03"
+       ],
+       "guia": {
+        "titulo": "Control previo al compromiso (lo que se verifica antes de gastar)",
+        "items": [
+         {
+          "t": "Relación con el POA",
+          "d": "La operación está directamente relacionada con los programas, proyectos y actividades aprobados en el POA y el presupuesto.",
+          "base": "NCI 402-02"
+         },
+         {
+          "t": "Legalidad",
+          "d": "Reúne los requisitos legales y no hay restricciones legales sobre ella.",
+          "base": "NCI 402-02"
+         },
+         {
+          "t": "Partida y saldo",
+          "d": "Existe la partida con disponibilidad suficiente de fondos no comprometidos.",
+          "base": "NCI 402-02; COPFP 115"
+         },
+         {
+          "t": "Finalidad",
+          "d": "El gasto corresponde a la finalidad de la asignación.",
+          "base": "COPFP 116"
+         },
+         {
+          "t": "Si cambia el monto adjudicado",
+          "d": "Si se adjudica por un valor distinto al certificado, se emite una nueva certificación; si el proceso se declara desierto, se libera la certificación.",
+          "base": "RCOPFP 101 y 102"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Certificaciones y compromisos plurianuales",
+       "resumen": "Cuando un contrato dura más de un año, hace falta certificación plurianual, que es un precompromiso al techo de los años siguientes. Solo procede para programas o proyectos incluidos en el plan plurianual de inversión vigente y para gastos permanentes y de capital, según la norma técnica. En los GAD, el techo de certificaciones plurianuales para inversión no puede superar lo que corresponde a inversión de las transferencias del Estado central del año anterior y debe aprobarlo el órgano legislativo; en las empresas públicas, los techos los aprueba el directorio. Si al terminar el año no se generó el compromiso, la certificación plurianual se anula. En los primeros diez días de enero, el responsable financiero debe verificar que lo comprometido en años anteriores esté afectado en el presupuesto vigente, y no puede certificar ni comprometer recursos nuevos sin esa verificación (Reglamento, art. 99). En esos mismos diez días deben comprometerse los recursos para contratos no finalizados (art. 125).",
+       "refs": [
+        "rcopfp:99",
+        "rcopfp:125",
+        "rcopfp:124",
+        "copfp:58",
+        "copfp:97",
+        "copfp:121"
+       ]
+      },
+      {
+       "titulo": "Obligaciones de años anteriores y facturas sin compromiso",
+       "resumen": "La obligación se genera y afecta definitivamente el presupuesto cuando se reciben obras, bienes o servicios adquiridos por autoridad competente mediante acto administrativo válido, haya habido o no compromiso previo (COPFP, art. 117). En los GAD, las obligaciones por bienes o servicios legalmente recibidos antes del cierre conservan su validez y se imputan a la partida de deudas pendientes de ejercicios anteriores del nuevo presupuesto (COOTAD, art. 264). Las obligaciones devengadas y pendientes de pago al 31 de diciembre se registran como cuentas por pagar y se pagan con cargo al presupuesto del ejercicio corriente (Reglamento, art. 126). Que la norma permita pagar no borra la responsabilidad de quien recibió algo sin certificación: eso sigue siendo infracción (COPFP, art. 179).",
+       "refs": [
+        "copfp:117",
+        "cootad:264",
+        "rcopfp:126",
+        "copfp:179",
+        "cootad:263"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Reformas presupuestarias: quién aprueba qué",
+     "temas": [
+      {
+       "titulo": "Tipos de modificación presupuestaria",
+       "resumen": "Una modificación presupuestaria es cualquier cambio en las asignaciones del presupuesto aprobado que altere los montos, el destino, la naturaleza económica, la fuente de financiamiento u otra identificación de la partida (Reglamento del COPFP, art. 105). Hay tres tipos: cambios en el monto total aprobado (aumentos o disminuciones); inclusión de programas o proyectos de inversión no contemplados en el Plan Anual de Inversiones; y traspasos de recursos sin modificar el monto total. Si la modificación afecta la programación de la ejecución, debe hacerse su reprogramación. En los GAD, una vez sancionado el presupuesto, solo puede reformarse por traspasos, suplementos o reducciones de créditos (COOTAD, art. 255). Además, las normas técnicas de presupuesto del MEF establecen que las modificaciones se hacen sobre saldos disponibles no comprometidos y que no se pueden traspasar recursos de inversión o capital para cubrir gasto corriente.",
+       "refs": [
+        "rcopfp:105",
+        "rcopfp:107",
+        "cootad:255",
+        "copfp:118",
+        "constitucion:286"
+       ]
+      },
+      {
+       "titulo": "En un GAD: traspasos, suplementos y reducciones",
+       "resumen": "Traspasos (COOTAD, art. 256): el ejecutivo (alcalde, prefecto o presidente de la junta), de oficio o previo informe del responsable financiero, puede autorizar traspasos de créditos disponibles dentro de una misma área, programa o subprograma, siempre que haya disponibilidad suficiente, sea porque el gasto no se efectuará por causas imprevistas o porque se demuestra un excedente; y debe informar al legislativo en la sesión más próxima (art. 258). Los traspasos de un área a otra los autoriza el legislativo, a petición del ejecutivo y previo informe financiero. No caben traspasos para egresos negados por el legislativo, para crear cargos o aumentar sueldos (salvo excepciones), desde programas incluidos en planes generales o regionales de desarrollo, ni desde el servicio de la deuda (art. 257). Suplementos (arts. 259 y 260): los aprueba el legislativo, a pedido del ejecutivo y con informe financiero, en el segundo semestre (salvo emergencia), solo si la necesidad es urgente e imprevista, no puede cubrirse con imprevistos ni traspasos y existe nueva fuente o mayor rendimiento de ingresos. Reducciones (arts. 261 y 262): las resuelve el legislativo cuando los ingresos tienden a ser menores, y el ejecutivo debe consultar a los responsables de los programas afectados. Desde 2026, en provincias y municipios, toda reforma que incida en la regla de asignación mínima prioritaria a inversión debe llevar el Anexo de Cumplimiento (art. 198.3).",
+       "refs": [
+        "cootad:256",
+        "cootad:257",
+        "cootad:258",
+        "cootad:259",
+        "cootad:260",
+        "cootad:261",
+        "cootad:262",
+        "cootad:198.3"
+       ],
+       "guia": {
+        "titulo": "¿Quién aprueba la reforma en un GAD?",
+        "items": [
+         {
+          "t": "Mover saldo entre partidas del mismo programa o subprograma",
+          "d": "Ejecutivo del GAD (con informe financiero); se informa al legislativo en la sesión más próxima.",
+          "base": "COOTAD 256 y 258"
+         },
+         {
+          "t": "Mover saldo de un área a otra",
+          "d": "Legislativo, a petición del ejecutivo y con informe financiero.",
+          "base": "COOTAD 256 inc. 2"
+         },
+         {
+          "t": "Aumentar el presupuesto (suplemento)",
+          "d": "Legislativo; solo en el segundo semestre, salvo emergencia; con nueva fuente o mayor recaudación demostrada.",
+          "base": "COOTAD 259 y 260"
+         },
+         {
+          "t": "Reducir por menores ingresos",
+          "d": "Legislativo, a pedido del ejecutivo; se consulta a los responsables de los programas.",
+          "base": "COOTAD 261 y 262"
+         },
+         {
+          "t": "Cualquier reforma en provincia o municipio",
+          "d": "Anexo de cumplimiento de la regla de asignación mínima: 68% en 2027 y 70% desde 2028.",
+          "base": "COOTAD 198.1 y 198.3"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "En una empresa pública: gerente y directorio",
+       "resumen": "En las empresas públicas de los GAD, los gastos se hacen conforme al presupuesto legalmente aprobado; es facultad del gerente autorizar los traspasos, suplementos y reducciones de créditos entre partidas de un mismo programa; y los traspasos, suplementos o reducciones entre partidas de diferentes programas requieren, además, el informe favorable del directorio (COOTAD, art. 271). El directorio aprueba el presupuesto general y evalúa su ejecución, aprueba el plan estratégico y los programas anuales y plurianuales de inversión (LOEP, art. 9), y fija el porcentaje de excedentes para inversión y reinversión (art. 39). El gerente general prepara el presupuesto y el plan de negocios, informa trimestralmente al directorio sobre la ejecución de planes, proyectos y presupuestos y aprueba el PAC (art. 11). En las empresas nacionales y en las que su ley o normativa interna lo prevea, las reformas se hacen según esa normativa interna aprobada por el directorio.",
+       "refs": [
+        "cootad:271",
+        "cootad:267",
+        "cootad:270",
+        "loep:9",
+        "loep:11",
+        "loep:39",
+        "copfp:60"
+       ],
+       "guia": {
+        "titulo": "¿Quién aprueba la reforma en una empresa pública de un GAD?",
+        "items": [
+         {
+          "t": "Entre partidas de un mismo programa",
+          "d": "Gerente general (o su delegado según el reglamento interno).",
+          "base": "COOTAD 271 inc. 1"
+         },
+         {
+          "t": "Entre partidas de programas distintos",
+          "d": "Gerente general con informe favorable del directorio.",
+          "base": "COOTAD 271 inc. 2"
+         },
+         {
+          "t": "Nuevo proyecto de inversión o cambio del plan de inversiones",
+          "d": "Directorio (prioridad y aprobación de programas de inversión).",
+          "base": "LOEP 9 num. 2; COPFP 60 num. 1"
+         },
+         {
+          "t": "Reforma del PAC",
+          "d": "Gerente general, con resolución motivada.",
+          "base": "LOEP 11 num. 7; RLOSNCP 64"
+         },
+         {
+          "t": "Lo que te toca como director técnico",
+          "d": "Informe técnico que justifica la reforma, su efecto en metas y que el saldo que se mueve no está comprometido.",
+          "base": "NCI 402-01"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "En una entidad del PGE: entidad, MEF y Planificación",
+       "resumen": "En el Presupuesto General del Estado, el MEF dicta las normas técnicas de modificaciones, que son obligatorias (COPFP, art. 114; Reglamento, art. 105). En general, la institución puede aprobar traspasos entre asignaciones de grupos de gasto no controlados sin alterar el monto total ni la composición grupo-fuente; los cambios en grupos controlados (por ejemplo, gasto en personal), entre instituciones, de fuente de financiamiento o que alteren el techo los aprueba el MEF; los incrementos del presupuesto de inversión de una entidad requieren dictamen favorable del ente rector de la planificación por programa o proyecto, y luego el MEF los registra según el espacio presupuestario (Reglamento, art. 106.1; COPFP, art. 118). Las modificaciones al Plan Anual de Inversiones durante el año requieren autorización de Planificación y del MEF, con un informe justificativo de su necesidad e impacto (Reglamento, art. 52.1). Solo los programas y proyectos incluidos en el PAI pueden recibir recursos del PGE (COPFP, art. 60).",
+       "refs": [
+        "copfp:114",
+        "copfp:118",
+        "copfp:60",
+        "rcopfp:52.1",
+        "rcopfp:105",
+        "rcopfp:106",
+        "rcopfp:106.1",
+        "rcopfp:107"
+       ]
+      },
+      {
+       "titulo": "Prohibiciones que aplican a todas las reformas",
+       "resumen": "Hay reglas que no dependen del tipo de entidad. Los egresos permanentes solo se financian con ingresos permanentes (Constitución, art. 286; COPFP, reglas fiscales del art. 178 y siguientes), de modo que no se puede mover recursos de inversión o capital para cubrir gasto corriente. Las reformas se hacen sobre saldos no comprometidos. No se compromete para una finalidad distinta de la prevista (COPFP, art. 116). Todo instrumento que comprometa recursos públicos necesita fuente de financiamiento identificada (DG Segunda). Todo incremento presupuestario debe tener financiamiento (art. 118). Y toda reforma debe justificarse técnica y legalmente (NCI 402-01). En los GAD, además, no se puede mantener ni prorrogar el presupuesto del año anterior fuera de los casos que la ley prevé (COOTAD, art. 216).",
+       "refs": [
+        "constitucion:286",
+        "copfp:178",
+        "copfp:116",
+        "copfp:118",
+        "copfp:DG Segunda",
+        "nci:402-01",
+        "cootad:216",
+        "cootad:257"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "6. Las fechas importan: cierre, posesión y elecciones",
+     "temas": [
+      {
+       "titulo": "Fin de año: clausura del presupuesto",
+       "resumen": "El presupuesto se clausura el 31 de diciembre: después de esa fecha no se pueden contraer compromisos ni obligaciones que afecten al presupuesto clausurado, y los compromisos que al último día de diciembre no se hayan convertido en obligaciones se anulan en los valores no devengados; los compromisos plurianuales no se anulan, pero pueden reprogramarse (COPFP, art. 121; Reglamento, art. 123). En los GAD, el cierre y la clausura son al 31 de diciembre y la liquidación del presupuesto se hace hasta el 31 de enero (COOTAD, arts. 263 y 265); en el resto del sector público, hasta el 1 de marzo (COPFP, art. 122). En enero, los compromisos de años anteriores que no generaron obligación se ejecutan reasignando espacio en el grupo de gasto correspondiente, y si no alcanza se reducen otras partidas (Reglamento, art. 124).",
+       "refs": [
+        "copfp:121",
+        "copfp:122",
+        "rcopfp:123",
+        "rcopfp:124",
+        "rcopfp:125",
+        "cootad:263",
+        "cootad:264",
+        "cootad:265"
+       ],
+       "guia": {
+        "titulo": "Lo que conviene hacer en el último trimestre",
+        "items": [
+         {
+          "t": "Revisar procesos que no se adjudicarán antes del 31 de diciembre",
+          "d": "Liberar certificaciones y reprogramarlos para el año siguiente; incluirlos en el nuevo PAC.",
+          "base": "COPFP 121"
+         },
+         {
+          "t": "Contratos que continúan el año siguiente",
+          "d": "Asegurar certificación plurianual o prever el compromiso en los primeros 10 días de enero.",
+          "base": "RCOPFP 99 y 125"
+         },
+         {
+          "t": "Recepciones de diciembre",
+          "d": "Documentar actas y facturas para que el devengado quede en el año.",
+          "base": "COPFP 117; NCI 402-03"
+         },
+         {
+          "t": "POA y PAC del año siguiente",
+          "d": "Listos para publicar el PAC hasta el 15 de enero.",
+          "base": "LOSNCP 22"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Año de posesión de autoridades: presupuesto prorrogado (2027)",
+       "resumen": "Hasta que se apruebe el presupuesto del año en que se posesionan las nuevas autoridades, rige un presupuesto prorrogado. Para el Estado central, el codificado al 31 de diciembre del año anterior, en el año de posesión del Presidente (COPFP, art. 107; Reglamento, art. 82). Para los GAD y sus empresas públicas se aplica la misma regla en el año en que se posesionan las autoridades de elección popular (COPFP, art. 107, segundo inciso; Reglamento, art. 83: rige el codificado al 31 de diciembre del año anterior, y una vez aprobado el nuevo presupuesto la dirección financiera actualiza el codificado en 30 días). En el año de posesión, los plazos de aprobación del presupuesto del GAD son los mismos que la Constitución fija para el PGE (COPFP, art. 106), es decir, la nueva autoridad presenta su proforma dentro de los primeros 90 días de gestión. Las autoridades electas el 29 de noviembre de 2026 se posesionan el 14 de mayo de 2027. Para 2027, la reforma del COOTAD de febrero de 2026 dispuso que los GAD provinciales y municipales obligados a la regla de asignación mínima no apliquen el art. 107 del COPFP: inician 2027 con el codificado al 31 de diciembre de 2026 y pueden hacer los ajustes y reprogramaciones necesarios para ejercer sus competencias (COOTAD, DT Tercera de la reforma de 2026). Las directrices del MEF para la proforma 2027 confirman que en 2027 rige el presupuesto prorrogado para los GAD.",
+       "refs": [
+        "copfp:106",
+        "copfp:107",
+        "rcopfp:82",
+        "rcopfp:83",
+        "cootad:DT Tercera (reforma 2026)",
+        "constitucion:295",
+        "cootad:216"
+       ],
+       "guia": {
+        "titulo": "Qué implica para tu dirección entre enero y la aprobación del presupuesto 2027",
+        "items": [
+         {
+          "t": "Trabajas con el codificado al 31-dic-2026",
+          "d": "No hay presupuesto 2027 aprobado: tus partidas son las del año anterior codificado.",
+          "base": "RCOPFP 83; COOTAD DT Tercera (reforma 2026)"
+         },
+         {
+          "t": "El PAC igual se publica hasta el 15 de enero",
+          "d": "Con base en el presupuesto prorrogado; luego se reforma cuando se apruebe el nuevo presupuesto.",
+          "base": "LOSNCP 22; RLOSNCP 64"
+         },
+         {
+          "t": "Proyectos nuevos",
+          "d": "Lo prudente es esperar la aprobación del nuevo presupuesto y del nuevo plan de la autoridad entrante, salvo que estén en el codificado.",
+          "base": "COPFP 107"
+         },
+         {
+          "t": "Actualización del PDOT y del POA",
+          "d": "La nueva autoridad actualiza el PDOT y, con él, los programas; prepara tu información de avance y saldos.",
+          "base": "COPFP 48; RLOOTUGS 8"
+         },
+         {
+          "t": "Empresas públicas del GAD",
+          "d": "Aplican el presupuesto prorrogado del año de posesión; verifica con tu gerencia financiera si el directorio aprobó ya un presupuesto 2027.",
+          "base": "COPFP 107 inc. 2; RCOPFP 83"
+         }
+        ],
+        "nota": "La DT Tercera de la reforma de 2026 menciona expresamente a los GAD provinciales y municipales obligados a la regla de asignación mínima, no a sus empresas públicas; para estas sigue la regla general del art. 107 y del art. 83 del Reglamento."
+       }
+      },
+      {
+       "titulo": "Campaña electoral: lo que está prohibido",
+       "resumen": "La Constitución prohíbe el uso de los recursos y la infraestructura estatales, así como la publicidad gubernamental, en todos los niveles de gobierno, para la campaña electoral (Constitución, art. 115). El Código de la Democracia desarrolla esta prohibición durante el periodo de campaña y la sanciona. Esto no suspende la ejecución del POA ni del PAC: las obras, compras y servicios programados pueden seguir, pero no pueden usarse para promocionar candidaturas, ni hacerse inauguraciones o publicidad institucional con fines electorales. En las seccionales de 2026, la campaña fue del 12 al 26 de noviembre y la votación el 29 de noviembre. Durante la transición hasta la posesión no hay una prohibición legal general de reformar el POA o el PAC, pero toda reforma debe estar técnicamente justificada y no debe comprometer recursos de años siguientes sin la aprobación que corresponda.",
+       "refs": [
+        "constitucion:115",
+        "constitucion:233",
+        "nci:402-01",
+        "rcopfp:99"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "7. Proyectos de inversión",
+     "temas": [
+      {
+       "titulo": "Prioridad, PAI y viabilidad",
+       "resumen": "La inversión pública se ejecuta mediante programas y proyectos que deben contar con evaluación de viabilidad y estudios que los sustenten (COPFP, art. 56). Los planes de inversión son cuatrianuales y anuales; su expresión financiera es el presupuesto de inversión (art. 58). En el PGE, la prioridad la otorga el ente rector de la planificación y solo los proyectos del PAI reciben recursos (art. 60). Fuera del PGE, la prioridad la otorgan: en empresas públicas, su directorio; en GAD, la máxima autoridad ejecutiva; en universidades, su máxima autoridad (art. 60). Los proyectos con dictamen de prioridad no pueden suscribir contratos cuyo inicio o fin queden fuera del plazo de vigencia del dictamen; el dictamen puede actualizarse para cambiar monto, plazo o componentes, pero no los objetivos (Reglamento, art. 106).",
+       "refs": [
+        "copfp:55",
+        "copfp:56",
+        "copfp:57",
+        "copfp:58",
+        "copfp:59",
+        "copfp:60",
+        "rcopfp:106",
+        "rcopfp:52.1",
+        "nci:408-01",
+        "nci:408-03"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "8. Tu rol como director técnico (área requirente)",
+     "temas": [
+      {
+       "titulo": "Qué te corresponde y qué no",
+       "resumen": "Como área requirente: identificas la necesidad y formulas tu POA y tus necesidades de contratación (LOSNCP, art. 22; COOTAD, art. 233); elaboras el informe de necesidad, especificaciones o términos de referencia y el análisis de mejor valor por dinero (Reglamento LOSNCP, art. 65); justificas técnicamente las reformas que afectan tus programas (NCI 402-01); y respondes por la gestión y el cumplimiento de las metas de tus programas, junto con la máxima autoridad y los servidores que manejan el presupuesto (COPFP, art. 178). No te corresponde aprobar la reforma presupuestaria (eso es del ejecutivo, gerente, legislativo, directorio o MEF, según el caso), ni emitir la certificación presupuestaria (es de la unidad financiera), ni aprobar el PAC o su reforma (máxima autoridad o su delegado; en la empresa pública, el gerente general). Pero tu informe técnico es el sustento de esas decisiones: si dice algo que no es cierto o no verificaste que el saldo esté libre, la responsabilidad también te alcanza (Constitución, art. 233). Si tu autoridad te delegó formalmente alguna de esas atribuciones, revisa el alcance exacto de la resolución de delegación.",
+       "refs": [
+        "losncp:22",
+        "cootad:233",
+        "rglosncp:65",
+        "nci:402-01",
+        "copfp:178",
+        "constitucion:233",
+        "nci:402-02",
+        "loep:11"
+       ],
+       "guia": {
+        "titulo": "Respuesta corta a «¿me corresponde a mí?»",
+        "items": [
+         {
+          "t": "Identificar la necesidad y planificar",
+          "d": "Sí, es tuyo.",
+          "base": "LOSNCP 22; COOTAD 233"
+         },
+         {
+          "t": "Informe técnico para reformar el POA o el presupuesto de tu programa",
+          "d": "Sí, es tuyo: lo propones y lo sustentas.",
+          "base": "NCI 402-01"
+         },
+         {
+          "t": "Aprobar la reforma presupuestaria",
+          "d": "No: ejecutivo del GAD, legislativo, gerente o directorio de la EP, o MEF, según el caso.",
+          "base": "COOTAD 256 y 271; RCOPFP 105"
+         },
+         {
+          "t": "Emitir la certificación presupuestaria",
+          "d": "No: unidad financiera.",
+          "base": "COPFP 115; RCOPFP 101"
+         },
+         {
+          "t": "Aprobar el PAC y sus reformas",
+          "d": "No: máxima autoridad o delegado; en la EP, el gerente general.",
+          "base": "RLOSNCP 64; LOEP 11 num. 7"
+         },
+         {
+          "t": "Que tu informe sea veraz y completo",
+          "d": "Sí: es la base del control previo y te genera responsabilidad.",
+          "base": "NCI 402-02; CRE 233"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Casos frecuentes y cómo resolverlos",
+       "resumen": "Estos son los pedidos más comunes que recibe una dirección técnica y cómo resolverlos sin exponerse. La regla de oro es: primero el presupuesto (saldo libre y reforma aprobada), luego la certificación, luego el PAC y recién entonces el proceso; y cada reforma debe quedar respaldada por escrito.",
+       "refs": [
+        "cootad:256",
+        "cootad:271",
+        "copfp:115",
+        "copfp:116",
+        "rglosncp:64",
+        "losncp:104",
+        "rcopfp:124",
+        "copfp:179"
+       ],
+       "guia": {
+        "titulo": "Situaciones típicas",
+        "items": [
+         {
+          "t": "«Faltan unos dólares en la partida para adjudicar»",
+          "d": "Si el monto adjudicado supera lo certificado, hace falta nueva certificación. El faltante se cubre con un traspaso desde un saldo no comprometido, del mismo programa (lo autoriza el ejecutivo o el gerente) o de otro (legislativo o directorio). Nunca desde inversión hacia gasto corriente. Ajusta las metas del POA si cambian.",
+          "base": "COOTAD 256 y 271; COPFP 115"
+         },
+         {
+          "t": "«Cede saldo de tu partida a otra dirección»",
+          "d": "Pide el requerimiento por escrito. Tu informe debe certificar que el saldo no está comprometido ni lo necesitas para metas programadas, o indicar qué metas se reducen. La reforma la aprueba la autoridad competente, no tú.",
+          "base": "NCI 402-01; COOTAD 256"
+         },
+         {
+          "t": "«Hay que hacer una reforma sobre la misma partida»",
+          "d": "Si es dentro del mismo programa, es un traspaso del ejecutivo o del gerente con informe financiero. Si solo cambia la descripción o el código, es una rectificación. En ambos casos, si cambia lo que se contrata, se reforma el PAC.",
+          "base": "COOTAD 256 y 271; RLOSNCP 64"
+         },
+         {
+          "t": "«El proceso quedó desierto»",
+          "d": "Se libera la certificación, se revisan especificaciones y presupuesto, y se reprograma en el PAC.",
+          "base": "RLOSNCP 64; RCOPFP 101"
+         },
+         {
+          "t": "«Hay que hacer obras adicionales u órdenes de trabajo»",
+          "d": "Antes de autorizarlas, certificación de disponibilidad.",
+          "base": "LOSNCP 104"
+         },
+         {
+          "t": "«El contrato pasa al otro año»",
+          "d": "Certificación plurianual o compromiso en los primeros 10 días de enero.",
+          "base": "RCOPFP 99 y 125"
+         },
+         {
+          "t": "«Se recibió un servicio sin certificación»",
+          "d": "Se puede reconocer la obligación, pero hubo una infracción: informa y regulariza; no lo repitas.",
+          "base": "COPFP 117 y 179"
+         },
+         {
+          "t": "«Dividamos la compra para hacerla por ínfimas cuantías»",
+          "d": "Prohibido: subdividir para eludir procedimientos.",
+          "base": "LOSNCP DG Tercera"
          }
         ]
        }
