@@ -1231,10 +1231,21 @@
       "Vigente desde su suscripción el 22/septiembre/2023",
       "Publicado en el Registro Oficial No. 413 de 10/octubre/2023"
      ]
+    },
+    {
+     "acuerdo": "011-CG-2026",
+     "descripcion": "REFORMA AL REGLAMENTO PARA LA DECLARACIÓN, PRESENTACIÓN Y REGISTRO DE LAS DECLARACIONES PATRIMONIALES JURADAS, OTORGADAS ELECTRÓNICAMENTE A TRAVÉS DEL SITIO WEB DE LA CONTRALORÍA GENERAL DEL ESTADO",
+     "tipo": "Reglamentos",
+     "anio": "2026",
+     "vigencia": [
+      "Vigente desde su suscripción el 15/abril/2026",
+      "Publicado en Primer Suplemento Registro Oficial No. 274 de 28/abril/2026"
+     ]
     }
    ],
    "enlaces": [
-    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=816&tipo=nor"
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=816&tipo=nor",
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=971&tipo=nor"
    ],
    "contratacion": false
   },
