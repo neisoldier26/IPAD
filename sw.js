@@ -1,8 +1,8 @@
 /* Funcionamiento sin conexión: la app se guarda en el iPad y los datos se
    actualizan desde la red cuando hay internet (si no, se usa la última copia). */
-const VERSION = 'ncp-v23';
+const VERSION = 'ncp-v24';
 const APP = [
-  './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js', 'js/asistente.js', 'js/revisor.js', 'vendor/anthropic-sdk.min.js',
+  './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js', 'js/asistente.js', 'js/revisor.js', 'js/poa.js', 'vendor/anthropic-sdk.min.js',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/jspdf.umd.min.js',
   'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   'data/fuentes.json', 'data/novedades.json', 'data/contraloria.json', 'data/meta.json', 'data/docs/nci.json', 'data/revision.json',

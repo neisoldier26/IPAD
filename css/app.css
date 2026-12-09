@@ -489,3 +489,42 @@ a.cita:hover { outline: 1px solid var(--oro); }
 .rev-mot { color: var(--texto-2); font-size: 13px; }
 .rev-aviso { color: var(--texto-2); font-size: 13px; margin: 14px 0 0; }
 .etiqueta:not(.ok):not(.alerta):not(.pend) { background: var(--fondo); color: var(--texto-2); }
+
+/* ---------- Módulo POA y PAC: consultor de reformas por fecha ---------- */
+.poa-asist { padding: 18px 20px; margin: 18px 0 8px; border-top: 4px solid var(--oro); }
+.poa-cab h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 4px; }
+.poa-cab p { margin: 0 0 14px; color: var(--texto-2); font-size: 14.5px; }
+.poa-form { display: grid; grid-template-columns: 1.1fr 1.4fr .8fr; gap: 10px; margin-bottom: 14px; }
+.poa-form label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--texto-2); min-width: 0; }
+.poa-form select, .poa-form input { font: inherit; font-size: 15px; font-weight: 400; color: var(--texto); background: var(--papel); border: 1px solid var(--borde); border-radius: 10px; padding: 9px 10px; min-width: 0; width: 100%; }
+.poa-veredicto { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; padding: 12px 14px; border-radius: 10px; margin-bottom: 12px; }
+.poa-veredicto b { font-size: 17px; }
+.poa-veredicto span { color: var(--texto-2); font-size: 13.5px; }
+.poa-veredicto.ok { background: var(--verde-suave); border-left: 4px solid var(--verde); }
+.poa-veredicto.cond { background: var(--oro-suave); border-left: 4px solid var(--oro); }
+.poa-veredicto.no { background: var(--rojo-suave); border-left: 4px solid var(--rojo); }
+.poa-alerta { margin-bottom: 10px; font-size: 14px; }
+.poa-bloque { margin: 12px 0; }
+.poa-bloque h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--texto-2); margin: 0 0 6px; }
+.poa-bloque p, .poa-bloque li { font-size: 14.5px; line-height: 1.5; }
+.poa-bloque p { margin: 0; }
+.poa-bloque ul { margin: 0; padding-left: 20px; }
+.poa-bloque.tuyo { background: var(--fondo); border-radius: 10px; padding: 10px 14px; }
+.poa-bloque.riesgo li::marker { color: var(--rojo); }
+.poa-refs { display: inline-flex; flex-wrap: wrap; gap: 4px; vertical-align: middle; }
+.poa-refs .chip, .poa-bloque .chip { font-size: 12px; padding: 2px 8px; }
+.poa-nota { font-size: 12.5px; color: var(--texto-2); margin: 10px 0 0; }
+.poa-cal { margin-top: 14px; border-top: 1px solid var(--borde); padding-top: 10px; }
+.poa-cal summary { cursor: pointer; font-weight: 600; }
+.poa-linea { list-style: none; margin: 10px 0 0; padding: 0; }
+.poa-linea li { display: grid; grid-template-columns: 120px 1fr; gap: 2px 12px; padding: 8px 0; border-bottom: 1px solid var(--borde); font-size: 14px; }
+.poa-linea li .poa-refs { grid-column: 2; }
+.poa-linea li.pasado { opacity: .55; }
+.poa-linea li.proximo { background: var(--oro-suave); border-radius: 8px; padding: 8px; }
+.poa-fecha { font-weight: 600; }
+@media (max-width: 720px) {
+  .poa-asist { padding: 14px; }
+  .poa-form { grid-template-columns: 1fr; }
+  .poa-linea li { grid-template-columns: 1fr; }
+  .poa-linea li .poa-refs { grid-column: 1; }
+}
