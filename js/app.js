@@ -309,6 +309,7 @@
     else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
     else if (r === 'modulo') { marcarMenu('mod-' + partes[1]); vistaModulo(partes[1], partes[2]); }
     else if (r === 'accesos') { marcarMenu('accesos'); vistaAccesos(); }
+    else if (r === 'revisar' && window.NCP.vistas.revisar) { marcarMenu('revisar'); window.NCP.vistas.revisar(); }
     else if (r === 'preguntar' && window.NCP.vistas.preguntar) { marcarMenu('preguntar'); window.NCP.vistas.preguntar(params.get('q') || ''); }
     else { marcarMenu('inicio'); vistaInicio(); }
     actualizarBarraSel();
@@ -651,7 +652,7 @@
       <div class="encabezado">
         <div><h1>${saludo}</h1>
         <p>${nuevas.length ? `<b>${nuevas.length}</b> publicaciones ${E.visitaAnterior ? 'nuevas desde tu última visita (' + fechaCorta(E.visitaAnterior) + ')' : 'en los últimos 30 días'}` : 'No hay publicaciones nuevas desde tu última visita'}.</p></div>
-        <a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a>
+        <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn primario" href="#/buscar">${icono.buscar} Buscar en la normativa</a><a class="btn" href="#/revisar">Revisar base legal de un documento</a></div>
       </div>
       ${E.acceso && E.acceso.admin ? `<div id="aviso-solicitudes">${cajaSolicitudes()}</div>` : ''}
       ${alertas.filter(x => x.st.pendiente).map(({ f }) => `<div class="alerta-caja"><b>${esc(f.sigla)}:</b> hay una versión nueva del documento pendiente de tu verificación. Se sigue usando la vigente hasta que la revises. <a href="#/doc/${f.id}">Revisar</a></div>`).join('')}
@@ -1560,7 +1561,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 22 (8-dic-2026)';
+  const VERSION_APP = 'Versión 23 (9-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
