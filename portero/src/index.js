@@ -303,7 +303,7 @@ export default {
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Método no permitido', { status: 405 });
     const ruta = p === '/' ? 'index.html' : decodeURIComponent(p.slice(1));
     if (ruta.includes('..')) return new Response('No encontrado', { status: 404 });
-    if (PUBLICAS.some(r => r.test(p))) return servirArchivo(req, env, ctx, ruta.endsWith('/') || ruta === 'salud' ? ruta.replace(/\/?$/, '/index.html') : ruta);
+    if (PUBLICAS.some(r => r.test(p))) return servirArchivo(req, env, ctx, ruta.endsWith('/') || ruta === 'salud' || ruta === 'clima' ? ruta.replace(/\/?$/, '/index.html') : ruta);
     if (!PROTEGIDAS.some(r => r.test(p))) return new Response('No encontrado', { status: 404 });
     const s = await sesion(req, env);
     if (s && !s.revocado) return servirArchivo(req, env, ctx, ruta);
