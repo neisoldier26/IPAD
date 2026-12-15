@@ -75,7 +75,8 @@ async function sesion(req, env) {
   const eq = await equipo(env, id);
   if (!eq || eq.estado !== 'autorizado') return { revocado: true, eq };
   // Último uso (como mucho una escritura por hora y equipo).
-  if (!eq.ultimoUso || ahora() - eq.ultimoUso > 3600) { eq.ultimoUso = ahora(); await guardarEquipo(env, eq); }
+  // Si la cuenta agotó su cupo diario de escrituras, la app debe seguir abriendo igual.
+  if (!eq.ultimoUso || ahora() - eq.ultimoUso > 3600) { eq.ultimoUso = ahora(); try { await guardarEquipo(env, eq); } catch {} }
   return { eq };
 }
 
@@ -295,6 +296,14 @@ function paginaAcceso() {
 
 export default {
   async fetch(req, env, ctx) {
+    try { return await atender(req, env, ctx); } catch (e) {
+      return new Response('Normativa CP no está disponible en este momento (' + ((e && e.message) || 'error') + '). Inténtalo de nuevo en unos minutos.', { status: 503, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' } });
+    }
+  },
+};
+
+async function atender(req, env, ctx) {
+  {
     const url = new URL(req.url);
     const p = url.pathname;
     if (p === '/_acceso' || p === '/_acceso/') return paginaAcceso();
@@ -310,8 +319,8 @@ export default {
     const esPagina = req.headers.get('sec-fetch-mode') === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
     if (esPagina) return Response.redirect(url.origin + '/_acceso/?volver=' + encodeURIComponent(p + url.search), 302);
     return new Response('Acceso no autorizado', { status: 401, headers: { 'cache-control': 'no-store' } });
-  },
-};
+  }
+}
 
 const PAGINA = `<!doctype html>
 <html lang="es"><head><meta charset="utf-8">
