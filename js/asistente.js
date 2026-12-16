@@ -227,6 +227,67 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     return { texto, usados: [...usados.values()] };
   }
 
+  // ------------------------------------------------------------ IA gratuita (Workers AI en el servidor de la app)
+  async function preguntarGratis(pregunta, alTexto, alEstado) {
+    alEstado('Buscando los artículos pertinentes…');
+    // Variedad de fuentes: como mucho 3 unidades por documento (evita que una sola norma acapare el contexto).
+    const porDoc = {};
+    const usados = buscarLocal(pregunta, 'todos', 30).filter(u => (porDoc[u.d.id] = (porDoc[u.d.id] || 0) + 1) <= 3).slice(0, 8);
+    let contexto = '';
+    for (const u of usados) {
+      const bloque = formatear(u.d, u.a, 3200).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
+      if ((contexto + bloque).length > 28000) break;
+      contexto += (contexto ? '\n\n' : '') + bloque;
+    }
+    alEstado('Analizando con la IA gratuita…');
+    const r = await fetch('/_acceso/ia', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pregunta, contexto }) });
+    if (!r.ok || !r.body) {
+      let msg = '';
+      try { msg = (await r.json()).error || ''; } catch { }
+      const err = new Error(msg || ('error ' + r.status)); err.status = r.status; err.gratis = true; throw err;
+    }
+    const modelo = r.headers.get('x-modelo') || '';
+    const lector = r.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '', texto = '';
+    for (;;) {
+      const { value, done } = await lector.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const linea = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!linea.startsWith('data:')) continue;
+        const dato = linea.slice(5).trim();
+        if (!dato || dato === '[DONE]') continue;
+        try {
+          const j = JSON.parse(dato);
+          const trozo = typeof j.response === 'string' ? j.response : (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || '';
+          if (trozo) { texto += trozo; alTexto(texto); }
+        } catch { }
+      }
+    }
+    if (!texto.trim()) { const err = new Error('la IA gratuita no devolvió texto'); err.gratis = true; throw err; }
+    const dudosas = citasSinRespaldo(texto, usados);
+    if (dudosas.length) texto += `\n\n_Atención: ${dudosas.join(', ')} ${dudosas.length > 1 ? 'no estaban' : 'no estaba'} entre los artículos entregados a la IA. Verifica esa cita o usa el análisis con Claude._`;
+    return { texto, usados, modelo };
+  }
+
+  // Citas que la IA mencionó pero que no estaban en los artículos que se le entregaron.
+  function citasSinRespaldo(texto, usados) {
+    const ok = new Set(usados.map(u => (u.d.sigla || '').toUpperCase() + '|' + normLen(u.a.num).replace(/^art\.?\s*/, '').trim()));
+    const siglas = new Set([...E.docs.values()].map(d => (d.sigla || '').toUpperCase()).filter(Boolean));
+    const malas = new Set();
+    const re = /\[([A-ZÁÉÍÓÚ]{2,10})\s+(?:Art(?:ículo|\.)?\s*)?([0-9]{1,3}(?:-[0-9]{2})?(?:\.[0-9]+)?)/g;
+    let m;
+    while ((m = re.exec(texto))) {
+      const sig = m[1].toUpperCase();
+      if (!siglas.has(sig)) continue;
+      if (!ok.has(sig + '|' + normLen(m[2]))) malas.add(`${sig} ${m[2]}`);
+    }
+    return [...malas];
+  }
+
   // ------------------------------------------------------------ actualización de temas por reforma
   // Recibe un tema de un módulo y los artículos citados que cambiaron; devuelve una propuesta
   // de resumen y guía ajustados al texto vigente (el usuario la revisa antes de aplicarla).
@@ -325,22 +386,23 @@ Reglas:
         <textarea id="pregunta" rows="3" placeholder="Ej.: ¿Cuál es el procedimiento para aplicar multas por incumplimiento del cronograma?">${esc(q || '')}</textarea>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
           <button class="btn primario" data-ia="preguntar">${icono.buscar} Preguntar</button>
+          <button class="btn" data-ia="claude" title="Análisis más profundo con Claude (usa tu clave de API)">Análisis con Claude</button>
           <button class="btn" data-ia="solo-base">Solo ver la base legal</button>
           <button class="btn peq" data-ia="config" style="margin-left:auto">${clave ? 'Clave de API configurada ✓' : 'Configurar clave de API'}</button>
         </div>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)"><b>Preguntar</b> usa la IA gratuita de la app (consultas sencillas: ubicar la norma, plazos, pasos). Para casos complejos o normas en conflicto usa <b>Análisis con Claude</b>.</p>
         <div class="chips" style="margin-top:14px">${EJEMPLOS.map(e => `<button class="chip" data-ejemplo="${esc(e)}">${esc(e)}</button>`).join('')}</div>
       </section>
       <div id="config-ia"></div>
       <div id="respuesta"></div>
       ${historial.length ? `<h2 class="seccion">Consultas anteriores</h2><div class="tarjeta lista">${historial.map((h, i) => `<button class="fila" data-hist="${i}" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--borde)"><div class="grow"><div class="t">${esc(h.pregunta)}</div><div class="s">${esc(N.fechaCorta(h.fecha))}</div></div></button>`).join('')}</div>` : ''}`;
-    if (!clave) pintarConfig();
   }
 
   function pintarConfig() {
     const c = document.getElementById('config-ia');
     if (!c) return;
     c.innerHTML = `<section class="tarjeta" style="padding:20px;margin-top:16px">
-      <h2 style="margin:0 0 6px;font:600 19px var(--serif)">Activar respuestas con IA</h2>
+      <h2 style="margin:0 0 6px;font:600 19px var(--serif)">Activar el análisis con Claude</h2>
       <p style="margin:0 0 10px;color:var(--texto-2)">Las respuestas interpretadas las genera Claude (Anthropic) con tu propia clave. <b>No es una suscripción</b>: pagas solo por uso, normalmente unos centavos de dólar por consulta, y puedes recargar el saldo que quieras.</p>
       <ol class="pasos">
         <li>Crea una cuenta en <a href="https://platform.claude.com/" target="_blank" rel="noopener">platform.claude.com</a> y añade saldo en <i>Billing</i>.</li>
@@ -351,7 +413,7 @@ Reglas:
         <button class="btn primario" data-ia="guardar-clave">Guardar</button>
         ${LS.get('claveApi', '') ? '<button class="btn" data-ia="borrar-clave">Borrar clave</button>' : ''}
       </div>
-      <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">Sin clave igual puedes usar “Solo ver la base legal”: la app te muestra los artículos relacionados con tu pregunta.</p>
+      <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">Sin clave igual puedes usar “Preguntar” (IA gratuita) o “Solo ver la base legal”.</p>
     </section>`;
   }
 
@@ -369,7 +431,7 @@ Reglas:
     LS.set('consultas', h.slice(0, 25));
   }
 
-  function mostrarRespuesta(pregunta, texto, usados, cargando) {
+  function mostrarRespuesta(pregunta, texto, usados, cargando, motor) {
     const r = document.getElementById('respuesta');
     if (!r) return;
     r.innerHTML = `<article class="tarjeta respuesta-ia" style="margin-top:16px">
@@ -377,46 +439,52 @@ Reglas:
         ${cargando ? '' : `<div style="display:flex;gap:4px"><button class="icono-btn" data-ia="copiar" title="Copiar">${icono.copiar}</button><button class="icono-btn" data-ia="pdf" title="Exportar PDF">${icono.pdf}</button><button class="icono-btn" data-ia="img" title="Exportar imagen">${icono.img}</button></div>`}</div>
       <div class="resp-cuerpo" id="resp-cuerpo">${texto ? markdown(texto) : ''}</div>
       <div class="resp-estado" id="resp-estado" ${cargando ? '' : 'hidden'}><span class="girando"></span><span id="resp-estado-txt">Analizando la normativa…</span></div>
-      ${cargando ? '' : '<p class="resp-aviso">Respuesta generada con IA a partir de los textos cargados. Verifica las citas en el texto oficial antes de usarla en un documento. · by Hernando Mendoza</p>'}
+      ${cargando ? '' : `<p class="resp-aviso">${motor === 'gratis' ? 'Respuesta de la IA gratuita a partir de los artículos mostrados abajo. Es útil para orientarte; para un análisis fino usa “Análisis con Claude”.' : 'Respuesta generada con IA a partir de los textos cargados.'} Verifica las citas en el texto oficial antes de usarla en un documento. · by Hernando Mendoza</p>`}
     </article>${cargando ? '' : pintarBase(usados, 'Base legal consultada')}`;
     r._datos = { pregunta, texto, usados };
   }
 
-  async function ejecutar(pregunta, soloBase) {
+  async function ejecutar(pregunta, modo) {
     pregunta = pregunta.trim();
     if (pregunta.length < 8) { aviso('Escribe tu pregunta con un poco más de detalle.'); return; }
     if (!E.docs.size) { aviso('No hay textos cargados todavía.'); return; }
-    if (soloBase || !LS.get('claveApi', '')) {
+    const soloBase = modo === 'base';
+    if (soloBase || (modo === 'claude' && !LS.get('claveApi', ''))) {
       const usados = buscarLocal(pregunta, 'todos', 15);
       const r = document.getElementById('respuesta');
-      r.innerHTML = (soloBase ? '' : `<div class="info-caja" style="margin-top:16px">Configura tu clave de API para recibir una respuesta interpretada. Mientras tanto, estos son los artículos relacionados:</div>`) +
+      r.innerHTML = (soloBase ? '' : `<div class="info-caja" style="margin-top:16px">Configura tu clave de API para usar el análisis con Claude. Mientras tanto puedes usar “Preguntar” (IA gratuita). Estos son los artículos relacionados:</div>`) +
         (pintarBase(usados, 'Artículos relacionados con tu pregunta') || '<div class="vacio">No se encontraron artículos relacionados.</div>');
       if (!soloBase) pintarConfig();
       return;
     }
-    const boton = document.querySelector('[data-ia="preguntar"]');
-    if (boton) boton.disabled = true;
+    const gratis = modo !== 'claude';
+    const botones = [...document.querySelectorAll('[data-ia="preguntar"],[data-ia="claude"]')];
+    botones.forEach(b => { b.disabled = true; });
     mostrarRespuesta(pregunta, '', [], true);
     let ultimo = '';
     try {
-      const { texto, usados } = await preguntar(pregunta,
-        t => { ultimo = t; const c = document.getElementById('resp-cuerpo'); if (c) c.innerHTML = markdown(t); },
-        e => { const s = document.getElementById('resp-estado-txt'); if (s) s.textContent = e; });
-      mostrarRespuesta(pregunta, texto, usados, false);
+      const alTexto = t => { ultimo = t; const c = document.getElementById('resp-cuerpo'); if (c) c.innerHTML = markdown(t); };
+      const alEstado = e => { const s = document.getElementById('resp-estado-txt'); if (s) s.textContent = e; };
+      const { texto, usados } = await (gratis ? preguntarGratis : preguntar)(pregunta, alTexto, alEstado);
+      mostrarRespuesta(pregunta, texto, usados, false, gratis ? 'gratis' : 'claude');
       guardarHistorial(pregunta, texto, usados);
     } catch (e) {
       console.error(e);
       const st = e && e.status;
-      const msg = st === 401 ? 'La clave de API no es válida. Revísala en “Configurar clave de API”.'
+      const msg = e && e.gratis ? (
+          st === 401 ? 'Tu sesión expiró. Recarga la página para volver a entrar.'
+          : st === 404 || st === 405 ? 'La IA gratuita solo funciona en la dirección principal de la app.'
+          : !navigator.onLine ? 'Sin conexión a internet. Puedes usar “Solo ver la base legal”, que funciona sin conexión.'
+          : 'La IA gratuita no pudo responder (' + ((e && e.message) || e) + '). Inténtalo de nuevo o usa “Análisis con Claude”.')
+        : st === 401 ? 'La clave de API no es válida. Revísala en “Configurar clave de API”.'
         : st === 402 || /credit|balance|billing/i.test(e && e.message) ? 'Tu cuenta de API no tiene saldo. Recarga en platform.claude.com → Billing.'
         : st === 429 ? 'Demasiadas consultas seguidas. Espera un momento e inténtalo de nuevo.'
         : !navigator.onLine ? 'Sin conexión a internet. Puedes usar “Solo ver la base legal”, que funciona sin conexión.'
         : 'No se pudo completar la consulta: ' + ((e && e.message) || e);
-      mostrarRespuesta(pregunta, ultimo, [], false);
+      mostrarRespuesta(pregunta, ultimo, [], false, gratis ? 'gratis' : 'claude');
       document.getElementById('respuesta').insertAdjacentHTML('afterbegin', `<div class="alerta-caja" style="margin-top:16px">${esc(msg)}</div>`);
     } finally {
-      const b = document.querySelector('[data-ia="preguntar"]');
-      if (b) b.disabled = false;
+      document.querySelectorAll('[data-ia="preguntar"],[data-ia="claude"]').forEach(b => { b.disabled = false; });
     }
   }
 
@@ -436,7 +504,7 @@ Reglas:
     const b = e.target.closest('[data-ia]');
     if (!b) return;
     const acc = b.dataset.ia;
-    if (acc === 'preguntar' || acc === 'solo-base') return ejecutar(document.getElementById('pregunta').value, acc === 'solo-base');
+    if (acc === 'preguntar' || acc === 'solo-base' || acc === 'claude') return ejecutar(document.getElementById('pregunta').value, acc === 'solo-base' ? 'base' : acc === 'claude' ? 'claude' : 'gratis');
     if (acc === 'config') { pintarConfig(); document.getElementById('config-ia').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     if (acc === 'guardar-clave') {
       const v = document.getElementById('clave-api').value.trim();
@@ -456,7 +524,7 @@ Reglas:
   });
 
   document.addEventListener('keydown', e => {
-    if (e.target && e.target.id === 'pregunta' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ejecutar(e.target.value, false);
+    if (e.target && e.target.id === 'pregunta' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) ejecutar(e.target.value, 'gratis');
   });
 
   N.vistas.preguntar = vista;

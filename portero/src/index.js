@@ -245,6 +245,8 @@ async function api(req, env, ctx, url) {
   }
 
   // ---- administración
+  if (ruta === 'ia' && req.method === 'POST') return consultaIA(req, env, cuerpo);
+
   if (ruta.startsWith('admin/')) {
     const s = await sesion(req, env);
     if (!s || s.revocado || !s.eq.admin) return json({ error: 'solo el administrador' }, 403);
@@ -287,6 +289,47 @@ async function api(req, env, ctx, url) {
     return json({ error: 'acción desconocida' }, 404);
   }
   return json({ error: 'no encontrado' }, 404);
+}
+
+// ------------------------------------------------------------------ IA gratuita (Workers AI)
+// Responde preguntas legales usando solo los artículos que la app encontró. Requiere sesión.
+const MODELOS_IA = ['@cf/meta/llama-3.3-70b-instruct-fp8-fast', '@cf/meta/llama-4-scout-17b-16e-instruct', '@cf/mistralai/mistral-small-3.1-24b-instruct'];
+const SISTEMA_IA = `Eres un asistente jurídico que apoya a un servidor público del Ecuador (director de área técnica, administrador o fiscalizador de contratos) en contratación pública, planificación y presupuesto, vivienda, discapacidad y catastro.
+Reglas obligatorias:
+- Responde SOLO con base en los artículos que recibes en el mensaje. No uses otras leyes ni conocimientos externos.
+- Cita cada afirmación con la sigla y el número exactamente como aparecen en el encabezado de cada artículo, entre corchetes, por ejemplo [LOSNCP Art. 81] o [NCI 402-02].
+- Nunca cites un artículo que no esté en los textos recibidos ni inventes plazos, montos o requisitos.
+- Si los artículos no bastan para responder, dilo claramente y sugiere qué norma revisar o que use el análisis con Claude.
+- Escribe en español claro y práctico.
+Formato (Markdown sencillo):
+## Respuesta
+Dos a cuatro líneas que contesten directamente.
+## Procedimiento
+Pasos numerados con su cita (omite esta sección si no aplica).
+## Base legal
+Lista de los artículos usados con una línea sobre qué establece cada uno.
+## Observaciones
+Solo si aplica: plazos, riesgos o aspectos que conviene verificar.`;
+
+async function consultaIA(req, env, cuerpo) {
+  const s = await sesion(req, env);
+  if (!s || s.revocado) return json({ error: 'Acceso no autorizado' }, 401);
+  if (!env.AI) return json({ error: 'El motor de IA gratuito no está configurado en el servidor.' }, 503);
+  const pregunta = String(cuerpo.pregunta || '').trim().slice(0, 1500);
+  const contexto = String(cuerpo.contexto || '').slice(0, 30000);
+  if (pregunta.length < 8) return json({ error: 'Pregunta demasiado corta.' }, 400);
+  const mensajes = [
+    { role: 'system', content: SISTEMA_IA },
+    { role: 'user', content: `ARTÍCULOS ENCONTRADOS EN LA NORMATIVA VIGENTE CARGADA EN LA APP:\n\n${contexto || '(ninguno)'}\n\nPREGUNTA: ${pregunta}` },
+  ];
+  let ultimoError = '';
+  for (const modelo of MODELOS_IA) {
+    try {
+      const flujo = await env.AI.run(modelo, { messages: mensajes, stream: true, max_tokens: 1800, temperature: 0.2 });
+      return new Response(flujo, { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store', 'x-modelo': modelo } });
+    } catch (e) { ultimoError = (e && e.message) || String(e); }
+  }
+  return json({ error: 'El motor de IA gratuito no respondió: ' + ultimoError }, 502);
 }
 
 // ------------------------------------------------------------------ página de acceso
