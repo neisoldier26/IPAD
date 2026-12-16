@@ -26,6 +26,7 @@
     cronograma: ['plazo', 'programa'], multa: ['multas', 'sancion'], multas: ['multa'], incumplimiento: ['incumpla', 'retardo', 'mora'],
     fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia', 'especificaciones'], necesidad: ['necesidades', 'estudios'],
     especificacion: ['estudios', 'disenos', 'planos'], licitacion: ['pliegos'], multar: ['multa', 'multas'], sancionar: ['multa', 'sancion'],
+    denuncia: ['reclamo', 'reclamaciones', 'supervision'], reclamo: ['reclamaciones', 'denuncia', 'supervision'], adjudicar: ['adjudicacion'],
     terminacion: ['terminar'], complementario: ['complementarios'], garantia: ['garantias'], anticipo: ['anticipos'],
   };
   const raiz = w => w.length > 5 ? w.replace(/(es|s)$/, '') : w;
@@ -296,6 +297,65 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     return [...malas];
   }
 
+  // ------------------------------------------------------------ llevar la consulta a Claude (suscripción)
+  function textoParaClaude(pregunta) {
+    const porDoc = {};
+    const grupo = u => u.d.id.startsWith('pge-') ? 'pge' : u.d.id;
+    const usados = buscarLocal(pregunta, 'todos', 80).filter(u => { const g = grupo(u); return (porDoc[g] = (porDoc[g] || 0) + 1) <= (g === 'pge' ? 3 : 6); }).slice(0, 18);
+    let arts = '';
+    for (const u of usados) {
+      const b = formatear(u.d, u.a, 9000).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
+      if ((arts + b).length > 90000) continue;
+      arts += (arts ? '\n\n' : '') + b;
+    }
+    const normas = [...new Set(usados.map(u => u.d))].map(d => `- ${d.sigla ? d.sigla + ': ' : ''}${d.titulo}${d.version ? ' (última reforma: ' + d.version + ')' : ''}`).join('\n');
+    return `Actúa como asesor jurídico experto en contratación pública y normativa administrativa del Ecuador. Apoyo a un director de área técnica (unidad requirente, administración y fiscalización de contratos).
+
+Te entrego abajo los artículos VIGENTES que encontró mi aplicación de normativa (LOSNCP reformada integralmente en octubre de 2025 y su Reglamento General con las reformas del Decreto 461 de julio de 2026, además de las demás normas indicadas). Reglas:
+- Basa tu respuesta en estos textos. Si necesitas otra norma, dilo y búscala indicando la fuente y su vigencia; no uses versiones anteriores a esas reformas ni numeración antigua de artículos.
+- Cita cada afirmación como [SIGLA Art. N] y copia plazos, porcentajes y responsables tal como están en el texto.
+- Si un pronunciamiento de la Procuraduría (PGE) es anterior a la reforma de 2025, adviértelo; prevalece el texto vigente.
+- Distingue los casos (bienes, servicios, obras; reclamo o denuncia, etc.) y responde de forma práctica: qué puedo hacer, qué no, pasos, plazos y riesgos de control.
+
+Formato: ## Respuesta (directa) · ## Procedimiento (pasos con cita) · ## Base legal (artículo y qué establece) · ## Observaciones y riesgos.
+
+NORMAS DE DONDE SALEN LOS ARTÍCULOS:
+${normas || '(no se encontraron artículos; responde indicando la norma vigente que corresponda)'}
+
+ARTÍCULOS VIGENTES:
+
+${arts || '(ninguno)'}
+
+MI PREGUNTA: ${pregunta}`;
+  }
+
+  function copiarTexto(t) {
+    // Copia síncrona (funciona en Safari/iPad dentro del toque) y, de respaldo, la API del portapapeles.
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = t; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, t.length);
+      ok = document.execCommand('copy'); ta.remove();
+    } catch { }
+    if (!ok && navigator.clipboard) navigator.clipboard.writeText(t).catch(() => { });
+    return ok || !!navigator.clipboard;
+  }
+
+  function llevarAClaude(pregunta) {
+    pregunta = pregunta.trim();
+    if (pregunta.length < 8) { aviso('Escribe tu pregunta con un poco más de detalle.'); return; }
+    if (!E.docs.size) { aviso('No hay textos cargados todavía.'); return; }
+    const t = textoParaClaude(pregunta);
+    const ok = copiarTexto(t);
+    window.open('https://claude.ai/new', '_blank', 'noopener');
+    const r = document.getElementById('respuesta');
+    if (r) r.innerHTML = `<div class="info-caja" style="margin-top:16px">${ok ? '<b>Copiado.</b> Se abrió Claude: toca el cuadro de mensaje, <b>mantén presionado → Pegar</b> y envía.' : 'No se pudo copiar automáticamente. Usa el botón de abajo y luego pega en Claude.'}
+      Se copiaron tu pregunta, las instrucciones y ${t.split('\n### ').length - 1} artículos vigentes (${Math.round(t.length / 1000)} mil caracteres).
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn peq" data-ia="recopiar">Copiar otra vez</button><a class="btn peq" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div></div>`;
+    if (r) r._paraClaude = t;
+  }
+
   // ------------------------------------------------------------ actualización de temas por reforma
   // Recibe un tema de un módulo y los artículos citados que cambiaron; devuelve una propuesta
   // de resumen y guía ajustados al texto vigente (el usuario la revisa antes de aplicarla).
@@ -396,10 +456,11 @@ Reglas:
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
           <button class="btn primario" data-ia="preguntar">${icono.buscar} Preguntar</button>
           <button class="btn" data-ia="claude" title="Análisis más profundo con Claude (usa tu clave de API)">Análisis con Claude</button>
+          <button class="btn" data-ia="llevar" title="Copia la pregunta con los artículos vigentes y abre Claude para pegarla">Llevar a Claude</button>
           <button class="btn" data-ia="solo-base">Solo ver la base legal</button>
           <button class="btn peq" data-ia="config" style="margin-left:auto">${clave ? 'Clave de API configurada ✓' : 'Configurar clave de API'}</button>
         </div>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">${E.acceso && !E.acceso.ia ? 'La IA gratuita no está habilitada en este equipo: “Preguntar” te muestra los artículos relacionados. ' : ''}<b>Preguntar</b> usa la IA gratuita de la app (consultas sencillas: ubicar la norma, plazos, pasos). Para casos complejos o normas en conflicto usa <b>Análisis con Claude</b>.</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">${E.acceso && !E.acceso.ia ? 'La IA gratuita no está habilitada en este equipo: “Preguntar” te muestra los artículos relacionados. ' : ''}<b>Preguntar</b> usa la IA gratuita de la app (consultas sencillas: ubicar la norma, plazos, pasos). Para casos complejos usa <b>Llevar a Claude</b> (con tu suscripción, sin costo por consulta: copia la pregunta con el texto vigente y abre Claude para que la pegues) o <b>Análisis con Claude</b> (dentro de la app, con clave de API).</p>
         <div class="chips" style="margin-top:14px">${EJEMPLOS.map(e => `<button class="chip" data-ejemplo="${esc(e)}">${esc(e)}</button>`).join('')}</div>
       </section>
       <div id="config-ia"></div>
@@ -566,6 +627,8 @@ Reglas:
     if (!b) return;
     const acc = b.dataset.ia;
     if (acc === 'preguntar' || acc === 'solo-base' || acc === 'claude') return ejecutar(document.getElementById('pregunta').value, acc === 'solo-base' ? 'base' : acc === 'claude' ? 'claude' : 'gratis');
+    if (acc === 'llevar') { llevarAClaude(document.getElementById('pregunta').value); return; }
+    if (acc === 'recopiar') { const t = document.getElementById('respuesta')._paraClaude; if (t) aviso(copiarTexto(t) ? 'Copiado: pégalo en Claude' : 'No se pudo copiar'); return; }
     if (acc === 'config') { pintarConfig(); document.getElementById('config-ia').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     if (acc === 'guardar-clave') {
       const v = document.getElementById('clave-api').value.trim();
