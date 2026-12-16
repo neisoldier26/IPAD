@@ -25,7 +25,7 @@
   const SINONIMOS = {
     cronograma: ['plazo', 'programa'], multa: ['multas', 'sancion'], multas: ['multa'], incumplimiento: ['incumpla', 'retardo', 'mora'],
     fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia', 'especificaciones'], necesidad: ['necesidades', 'estudios'],
-    especificacion: ['estudios', 'disenos', 'planos'], obra: ['obras', 'rubros', 'precios', 'unitarios'], licitacion: ['pliegos'],
+    especificacion: ['estudios', 'disenos', 'planos'], licitacion: ['pliegos'], multar: ['multa', 'multas'], sancionar: ['multa', 'sancion'],
     terminacion: ['terminar'], complementario: ['complementarios'], garantia: ['garantias'], anticipo: ['anticipos'],
   };
   const raiz = w => w.length > 5 ? w.replace(/(es|s)$/, '') : w;
@@ -233,7 +233,10 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     alEstado('Buscando los artículos pertinentes…');
     // Variedad de fuentes: como mucho 3 unidades por documento (evita que una sola norma acapare el contexto).
     const porDoc = {};
-    const usados = buscarLocal(pregunta, 'todos', 40).filter(u => (porDoc[u.d.id] = (porDoc[u.d.id] || 0) + 1) <= 4).slice(0, 10);
+    // Los pronunciamientos de la PGE son documentos separados: se cuentan como una sola fuente (máx. 2).
+    const grupoDe = u => u.d.id.startsWith('pge-') ? 'pge' : u.d.id;
+    const tope = g => g === 'pge' ? 2 : 4;
+    const usados = buscarLocal(pregunta, 'todos', 60).filter(u => { const g = grupoDe(u); return (porDoc[g] = (porDoc[g] || 0) + 1) <= tope(g); }).slice(0, 10);
     let contexto = '';
     for (const u of usados) {
       const bloque = formatear(u.d, u.a, 2600).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
