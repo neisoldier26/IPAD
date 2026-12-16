@@ -535,13 +535,8 @@
       <div class="propuesta-ia"></div></div>`;
   }
 
-  function temaHTML(m, b, t0, ib, it) {
-    const clave = `${ib}-${it}`;
-    const t = temaAjustado(m, t0);
-    const cambios = cambiosTema(t0);
-    const refs = t.refs.map(resolverRef);
-    const chips = refs.map(r => `<a class="chip ref" href="#/doc/${esc(r.docId)}${r.a ? '/' + esc(r.a.id) : ''}">${esc(etiquetaRef(r))}</a>`).join('');
-    const cuerpo = refs.map(r => {
+  // Tarjeta de un artículo citado (texto vigente, acciones y enlace al documento).
+  function htmlRef(r) {
       if (!r.num) {
         const f = r.fav || {};
         return `<div class="ref-art"><div class="ref-cab"><b>${esc(f.sigla || r.docId)}</b> ${esc(f.titulo || '')}</div>
@@ -560,7 +555,15 @@
         <div class="ref-texto">${esc(r.a.texto).split('\n').map(x => `<p>${x}</p>`).join('')}</div>
         ${nota ? `<div class="reforma"><b>${esc(nota.titulo)}</b> · ${esc(nota.texto)}${nota.url ? ` <a href="${esc(nota.url)}" target="_blank" rel="noopener">PDF ↗</a>` : ''}</div>` : ''}
         <a class="ref-ir" href="#/doc/${esc(r.docId)}/${esc(r.a.id)}">Ver en el documento →</a></div>`;
-    }).join('');
+  }
+
+  function temaHTML(m, b, t0, ib, it) {
+    const clave = `${ib}-${it}`;
+    const t = temaAjustado(m, t0);
+    const cambios = cambiosTema(t0);
+    const refs = t.refs.map(resolverRef);
+    const chips = refs.map(r => `<a class="chip ref" href="#/doc/${esc(r.docId)}${r.a ? '/' + esc(r.a.id) : ''}">${esc(etiquetaRef(r))}</a>`).join('');
+    const cuerpo = refs.map(htmlRef).join('');
     return `<details class="tema" id="tema-${clave}" data-clave="${clave}" data-mod="${esc(m.id)}" data-ib="${ib}" data-it="${it}">
       <summary><span class="tema-t">${esc(t.titulo)}${cambios.length ? ' <span class="tema-reforma">▲ Reformado</span>' : ''}${t.ajustado ? ' <span class="tema-ajustado">Actualizado ' + esc(fechaCorta(t.ajustado)) + '</span>' : ''}</span><span class="tema-n">${refs.length}</span></summary>
       <div class="tema-cuerpo">${avisoReforma(m, t, cambios)}<p class="tema-resumen">${esc(t.resumen)}</p>${guiaHTML(t.guia)}<div class="chips">${chips}</div>${cuerpo}
@@ -1563,7 +1566,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 34 (16-dic-2026)';
+  const VERSION_APP = 'Versión 35 (16-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1841,7 +1844,7 @@
   window.addEventListener('offline', pintarMenu);
 
   // Interfaz compartida con el asistente de consultas (js/asistente.js).
-  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, resolverRef, etiquetaRef, vistas: {}, extrasModulo: {} };
+  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, resolverRef, etiquetaRef, htmlRef, vistas: {}, extrasModulo: {} };
 
   // ------------------------------------------------------------ arranque
   // Si la app queda abierta (o vuelve del fondo) se entera sola de la última

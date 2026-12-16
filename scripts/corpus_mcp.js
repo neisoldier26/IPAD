@@ -39,7 +39,8 @@ FORMA DE RESPONDER
 - Cita cada afirmación como [SIGLA Art. N] (p. ej. [RGLOSNCP Art. 376], [NCI 408-10]) y copia cifras, plazos (días término o calendario) y montos literalmente.
 - Distingue lo que dice la norma de tu interpretación o recomendación (márcala como tal).
 - Si usas un pronunciamiento de la PGE, indica su fecha y advierte si es anterior a la reforma de octubre de 2025; prevalece la norma vigente.
-- Estructura: Respuesta directa · Procedimiento paso a paso (responsable y plazo) · Base legal (lista de artículos citados) · Riesgos y observaciones · Artículos que no encontré en la app (si los hay).
+- Estructura: Respuesta directa · Procedimiento paso a paso (responsable y plazo) · Base legal · Riesgos y observaciones · Artículos que no encontré en la app (si los hay).
+- En la «Base legal», pon cada artículo citado como enlace a mi app, usando el enlace «Ver en la app» que entrega el conector: [LOSNCP Art. 109](enlace). Así lo verifico con un toque.
 - Escribe en español claro, para alguien que no es abogado.`;
 
 const limpio = s => String(s || '').replace(/\r/g, '').replace(/[ \t]+\n/g, '\n').trim();
@@ -60,7 +61,7 @@ const nombreArchivo = id => id.replace(/[^a-z0-9-]/gi, '_');
   const docs = await p.evaluate(() => [...NCP.E.docs.values()].map(d => ({
     id: d.id, sigla: d.sigla || '', titulo: d.titulo || '', subtitulo: d.subtitulo || '', instrumento: d.instrumento || '',
     version: d.version || '', fuente: d.fuente || '', origen: d.origen || '', tipo: d.tipo || '', tipoUnidad: d.tipoUnidad || 'articulo',
-    articulos: (d.articulos || []).map(a => ({ n: a.num || '', t: a.titulo || '', g: a.grupo || '', x: a.texto || '' })),
+    articulos: (d.articulos || []).map(a => ({ i: a.id || '', n: a.num || '', t: a.titulo || '', g: a.grupo || '', x: a.texto || '' })),
   })));
   await b.close(); srv.close();
 

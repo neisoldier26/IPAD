@@ -455,6 +455,77 @@ MI PREGUNTA: ${pregunta}`;
     return { encontrados, noEnApp, sinHallar };
   }
 
+  // ------------------------------------------------------------ verificar una respuesta de Claude
+  // Extrae todas las citas ([LOSNCP Art. 108, 109], [COA Art. 99; RGLOSNCP Art. 409], «Base legal: LOSNCP 108…»)
+  // y las resuelve contra el texto vigente de la app.
+  function citasDeRespuesta(texto) {
+    texto = texto.replace(/\(?https?:\/\/[^\s)]+\)?/g, ' '); // enlaces «Ver en la app»
+    const porSigla = new Map();
+    for (const d of E.docs.values()) if (d.sigla && d.sigla !== 'PGE' && !porSigla.has(d.sigla.toUpperCase())) porSigla.set(d.sigla.toUpperCase(), d);
+    const siglas = [...porSigla.keys()].sort((a, b) => b.length - a.length);
+    const reSigla = new RegExp('\\b(' + siglas.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
+    const tramos = [];
+    for (const m of texto.matchAll(/\[([^\]\n]{2,300})\]/g)) tramos.push(m[1]);
+    // «Base legal: …» (en la misma línea y en las viñetas que siguen)
+    const lineas = texto.split('\n');
+    for (let i = 0; i < lineas.length; i++) {
+      if (!/^\W*base legal\b/i.test(lineas[i])) continue;
+      tramos.push(lineas[i].replace(/^\W*base legal\W*/i, ''));
+      for (let k = i + 1; k < lineas.length && lineas[k].trim() && !/^\s*#/.test(lineas[k]) && /^\s*([-*•]|\d+[.)])/.test(lineas[k]); k++) tramos.push(lineas[k]);
+    }
+    const res = [], vistos = new Map(), noExisten = [], fuera = new Set();
+    for (const t0 of tramos) {
+      for (const pieza of t0.split(/;|\s\/\s/)) {
+        const marcas = [...pieza.matchAll(reSigla)];
+        if (!marcas.length) {
+          const m = pieza.match(/^\s*([A-ZÁÉÍÓÚ]{2,10})\s+(?:Art|\d)/);
+          if (m && !/^(PGE|SERCOP|RUP|BCE|IVA|USD)$/.test(m[1])) fuera.add(m[1]);
+          continue;
+        }
+        marcas.forEach((m, i) => {
+          const d = porSigla.get(m[1]);
+          let tramo = pieza.slice(m.index + m[1].length, i + 1 < marcas.length ? marcas[i + 1].index : undefined);
+          // fuera numerales, literales e incisos: «Art. 22 num. 31 a)» → 22
+          tramo = tramo.replace(/\b(num(?:eral)?|lit(?:eral)?|inc(?:iso)?|párr(?:afo)?|parr(?:afo)?)\.?\s*[\w]+\)?/gi, ' ').replace(/\b[a-z]\)/g, ' ');
+          const nums = [];
+          const esNCI = d.id === 'nci';
+          for (const x of tramo.matchAll(/\b(D[GTRDF])\s+([A-ZÁÉÍÓÚ][a-záéíóú]+(?:\s+[a-záéíóú]+)?)/g)) nums.push(x[1] + ' ' + x[2]);
+          for (const x of tramo.matchAll(/Disposici[oó]n\s+(General|Transitoria|Reformatoria|Derogatoria|Final)\s+([A-ZÁÉÍÓÚ][a-záéíóú]+)/gi)) nums.push({ general: 'DG', transitoria: 'DT', reformatoria: 'DR', derogatoria: 'DD', final: 'DF' }[x[1].toLowerCase()] + ' ' + x[2]);
+          if (esNCI) for (const x of tramo.matchAll(/\b(\d{3}-\d{2})\b/g)) nums.push(x[1]);
+          else {
+            const limpio = tramo.replace(/\b(19|20)\d{2}\b/g, ' ').replace(/\b\d+\s*(d[ií]as|%|usd)/gi, ' ');
+            for (const x of limpio.matchAll(/\b(\d{1,3})\s*(?:-|–|a(?:l)?)\s*(\d{1,3})\b/g)) { const a = +x[1], b = +x[2]; if (b > a && b - a <= 12) for (let n = a; n <= b; n++) nums.push(String(n)); }
+            for (const x of limpio.replace(/\b\d{1,3}\s*(?:-|–|a(?:l)?)\s*\d{1,3}\b/g, ' ').matchAll(/\b(\d{1,3}(?:\.\d{1,2})?)\b/g)) nums.push(x[1]);
+          }
+          for (const n of nums) {
+            const a = leerArticulo(d.id, n) || (d.articulos || []).find(x => x.num === n);
+            const k = d.id + '::' + (a ? a.id : n);
+            if (vistos.has(k)) { vistos.get(k).veces++; continue; }
+            const item = { d, a, n, sigla: m[1], veces: 1 };
+            vistos.set(k, item);
+            if (a) res.push(item); else noExisten.push(item);
+          }
+        });
+      }
+    }
+    return { encontrados: res, noExisten, fuera: [...fuera] };
+  }
+
+  function pintarVerificacion(r) {
+    const caja = document.getElementById('verificar-res');
+    if (!caja) return;
+    const total = r.encontrados.length;
+    if (!total && !r.noExisten.length) { caja.innerHTML = '<div class="alerta-caja" style="margin-top:12px">No encontré citas en el texto. Pega la respuesta completa de Claude (con las citas entre corchetes o la «Base legal»).</div>'; return; }
+    const chips = r.encontrados.map((x, i) => `<button class="chip ref" data-ia="ir-verif" data-i="${i}">${esc(x.sigla + ' ' + x.a.num)}</button>`).join('');
+    caja.innerHTML = `<div class="${r.noExisten.length ? 'alerta-caja' : 'info-caja'}" style="margin-top:12px">
+        <b>${total} artículo${total === 1 ? '' : 's'} citado${total === 1 ? '' : 's'} ${r.noExisten.length ? '' : '— todos existen en la versión vigente.'}</b>
+        ${r.noExisten.length ? `<div style="margin-top:6px"><b>No existen en la versión vigente de la app:</b> ${r.noExisten.map(x => esc(x.sigla + ' ' + x.n)).join(', ')}. Pídele a Claude que lo revise.</div>` : ''}
+        ${r.fuera.length ? `<div style="margin-top:6px">Normas citadas que no están en la app: ${r.fuera.map(esc).join(', ')}.</div>` : ''}
+        <div style="margin-top:6px;font-size:14px">Ahora compara lo que dice la respuesta con el texto de cada artículo (cifras, plazos y responsables).</div></div>
+      ${total ? `<div class="chips" style="margin:12px 0">${chips}</div>` : ''}
+      <div class="refs">${r.encontrados.map((x, i) => `<div id="verif-${i}">${N.htmlRef({ docId: x.d.id, d: x.d, fav: (E.fuentes.favoritos || []).find(f => f.id === x.d.id), a: x.a, num: x.a.num })}</div>`).join('')}</div>`;
+  }
+
   function textoFaltantes(r) {
     const arts = r.encontrados.map(u => formatear(u.d, u.a, 12000).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]')).join('\n\n');
     const ausentes = r.noEnApp.concat(r.sinHallar);
@@ -604,6 +675,7 @@ Reglas:
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center">
           <button class="btn primario" data-ia="preguntar">${icono.buscar} Preguntar</button>
           <button class="btn" data-ia="claude" title="Análisis más profundo con Claude (usa tu clave de API)">Análisis con Claude</button>
+          <a class="btn" href="${esc(LS.get('enlaceAsesor', '') || 'https://claude.ai/projects')}" target="_blank" rel="noopener" title="Abre tu proyecto «Asesor Normativa CP» en Claude (usa el conector con tu normativa vigente)">Asesor en Claude ↗</a>
           <button class="btn" data-ia="llevar" title="Copia la pregunta con los artículos vigentes y abre Claude para pegarla">Llevar a Claude</button>
           <button class="btn" data-ia="solo-base">Solo ver la base legal</button>
           <button class="btn peq" data-ia="config" style="margin-left:auto">${clave ? 'Clave de API configurada ✓' : 'Configurar clave de API'}</button>
@@ -613,6 +685,13 @@ Reglas:
       </section>
       <div id="config-ia"></div>
       <div id="respuesta"></div>
+      <section class="tarjeta" style="padding:18px;margin-top:16px">
+        <h2 style="margin:0 0 4px;font-size:17px">Verificar una respuesta de Claude</h2>
+        <p style="margin:0 0 10px;font-size:14px;color:var(--texto-2)">Pega aquí la respuesta del <b>Asesor en Claude</b>: la app muestra el texto vigente de cada artículo citado y te avisa si alguno no existe. <button class="btn peq" data-ia="asesor-enlace" style="margin-left:4px">${LS.get('enlaceAsesor', '') ? 'Cambiar enlace del Asesor' : 'Guardar enlace del Asesor'}</button></p>
+        <textarea id="verificar" rows="4" placeholder="Pega la respuesta completa de Claude…"></textarea>
+        <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn primario" data-ia="verificar">Verificar citas</button><button class="btn peq" data-ia="pegar-verificar">Pegar del portapapeles</button></div>
+        <div id="verificar-res"></div>
+      </section>
       ${historial.length ? `<h2 class="seccion">Consultas anteriores</h2><div class="tarjeta lista">${historial.map((h, i) => `<button class="fila" data-hist="${i}" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--borde)"><div class="grow"><div class="t">${esc(h.pregunta)}</div><div class="s">${esc(N.fechaCorta(h.fecha))}</div></div></button>`).join('')}</div>` : ''}
       </div><aside id="uso-ia" class="tarjeta uso-ia" hidden></aside></div>`;
     cargarUso();
@@ -790,6 +869,24 @@ Reglas:
         ${res.encontrados.length ? '<div style="margin-top:10px"><button class="btn peq" data-ia="recopiar-falt">Copiar otra vez</button></div>' : ''}</div>`;
       if (caja) caja._t = t;
       return;
+    }
+    if (acc === 'verificar') {
+      const txt = (document.getElementById('verificar') || {}).value || '';
+      if (txt.trim().length < 10) { aviso('Pega primero la respuesta de Claude.'); return; }
+      pintarVerificacion(citasDeRespuesta(txt));
+      return;
+    }
+    if (acc === 'ir-verif') { const el = document.getElementById('verif-' + b.dataset.i); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
+    if (acc === 'pegar-verificar') {
+      try { const t = await navigator.clipboard.readText(); document.getElementById('verificar').value = t; if (t.trim()) pintarVerificacion(citasDeRespuesta(t)); } catch { aviso('Mantén presionado el recuadro y elige «Pegar».'); }
+      return;
+    }
+    if (acc === 'asesor-enlace') {
+      const v = prompt('Pega el enlace de tu proyecto «Asesor Normativa CP» (ábrelo en claude.ai y copia la dirección; empieza con https://claude.ai/project/):', LS.get('enlaceAsesor', ''));
+      if (v === null) return;
+      const u = v.trim();
+      if (u && !/^https:\/\/claude\.ai\//.test(u)) { aviso('El enlace debe empezar con https://claude.ai/'); return; }
+      LS.set('enlaceAsesor', u); aviso(u ? 'Enlace guardado' : 'Enlace borrado'); vista(document.getElementById('pregunta').value); return;
     }
     if (acc === 'recopiar-falt') { const c = document.getElementById('faltantes-res'); if (c && c._t) aviso(copiarTexto(c._t) ? 'Copiado: pégalo en la misma conversación' : 'No se pudo copiar'); return; }
     if (acc === 'recopiar') { const t = document.getElementById('respuesta')._paraClaude; if (t) aviso(copiarTexto(t) ? 'Copiado: pégalo en Claude' : 'No se pudo copiar'); return; }
