@@ -24,7 +24,8 @@
     'procedimiento aplicar caso casos forma manera tiene tienen hace hacer segun ley articulo articulos norma normas').split(' '));
   const SINONIMOS = {
     cronograma: ['plazo', 'programa'], multa: ['multas', 'sancion'], multas: ['multa'], incumplimiento: ['incumpla', 'retardo', 'mora'],
-    fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia'], necesidad: ['necesidades', 'estudios'],
+    fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia', 'especificaciones'], necesidad: ['necesidades', 'estudios'],
+    especificacion: ['estudios', 'disenos', 'planos'], obra: ['obras', 'rubros', 'precios', 'unitarios'], licitacion: ['pliegos'],
     terminacion: ['terminar'], complementario: ['complementarios'], garantia: ['garantias'], anticipo: ['anticipos'],
   };
   const raiz = w => w.length > 5 ? w.replace(/(es|s)$/, '') : w;
@@ -232,11 +233,11 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
     alEstado('Buscando los artículos pertinentes…');
     // Variedad de fuentes: como mucho 3 unidades por documento (evita que una sola norma acapare el contexto).
     const porDoc = {};
-    const usados = buscarLocal(pregunta, 'todos', 30).filter(u => (porDoc[u.d.id] = (porDoc[u.d.id] || 0) + 1) <= 3).slice(0, 8);
+    const usados = buscarLocal(pregunta, 'todos', 40).filter(u => (porDoc[u.d.id] = (porDoc[u.d.id] || 0) + 1) <= 4).slice(0, 10);
     let contexto = '';
     for (const u of usados) {
-      const bloque = formatear(u.d, u.a, 3200).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
-      if ((contexto + bloque).length > 28000) break;
+      const bloque = formatear(u.d, u.a, 2600).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
+      if ((contexto + bloque).length > 28000) continue;
       contexto += (contexto ? '\n\n' : '') + bloque;
     }
     alEstado('Analizando con la IA gratuita…');
@@ -264,17 +265,20 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
           const j = JSON.parse(dato);
           if (j.ncp_uso) { pintarUso(j.ncp_uso); continue; }
           const trozo = typeof j.response === 'string' ? j.response : (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || '';
-          if (trozo) { texto += trozo; alTexto(texto); }
+          if (trozo) { texto += trozo; alTexto(normalizarCitas(texto)); }
         } catch { }
       }
     }
     if (!texto.trim()) { const err = new Error('la IA gratuita no devolvió texto'); err.gratis = true; throw err; }
+    texto = normalizarCitas(texto);
     const dudosas = citasSinRespaldo(texto, usados);
     if (dudosas.length) texto += `\n\n_Atención: ${dudosas.join(', ')} ${dudosas.length > 1 ? 'no estaban' : 'no estaba'} entre los artículos entregados a la IA. Verifica esa cita o usa el análisis con Claude._`;
     return { texto, usados, modelo };
   }
 
   // Citas que la IA mencionó pero que no estaban en los artículos que se le entregaron.
+  const normalizarCitas = t => t.replace(/\[([A-ZÁÉÍÓÚ]{2,10})\]\s*((?:Art(?:ículo|\.)\s*)?[0-9]{1,3}(?:-[0-9]{2})?(?:\.[0-9]+)?)/g, '[$1 $2]');
+
   function citasSinRespaldo(texto, usados) {
     const ok = new Set(usados.map(u => (u.d.sigla || '').toUpperCase() + '|' + normLen(u.a.num).replace(/^art\.?\s*/, '').trim()));
     const siglas = new Set([...E.docs.values()].map(d => (d.sigla || '').toUpperCase()).filter(Boolean));
