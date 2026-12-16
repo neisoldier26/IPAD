@@ -141,7 +141,7 @@ async function api(req, env, ctx, url) {
     if (!s) return json({ estado: 'sin-sesion' });
     if (s.revocado) return json({ estado: s.eq ? s.eq.estado : 'desconocido' });
     const cfg = await configGitHub(env);
-    return json({ estado: 'autorizado', admin: !!s.eq.admin, nombre: s.eq.nombre, equipo: s.eq.equipo, id: s.eq.id, repositorioConectado: !!(cfg && cfg.token) });
+    return json({ estado: 'autorizado', admin: !!s.eq.admin, ia: puedeIA(s.eq), nombre: s.eq.nombre, equipo: s.eq.equipo, id: s.eq.id, repositorioConectado: !!(cfg && cfg.token) });
   }
 
   if (ruta === 'reto' && req.method === 'POST') {
@@ -249,6 +249,7 @@ async function api(req, env, ctx, url) {
   if (ruta === 'ia/uso') {
     const s = await sesion(req, env);
     if (!s || s.revocado) return json({ error: 'Acceso no autorizado' }, 401);
+    if (!puedeIA(s.eq)) return json({ permitido: false });
     return json(await usoIA(env));
   }
 
@@ -263,7 +264,9 @@ async function api(req, env, ctx, url) {
       const equipos = (await Promise.all(claves.map(k => env.ACCESO.get(k.name)))).filter(Boolean).map(v => { const e = JSON.parse(v); delete e.jwk; return e; });
       const cfg = await configGitHub(env);
       const recup = await env.ACCESO.get('config:recuperacion-fecha');
-      return json({ equipos: equipos.sort((a, b) => (b.creado || 0) - (a.creado || 0)), yo: s.eq.id, repositorioConectado: !!(cfg && cfg.token), repositorioDesde: cfg && cfg.guardado, recuperacionDesde: recup ? +recup : null });
+      const usoPer = (await leerUso(env)).p;
+      for (const e of equipos) { e.ia = puedeIA(e); e.iaConsultas = (usoPer.equipos && usoPer.equipos[e.id]) || 0; }
+      return json({ equipos: equipos.sort((a, b) => (b.creado || 0) - (a.creado || 0)), yo: s.eq.id, iaPeriodo: { desde: usoPer.desde || clavesUso().periodo }, repositorioConectado: !!(cfg && cfg.token), repositorioDesde: cfg && cfg.guardado, recuperacionDesde: recup ? +recup : null });
     }
     if (accion === 'decidir' && req.method === 'POST') {
       const eq = await equipo(env, cuerpo.id);
@@ -273,6 +276,7 @@ async function api(req, env, ctx, url) {
       const estados = { autorizar: 'autorizado', rechazar: 'rechazado', revocar: 'revocado' };
       if (estados[cuerpo.accion]) { eq.estado = estados[cuerpo.accion]; eq.decidido = ahora(); }
       if (cuerpo.accion === 'admin') eq.admin = !!cuerpo.valor;
+      if (cuerpo.accion === 'ia') eq.ia = !!cuerpo.valor;
       if (cuerpo.nombre !== undefined) eq.nombre = String(cuerpo.nombre).slice(0, 80);
       if (cuerpo.nota !== undefined) eq.nota = String(cuerpo.nota).slice(0, 200);
       await guardarEquipo(env, eq);
@@ -355,7 +359,10 @@ function resumenUso({ k, d, p }) {
 
 async function usoIA(env) { return resumenUso(await leerUso(env)); }
 
-async function registrarUso(env, modelo, entrada, salida) {
+// La IA gratuita la usan solo los administradores y los equipos a los que el administrador se la habilitó.
+function puedeIA(eq) { return !!(eq && (eq.admin || eq.ia)); }
+
+async function registrarUso(env, modelo, entrada, salida, eqId) {
   const t = TARIFAS_IA[modelo] || TARIFAS_IA[MODELOS_IA[0]];
   const neuronas = entrada / 1e6 * t[0] + salida / 1e6 * t[1];
   const u = await leerUso(env);
@@ -363,6 +370,7 @@ async function registrarUso(env, modelo, entrada, salida) {
   u.d.consultas++; u.d.neuronas += neuronas;
   const extraDespues = Math.max(0, u.d.neuronas - IA_GRATIS_DIA);
   u.p.consultas++; u.p.neuronas += neuronas; u.p.extra += extraDespues - extraAntes;
+  if (eqId) { u.p.equipos = u.p.equipos || {}; u.p.equipos[eqId] = (u.p.equipos[eqId] || 0) + 1; }
   try {
     await env.ACCESO.put('ia:dia:' + u.k.dia, JSON.stringify(u.d), { expirationTtl: 40 * 86400 });
     await env.ACCESO.put('ia:per:' + u.k.periodo, JSON.stringify(u.p), { expirationTtl: 400 * 86400 });
@@ -373,6 +381,7 @@ async function registrarUso(env, modelo, entrada, salida) {
 async function consultaIA(req, env, ctx, cuerpo) {
   const s = await sesion(req, env);
   if (!s || s.revocado) return json({ error: 'Acceso no autorizado' }, 401);
+  if (!puedeIA(s.eq)) return json({ error: 'El administrador no ha habilitado la IA gratuita en este equipo.', sinPermiso: true }, 403);
   if (!env.AI) return json({ error: 'El motor de IA gratuito no está configurado en el servidor.' }, 503);
   const pregunta = String(cuerpo.pregunta || '').trim().slice(0, 1500);
   const contexto = String(cuerpo.contexto || '').slice(0, 30000);
@@ -416,7 +425,7 @@ async function consultaIA(req, env, ctx, cuerpo) {
           }
           const entrada = uso ? uso.prompt_tokens : Math.ceil(largoEntrada / 3.5);
           const salida = uso && uso.completion_tokens ? uso.completion_tokens : Math.ceil(chars / 3.5);
-          const resumen = await registrarUso(env, modelo, entrada, salida);
+          const resumen = await registrarUso(env, modelo, entrada, salida, s.eq.id);
           await w.write(cod.encode('data: ' + JSON.stringify({ ncp_uso: resumen }) + '\n\ndata: [DONE]\n\n'));
         } catch (e) { }
         try { await w.close(); } catch { }

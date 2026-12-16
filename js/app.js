@@ -1563,7 +1563,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 26 (16-dic-2026)';
+  const VERSION_APP = 'Versión 27 (16-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1619,6 +1619,7 @@
         <p style="margin:14px 0 0;color:var(--texto-2);font-size:14px"><b>Varios administradores:</b> en «Equipos autorizados» toca <i>Hacer administrador</i> en tu iPhone o computador; así, si pierdes uno, desde el otro le quitas el acceso al perdido. Si el equipo perdido tenía tu permiso de GitHub, anúlalo también en <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub → tokens</a> y, si quieres seguir editando, crea uno nuevo y pégalo en Biblioteca → Compartir en todos tus equipos.</p>
       </div>
       ${grupo('Equipos autorizados', equipos.filter(e => e.estado === 'autorizado'), 'Ninguno.')}
+      <p style="margin:8px 2px 0;color:var(--texto-2);font-size:14px"><b>IA gratuita:</b> solo la usan los administradores y los equipos a los que toques <i>Permitir IA</i>. Los demás pueden abrir la app, buscar y usar “Solo ver la base legal” o el análisis con Claude con su propia clave, sin consumir tu cupo.</p>
       ${equipos.some(e => ['rechazado', 'revocado'].includes(e.estado)) ? grupo('Rechazados o retirados', equipos.filter(e => ['rechazado', 'revocado'].includes(e.estado)), '') : ''}`;
   }
 
@@ -1627,16 +1628,22 @@
     const etq = { pendiente: 'alerta', autorizado: 'ok', rechazado: 'pend', revocado: 'pend' }[e.estado];
     const lugar = [e.ciudad, e.pais].filter(Boolean).join(', ');
     const b = (accion, texto, clase = '') => `<button class="btn peq ${clase}" data-accion="acc-decidir" data-id="${esc(e.id)}" data-op="${accion}">${texto}</button>`;
+    const iaTxt = e.estado === 'autorizado' ? (e.admin ? '<span class="etiqueta ok">IA gratuita</span>' : e.ia ? '<span class="etiqueta ok">IA gratuita</span>' : '<span class="etiqueta pend">sin IA</span>') : '';
     return `<div class="fila"><div class="grow">
-        <div class="t">${esc(e.nombre)} ${e.admin ? '<span class="etiqueta ok">administrador</span>' : ''} ${yo ? '<span class="etiqueta pend">este equipo</span>' : ''} <span class="etiqueta ${etq}">${esc(e.estado)}</span></div>
+        <div class="t">${esc(e.nombre)} ${e.admin ? '<span class="etiqueta ok">administrador</span>' : ''} ${yo ? '<span class="etiqueta pend">este equipo</span>' : ''} <span class="etiqueta ${etq}">${esc(e.estado)}</span> ${iaTxt}</div>
         ${e.nota ? `<div class="s" style="color:var(--texto)">${esc(e.nota)}</div>` : ''}
-        <div class="s">${esc(e.equipo || navegadorDe(e.ua))}${lugar ? ' · ' + esc(lugar) : ''} · solicitó ${fechaHora(e.creado)}${e.ultimoUso ? ' · último uso ' + fechaHora(e.ultimoUso) : ''}</div>
+        <div class="s">${esc(e.equipo || navegadorDe(e.ua))}${lugar ? ' · ' + esc(lugar) : ''} · solicitó ${fechaHora(e.creado)}${e.ultimoUso ? ' · último uso ' + fechaHora(e.ultimoUso) : ''}${e.ia ? ' · ' + (e.iaConsultas || 0) + (e.iaConsultas === 1 ? ' consulta' : ' consultas') + ' de IA este período' : ''}</div>
       </div>
       <div class="acc-botones">${yo ? '' : e.estado === 'pendiente' ? b('autorizar', 'Autorizar', 'primario') + b('rechazar', 'Rechazar')
-        : e.estado === 'autorizado' ? (e.admin ? b('quitar-admin', 'Quitar administrador') : b('hacer-admin', 'Hacer administrador')) + b('revocar', 'Quitar acceso') : b('autorizar', 'Autorizar') + b('eliminar', 'Borrar')}</div></div>`;
+        : e.estado === 'autorizado' ? (e.admin ? '' : e.ia ? b('quitar-ia', 'Quitar IA') : b('dar-ia', 'Permitir IA', 'primario')) + (e.admin ? b('quitar-admin', 'Quitar administrador') : b('hacer-admin', 'Hacer administrador')) + b('revocar', 'Quitar acceso') : b('autorizar', 'Autorizar') + b('eliminar', 'Borrar')}</div></div>`;
   }
 
   async function decidirAcceso(id, op) {
+    if (op === 'dar-ia' || op === 'quitar-ia') {
+      try { await llamarPortero('admin/decidir', { id, accion: 'ia', valor: op === 'dar-ia' }); aviso(op === 'dar-ia' ? 'Ese equipo ya puede usar la IA gratuita.' : 'Ese equipo ya no puede usar la IA gratuita.'); }
+      catch (err) { aviso('No se pudo: ' + err.message, 6000); }
+      return vistaAccesos();
+    }
     if (op === 'hacer-admin' || op === 'quitar-admin') {
       if (op === 'hacer-admin' && !confirm('¿Hacer administrador a este equipo? Podrá autorizar y quitar accesos, igual que tú. Hazlo solo con equipos tuyos.')) return;
       try { await llamarPortero('admin/decidir', { id, accion: 'admin', valor: op === 'hacer-admin' }); aviso(op === 'hacer-admin' ? 'Ahora ese equipo también es administrador.' : 'Ese equipo ya no es administrador.'); }
