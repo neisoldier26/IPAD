@@ -11,7 +11,7 @@ Reglas obligatorias:
 2. Flujo: temas_relacionados (artículos verificados a mano) → buscar_normativa (varias búsquedas con sinónimos y por cada norma pertinente) → leer_articulos (texto completo de cada artículo que vayas a citar y de los que estos remitan).
 3. Cita cada afirmación como [SIGLA Art. N] y copia cifras, plazos y términos literalmente.
 4. Si algo no aparece tras buscarlo, dilo («no consta en la normativa de la app») y no lo completes con suposiciones. Marca como «a verificar» cualquier dato práctico (funcionamiento del Portal, resoluciones del SERCOP no incluidas).
-5. En la base legal, enlaza cada artículo citado con su «Ver en la app» (formato [SIGLA Art. N](enlace)) para que el usuario lo verifique en su aplicación.
+5. OBLIGATORIO: escribe CADA cita como enlace markdown, copiando la «Cita con enlace» que entrega la herramienta, p. ej. [LOSNCP Art. 109](https://…). Nunca la dejes como texto plano entre corchetes: el usuario verifica tocando el enlace, que abre el artículo en su aplicación.
 6. Los pronunciamientos de la PGE anteriores a octubre de 2025 pueden referirse a textos derogados: adviértelo; prevalece la norma vigente.`;
 
 const VACIAS = new Set(('a al ante bajo cabe con contra de del desde durante en entre hacia hasta mediante para por segun sin sobre tras ' +
@@ -109,9 +109,10 @@ const etiqueta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n} (${d.version})` : `${d
 const cabDoc = d => `${d.sigla ? d.sigla + ' — ' : ''}${d.titulo}${d.version ? ' (versión/última reforma: ' + d.version + ')' : ''}`;
 let BASE = '';
 const enlaceApp = (d, a) => BASE && a.i ? `${BASE}/#/doc/${encodeURIComponent(d.id)}/${encodeURIComponent(a.i)}` : '';
+const citaCorta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n}` : `${d.sigla || d.id} ${a.n}`;
 function textoCompleto(d, a, max = 12000) {
   const x = a.x.length > max ? a.x.slice(0, max) + '\n[… texto recortado; pide de nuevo este artículo si necesitas el resto]' : a.x;
-  return `### [${etiqueta(d, a)}]${a.t ? ' — ' + a.t : ''}\n${d.tipo === 'pge' ? d.titulo + ' · ' + d.instrumento : cabDoc(d)}${a.g ? '\nUbicación: ' + a.g : ''}${enlaceApp(d, a) ? '\nVer en la app: ' + enlaceApp(d, a) : ''}\n\n${x}`;
+  return `### [${etiqueta(d, a)}]${a.t ? ' — ' + a.t : ''}\n${d.tipo === 'pge' ? d.titulo + ' · ' + d.instrumento : cabDoc(d)}${a.g ? '\nUbicación: ' + a.g : ''}${enlaceApp(d, a) ? '\nCita con enlace (cópiala tal cual en tu respuesta): [' + citaCorta(d, a) + '](' + enlaceApp(d, a) + ')' : ''}\n\n${x}`;
 }
 function fragmento(a, terms, largo = 700) {
   const t = a.x.replace(/\s+/g, ' ');
@@ -211,7 +212,7 @@ async function ejecutar(nombre, args, leer) {
     }
     if (!out.length) return `Sin resultados para «${args.consulta}»${args.norma ? ' en ' + args.norma : ''}. Prueba con sinónimos o términos más generales.`;
     return `Resultados para «${args.consulta}»${args.norma ? ' en ' + args.norma : ''} (fragmentos; lee el texto completo con leer_articulos antes de citar):\n\n`
-      + out.map(({ u }) => `- [${etiqueta(u.d, u.a)}]${u.a.t ? ' ' + u.a.t : ''}${u.d.tipo === 'pge' ? '' : ' · ' + u.d.titulo}${enlaceApp(u.d, u.a) ? '\n  Ver en la app: ' + enlaceApp(u.d, u.a) : ''}\n  ${fragmento(u.a, terms)}`).join('\n');
+      + out.map(({ u }) => `- [${etiqueta(u.d, u.a)}]${u.a.t ? ' ' + u.a.t : ''}${u.d.tipo === 'pge' ? '' : ' · ' + u.d.titulo}${enlaceApp(u.d, u.a) ? '\n  Cita con enlace: [' + citaCorta(u.d, u.a) + '](' + enlaceApp(u.d, u.a) + ')' : ''}\n  ${fragmento(u.a, terms)}`).join('\n');
   }
   if (nombre === 'leer_articulos') {
     const ds = docsDe(C, args.norma);
