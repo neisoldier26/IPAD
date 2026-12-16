@@ -53,7 +53,7 @@
     return indice._datos;
   }
 
-  function buscarLocal(consulta, docId, limite = 8) {
+  function buscarLocal(consulta, docId, limite = 8, conPuntaje = false) {
     const { unidades, df, total } = indice();
     let terms = palabras(consulta).map(raiz);
     terms = [...new Set(terms.concat(terms.flatMap(t => (SINONIMOS[t] || []).map(raiz))))];
@@ -74,7 +74,81 @@
       p *= (0.5 + distintos / terms.length) / Math.sqrt(1 + u.largo / 400);
       res.push({ u, p });
     }
-    return res.sort((a, b) => b.p - a.p).slice(0, limite).map(r => r.u);
+    res.sort((a, b) => b.p - a.p);
+    return conPuntaje ? res.slice(0, limite) : res.slice(0, limite).map(r => r.u);
+  }
+
+  // ------------------------------------------------------------ temas de los módulos (artículos verificados a mano)
+  function indiceTemas() {
+    const mods = (E.fuentes && E.fuentes.modulos) || [];
+    const firma = mods.map(m => m.id + (m.bloques || []).length).join('|');
+    if (indiceTemas._f === firma) return indiceTemas._d;
+    const temas = [], df = new Map();
+    for (const m of mods) for (const b of m.bloques || []) for (const t of b.temas || []) {
+      const tit = palabras(t.titulo + ' ' + (b.titulo || '')).map(raiz);
+      const cuerpo = palabras([t.resumen || '', t.guia ? (t.guia.titulo || '') + ' ' + (t.guia.items || []).map(x => x.t + ' ' + x.d).join(' ') : ''].join(' ')).map(raiz);
+      const tf = new Map();
+      for (const w of tit) tf.set(w, (tf.get(w) || 0) + 3);
+      for (const w of cuerpo) tf.set(w, (tf.get(w) || 0) + 1);
+      for (const w of tf.keys()) df.set(w, (df.get(w) || 0) + 1);
+      temas.push({ m, b, t, tf, largo: tit.length * 3 + cuerpo.length });
+    }
+    indiceTemas._f = firma;
+    indiceTemas._d = { temas, df };
+    return indiceTemas._d;
+  }
+
+  function temasRelacionados(pregunta, max = 3) {
+    const { temas, df } = indiceTemas();
+    if (!temas.length) return [];
+    let terms = palabras(pregunta).map(raiz);
+    terms = [...new Set(terms.concat(terms.flatMap(t => (SINONIMOS[t] || []).map(raiz))))];
+    if (!terms.length) return [];
+    const res = [];
+    for (const x of temas) {
+      let p = 0, n = 0;
+      for (const t of terms) {
+        let f = x.tf.get(t) || 0;
+        if (!f) for (const [k, v] of x.tf) { if (k.length > 4 && t.length > 4 && (k.startsWith(t) || t.startsWith(k))) f += v; }
+        if (!f) continue;
+        n++;
+        p += Math.log(1 + temas.length / (df.get(t) || 1)) * (1 + Math.log(f));
+      }
+      if (n < 2) continue;
+      p *= (0.5 + n / terms.length) / Math.sqrt(1 + x.largo / 600);
+      res.push({ x, p });
+    }
+    res.sort((a, b) => b.p - a.p);
+    if (!res.length) return [];
+    const corte = res[0].p * 0.55;
+    return res.filter(r => r.p >= corte).slice(0, max).map(r => r.x);
+  }
+
+  // Artículos de los temas relacionados primero (verificados), luego los de la búsqueda por palabras.
+  function articulosPara(pregunta, { maxTemas = 3, maxDeTemas = 14, total = 18, porNorma = 6, porPGE = 3 } = {}) {
+    const temas = temasRelacionados(pregunta, maxTemas);
+    const vistos = new Set(), lista = [];
+    const agregar = u => { const k = u.d.id + '::' + u.a.id; if (vistos.has(k)) return false; vistos.add(k); lista.push(u); return true; };
+    let deTemas = 0;
+    for (const x of temas) for (const ref of x.t.refs || []) {
+      if (deTemas >= maxDeTemas) break;
+      const r = N.resolverRef ? N.resolverRef(ref) : null;
+      if (r && r.d && r.a && agregar({ d: r.d, a: r.a, tema: true })) deTemas++;
+    }
+    const cuenta = {};
+    const grupo = u => u.d.id.startsWith('pge-') ? 'pge' : u.d.id;
+    for (const u of lista) { const g = grupo(u); cuenta[g] = (cuenta[g] || 0) + 1; }
+    // De la búsqueda por palabras solo entran coincidencias fuertes (≥ 30 % de la mejor), para no rellenar con ruido.
+    const hallados = buscarLocal(pregunta, 'todos', 80, true);
+    const minimo = hallados.length ? hallados[0].p * 0.4 : 0;
+    for (const { u, p } of hallados) {
+      if (lista.length >= total || p < minimo) break;
+      if (/pre[aá]mbulo|considerando/i.test(u.a.num + ' ' + (u.a.titulo || ''))) continue;
+      const g = grupo(u);
+      if ((cuenta[g] || 0) >= (g === 'pge' ? porPGE : porNorma)) continue;
+      if (agregar(u)) cuenta[g] = (cuenta[g] || 0) + 1;
+    }
+    return { temas, usados: lista };
   }
 
   function leerArticulo(docId, numero) {
@@ -119,7 +193,9 @@ Pasos numerados, cada uno con su cita.
 ## Base legal
 Lista de los artículos usados, con una línea sobre qué establece cada uno.
 ## Observaciones
-Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o reformas que deban verificarse.`;
+Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o reformas que deban verificarse.
+## Artículos que faltaron
+Normas o artículos que harían falta para una respuesta completa y que no pudiste leer con las herramientas (o «Ninguno»). El usuario no es abogado: si su pregunta parte de una premisa equivocada, díselo.`;
 
   const HERRAMIENTAS = () => {
     const ids = ['todos', ...[...E.docs.keys()]];
@@ -184,7 +260,7 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
 
   async function preguntar(pregunta, alTexto, alEstado) {
     const usados = new Map();
-    const iniciales = buscarLocal(pregunta, 'todos', 12);
+    const iniciales = articulosPara(pregunta, { maxTemas: 3, maxDeTemas: 10, total: 16, porNorma: 6, porPGE: 2 }).usados;
     iniciales.forEach(u => usados.set(u.d.id + '::' + u.a.id, u));
     const catalogo = [...E.docs.values()].map(d => `- ${d.id}: ${d.sigla ? d.sigla + ' · ' : ''}${d.titulo}${d.version ? ' (última reforma ' + d.version + ')' : ''}, ${(d.articulos || []).length} unidades`).join('\n');
     const faltan = E.fuentes.favoritos.filter(f => f.modo === 'importar' && !E.docs.has(f.id)).map(f => f.sigla);
@@ -232,12 +308,8 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
   // ------------------------------------------------------------ IA gratuita (Workers AI en el servidor de la app)
   async function preguntarGratis(pregunta, alTexto, alEstado) {
     alEstado('Buscando los artículos pertinentes…');
-    // Variedad de fuentes: como mucho 3 unidades por documento (evita que una sola norma acapare el contexto).
-    const porDoc = {};
-    // Los pronunciamientos de la PGE son documentos separados: se cuentan como una sola fuente (máx. 2).
-    const grupoDe = u => u.d.id.startsWith('pge-') ? 'pge' : u.d.id;
-    const tope = g => g === 'pge' ? 2 : 4;
-    const usados = buscarLocal(pregunta, 'todos', 60).filter(u => { const g = grupoDe(u); return (porDoc[g] = (porDoc[g] || 0) + 1) <= tope(g); }).slice(0, 10);
+    // Primero los artículos de los temas de la guía relacionados; luego la búsqueda (la PGE cuenta como una sola fuente).
+    const { usados } = articulosPara(pregunta, { maxTemas: 2, maxDeTemas: 5, total: 10, porNorma: 4, porPGE: 2 });
     let contexto = '';
     for (const u of usados) {
       const bloque = formatear(u.d, u.a, 2600).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
@@ -299,13 +371,11 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
 
   // ------------------------------------------------------------ llevar la consulta a Claude (suscripción)
   function textoParaClaude(pregunta) {
-    const porDoc = {};
-    const grupo = u => u.d.id.startsWith('pge-') ? 'pge' : u.d.id;
-    const usados = buscarLocal(pregunta, 'todos', 80).filter(u => { const g = grupo(u); return (porDoc[g] = (porDoc[g] || 0) + 1) <= (g === 'pge' ? 3 : 6); }).slice(0, 18);
+    const { temas, usados } = articulosPara(pregunta, { maxTemas: 3, maxDeTemas: 14, total: 22, porNorma: 7, porPGE: 3 });
     let arts = '';
     for (const u of usados) {
       const b = formatear(u.d, u.a, 9000).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]');
-      if ((arts + b).length > 90000) continue;
+      if ((arts + b).length > 110000) continue;
       arts += (arts ? '\n\n' : '') + b;
     }
     const normas = [...new Set(usados.map(u => u.d))].map(d => `- ${d.sigla ? d.sigla + ': ' : ''}${d.titulo}${d.version ? ' (última reforma: ' + d.version + ')' : ''}`).join('\n');
@@ -316,9 +386,14 @@ Te entrego abajo los artículos VIGENTES que encontró mi aplicación de normati
 - Cita cada afirmación como [SIGLA Art. N] y copia plazos, porcentajes y responsables tal como están en el texto.
 - Si un pronunciamiento de la Procuraduría (PGE) es anterior a la reforma de 2025, adviértelo; prevalece el texto vigente.
 - Distingue los casos (bienes, servicios, obras; reclamo o denuncia, etc.) y responde de forma práctica: qué puedo hacer, qué no, pasos, plazos y riesgos de control.
+- No soy abogado: si mi pregunta parte de una premisa equivocada o falta un dato que cambie la respuesta, dímelo.
 
-Formato: ## Respuesta (directa) · ## Procedimiento (pasos con cita) · ## Base legal (artículo y qué establece) · ## Observaciones y riesgos.
-
+Formato: ## Respuesta (directa) · ## Procedimiento (pasos con cita) · ## Base legal (artículo y qué establece) · ## Observaciones y riesgos · ## Artículos que faltaron.
+En «Artículos que faltaron» lista, con su número, las normas o artículos que necesitarías revisar para una respuesta completa y que NO están en el texto entregado (o escribe «Ninguno»). Así podré volver a consultarte con ellos.
+${temas.length ? `
+TEMAS DE LA GUÍA DE MI APP RELACIONADOS (resúmenes preparados con la norma vigente; contrástalos con los artículos):
+${temas.map(x => `- ${x.m.corto || x.m.titulo} › ${x.t.titulo}: ${(x.t.resumen || '').slice(0, 700)}`).join('\n')}
+` : ''}
 NORMAS DE DONDE SALEN LOS ARTÍCULOS:
 ${normas || '(no se encontraron artículos; responde indicando la norma vigente que corresponda)'}
 
@@ -347,11 +422,13 @@ MI PREGUNTA: ${pregunta}`;
     if (pregunta.length < 8) { aviso('Escribe tu pregunta con un poco más de detalle.'); return; }
     if (!E.docs.size) { aviso('No hay textos cargados todavía.'); return; }
     const t = textoParaClaude(pregunta);
+    const r0 = document.getElementById('respuesta');
+    if (r0) r0._temas = temasRelacionados(pregunta, 3);
     const ok = copiarTexto(t);
     window.open('https://claude.ai/new', '_blank', 'noopener');
-    const r = document.getElementById('respuesta');
+    const r = r0;
     if (r) r.innerHTML = `<div class="info-caja" style="margin-top:16px">${ok ? '<b>Copiado.</b> Se abrió Claude: toca el cuadro de mensaje, <b>mantén presionado → Pegar</b> y envía.' : 'No se pudo copiar automáticamente. Usa el botón de abajo y luego pega en Claude.'}
-      Se copiaron tu pregunta, las instrucciones y ${t.split('\n### ').length - 1} artículos vigentes (${Math.round(t.length / 1000)} mil caracteres).
+      Se copiaron tu pregunta, las instrucciones y ${t.split('\n### ').length - 1} artículos vigentes (${Math.round(t.length / 1000)} mil caracteres)${r && r._temas && r._temas.length ? `, incluidos los ${r._temas.length === 1 ? 'del tema' : 'de los temas'} de la guía: ${r._temas.map(x => '«' + esc(x.t.titulo) + '»').join(', ')}` : ''}. Al final de su respuesta, Claude te dirá si le faltó algún artículo.
       <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn peq" data-ia="recopiar">Copiar otra vez</button><a class="btn peq" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div></div>`;
     if (r) r._paraClaude = t;
   }
