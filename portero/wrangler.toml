@@ -11,3 +11,7 @@ RAMA = "main"
 [[kv_namespaces]]
 binding = "ACCESO"
 id = "0f53955561f448348719cf49be7d2f99"
+
+# Motor de IA gratuito para "Consulta legal" (cupo diario incluido en Cloudflare).
+[ai]
+binding = "AI"
