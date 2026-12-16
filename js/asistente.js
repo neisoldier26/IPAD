@@ -392,7 +392,7 @@ Reglas:
           <button class="btn" data-ia="solo-base">Solo ver la base legal</button>
           <button class="btn peq" data-ia="config" style="margin-left:auto">${clave ? 'Clave de API configurada ✓' : 'Configurar clave de API'}</button>
         </div>
-        <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)"><b>Preguntar</b> usa la IA gratuita de la app (consultas sencillas: ubicar la norma, plazos, pasos). Para casos complejos o normas en conflicto usa <b>Análisis con Claude</b>.</p>
+        <p style="margin:10px 0 0;font-size:13px;color:var(--texto-2)">${E.acceso && !E.acceso.ia ? 'La IA gratuita no está habilitada en este equipo: “Preguntar” te muestra los artículos relacionados. ' : ''}<b>Preguntar</b> usa la IA gratuita de la app (consultas sencillas: ubicar la norma, plazos, pasos). Para casos complejos o normas en conflicto usa <b>Análisis con Claude</b>.</p>
         <div class="chips" style="margin-top:14px">${EJEMPLOS.map(e => `<button class="chip" data-ejemplo="${esc(e)}">${esc(e)}</button>`).join('')}</div>
       </section>
       <div id="config-ia"></div>
@@ -410,7 +410,9 @@ Reglas:
     try {
       const r = await fetch('/_acceso/ia/uso', { cache: 'no-store', credentials: 'same-origin' });
       if (!r.ok) return;
-      pintarUso(await r.json());
+      const u = await r.json();
+      if (u.permitido === false) return;
+      pintarUso(u);
     } catch { }
   }
   function pintarUso(u) {
@@ -503,6 +505,12 @@ Reglas:
       return;
     }
     const gratis = modo !== 'claude';
+    if (gratis && E.acceso && !E.acceso.ia) {
+      const usados = buscarLocal(pregunta, 'todos', 15);
+      document.getElementById('respuesta').innerHTML = `<div class="info-caja" style="margin-top:16px">La IA gratuita no está habilitada en este equipo (la autoriza el administrador). Puedes usar “Análisis con Claude” con tu propia clave. Estos son los artículos relacionados:</div>` +
+        (pintarBase(usados, 'Artículos relacionados con tu pregunta') || '<div class="vacio">No se encontraron artículos relacionados.</div>');
+      return;
+    }
     const botones = [...document.querySelectorAll('[data-ia="preguntar"],[data-ia="claude"]')];
     botones.forEach(b => { b.disabled = true; });
     mostrarRespuesta(pregunta, '', [], true);
@@ -518,6 +526,7 @@ Reglas:
       const st = e && e.status;
       const msg = e && e.gratis ? (
           st === 401 ? 'Tu sesión expiró. Recarga la página para volver a entrar.'
+          : st === 403 ? 'La IA gratuita no está habilitada en este equipo (la autoriza el administrador). Puedes usar “Análisis con Claude” con tu propia clave.'
           : st === 404 || st === 405 ? 'La IA gratuita solo funciona en la dirección principal de la app.'
           : !navigator.onLine ? 'Sin conexión a internet. Puedes usar “Solo ver la base legal”, que funciona sin conexión.'
           : 'La IA gratuita no pudo responder (' + ((e && e.message) || e) + '). Inténtalo de nuevo o usa “Análisis con Claude”.')
