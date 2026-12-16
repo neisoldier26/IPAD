@@ -262,6 +262,7 @@ Solo si aplica: plazos, documentos a emitir, riesgos de control, vigencia o refo
         if (!dato || dato === '[DONE]') continue;
         try {
           const j = JSON.parse(dato);
+          if (j.ncp_uso) { pintarUso(j.ncp_uso); continue; }
           const trozo = typeof j.response === 'string' ? j.response : (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) || '';
           if (trozo) { texto += trozo; alTexto(texto); }
         } catch { }
@@ -381,6 +382,7 @@ Reglas:
       <div class="encabezado"><div><h1>Consulta legal</h1>
         <p>Pregunta en tus palabras. La respuesta se fundamenta en la LOSNCP, el Reglamento, las NCI, los módulos de procedimientos de contratación, administración de contratos, discapacidad, vivienda y catastro y planificación urbana y los documentos cargados, citando cada artículo.</p></div>
         <span class="firma">by Hernando Mendoza</span></div>
+      <div class="cq-grid"><div class="cq-main">
       ${faltan.length ? `<div class="info-caja">Para respuestas completas importa ${faltan.map(f => `<a href="#/doc/${f.id}">${esc(f.sigla)}</a>`).join(' y ')}. Por ahora solo se consultarán los textos cargados.</div>` : ''}
       <section class="tarjeta" style="padding:18px">
         <textarea id="pregunta" rows="3" placeholder="Ej.: ¿Cuál es el procedimiento para aplicar multas por incumplimiento del cronograma?">${esc(q || '')}</textarea>
@@ -395,7 +397,50 @@ Reglas:
       </section>
       <div id="config-ia"></div>
       <div id="respuesta"></div>
-      ${historial.length ? `<h2 class="seccion">Consultas anteriores</h2><div class="tarjeta lista">${historial.map((h, i) => `<button class="fila" data-hist="${i}" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--borde)"><div class="grow"><div class="t">${esc(h.pregunta)}</div><div class="s">${esc(N.fechaCorta(h.fecha))}</div></div></button>`).join('')}</div>` : ''}`;
+      ${historial.length ? `<h2 class="seccion">Consultas anteriores</h2><div class="tarjeta lista">${historial.map((h, i) => `<button class="fila" data-hist="${i}" style="border:none;background:none;width:100%;text-align:left;cursor:pointer;border-bottom:1px solid var(--borde)"><div class="grow"><div class="t">${esc(h.pregunta)}</div><div class="s">${esc(N.fechaCorta(h.fecha))}</div></div></button>`).join('')}</div>` : ''}
+      </div><aside id="uso-ia" class="tarjeta uso-ia" hidden></aside></div>`;
+    cargarUso();
+  }
+
+  // ------------------------------------------------------------ consumo de la IA gratuita
+  const usd = (n, dec = 2) => '$' + Number(n || 0).toFixed(dec).replace('.', ',');
+  const miles = n => Math.round(n || 0).toLocaleString('es-EC');
+  const fechaCortaUso = f => { const [y, m, d] = f.split('-'); return `${+d} ${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m - 1]}`; };
+  async function cargarUso() {
+    try {
+      const r = await fetch('/_acceso/ia/uso', { cache: 'no-store', credentials: 'same-origin' });
+      if (!r.ok) return;
+      pintarUso(await r.json());
+    } catch { }
+  }
+  function pintarUso(u) {
+    const a = document.getElementById('uso-ia');
+    if (!a || !u || !u.hoy) return;
+    const pct = Math.min(100, u.hoy.neuronas / u.gratisDia * 100);
+    const pasado = u.hoy.neuronas >= u.gratisDia;
+    a.hidden = false;
+    a.innerHTML = `<h2>Consumo de la IA gratuita</h2>
+      <div class="uso-bloque">
+        <div class="uso-fila"><span>Hoy</span><b>${miles(u.hoy.neuronas)} de ${miles(u.gratisDia)}</b></div>
+        <div class="uso-barra${pasado ? ' pasado' : pct > 75 ? ' alto' : ''}"><span style="width:${pct.toFixed(1)}%"></span></div>
+        <div class="uso-nota">neuronas usadas · ${u.hoy.consultas} ${u.hoy.consultas === 1 ? 'consulta' : 'consultas'}</div>
+        ${pasado
+          ? `<div class="uso-alerta">Ya usaste el cupo gratis de hoy. Cada consulta adicional cuesta ≈ ${usd(u.porConsulta.usd, 3)}.</div>`
+          : `<div class="uso-ok">Te quedan ≈ <b>${u.restantesHoy}</b> consultas gratis hoy.</div>`}
+        <div class="uso-nota">El cupo gratis se reinicia todos los días a las 19:00 (hora de Ecuador).</div>
+      </div>
+      <div class="uso-bloque">
+        <div class="uso-fila"><span>Pasado el cupo</span><b>≈ ${usd(u.porConsulta.usd, 3)} / consulta</b></div>
+        <div class="uso-nota">${usd(u.usdPor1000, 3)} por cada 1.000 neuronas · una consulta usa ≈ ${miles(u.porConsulta.neuronas)}</div>
+      </div>
+      <div class="uso-bloque">
+        <div class="uso-fila"><span>Período ${fechaCortaUso(u.periodo.desde)} – ${fechaCortaUso(u.periodo.hasta)}</span></div>
+        <div class="uso-fila"><span>Consultas</span><b>${miles(u.periodo.consultas)}</b></div>
+        <div class="uso-fila"><span>Extra a pagar (IA)</span><b>${usd(u.periodo.usdExtra)}</b></div>
+        <div class="uso-fila"><span>Plan Workers (fijo)</span><b>$5,00</b></div>
+        <div class="uso-fila total"><span>Total estimado</span><b>${usd(5 + u.periodo.usdExtra)}</b></div>
+      </div>
+      <p class="uso-pie">Valores estimados por la app, solo de esta página. El dato oficial está en Cloudflare → AI → Workers AI.</p>`;
   }
 
   function pintarConfig() {
