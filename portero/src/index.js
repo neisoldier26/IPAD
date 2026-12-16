@@ -14,6 +14,8 @@
  * Los archivos de la app se leen del repositorio de GitHub (siempre la última versión de la rama).
  */
 
+import { atenderMCP } from './mcp.js';
+
 const COOKIE = 'ncp_s';
 const SESION_SEG = 14 * 24 * 3600;
 const RETO_SEG = 300;
@@ -282,6 +284,20 @@ async function api(req, env, ctx, url) {
       await guardarEquipo(env, eq);
       return json({ ok: true, estado: eq.estado });
     }
+    if (accion === 'mcp' && req.method === 'POST') {
+      // Conector para Claude: la dirección secreta /mcp/<clave> da acceso de solo lectura a la normativa.
+      if (cuerpo.accion === 'crear') {
+        const clave = aleatorio(24);
+        await env.ACCESO.put('config:mcp', JSON.stringify({ clave, creado: ahora(), por: s.eq.id }));
+        MCP_CACHE = null;
+      } else if (cuerpo.accion === 'desactivar') {
+        await env.ACCESO.delete('config:mcp');
+        MCP_CACHE = null;
+      }
+      const v = await env.ACCESO.get('config:mcp');
+      const c = v ? JSON.parse(v) : null;
+      return json(c ? { activo: true, url: new URL(req.url).origin + '/mcp/' + c.clave, creado: c.creado } : { activo: false });
+    }
     if (accion === 'recuperacion' && req.method === 'POST') {
       const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
       const bytes = crypto.getRandomValues(new Uint8Array(16));
@@ -439,6 +455,26 @@ async function consultaIA(req, env, ctx, cuerpo) {
   return json({ error: 'El motor de IA gratuito no respondió: ' + ultimoError }, 502);
 }
 
+// ------------------------------------------------------------------ conector para Claude (MCP)
+let MCP_CACHE = null; // { clave, t }: evita leer el KV en cada llamada
+async function claveMCP(env) {
+  if (MCP_CACHE && Date.now() - MCP_CACHE.t < 60000) return MCP_CACHE.clave;
+  const v = await env.ACCESO.get('config:mcp');
+  MCP_CACHE = { clave: v ? JSON.parse(v).clave : '', t: Date.now() };
+  return MCP_CACHE.clave;
+}
+function igualSeguro(a, b) {
+  if (!a || !b || a.length !== b.length) return false;
+  let d = 0;
+  for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return d === 0;
+}
+async function conectorMCP(req, env, ctx, resto) {
+  const clave = resto.replace(/\/+$/, '');
+  if (!igualSeguro(clave, await claveMCP(env))) return new Response('No encontrado', { status: 404, headers: { 'cache-control': 'no-store' } });
+  return atenderMCP(req, ruta => archivoRepo(env, ruta, ctx));
+}
+
 // ------------------------------------------------------------------ página de acceso
 function paginaAcceso() {
   return new Response(PAGINA, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-robots-tag': 'noindex' } });
@@ -458,6 +494,7 @@ async function atender(req, env, ctx) {
     const p = url.pathname;
     if (p === '/_acceso' || p === '/_acceso/') return paginaAcceso();
     if (p.startsWith('/_acceso/')) return api(req, env, ctx, url);
+    if (p.startsWith('/mcp/')) return conectorMCP(req, env, ctx, p.slice(5));
     if (p === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n', { headers: { 'content-type': 'text/plain' } });
     if (!['GET', 'HEAD'].includes(req.method)) return new Response('Método no permitido', { status: 405 });
     const ruta = p === '/' ? 'index.html' : decodeURIComponent(p.slice(1));

@@ -1563,7 +1563,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 33 (16-dic-2026)';
+  const VERSION_APP = 'Versión 34 (16-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1618,9 +1618,45 @@
         <button class="btn ${info.recuperacionDesde ? '' : 'primario'}" data-accion="acc-codigo">${info.recuperacionDesde ? 'Crear código nuevo' : 'Crear código de recuperación'}</button>
         <p style="margin:14px 0 0;color:var(--texto-2);font-size:14px"><b>Varios administradores:</b> en «Equipos autorizados» toca <i>Hacer administrador</i> en tu iPhone o computador; así, si pierdes uno, desde el otro le quitas el acceso al perdido. Si el equipo perdido tenía tu permiso de GitHub, anúlalo también en <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">GitHub → tokens</a> y, si quieres seguir editando, crea uno nuevo y pégalo en Biblioteca → Compartir en todos tus equipos.</p>
       </div>
+      <h2 class="seccion">Conector para Claude</h2>
+      <div class="tarjeta" style="padding:16px 18px" id="mcp-caja"><div class="vacio" style="padding:8px">Cargando…</div></div>
       ${grupo('Equipos autorizados', equipos.filter(e => e.estado === 'autorizado'), 'Ninguno.')}
       <p style="margin:8px 2px 0;color:var(--texto-2);font-size:14px"><b>IA gratuita:</b> solo la usan los administradores y los equipos a los que toques <i>Permitir IA</i>. Los demás pueden abrir la app, buscar y usar “Solo ver la base legal” o el análisis con Claude con su propia clave, sin consumir tu cupo.</p>
       ${equipos.some(e => ['rechazado', 'revocado'].includes(e.estado)) ? grupo('Rechazados o retirados', equipos.filter(e => ['rechazado', 'revocado'].includes(e.estado)), '') : ''}`;
+    pintarMCP();
+  }
+
+  // Conector MCP: Claude consulta la normativa vigente de la app y nada más.
+  async function pintarMCP(op) {
+    const caja = document.getElementById('mcp-caja');
+    if (!caja) return;
+    let m = null, arch = null, instr = '';
+    try {
+      [m, arch, instr] = await Promise.all([
+        llamarPortero('admin/mcp', { accion: op || 'ver' }),
+        json('data/mcp/proyecto/indice.json').catch(() => null),
+        fetch('data/mcp/proyecto/instrucciones.txt', { cache: 'no-cache' }).then(r => r.ok ? r.text() : '').catch(() => ''),
+      ]);
+    } catch (e) { caja.innerHTML = `<div class="alerta-caja">No se pudo leer el estado del conector: ${esc(e.message)}</div>`; return; }
+    const pasos = `<ol class="pasos" style="margin:8px 0 0">
+        <li>En <b>claude.ai</b> (computador o navegador): <i>Configuración → Conectores → Agregar conector personalizado</i>. Nombre: <b>Normativa CP</b>. URL: la de arriba. Deja vacíos los campos de OAuth y toca <i>Agregar</i>. Queda disponible también en la app de Claude del iPad y del teléfono.</li>
+        <li>Crea un <b>Proyecto</b> (<i>Proyectos → Nuevo proyecto</i>, p. ej. «Asesor Normativa CP») y pega las <b>instrucciones</b> de abajo en <i>Instrucciones del proyecto</i>.</li>
+        <li>En cada chat del proyecto, en el botón de herramientas (☰ o +): activa <b>Normativa CP</b> y <b>desactiva «Búsqueda web»</b>. Así Claude solo puede leer tu normativa.</li>
+        <li>Opcional: sube a <i>Conocimiento del proyecto</i> los archivos de las normas que más usas (LOSNCP, RGLOSNCP, NCI…). No hace falta si usas el conector, que siempre tiene la versión del día.</li>
+      </ol>`;
+    caja.innerHTML = `
+      <p style="margin:0 0 10px">Con esta dirección secreta, Claude (con toda su inteligencia) puede buscar y leer <b>solo los textos vigentes de esta app</b>: no necesita internet ni versiones viejas. Solo lee: no puede cambiar nada.</p>
+      ${m.activo ? `<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><code style="font-size:14px;word-break:break-all">${esc(m.url)}</code><button class="btn peq" data-accion="acc-copiar" data-enlace="${esc(m.url)}">${icono.copiar} Copiar URL</button></div>
+        <p style="margin:6px 0 0;color:var(--texto-2);font-size:14px">Creada el ${esc(fechaHora(m.creado))} · Trátala como una contraseña: quien la tenga puede consultar tu normativa (no tus equipos ni tu IA).</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button class="btn peq" data-accion="acc-mcp" data-op="crear">Cambiar la dirección</button><button class="btn peq" data-accion="acc-mcp" data-op="desactivar">Desactivar el conector</button></div>`
+        : `<button class="btn primario" data-accion="acc-mcp" data-op="crear">Crear la dirección del conector</button>`}
+      <h3 style="margin:16px 0 4px;font-size:16px">Cómo usarlo</h3>${pasos}
+      ${instr ? `<h3 style="margin:16px 0 4px;font-size:16px">Instrucciones del proyecto</h3>
+        <textarea readonly rows="8" style="width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;box-sizing:border-box">${esc(instr)}</textarea>
+        <button class="btn peq" data-accion="acc-copiar" data-enlace="${esc(instr)}">${icono.copiar} Copiar instrucciones</button>` : ''}
+      ${arch && arch.archivos ? `<h3 style="margin:16px 0 4px;font-size:16px">Archivos de conocimiento (opcional)</h3>
+        <p style="margin:0 0 6px;color:var(--texto-2);font-size:14px">Texto vigente de cada norma, generado por la app. Se actualizan solos con cada actualización.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">${arch.archivos.map(a => `<a class="btn peq" href="data/mcp/proyecto/${encodeURIComponent(a.archivo)}" download>${esc(a.archivo.replace(/\.txt$/, ''))} <span style="color:var(--texto-2)">${Math.max(1, Math.round(a.bytes / 1024))} KB</span></a>`).join('')}</div>` : ''}`;
   }
 
   function filaAcceso(e) {
@@ -1713,6 +1749,12 @@
         b.remove();
       } catch (err) { aviso('No se pudo crear: ' + err.message, 6000); }
       return;
+    }
+    if (acc === 'acc-mcp') {
+      const op = b.dataset.op;
+      if (op === 'crear' && b.textContent.includes('Cambiar') && !confirm('¿Cambiar la dirección? La anterior dejará de funcionar y tendrás que actualizarla en Claude.')) return;
+      if (op === 'desactivar' && !confirm('¿Desactivar el conector? Claude dejará de poder consultar tu normativa.')) return;
+      return pintarMCP(op);
     }
     if (acc === 'acc-copiar') { try { await navigator.clipboard.writeText(b.dataset.enlace); aviso('Copiado'); } catch { aviso('No se pudo copiar'); } return; }
     if (acc === 'indice') { document.body.classList.toggle('indice-abierto'); return; }

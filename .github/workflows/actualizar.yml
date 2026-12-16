@@ -48,6 +48,16 @@ jobs:
           @${{ github.repository_owner }} — ábrela en la app (Biblioteca › documento) para marcarla como verificada o descartarla."
           gh api repos/${{ github.repository }}/issues -f title="$titulo" -f body="$cuerpo" >/dev/null && echo "Aviso creado."
 
+      - name: Preparar textos para el conector de Claude (solo si cambió la normativa)
+        timeout-minutes: 20
+        continue-on-error: true
+        run: |
+          firma=$(cat data/oficial.json data/fuentes.json data/novedades.json js/importador.js js/app.js scripts/corpus_mcp.js data/docs/*.json data/pge/*.json 2>/dev/null | sha256sum | cut -c1-40)
+          if [ -f data/mcp/firma.txt ] && [ "$(cat data/mcp/firma.txt)" = "$firma" ]; then echo "Textos del conector al día."; exit 0; fi
+          npm install --no-save --no-package-lock playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          node scripts/corpus_mcp.js && echo "$firma" > data/mcp/firma.txt
+
       - name: Actualizar temas de salud del asesor (MedlinePlus en español)
         timeout-minutes: 10
         continue-on-error: true

@@ -1,3 +1,4 @@
 __pycache__/
 *.pyc
 aviso-revision.md
+node_modules/
