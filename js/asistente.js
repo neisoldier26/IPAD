@@ -383,7 +383,8 @@ Normas o artículos que harían falta para una respuesta completa y que no pudis
     return `Actúa como asesor jurídico experto en contratación pública y normativa administrativa del Ecuador. Apoyo a un director de área técnica (unidad requirente, administración y fiscalización de contratos).
 
 Te entrego abajo los artículos VIGENTES que encontró mi aplicación de normativa (LOSNCP reformada integralmente en octubre de 2025 y su Reglamento General con las reformas del Decreto 461 de julio de 2026, además de las demás normas indicadas). Reglas:
-- Usa EXCLUSIVAMENTE los textos que te entrego. NO hagas búsquedas en internet ni uses textos de normas que recuerdes o encuentres en otras fuentes o versiones, aunque parezcan iguales: pueden estar desactualizados.
+- Usa EXCLUSIVAMENTE los textos que te entrego. NO hagas búsquedas en internet (tampoco para datos prácticos, guías, resoluciones o el funcionamiento del Portal) ni uses textos de normas que recuerdes o encuentres en otras fuentes o versiones, aunque parezcan iguales: pueden estar desactualizados. Si un dato práctico hace falta, indícalo como «a verificar» sin buscarlo.
+- No presentes como norma lo que es tu interpretación o recomendación práctica: márcalo como «recomendación» o «interpretación».
 - Si te falta un artículo, NO lo reconstruyas ni lo supongas. Responde con lo que tienes, marca como «provisional» la parte que depende de él y pídelo en «Artículos que faltaron». Yo te enviaré su texto vigente desde mi app.
 - Cita cada afirmación como [SIGLA Art. N] y copia plazos, porcentajes y responsables tal como están en el texto.
 - Si un pronunciamiento de la Procuraduría (PGE) es anterior a la reforma de 2025, adviértelo; prevalece el texto vigente.
@@ -416,12 +417,16 @@ MI PREGUNTA: ${pregunta}`;
     const agregar = (d, a) => { const k = d.id + '::' + a.id; if (!vistos.has(k)) { vistos.add(k); encontrados.push({ d, a }); } };
     for (let linea of texto.split(/\n+/)) {
       linea = linea.replace(/^[\s\-*•\d.)]+(?=[A-Za-zÁÉÍÓÚ])/, '').trim();
-      if (!linea || /^ningun[oa]\.?$/i.test(linea)) continue;
+      if (!linea || /^ningun[oa]\.?$/i.test(linea) || /:\s*$/.test(linea)) continue; // encabezados o frases introductorias
       const marcas = [...linea.matchAll(reSigla)];
       if (!marcas.length) { if (/[A-Za-z]{3}/.test(linea) && !/art[ií]culos que faltaron/i.test(linea)) noEnApp.push(linea.slice(0, 140)); continue; }
+      // «LOSNCP y RGLOSNCP: tema»: si una sigla no trae nada propio, usa el tema que sigue a la última sigla.
+      const ultima = marcas[marcas.length - 1];
+      const temaComun = linea.slice(ultima.index + ultima[1].length);
       marcas.forEach((m, i) => {
         const d = porSigla.get(m[1]);
-        const tramo = linea.slice(m.index + m[1].length, i + 1 < marcas.length ? marcas[i + 1].index : undefined);
+        let tramo = linea.slice(m.index + m[1].length, i + 1 < marcas.length ? marcas[i + 1].index : undefined);
+        if (!/\d/.test(tramo) && !palabras(tramo.replace(/\by\b/g, ' ')).length) tramo = temaComun;
         const nums = [];
         const esNCI = /^\d{3}-\d{2}/.test(((d.articulos || [])[5] || {}).num || '') || d.id === 'nci';
         if (esNCI) for (const x of tramo.matchAll(/\b(\d{3}-\d{2})\b/g)) nums.push(x[1]);
