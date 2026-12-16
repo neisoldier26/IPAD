@@ -26,6 +26,7 @@
     cronograma: ['plazo', 'programa'], multa: ['multas', 'sancion'], multas: ['multa'], incumplimiento: ['incumpla', 'retardo', 'mora'],
     fiscalizador: ['fiscalizacion'], administrador: ['administracion'], tdr: ['terminos', 'referencia', 'especificaciones'], necesidad: ['necesidades', 'estudios'],
     especificacion: ['estudios', 'disenos', 'planos'], licitacion: ['pliegos'], multar: ['multa', 'multas'], sancionar: ['multa', 'sancion'],
+    subir: ['publicar', 'portal', 'reportar', 'relevante'], plataforma: ['portal', 'herramientas'], soce: ['portal', 'herramientas'], publicar: ['portal', 'relevante'], reportar: ['portal', 'reportada'],
     denuncia: ['reclamo', 'reclamaciones', 'supervision'], reclamo: ['reclamaciones', 'denuncia', 'supervision'], adjudicar: ['adjudicacion'],
     terminacion: ['terminar'], complementario: ['complementarios'], garantia: ['garantias'], anticipo: ['anticipos'],
   };
@@ -382,14 +383,15 @@ Normas o artículos que harían falta para una respuesta completa y que no pudis
     return `Actúa como asesor jurídico experto en contratación pública y normativa administrativa del Ecuador. Apoyo a un director de área técnica (unidad requirente, administración y fiscalización de contratos).
 
 Te entrego abajo los artículos VIGENTES que encontró mi aplicación de normativa (LOSNCP reformada integralmente en octubre de 2025 y su Reglamento General con las reformas del Decreto 461 de julio de 2026, además de las demás normas indicadas). Reglas:
-- Basa tu respuesta en estos textos. Si necesitas otra norma, dilo y búscala indicando la fuente y su vigencia; no uses versiones anteriores a esas reformas ni numeración antigua de artículos.
+- Usa EXCLUSIVAMENTE los textos que te entrego. NO hagas búsquedas en internet ni uses textos de normas que recuerdes o encuentres en otras fuentes o versiones, aunque parezcan iguales: pueden estar desactualizados.
+- Si te falta un artículo, NO lo reconstruyas ni lo supongas. Responde con lo que tienes, marca como «provisional» la parte que depende de él y pídelo en «Artículos que faltaron». Yo te enviaré su texto vigente desde mi app.
 - Cita cada afirmación como [SIGLA Art. N] y copia plazos, porcentajes y responsables tal como están en el texto.
 - Si un pronunciamiento de la Procuraduría (PGE) es anterior a la reforma de 2025, adviértelo; prevalece el texto vigente.
 - Distingue los casos (bienes, servicios, obras; reclamo o denuncia, etc.) y responde de forma práctica: qué puedo hacer, qué no, pasos, plazos y riesgos de control.
 - No soy abogado: si mi pregunta parte de una premisa equivocada o falta un dato que cambie la respuesta, dímelo.
 
 Formato: ## Respuesta (directa) · ## Procedimiento (pasos con cita) · ## Base legal (artículo y qué establece) · ## Observaciones y riesgos · ## Artículos que faltaron.
-En «Artículos que faltaron» lista, con su número, las normas o artículos que necesitarías revisar para una respuesta completa y que NO están en el texto entregado (o escribe «Ninguno»). Así podré volver a consultarte con ellos.
+En «Artículos que faltaron» escribe una línea por norma con su sigla y números, por ejemplo «RGLOSNCP Arts. 17 y 22» o «LOSNCP Art. 21». Si no conoces el número, escribe la sigla y el tema, por ejemplo «RGLOSNCP: recepción de obras». Si no falta nada, escribe «Ninguno».
 ${temas.length ? `
 TEMAS DE LA GUÍA DE MI APP RELACIONADOS (resúmenes preparados con la norma vigente; contrástalos con los artículos):
 ${temas.map(x => `- ${x.m.corto || x.m.titulo} › ${x.t.titulo}: ${(x.t.resumen || '').slice(0, 700)}`).join('\n')}
@@ -402,6 +404,63 @@ ARTÍCULOS VIGENTES:
 ${arts || '(ninguno)'}
 
 MI PREGUNTA: ${pregunta}`;
+  }
+
+  // Lee la sección «Artículos que faltaron» y busca esos artículos en la app.
+  function articulosDesdeFaltantes(texto) {
+    const porSigla = new Map();
+    for (const d of E.docs.values()) if (d.sigla && d.sigla !== 'PGE' && !porSigla.has(d.sigla.toUpperCase())) porSigla.set(d.sigla.toUpperCase(), d);
+    const siglas = [...porSigla.keys()].sort((a, b) => b.length - a.length);
+    const reSigla = new RegExp('\\b(' + siglas.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
+    const encontrados = [], vistos = new Set(), noEnApp = [], sinHallar = [];
+    const agregar = (d, a) => { const k = d.id + '::' + a.id; if (!vistos.has(k)) { vistos.add(k); encontrados.push({ d, a }); } };
+    for (let linea of texto.split(/\n+/)) {
+      linea = linea.replace(/^[\s\-*•\d.)]+(?=[A-Za-zÁÉÍÓÚ])/, '').trim();
+      if (!linea || /^ningun[oa]\.?$/i.test(linea)) continue;
+      const marcas = [...linea.matchAll(reSigla)];
+      if (!marcas.length) { if (/[A-Za-z]{3}/.test(linea) && !/art[ií]culos que faltaron/i.test(linea)) noEnApp.push(linea.slice(0, 140)); continue; }
+      marcas.forEach((m, i) => {
+        const d = porSigla.get(m[1]);
+        const tramo = linea.slice(m.index + m[1].length, i + 1 < marcas.length ? marcas[i + 1].index : undefined);
+        const nums = [];
+        const esNCI = /^\d{3}-\d{2}/.test(((d.articulos || [])[5] || {}).num || '') || d.id === 'nci';
+        if (esNCI) for (const x of tramo.matchAll(/\b(\d{3}-\d{2})\b/g)) nums.push(x[1]);
+        else {
+          // Se ignoran números que no son artículos: decretos, resoluciones, registros oficiales, años, días.
+          const limpio = tramo.replace(/\([^)]*\)/g, ' ').replace(/\b(decreto|resoluci[oó]n|acuerdo|oficio|registro oficial|r\.?\s?o\.?|suplemento|no\.)\s*(ejecutivo\s*)?(n[oº°.]*\s*)?[\d\-]+/gi, ' ').replace(/\b(19|20)\d{2}\b/g, ' ').replace(/\b\d+\s*(d[ií]as|%|por ciento|usd|d[oó]lares)/gi, ' ');
+          for (const x of limpio.matchAll(/\b(\d{1,3})\s*(?:-|–|a(?:l)?)\s*(\d{1,3})\b/g)) {
+            const a = +x[1], b = +x[2];
+            if (b > a && b - a <= 12) for (let n = a; n <= b; n++) nums.push(String(n));
+          }
+          for (const x of limpio.replace(/\b\d{1,3}\s*(?:-|–|a(?:l)?)\s*\d{1,3}\b/g, ' ').matchAll(/\b(\d{1,3}(?:\.\d{1,2})?)\b/g)) nums.push(x[1]);
+        }
+        let alguno = false;
+        for (const n of nums) { const a = leerArticulo(d.id, n); if (a) { agregar(d, a); alguno = true; } else sinHallar.push(`${m[1]} ${n}`); }
+        // Si la línea describe un tema (o no trae números), se buscan también los artículos de ese tema.
+        const tema = tramo.replace(/\([^)]*\)/g, ' ').replace(/art(?:[ií]culos?|s?\.)\s*[\d\s,y\-–.]+/gi, ' ').replace(/[:;,.()]/g, ' ').trim();
+        const palabrasTema = palabras(tema).length;
+        if (!nums.length || palabrasTema >= 5) {
+          // «…sobre X y sobre Y» o «…sobre X, y el artículo sobre Y»: se busca cada tema por separado.
+          const subtemas = tema.split(/\s+y\s+(?:el\s+|los\s+|la\s+|las\s+)?(?:art[ií]culos?\s+)?sobre\s+|\s+y\s+(?:el|los)\s+art[ií]culos?\s+/i).filter(x => palabras(x).length >= 1);
+          for (const st of subtemas.length ? subtemas : [tema]) for (const u of buscarLocal(st, d.id, nums.length ? 2 : 3)) { agregar(u.d, u.a); alguno = true; }
+          if (!alguno) sinHallar.push(linea.slice(0, 100));
+        }
+      });
+    }
+    return { encontrados, noEnApp, sinHallar };
+  }
+
+  function textoFaltantes(r) {
+    const arts = r.encontrados.map(u => formatear(u.d, u.a, 12000).replace(' […texto recortado; pide el artículo con leer_articulo si lo necesitas completo]', ' […texto recortado]')).join('\n\n');
+    const ausentes = r.noEnApp.concat(r.sinHallar);
+    return `Te envío los artículos que pediste en «Artículos que faltaron», con el texto VIGENTE de mi app (LOSNCP reformada en 2025; Reglamento con el Decreto 461 de 2026).
+- Usa solo estos textos y los que te envié antes. Descarta cualquier texto normativo que hayas obtenido de otra fuente o de memoria.
+- Actualiza tu respuesta completa con el mismo formato y quita la marca «provisional» de lo que estos artículos resuelvan.${ausentes.length ? `
+- Estas normas o artículos NO están en mi app: ${ausentes.join('; ')}. No supongas su contenido; indica qué parte de la respuesta depende de ellos.` : ''}
+
+ARTÍCULOS VIGENTES:
+
+${arts || '(ninguno de los pedidos está en la app)'}`;
   }
 
   function copiarTexto(t) {
@@ -429,7 +488,14 @@ MI PREGUNTA: ${pregunta}`;
     const r = r0;
     if (r) r.innerHTML = `<div class="info-caja" style="margin-top:16px">${ok ? '<b>Copiado.</b> Se abrió Claude: toca el cuadro de mensaje, <b>mantén presionado → Pegar</b> y envía.' : 'No se pudo copiar automáticamente. Usa el botón de abajo y luego pega en Claude.'}
       Se copiaron tu pregunta, las instrucciones y ${t.split('\n### ').length - 1} artículos vigentes (${Math.round(t.length / 1000)} mil caracteres)${r && r._temas && r._temas.length ? `, incluidos los ${r._temas.length === 1 ? 'del tema' : 'de los temas'} de la guía: ${r._temas.map(x => '«' + esc(x.t.titulo) + '»').join(', ')}` : ''}. Al final de su respuesta, Claude te dirá si le faltó algún artículo.
-      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn peq" data-ia="recopiar">Copiar otra vez</button><a class="btn peq" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div></div>`;
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn peq" data-ia="recopiar">Copiar otra vez</button><a class="btn peq" href="https://claude.ai/new" target="_blank" rel="noopener">Abrir Claude</a></div></div>
+      <section class="tarjeta" style="padding:16px 18px;margin-top:12px">
+        <b>¿Claude pidió «Artículos que faltaron»?</b>
+        <p style="margin:6px 0 8px;color:var(--texto-2);font-size:14px">Copia esa sección de la respuesta de Claude y pégala aquí. La app buscará esos artículos con su texto vigente y los copiará para que los pegues <b>en la misma conversación</b>.</p>
+        <textarea id="faltantes" rows="4" placeholder="Ej.: RGLOSNCP Arts. 17 y 22&#10;LOSNCP Art. 21&#10;RGLOSNCP: recepción de obras"></textarea>
+        <div style="margin-top:10px"><button class="btn primario" data-ia="faltantes">Buscar y copiar los artículos</button></div>
+        <div id="faltantes-res"></div>
+      </section>`;
     if (r) r._paraClaude = t;
   }
 
@@ -705,6 +771,22 @@ Reglas:
     const acc = b.dataset.ia;
     if (acc === 'preguntar' || acc === 'solo-base' || acc === 'claude') return ejecutar(document.getElementById('pregunta').value, acc === 'solo-base' ? 'base' : acc === 'claude' ? 'claude' : 'gratis');
     if (acc === 'llevar') { llevarAClaude(document.getElementById('pregunta').value); return; }
+    if (acc === 'faltantes') {
+      const txt = (document.getElementById('faltantes') || {}).value || '';
+      if (txt.trim().length < 3) { aviso('Pega primero la sección «Artículos que faltaron».'); return; }
+      const res = articulosDesdeFaltantes(txt);
+      const t = textoFaltantes(res);
+      const ok = copiarTexto(t);
+      const caja = document.getElementById('faltantes-res');
+      const ausentes = res.noEnApp.concat(res.sinHallar);
+      if (caja) caja.innerHTML = `<div class="${res.encontrados.length ? 'info-caja' : 'alerta-caja'}" style="margin-top:12px">
+        ${res.encontrados.length ? `<b>${ok ? 'Copiado.' : 'Listo.'}</b> Pégalo en la misma conversación de Claude. Artículos encontrados (${res.encontrados.length}): ${res.encontrados.map(u => esc((u.d.sigla || u.d.id) + ' ' + u.a.num)).join(', ')}.` : 'No se encontró en la app ninguno de los artículos pedidos.'}
+        ${ausentes.length ? `<div style="margin-top:8px"><b>No están en la app</b> (se le pidió a Claude que no los suponga): ${ausentes.map(esc).join('; ')}.</div>` : ''}
+        ${res.encontrados.length ? '<div style="margin-top:10px"><button class="btn peq" data-ia="recopiar-falt">Copiar otra vez</button></div>' : ''}</div>`;
+      if (caja) caja._t = t;
+      return;
+    }
+    if (acc === 'recopiar-falt') { const c = document.getElementById('faltantes-res'); if (c && c._t) aviso(copiarTexto(c._t) ? 'Copiado: pégalo en la misma conversación' : 'No se pudo copiar'); return; }
     if (acc === 'recopiar') { const t = document.getElementById('respuesta')._paraClaude; if (t) aviso(copiarTexto(t) ? 'Copiado: pégalo en Claude' : 'No se pudo copiar'); return; }
     if (acc === 'config') { pintarConfig(); document.getElementById('config-ia').scrollIntoView({ block: 'start', behavior: 'smooth' }); return; }
     if (acc === 'guardar-clave') {
