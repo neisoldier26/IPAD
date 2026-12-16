@@ -528,3 +528,23 @@ a.cita:hover { outline: 1px solid var(--oro); }
   .poa-linea li { grid-template-columns: 1fr; }
   .poa-linea li .poa-refs { grid-column: 1; }
 }
+
+/* Consulta legal: panel de consumo de la IA gratuita */
+.cq-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.cq-main{min-width:0}
+.uso-ia{padding:16px 18px;order:-1}
+.uso-ia h2{margin:0 0 10px;font:600 17px var(--serif)}
+.uso-bloque{padding:10px 0;border-top:1px solid var(--borde)}
+.uso-bloque:first-of-type{border-top:none;padding-top:0}
+.uso-fila{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin:3px 0}
+.uso-fila span{color:var(--texto-2)}
+.uso-fila.total{margin-top:6px;padding-top:6px;border-top:1px dashed var(--borde)}
+.uso-barra{height:8px;border-radius:6px;background:var(--borde);overflow:hidden;margin:6px 0 4px}
+.uso-barra span{display:block;height:100%;background:#1f7a4d;border-radius:6px}
+.uso-barra.alto span{background:#c9973f}
+.uso-barra.pasado span{background:#b3261e}
+.uso-nota{font-size:12.5px;color:var(--texto-2);margin-top:2px}
+.uso-ok{font-size:14px;margin:6px 0 2px}
+.uso-alerta{font-size:13.5px;margin:6px 0 2px;padding:8px 10px;border-radius:8px;background:rgba(179,38,30,.08);color:#b3261e}
+.uso-pie{font-size:12px;color:var(--texto-2);margin:8px 0 0}
+@media (min-width:1280px){.cq-grid{grid-template-columns:minmax(0,1fr) 290px;align-items:start}.uso-ia{order:0;position:sticky;top:16px}}

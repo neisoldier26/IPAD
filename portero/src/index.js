@@ -245,7 +245,12 @@ async function api(req, env, ctx, url) {
   }
 
   // ---- administración
-  if (ruta === 'ia' && req.method === 'POST') return consultaIA(req, env, cuerpo);
+  if (ruta === 'ia' && req.method === 'POST') return consultaIA(req, env, ctx, cuerpo);
+  if (ruta === 'ia/uso') {
+    const s = await sesion(req, env);
+    if (!s || s.revocado) return json({ error: 'Acceso no autorizado' }, 401);
+    return json(await usoIA(env));
+  }
 
   if (ruta.startsWith('admin/')) {
     const s = await sesion(req, env);
@@ -311,7 +316,61 @@ Lista de los artículos usados con una línea sobre qué establece cada uno.
 ## Observaciones
 Solo si aplica: plazos, riesgos o aspectos que conviene verificar.`;
 
-async function consultaIA(req, env, cuerpo) {
+// Neuronas por millón de tokens (tarifas públicas de Workers AI) y precio por cada 1.000 neuronas.
+const TARIFAS_IA = {
+  '@cf/meta/llama-3.3-70b-instruct-fp8-fast': [26668, 204805],
+  '@cf/meta/llama-4-scout-17b-16e-instruct': [24545, 77273],
+  '@cf/mistralai/mistral-small-3.1-24b-instruct': [31876, 50488],
+};
+const IA_GRATIS_DIA = 10000;      // neuronas gratuitas por día (se reinicia a las 00:00 UTC)
+const IA_USD_1000 = 0.011;        // USD por cada 1.000 neuronas adicionales
+const IA_DIA_CORTE = 15;          // el período de facturación empieza el día 15
+
+function clavesUso(fecha = new Date()) {
+  const dia = fecha.toISOString().slice(0, 10);
+  const y = fecha.getUTCFullYear(), m = fecha.getUTCMonth();
+  const ini = fecha.getUTCDate() >= IA_DIA_CORTE ? new Date(Date.UTC(y, m, IA_DIA_CORTE)) : new Date(Date.UTC(y, m - 1, IA_DIA_CORTE));
+  const fin = new Date(Date.UTC(ini.getUTCFullYear(), ini.getUTCMonth() + 1, IA_DIA_CORTE));
+  return { dia, periodo: ini.toISOString().slice(0, 10), periodoFin: fin.toISOString().slice(0, 10) };
+}
+
+async function leerUso(env) {
+  const k = clavesUso();
+  let d = null, p = null;
+  try { d = JSON.parse(await env.ACCESO.get('ia:dia:' + k.dia) || 'null'); p = JSON.parse(await env.ACCESO.get('ia:per:' + k.periodo) || 'null'); } catch { }
+  return { k, d: d || { consultas: 0, neuronas: 0 }, p: p || { consultas: 0, neuronas: 0, extra: 0 } };
+}
+
+function resumenUso({ k, d, p }) {
+  const porConsulta = d.consultas ? d.neuronas / d.consultas : (p.consultas ? p.neuronas / p.consultas : 350);
+  return {
+    estimado: true,
+    gratisDia: IA_GRATIS_DIA, usdPor1000: IA_USD_1000,
+    hoy: { fecha: k.dia, consultas: d.consultas, neuronas: Math.round(d.neuronas), extra: Math.round(Math.max(0, d.neuronas - IA_GRATIS_DIA)) },
+    porConsulta: { neuronas: Math.round(porConsulta), usd: +(porConsulta / 1000 * IA_USD_1000).toFixed(4) },
+    restantesHoy: Math.max(0, Math.floor((IA_GRATIS_DIA - d.neuronas) / porConsulta)),
+    periodo: { desde: k.periodo, hasta: k.periodoFin, consultas: p.consultas, neuronas: Math.round(p.neuronas), extra: Math.round(p.extra), usdExtra: +(p.extra / 1000 * IA_USD_1000).toFixed(2) },
+  };
+}
+
+async function usoIA(env) { return resumenUso(await leerUso(env)); }
+
+async function registrarUso(env, modelo, entrada, salida) {
+  const t = TARIFAS_IA[modelo] || TARIFAS_IA[MODELOS_IA[0]];
+  const neuronas = entrada / 1e6 * t[0] + salida / 1e6 * t[1];
+  const u = await leerUso(env);
+  const extraAntes = Math.max(0, u.d.neuronas - IA_GRATIS_DIA);
+  u.d.consultas++; u.d.neuronas += neuronas;
+  const extraDespues = Math.max(0, u.d.neuronas - IA_GRATIS_DIA);
+  u.p.consultas++; u.p.neuronas += neuronas; u.p.extra += extraDespues - extraAntes;
+  try {
+    await env.ACCESO.put('ia:dia:' + u.k.dia, JSON.stringify(u.d), { expirationTtl: 40 * 86400 });
+    await env.ACCESO.put('ia:per:' + u.k.periodo, JSON.stringify(u.p), { expirationTtl: 400 * 86400 });
+  } catch { }
+  return resumenUso(u);
+}
+
+async function consultaIA(req, env, ctx, cuerpo) {
   const s = await sesion(req, env);
   if (!s || s.revocado) return json({ error: 'Acceso no autorizado' }, 401);
   if (!env.AI) return json({ error: 'El motor de IA gratuito no está configurado en el servidor.' }, 503);
@@ -326,7 +385,43 @@ async function consultaIA(req, env, cuerpo) {
   for (const modelo of MODELOS_IA) {
     try {
       const flujo = await env.AI.run(modelo, { messages: mensajes, stream: true, max_tokens: 1800, temperature: 0.2 });
-      return new Response(flujo, { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store', 'x-modelo': modelo } });
+      // Se reenvía la respuesta tal cual y, al final, se agrega un evento con el consumo (estimado).
+      const { readable, writable } = new TransformStream();
+      const largoEntrada = SISTEMA_IA.length + mensajes[1].content.length;
+      ctx.waitUntil((async () => {
+        const w = writable.getWriter();
+        const lector = flujo.getReader();
+        const dec = new TextDecoder(), cod = new TextEncoder();
+        let buf = '', chars = 0, uso = null;
+        try {
+          for (;;) {
+            const { value, done } = await lector.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let i, pasar = '';
+            while ((i = buf.indexOf('\n')) >= 0) {
+              const linea = buf.slice(0, i + 1); buf = buf.slice(i + 1);
+              const t = linea.trim();
+              if (t === 'data: [DONE]') continue; // se envía al final, tras el consumo
+              pasar += linea;
+              if (!t.startsWith('data:')) continue;
+              try {
+                const j = JSON.parse(t.slice(5).trim());
+                if (typeof j.response === 'string') chars += j.response.length;
+                else if (j.choices && j.choices[0] && j.choices[0].delta && j.choices[0].delta.content) chars += j.choices[0].delta.content.length;
+                if (j.usage && j.usage.prompt_tokens) uso = j.usage;
+              } catch { }
+            }
+            if (pasar) await w.write(cod.encode(pasar));
+          }
+          const entrada = uso ? uso.prompt_tokens : Math.ceil(largoEntrada / 3.5);
+          const salida = uso && uso.completion_tokens ? uso.completion_tokens : Math.ceil(chars / 3.5);
+          const resumen = await registrarUso(env, modelo, entrada, salida);
+          await w.write(cod.encode('data: ' + JSON.stringify({ ncp_uso: resumen }) + '\n\ndata: [DONE]\n\n'));
+        } catch (e) { }
+        try { await w.close(); } catch { }
+      })());
+      return new Response(readable, { headers: { 'content-type': 'text/event-stream; charset=utf-8', 'cache-control': 'no-store', 'x-modelo': modelo } });
     } catch (e) { ultimoError = (e && e.message) || String(e); }
   }
   return json({ error: 'El motor de IA gratuito no respondió: ' + ultimoError }, 502);
