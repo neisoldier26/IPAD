@@ -1,6 +1,25 @@
 {
  "items": [
   {
+   "id": "c20b1c0ab9",
+   "partes": [
+    {
+     "acuerdo": "ACUERDO No. 062-CG-2026",
+     "descripcion": "Mejoras efectuadas a los sistemas de información de control como: “aplicativo informático cgePrisma”, cuyo fin se orienta a optimizar y mejorar la práctica de la auditoría gubernamental efectuada por la Contraloría General del Estado.",
+     "tipo": "Lineamientos",
+     "anio": "2026",
+     "vigencia": [
+      "Vigente desde su suscripción el 15/diciembre/2026",
+      "Sin perjuicio de su publicación en el Registro Oficial."
+     ]
+    }
+   ],
+   "enlaces": [
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=1008&tipo=nor"
+   ],
+   "contratacion": false
+  },
+  {
    "id": "61c294a34d",
    "partes": [
     {
@@ -1719,7 +1738,7 @@
      "anio": "2026",
      "vigencia": [
       "Vigente desde su suscripción el 10/diciembre/2026",
-      "Sin perjuicio de su publicación en el Registro Oficial."
+      "Publicado en Segundo Suplemento del R.O. 428 de 14/diciembre/2026"
      ]
     }
    ],
