@@ -309,6 +309,9 @@ Reglas obligatorias:
 - Cita cada afirmación con la sigla y el número exactamente como aparecen en el encabezado de cada artículo, entre corchetes, por ejemplo [LOSNCP Art. 81] o [NCI 402-02].
 - Nunca cites un artículo que no esté en los textos recibidos ni inventes plazos, montos o requisitos.
 - Si los artículos no bastan para responder, dilo claramente y sugiere qué norma revisar o que use el análisis con Claude.
+- Copia cifras, plazos (días término o calendario), porcentajes y responsables exactamente como están en el texto. No agregues mínimos, máximos ni condiciones que el texto no diga.
+- Si el texto distingue casos (por ejemplo bienes, servicios u obras), usa el que corresponde a la pregunta.
+- Prioriza la Ley y el Reglamento vigentes. Si usas un pronunciamiento de la Procuraduría (PGE), indica su fecha y advierte que, si es anterior a la reforma de la LOSNCP de octubre de 2025, prevalece el texto vigente.
 - Escribe en español claro y práctico.
 Formato (Markdown sencillo):
 ## Respuesta
