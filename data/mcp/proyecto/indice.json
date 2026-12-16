@@ -1,0 +1,100 @@
+{
+ "archivos": [
+  {
+   "archivo": "COA.txt",
+   "bytes": 254856
+  },
+  {
+   "archivo": "COOTAD.txt",
+   "bytes": 659916
+  },
+  {
+   "archivo": "COPFP.txt",
+   "bytes": 278801
+  },
+  {
+   "archivo": "CRE.txt",
+   "bytes": 424244
+  },
+  {
+   "archivo": "CT.txt",
+   "bytes": 508503
+  },
+  {
+   "archivo": "INCVIS.txt",
+   "bytes": 36035
+  },
+  {
+   "archivo": "LOEP.txt",
+   "bytes": 118298
+  },
+  {
+   "archivo": "LOOTUGS.txt",
+   "bytes": 234240
+  },
+  {
+   "archivo": "LOPD.txt",
+   "bytes": 158390
+  },
+  {
+   "archivo": "LOSEP.txt",
+   "bytes": 267896
+  },
+  {
+   "archivo": "LOSNCP.txt",
+   "bytes": 231469
+  },
+  {
+   "archivo": "LOVIS.txt",
+   "bytes": 74308
+  },
+  {
+   "archivo": "LRDL.txt",
+   "bytes": 25712
+  },
+  {
+   "archivo": "MDT.txt",
+   "bytes": 25932
+  },
+  {
+   "archivo": "MINVIS.txt",
+   "bytes": 116256
+  },
+  {
+   "archivo": "NCI.txt",
+   "bytes": 268172
+  },
+  {
+   "archivo": "NECAU.txt",
+   "bytes": 88878
+  },
+  {
+   "archivo": "PGE_pronunciamientos.txt",
+   "bytes": 670501
+  },
+  {
+   "archivo": "RCOPFP.txt",
+   "bytes": 404284
+  },
+  {
+   "archivo": "RGLOSNCP.txt",
+   "bytes": 736351
+  },
+  {
+   "archivo": "RLOOTUGS.txt",
+   "bytes": 120523
+  },
+  {
+   "archivo": "RVIS.txt",
+   "bytes": 38336
+  },
+  {
+   "archivo": "SCC.txt",
+   "bytes": 237780
+  },
+  {
+   "archivo": "SUBVIS.txt",
+   "bytes": 318660
+  }
+ ]
+}
