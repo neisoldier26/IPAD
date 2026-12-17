@@ -2,7 +2,7 @@
 // Herramienta de línea de comandos del módulo «Normas nuevas» (usa el mismo núcleo que la app).
 //
 //   node scripts/normas_cli.js analizar <archivo.txt|.docx|.pdf>
-//   node scripts/normas_cli.js agregar  <archivo> --sigla RLOEP --titulo "Reglamento…" --tipo reglamento \
+//   node scripts/normas_cli.js agregar  <archivo> --sigla RLPRUEBA --titulo "Reglamento…" --tipo reglamento \
 //        [--emisor "…"] [--ro "…"] [--fecha 2024-03-05] [--estado vigente|derogada] [--fuente https://…]
 //   node scripts/normas_cli.js publicar <norma-xxx.json descargado desde la app>
 //

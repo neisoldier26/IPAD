@@ -169,7 +169,7 @@
   const ISO = /^\d{4}-\d{2}-\d{2}$/;
   function validarMeta(m) {
     const e = [];
-    if (!m.sigla || !/^[A-Za-zÁÉÍÓÚÑ0-9][A-Za-zÁÉÍÓÚÑ0-9.\-\/ ]{1,29}$/.test(m.sigla.trim())) e.push('La sigla es obligatoria (2 a 30 letras, números, puntos o guiones). Ej.: RLOEP, R.E-SERCOP-2026-0008.');
+    if (!m.sigla || !/^[A-Za-zÁÉÍÓÚÑ0-9][A-Za-zÁÉÍÓÚÑ0-9.\-\/ ]{1,29}$/.test(m.sigla.trim())) e.push('La sigla es obligatoria (2 a 30 letras, números, puntos o guiones). Ej.: CC, R.E-SERCOP-2026-0008.');
     if (!m.titulo || m.titulo.trim().length < 5) e.push('Escribe el título completo de la norma.');
     if (!TIPOS.includes(m.tipo)) e.push('Elige el tipo de norma.');
     if (m.ultimaReforma && !ISO.test(m.ultimaReforma)) e.push('La fecha de última reforma debe tener el formato AAAA-MM-DD.');
