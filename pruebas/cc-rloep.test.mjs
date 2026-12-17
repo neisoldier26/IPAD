@@ -157,12 +157,18 @@ test('temas_relacionados: empresas públicas ↔ LOSNCP (régimen especial, giro
   for (const ref of ['LOEP Art. 9', 'COPFP Art. 112', 'RCOPFP Art. 72']) assert.ok(b2.includes(ref), ref);
 });
 
-test('LOEP: el conector avisa que hay reformas posteriores a 2020 por cargar', async () => {
+test('LOEP: sin alerta general; las reformas de 2025 se avisan en los Arts. 17 y 34', async () => {
   const leer = repo();
   const lista = await h(leer, 'listar_normas', {});
-  assert.match(lista, /^- LOEP: .*2020-01-10 .*PENDIENTE DE ACTUALIZAR: .*Disposición Reformatoria Segunda/m);
-  const art = await h(leer, 'leer_articulos', { norma: 'LOEP', articulos: ['34'] });
-  assert.match(art, /ATENCIÓN: el texto de la app no incluye reformas posteriores/);
+  assert.match(lista, /^- LOEP: Ley Orgánica de Empresas Públicas — versión\/última reforma 2020-01-10 \(84 unidades\)$/m);
+  assert.doesNotMatch(lista, /PENDIENTE DE ACTUALIZAR/);
+  const art = await h(leer, 'leer_articulos', { norma: 'LOEP', articulos: ['34', '17', '1'] });
+  const [a34, a17, a1] = art.split('\n---\n');
+  assert.match(a34, /ATENCIÓN — Reformado · numeral 7 \(Prohibiciones\).*7\. PROHIBICIONES\.- Las autoridades nominadoras/s);
+  assert.match(a17, /ATENCIÓN — Reformado · Ley Orgánica Reformatoria de derechos laborales.*cuatro por ciento del talento humano/s);
+  assert.doesNotMatch(a1, /ATENCIÓN/);
+  const f = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/fuentes.json'), 'utf8')).favoritos.find(x => x.id === 'loep');
+  assert.equal(f.ultimaReforma, undefined, 'sin alerta roja en la portada');
 });
 
 // ---------------------------------------------------------------- las 24 normas no cambian

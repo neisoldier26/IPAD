@@ -51,6 +51,8 @@ async function corpus(leer) {
   for (const f of fuentes.favoritos || []) {
     const d = porId.get(f.id);
     if (d && f.ultimaReforma && (!d.version || d.version < f.ultimaReforma)) d.aviso = f.ultimaReformaTexto || ('Tiene reformas posteriores (' + f.ultimaReforma + ')');
+    // Notas de reforma por artículo (fuentes.json: notas), las mismas que muestra el lector de la app.
+    if (d && f.notas) for (const a of d.articulos) if (f.notas[a.i]) a.nota = f.notas[a.i];
   }
   const unidades = [], df = new Map();
   for (const d of lista) for (const a of d.articulos) {
@@ -157,7 +159,7 @@ const enlaceApp = (d, a) => BASE && a.i ? `${BASE}/#/doc/${encodeURIComponent(d.
 const citaCorta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n}` : `${d.sigla || d.id} ${a.n}`;
 function textoCompleto(d, a, max = 12000) {
   const x = a.x.length > max ? a.x.slice(0, max) + '\n[… texto recortado; pide de nuevo este artículo si necesitas el resto]' : a.x;
-  return `### [${etiqueta(d, a)}]${a.t ? ' — ' + a.t : ''}\n${d.tipo === 'pge' ? d.titulo + ' · ' + d.instrumento : cabDoc(d)}${a.g ? '\nUbicación: ' + a.g : ''}${enlaceApp(d, a) ? '\nCita con enlace (cópiala tal cual en tu respuesta): [' + citaCorta(d, a) + '](' + enlaceApp(d, a) + ')' : ''}\n\n${x}`;
+  return `### [${etiqueta(d, a)}]${a.t ? ' — ' + a.t : ''}\n${d.tipo === 'pge' ? d.titulo + ' · ' + d.instrumento : cabDoc(d)}${a.g ? '\nUbicación: ' + a.g : ''}${enlaceApp(d, a) ? '\nCita con enlace (cópiala tal cual en tu respuesta): [' + citaCorta(d, a) + '](' + enlaceApp(d, a) + ')' : ''}${a.nota ? '\nATENCIÓN — ' + a.nota.titulo + '. ' + a.nota.texto + ' Cita el texto vigente de la nota, no el de abajo, en la parte reformada.' : ''}\n\n${x}`;
 }
 function fragmento(a, terms, largo = 700) {
   const t = a.x.replace(/\s+/g, ' ');
