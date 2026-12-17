@@ -30,7 +30,7 @@ Cada norma se guarda en `data/normas/<id>.json` y queda registrada en `data/norm
    - **Unir ↓**: para un corte mal hecho;
    - **✕**: eliminar.
 
-   Los innumerados quedan como `Art. 5 innumerado 1`, y los bis o decimales se conservan (por ejemplo, `Art. 5.1`).
+   Los innumerados quedan como `Art. 5 innumerado 1`. Los bis, decimales y con letra se conservan (por ejemplo, `Art. 5.1` o `Art. 233 A`). En normas sin epígrafes, como el Código Civil, no se inventan títulos. Las citas partidas al final de una línea («…según el / Art. 386.») no se cortan como artículos nuevos.
 4. **Metadatos.** Completa estos campos:
    - sigla;
    - título;
@@ -38,6 +38,7 @@ Cada norma se guarda en `data/normas/<id>.json` y queda registrada en `data/norm
    - emisor;
    - Registro Oficial;
    - fecha de la última reforma;
+   - sigla propia: el reglamento de una ley lleva una sigla distinta de la ley (por ejemplo, `RLOEP` y `LOEP`), o la app no deja publicarlo;
    - estado (vigente o derogada);
    - enlace a la fuente.
 5. Pulsa **Publicar norma**.

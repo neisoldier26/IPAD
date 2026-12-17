@@ -403,7 +403,7 @@
     if (!num) return { docId, d, fav, a: null };
     if (!d) return { docId, d, fav, a: null, num };
     const buscado = /^\d/.test(num) ? 'Art. ' + num : num;
-    const a = (d.articulos || []).find(x => x.num === buscado) || (d.articulos || []).find(x => x.num === num) || (d.articulos || []).find(x => norm(x.num) === norm(buscado));
+    const a = (d.articulos || []).find(x => x.num === buscado) || (d.articulos || []).find(x => x.num === num) || (d.articulos || []).find(x => norm(x.num) === norm(buscado)) || (d.articulos || []).find(x => x.id === num);
     return { docId, d, fav, a, num };
   }
 
@@ -1580,7 +1580,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 36 (17-dic-2026)';
+  const VERSION_APP = 'Versión 37 (17-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;

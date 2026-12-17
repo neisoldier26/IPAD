@@ -47,6 +47,11 @@ async function corpus(leer) {
   const idsNuevas = new Set(nuevas.map(d => d.id));
   const lista = docs.filter(d => d && !idsNuevas.has(d.id)).concat(nuevas);
   const porId = new Map(lista.map(d => [d.id, d]));
+  // Reformas posteriores conocidas que aún no están en el texto de la app (fuentes.json: ultimaReforma).
+  for (const f of fuentes.favoritos || []) {
+    const d = porId.get(f.id);
+    if (d && f.ultimaReforma && (!d.version || d.version < f.ultimaReforma)) d.aviso = f.ultimaReformaTexto || ('Tiene reformas posteriores (' + f.ultimaReforma + ')');
+  }
   const unidades = [], df = new Map();
   for (const d of lista) for (const a of d.articulos) {
     const toks = palabras(a.t + ' ' + a.x).map(raiz);
@@ -90,6 +95,15 @@ function docDeNorma(d) {
     origen: 'norma', tipo: 'norma', tipoNorma: d.tipoNorma || '', estado: d.estado || 'vigente', tipoUnidad: d.tipoUnidad || 'articulo',
     articulos: (d.articulos || []).map(a => ({ i: a.id || '', n: a.num || '', t: a.titulo || '', g: [a.padre, a.capitulo, a.grupo].filter(Boolean).filter((x, i, l) => l.indexOf(x) === i).join(' › '), x: a.texto || '' })),
   };
+}
+
+// Un artículo que DEFINE lo buscado («Se llama fuerza mayor o caso fortuito…», «Fianza es…») va primero.
+const RE_DEFINE = /^(se (llama|llaman|entiende|entienden|denomina|denominan|considera|consideran|define|definen)\b|para (los )?efectos\b|[a-zñ ]{3,60}\b(es|son) (aquel|aquella|aquellos|aquellas|el|la|los|las|un|una|una obligacion|un contrato)\b)/;
+function definicion(u, terms) {
+  if (!u.ini) u.ini = normLen((u.a.x || '').slice(0, 160));
+  if (!RE_DEFINE.test(u.ini)) return 1;
+  const toks = new Set(palabras(u.ini).map(raiz));
+  return terms.every(t => toks.has(t)) ? 3 : 1;
 }
 
 function puntuar(tf, terms, idf, tit) {
@@ -137,7 +151,7 @@ function expandir(lista) {
 }
 
 const etiqueta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n} (${d.version})` : `${d.sigla || d.id} ${a.n}`;
-const cabDoc = d => `${d.sigla ? d.sigla + ' — ' : ''}${d.titulo}${d.version ? ' (versión/última reforma: ' + d.version + ')' : ''}${d.estado === 'derogada' ? ' — NORMA DEROGADA: no la uses como vigente' : ''}`;
+const cabDoc = d => `${d.sigla ? d.sigla + ' — ' : ''}${d.titulo}${d.version ? ' (versión/última reforma: ' + d.version + ')' : ''}${d.estado === 'derogada' ? ' — NORMA DEROGADA: no la uses como vigente' : ''}${d.aviso ? ' — ATENCIÓN: el texto de la app no incluye reformas posteriores: ' + d.aviso + ' Verifica esos cambios antes de citar.' : ''}`;
 let BASE = '';
 const enlaceApp = (d, a) => BASE && a.i ? `${BASE}/#/doc/${encodeURIComponent(d.id)}/${encodeURIComponent(a.i)}` : '';
 const citaCorta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n}` : `${d.sigla || d.id} ${a.n}`;
@@ -197,7 +211,7 @@ async function ejecutar(nombre, args, leer) {
   if (nombre === 'listar_normas') {
     const otras = C.docs.filter(d => d.tipo !== 'pge');
     const pge = C.docs.filter(d => d.tipo === 'pge');
-    return `Normas en Normativa CP (${otras.length}):\n` + otras.map(d => `- ${d.sigla || d.id}: ${d.titulo}${d.estado === 'derogada' ? ' — DEROGADA (solo para consulta histórica)' : ''}${d.version ? ' — versión/última reforma ' + d.version : ''} (${d.articulos.length} ${d.tipoUnidad === 'pagina' ? 'páginas' : 'unidades'})`).join('\n')
+    return `Normas en Normativa CP (${otras.length}):\n` + otras.map(d => `- ${d.sigla || d.id}: ${d.titulo}${d.estado === 'derogada' ? ' — DEROGADA (solo para consulta histórica)' : ''}${d.version ? ' — versión/última reforma ' + d.version : ''} (${d.articulos.length} ${d.tipoUnidad === 'pagina' ? 'páginas' : 'unidades'})${d.aviso ? ' — ⚠ PENDIENTE DE ACTUALIZAR: ' + d.aviso : ''}`).join('\n')
       + (pge.length ? `\n- PGE: extractos de pronunciamientos de la Procuraduría General del Estado (${pge.length} ediciones del Registro Oficial, ${pge.reduce((s, d) => s + d.articulos.length, 0)} pronunciamientos, del ${pge.map(d => d.version).sort()[0]} al ${pge.map(d => d.version).sort().pop()})` : '');
   }
   if (nombre === 'temas_relacionados') {
@@ -213,7 +227,7 @@ async function ejecutar(nombre, args, leer) {
     const top = res.filter(r => r.p >= res[0].p * 0.55).slice(0, Math.min(8, args.max || 4));
     if (!top.length) return 'Ningún tema de los módulos coincide. Usa buscar_normativa.';
     return top.map(({ x }) => {
-      const refs = (x.t.refs || []).map(r => { const k = r.indexOf(':'); const id = r.slice(0, k), num = r.slice(k + 1); const d = C.porId.get(id); return d ? `${d.sigla || id} ${/^\d+$/.test(num || '') ? 'Art. ' + num : num || ''}`.trim() : r; });
+      const refs = (x.t.refs || []).map(r => { const k = r.indexOf(':'); const id = r.slice(0, k), num = r.slice(k + 1); const d = C.porId.get(id); if (!d) return r; const porId = /^[a-z]+-/.test(num || '') && (d.articulos || []).find(a => a.i === num); return `${d.sigla || id} ${porId ? porId.n : /^\d+$/.test(num || '') ? 'Art. ' + num : num || ''}`.trim(); });
       return `## ${x.t.titulo}\nMódulo: ${x.m.titulo} › ${x.b.titulo}\n${x.t.resumen || ''}${x.t.guia && x.t.guia.items ? '\nGuía: ' + x.t.guia.items.map(i => i.t + (i.d ? ': ' + i.d : '')).join(' | ') : ''}\nArtículos verificados: ${refs.join(', ') || '—'}`;
     }).join('\n\n') + '\n\nLee el texto completo de esos artículos con leer_articulos antes de citarlos (el resumen es orientativo).';
   }
@@ -229,7 +243,7 @@ async function ejecutar(nombre, args, leer) {
       if (ids && !ids.has(u.d.id)) continue;
       const { p, n } = puntuar(u.tf, terms, t => Math.log(1 + total / (C.df.get(t) || 1)), u.tit);
       if (!p) continue;
-      res.push({ u, p: p * (0.5 + n / terms.length) / Math.sqrt(1 + u.largo / 400) * (u.d.tipo === 'pge' && !ids ? 0.6 : 1) * (u.d.estado === 'derogada' && !ids ? 0.4 : 1) });
+      res.push({ u, p: p * (0.5 + n / terms.length) / Math.sqrt(1 + u.largo / 400) * (u.d.tipo === 'pge' && !ids ? 0.6 : 1) * (u.d.estado === 'derogada' && !ids ? 0.4 : 1) * definicion(u, terms) });
     }
     res.sort((a, b) => b.p - a.p);
     const max = Math.min(25, args.max || 12);
@@ -255,6 +269,7 @@ async function ejecutar(nombre, args, leer) {
       let hall = [];
       for (const d of ds) {
         let as = buscarArticulo(d, num);
+        if (!as.length) as = d.articulos.filter(a => a.i === num);
         if (!as.length && d.tipo === 'pge') as = d.articulos.filter(a => claveNum(a.n).replace(/^oficio /, '') === claveNum(num).replace(/^oficio /, ''));
         hall.push(...as.map(a => ({ d, a })));
       }

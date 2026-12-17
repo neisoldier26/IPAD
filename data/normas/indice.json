@@ -1,6 +1,20 @@
 {
- "actualizado": "2026-12-17T03:29:53.389Z",
+ "actualizado": "2026-12-17T03:40:46.216Z",
  "normas": [
+  {
+   "id": "cc",
+   "sigla": "CC",
+   "titulo": "Código Civil (Codificación No. 2005-010)",
+   "tipo": "codigo",
+   "emisor": "H. Congreso Nacional · Comisión de Legislación y Codificación",
+   "registroOficial": "Suplemento del Registro Oficial No. 46, 24-VI-2005 · última reforma: Segundo Suplemento del Registro Oficial 61, 17-VI-2025",
+   "ultimaReforma": "2025-06-17",
+   "estado": "vigente",
+   "articulos": 2430,
+   "archivo": "data/normas/cc.json",
+   "publicado": "2026-12-17T03:40:46.216Z",
+   "versiones": []
+  },
   {
    "id": "r-e-sercop-2026-0008",
    "sigla": "R.E-SERCOP-2026-0008",

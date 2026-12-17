@@ -353,6 +353,8 @@
    "archivo": "data/docs/loep.json",
    "pagina": "https://www.trabajo.gob.ec/wp-content/uploads/2024/01/LEY-ORGANICA-DE-EMPRESAS-PUBLICAS.pdf",
    "corto": "LOEP",
+   "ultimaReforma": "2025-10-07",
+   "ultimaReformaTexto": "El texto cargado llega a la reforma del 10-ene-2020. Reformas posteriores por actualizar: (1) Ley Orgánica Reformatoria para garantizar los derechos laborales de las personas con discapacidad (Quinto Suplemento del R.O. 64, 20-jun-2025); (2) la LOSNCP de octubre de 2025, Disposición Reformatoria Segunda, que sustituye el numeral 7 (Prohibiciones) del Art. 34. Hay que cargar la codificación vigente.",
    "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}ley org[aá]nica de empresas p[uú]blicas|ley org[aá]nica de empresas p[uú]blicas[^.]{0,120}(reforma|reformatoria)",
    "excluirAlerta": "reglamento interno|ordenanza|cant[oó]n|estatuto"
   }
@@ -3687,6 +3689,62 @@
         "losncp:101",
         "rglosncp:361",
         "rglosncp:22"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "13. Código Civil: reglas de fondo que usa la contratación pública",
+     "temas": [
+      {
+       "titulo": "Fuerza mayor y caso fortuito: terminación y suspensión del contrato",
+       "resumen": "La LOSNCP no define la fuerza mayor ni el caso fortuito: se aplica el Código Civil, que los define como «el imprevisto a que no es posible resistir» (CC Art. 30). Quien lo alega debe probarlo, y el deudor no responde del caso fortuito salvo que ya estuviera en mora o que el hecho haya sobrevenido por su culpa (CC Art. 1563). La mora causada por fuerza mayor o caso fortuito no da lugar a indemnización de perjuicios (CC Art. 1574). En contratación pública, ante circunstancias técnicas o económicas imprevistas o de caso fortuito o fuerza mayor debidamente comprobadas, si el contratista no acepta terminar por mutuo acuerdo, la entidad puede terminar unilateralmente sin ejecutar la garantía de fiel cumplimiento ni declararlo incumplido (LOSNCP Art. 108, num. 7); en el caso inverso, el contratista puede demandar la resolución del contrato (LOSNCP Art. 110, num. 4). La prórroga de plazo exige circunstancias objetivas y ajenas a la voluntad del contratista, debidamente comprobadas, y la suspensión del plazo es una medida temporal y excepcional de la entidad (RGLOSNCP Arts. 356 a 358).",
+       "refs": [
+        "cc:30",
+        "cc:1563",
+        "cc:1574",
+        "losncp:108",
+        "losncp:110",
+        "rglosncp:356",
+        "rglosncp:357",
+        "rglosncp:358"
+       ]
+      },
+      {
+       "titulo": "Mora del contratista, multas e indemnización de perjuicios",
+       "resumen": "El deudor está en mora cuando no cumple dentro del término estipulado (CC Art. 1567). Desde la mora se debe la indemnización de perjuicios (CC Art. 1573), que comprende el daño emergente y el lucro cesante (CC Art. 1572). La cláusula penal asegura el cumplimiento mediante una pena (CC Art. 1551), y puede estipularse por el simple retardo (CC Art. 1553). Con base en los Arts. 1551 y 1553 del Código Civil, el Reglamento dispone que las multas se impongan y cobren por el mero retardo del contratista (RGLOSNCP Art. 375). Las multas son una cláusula obligatoria del contrato y se imponen con debido proceso (LOSNCP Art. 82; RGLOSNCP Art. 376). En mora imputable al contratista, solo se reconoce el reajuste de precios del período en que debió cumplir (RGLOSNCP Art. 385).",
+       "refs": [
+        "cc:1567",
+        "cc:1572",
+        "cc:1573",
+        "cc:1551",
+        "cc:1553",
+        "losncp:82",
+        "rglosncp:375",
+        "rglosncp:376",
+        "rglosncp:385"
+       ]
+      },
+      {
+       "titulo": "Fianza (Código Civil) y garantías contractuales",
+       "resumen": "La fianza es una obligación accesoria por la que una o más personas responden de una obligación ajena si el deudor principal no la cumple (CC Art. 2238). El fiador no puede obligarse a más de lo que debe el deudor principal (CC Art. 2245). Las garantías de la contratación pública siguen esa lógica de obligación accesoria: la garantía de fiel cumplimiento (LOSNCP Art. 85), la de buen uso del anticipo, por igual valor que este (LOSNCP Art. 86), y la técnica, con reglas propias de vigencia y devolución (LOSNCP Art. 89; RGLOSNCP Art. 346). Para la forma, el monto y la ejecución de las garantías rige la LOSNCP; el Código Civil sirve para interpretar la naturaleza accesoria de la obligación.",
+       "refs": [
+        "cc:2238",
+        "cc:2245",
+        "losncp:85",
+        "losncp:86",
+        "losncp:89",
+        "rglosncp:346"
+       ]
+      },
+      {
+       "titulo": "Irretroactividad: qué norma se aplica a contratos y procedimientos en curso",
+       "resumen": "La ley no dispone sino para lo venidero: no tiene efecto retroactivo (CC Art. 7), y en todo contrato se entienden incorporadas las leyes vigentes al tiempo de su celebración (CC Art. 7, regla 18a). Siguiendo ese principio, la LOSNCP reformada dispone que los procedimientos que iniciaron su fase preparatoria o precontractual, los reclamos presentados y los contratos iniciados antes de su vigencia continúen con la normativa vigente a la fecha de su inicio, presentación o suscripción (LOSNCP DT Primera). El Reglamento repite la regla para los contratos y permite que las partes acuerden aplicar alguna reforma en su beneficio (RGLOSNCP DT Cuarta). El COA prevé lo mismo para los procedimientos administrativos (COA DT Segunda). Verifica la fecha de inicio del procedimiento o de suscripción del contrato antes de elegir la norma.",
+       "refs": [
+        "cc:7",
+        "losncp:dt-primera-2776",
+        "rglosncp:DT Cuarta",
+        "coa:DT Segunda"
        ]
       }
      ]

@@ -245,8 +245,13 @@
   async function publicar(soloDescargar) {
     leerMeta();
     const errores = NN.validarMeta(S.meta);
-    const choca = !S.anterior && (E.fuentes.favoritos || []).some(f => f.id === NN.idNorma(S.meta.sigla) && !f.norma);
-    if (choca) errores.push(`La sigla «${S.meta.sigla}» ya la usa otra norma de la app: elige otra.`);
+    const igual = x => NN.idNorma(x || '') === NN.idNorma(S.meta.sigla);
+    const choca = !S.anterior && (E.fuentes.favoritos || []).find(f => !f.norma && (igual(f.id) || igual(f.sigla)));
+    if (choca) {
+      // Caso típico: el reglamento de una ley importado con la sigla de la ley («LOEP» en vez de «RLOEP»).
+      const sug = S.meta.tipo === 'reglamento' && !/^R/i.test(S.meta.sigla) ? ` Para su reglamento usa, por ejemplo, «R${S.meta.sigla}».` : '';
+      errores.push(`La sigla «${S.meta.sigla}» ya es de «${choca.titulo || choca.sigla}»: elige otra para que no se mezclen.${sug}`);
+    }
     const caja = document.getElementById('nn-pub');
     if (errores.length) { caja.innerHTML = `<div class="alerta-caja" style="margin-top:10px">${errores.map(esc).join('<br>')}</div>`; return; }
     const repetidos = S.avisos.filter(v => v.tipo === 'repetido').length;

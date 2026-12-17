@@ -38,18 +38,32 @@
   const RE_INNUM = /^(?:Art[íi]culo|ART[ÍI]CULO|Art\.|ART\.)\s*(?:innumerado|INNUMERADO|\(\s*\.{2,3}\s*\)|\.{2,3}|s\/n|S\/N)\s*(?:\.\s*[-–—]|[-–—]|\.|:)?\s*/;
   const RE_NUM = /^(?:Art[íi]culo|ART[ÍI]CULO|Art\.|ART\.)\s*(\d+(?:\.\d+)*)/;
   const MARCA = 900; // «Art. 5 (901)» es el innumerado 1 tras el Art. 5 (solo durante el análisis)
+  // Artículos con letra («Art. 233 A.-», «Art. 233-A.-»): se conservan como «Art. 233 A» (id art-233-a).
+  const RE_LETRA = /^(?:Art[íi]culo|ART[ÍI]CULO|Art\.|ART\.)\s*(\d+)\s*[-–]?\s*([A-H])\s*(?:\.\s*[-–—]|[-–—]|\.)\s*/;
+  const MARCA_LETRA = 800; // «Art. 233 (801)» = «Art. 233 A» durante el análisis
   // «DISPOSICIÓN FINAL» seguida directamente del texto (sin «PRIMERA.-» / «ÚNICA.-»): se marca como única.
   const RE_DISP_TIT = /^DISPOSICI[OÓ]N(?:ES)?\s+(GENERAL(?:ES)?|TRANSITORIA(?:S)?|DEROGATORIA(?:S)?|REFORMATORIA(?:S)?|FINAL(?:ES)?)\s*\.?:?$/i;
   const RE_ORD_INI = /^(PRIMER[AO]?|SEGUND[AO]|TERCER[AO]?|CUART[AO]|QUINT[AO]|SEXT[AO]|S[EÉ]PTIM[AO]|OCTAV[AO]|NOVEN[AO]|D[EÉ]CIM[AO]|UND[EÉ]CIM[AO]|DUOD[EÉ]CIM[AO]|VIG[EÉ]SIM[AO]|TRIG[EÉ]SIM[AO]|[ÚU]NIC[AO])\b/i;
+  const RE_GRUPO_ORD = /^(LIBRO|T[ÍI]TULO|CAP[ÍI]TULO|SECCI[ÓO]N|PAR[ÁA]GRAFO|SUBSECCI[ÓO]N)\s+(\d+)\s*(?:o|º|°|a|ª)\.?\s*(?=$|[A-ZÁÉÍÓÚÑ])/i;
+  const RE_CITA_SUELTA = /^(?:Art[íi]culo|Art\.|art\.)\s*\d+(?:\s*[A-H])?\.?$/;
   function marcarInnumerados(paginas) {
     let previo = '0', k = 0;
     paginas = paginas.map(ls => ls.map((l, i) => {
       if (i > 0 && RE_DISP_TIT.test(ls[i - 1]) && !RE_ORD_INI.test(l) && !RE_DISP_TIT.test(l) && !/^(Art|CAP|T[ÍI]TULO|LIBRO)/i.test(l)) return 'ÚNICA.- ' + l;
-      return l;
-    }));
+      // «Parágrafo 1o.», «Capítulo 2º» → «Parágrafo 1», «Capítulo 2»
+      return l.replace(RE_GRUPO_ORD, '$1 $2 ');
+    }).map(l => l.trim()));
+    // Una cita partida al final de una línea («…según el» / «Art. 386.») no es un artículo nuevo: se une.
+    paginas = paginas.map(ls => ls.reduce((r, l) => {
+      const ant = r[r.length - 1];
+      if (ant && RE_CITA_SUELTA.test(l) && /[a-záéíóúñ,]$/.test(ant)) r[r.length - 1] = ant + ' ' + l; else r.push(l);
+      return r;
+    }, []));
     return paginas.map(ls => ls.map(l => {
       const mi = l.match(RE_INNUM);
       if (mi) { k++; return `Art. ${previo} (${MARCA + k}).- ` + l.slice(mi[0].length); }
+      const ml = l.match(RE_LETRA);
+      if (ml) return `Art. ${ml[1]} (${MARCA_LETRA + ml[2].charCodeAt(0) - 64}).- ` + l.slice(ml[0].length);
       const mn = l.match(RE_NUM);
       if (mn) { previo = mn[1]; k = 0; }
       return l;
@@ -68,9 +82,19 @@
       const a = { id: u.id, num: u.num, titulo: u.titulo || '', grupo: u.grupo || '', padre: u.padre || '', capitulo: u.capitulo || '', texto: u.texto || '' };
       const mi = a.num.match(/^Art\. (.+) \((\d+)\)$/);
       if (mi && +mi[2] > MARCA) { a.num = `Art. ${mi[1]} innumerado ${+mi[2] - MARCA}`; a.innumerado = true; }
+      else if (mi && +mi[2] > MARCA_LETRA && +mi[2] <= MARCA_LETRA + 8) a.num = `Art. ${mi[1]} ${String.fromCharCode(64 + +mi[2] - MARCA_LETRA)}`;
+      // «Art. 74.- (Sustituido por …).- Texto»: la nota de reforma no es el título del artículo.
+      if (/^\(/.test(a.titulo) && RE_NOTA.test(a.titulo)) { a.texto = a.titulo + '.\n' + a.texto; a.titulo = ''; }
       a.notas = a.texto.split('\n').filter(l => RE_NOTA.test(l.trim()));
       return a;
     });
+    // Normas sin epígrafes (p. ej. el Código Civil): si casi ningún artículo tiene título, los «títulos»
+    // detectados son en realidad la primera frase del texto y se devuelven a su lugar.
+    const arts = articulos.filter(a => a.num.startsWith('Art.'));
+    const conTitulo = arts.filter(a => a.titulo);
+    if (arts.length >= 20 && conTitulo.length < arts.length * 0.15) {
+      for (const a of conTitulo) { a.texto = a.titulo + (/\d[oaº°ª]?$/.test(a.titulo) ? '.- ' : '. ') + a.texto; a.titulo = ''; }
+    }
     asegurarIds(articulos);
     return { articulos, modo, avisos: validar(articulos, modo) };
   }
