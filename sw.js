@@ -1,6 +1,6 @@
 /* Funcionamiento sin conexión: la app se guarda en el iPad y los datos se
    actualizan desde la red cuando hay internet (si no, se usa la última copia). */
-const VERSION = 'ncp-v36';
+const VERSION = 'ncp-v37';
 const APP = [
   './', 'index.html', 'css/app.css', 'js/app.js', 'js/importador.js', 'js/exportar.js', 'js/asistente.js', 'js/revisor.js', 'js/poa.js', 'js/normas-nucleo.js', 'js/normas.js', 'vendor/anthropic-sdk.min.js',
   'vendor/pdf.min.js', 'vendor/pdf.worker.min.js', 'vendor/jspdf.umd.min.js',
