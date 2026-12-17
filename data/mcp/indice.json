@@ -521,6 +521,19 @@
    "archivo": "pge-ro-2e1fe6d171d8c6.json"
   },
   {
+   "id": "cc",
+   "sigla": "CC",
+   "titulo": "Código Civil (Codificación No. 2005-010)",
+   "subtitulo": "",
+   "instrumento": "Código · H. Congreso Nacional · Comisión de Legislación y Codificación · Suplemento del Registro Oficial No. 46, 24-VI-2005 · última reforma: Segundo Suplemento del Registro Oficial 61, 17-VI-2025",
+   "version": "2025-06-17",
+   "fuente": "https://www.gob.ec/sites/default/files/regulations/2025-09/Documento_C%C3%B3digo-Civil-2025.pdf",
+   "tipo": "norma",
+   "tipoUnidad": "articulo",
+   "unidades": 2430,
+   "archivo": "cc.json"
+  },
+  {
    "id": "pge-ro-96fcfac499423e",
    "sigla": "PGE",
    "titulo": "Extracto de pronunciamientos · 2 jun 2025",
