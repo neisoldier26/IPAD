@@ -203,7 +203,7 @@
       <section class="tarjeta" style="padding:18px;margin-bottom:16px">
         <h2 style="margin:0 0 10px;font-size:18px">Datos de la norma</h2>
         <div class="rejilla-2">
-          <label class="campo">Sigla (para citar: «SIGLA Art. N»)<input id="nn-sigla" value="${esc(m.sigla)}" placeholder="Ej.: RLOEP, R.E-SERCOP-2026-0008" ${S.anterior ? 'readonly' : ''}></label>
+          <label class="campo">Sigla (para citar: «SIGLA Art. N»)<input id="nn-sigla" value="${esc(m.sigla)}" placeholder="Ej.: CC, R.E-SERCOP-2026-0008" ${S.anterior ? 'readonly' : ''}></label>
           <label class="campo">Tipo<select id="nn-tipo">${NN.TIPOS.map(t => `<option value="${t}" ${t === m.tipo ? 'selected' : ''}>${esc(NN.TIPO_TEXTO[t])}</option>`).join('')}</select></label>
         </div>
         <label class="campo">Título completo<input id="nn-titulo" value="${esc(m.titulo)}" placeholder="Ej.: Reglamento General a la Ley Orgánica de Empresas Públicas"></label>
@@ -248,7 +248,7 @@
     const igual = x => NN.idNorma(x || '') === NN.idNorma(S.meta.sigla);
     const choca = !S.anterior && (E.fuentes.favoritos || []).find(f => !f.norma && (igual(f.id) || igual(f.sigla)));
     if (choca) {
-      // Caso típico: el reglamento de una ley importado con la sigla de la ley («LOEP» en vez de «RLOEP»).
+      // Caso típico: el reglamento de una ley importado con la sigla de la ley («LOSNCP» en vez de «RGLOSNCP»).
       const sug = S.meta.tipo === 'reglamento' && !/^R/i.test(S.meta.sigla) ? ` Para su reglamento usa, por ejemplo, «R${S.meta.sigla}».` : '';
       errores.push(`La sigla «${S.meta.sigla}» ya es de «${choca.titulo || choca.sigla}»: elige otra para que no se mezclen.${sug}`);
     }

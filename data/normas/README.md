@@ -38,7 +38,7 @@ Cada norma se guarda en `data/normas/<id>.json` y queda registrada en `data/norm
    - emisor;
    - Registro Oficial;
    - fecha de la última reforma;
-   - sigla propia: el reglamento de una ley lleva una sigla distinta de la ley (por ejemplo, `RLOEP` y `LOEP`), o la app no deja publicarlo;
+   - sigla propia: el reglamento de una ley lleva una sigla distinta de la ley (por ejemplo, `RGLOSNCP` y `LOSNCP`), o la app no deja publicarlo;
    - estado (vigente o derogada);
    - enlace a la fuente.
 5. Pulsa **Publicar norma**.
@@ -63,9 +63,9 @@ Las normas importadas antes con «Importar → Otro» viven únicamente en el na
 
 ```
 node scripts/normas_cli.js analizar norma.pdf          # muestra cortes y avisos
-node scripts/normas_cli.js agregar norma.pdf --sigla RLOEP --titulo "Reglamento General a la LOEP" \
+node scripts/normas_cli.js agregar norma.pdf --sigla RLPRUEBA --titulo "Reglamento General a la Ley de Prueba" \
      --tipo reglamento --emisor "Presidencia" --ro "R.O. …" --fecha 2024-01-01 --estado vigente --fuente https://…
-git add data/normas && git commit -m "Norma: RLOEP" && git push
+git add data/normas && git commit -m "Norma: RLPRUEBA" && git push
 ```
 
 ## Pruebas

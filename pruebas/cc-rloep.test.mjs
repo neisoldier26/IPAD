@@ -1,4 +1,4 @@
-// Pruebas del Código Civil (CC), del Reglamento a la LOEP (RLOEP) y de que las normas existentes no cambian.
+// Pruebas del Código Civil (CC), de normas nuevas con sigla propia, de los temas de empresas públicas y de que las normas existentes no cambian.
 // Ejecutar:  node --test pruebas/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -122,27 +122,39 @@ test('MCP: temas_relacionados vincula el Código Civil con la contratación púb
   assert.match(dt, /Los procedimientos de contratación que hayan iniciado su fase preparatoria/);
 });
 
-// ---------------------------------------------------------------- RLOEP (flujo «Incorporar» → MCP)
-test('RLOEP: al incorporarlo con sigla RLOEP queda separado de LOEP y aparece en las cuatro herramientas', async () => {
-  // El texto real está solo en el equipo donde se importó; aquí se usa un texto de prueba con la misma ruta.
-  const texto = 'REGLAMENTO GENERAL A LA LEY ORGÁNICA DE EMPRESAS PÚBLICAS (texto de prueba)\nCAPÍTULO I\nDEL ÁMBITO\nArt. 1.- Objeto.- El presente Reglamento establece la normativa para la aplicación de la Ley Orgánica de Empresas Públicas.\nArt. 2.- Ámbito.- Se aplica a las empresas públicas.\nArt. 3.- Directorio.- El directorio sesionará según la Ley.\nArt. 4.- Gerencia.- La gerencia general ejerce la representación legal.\nArt. 5.- Contratación.- Las contrataciones observarán la Ley.';
-  const meta = { sigla: 'RLOEP', titulo: 'Reglamento General a la Ley Orgánica de Empresas Públicas', tipo: 'reglamento', emisor: 'Presidencia de la República', registroOficial: 'R.O. de prueba', ultimaReforma: '2024-01-01', estado: 'vigente' };
-  assert.equal(NN.idNorma('RLOEP'), 'rloep');
-  assert.notEqual(NN.idNorma('RLOEP'), NN.idNorma('LOEP'));
+// ---------------------------------------------------------------- reglamento nuevo con sigla propia (flujo «Incorporar» → MCP)
+test('un reglamento incorporado con sigla propia queda separado de su ley y aparece en las cuatro herramientas', async () => {
+  // Norma ficticia: solo prueba la ruta «Incorporar» → data/normas → conector.
+  const texto = 'REGLAMENTO DE PRUEBA (norma ficticia)\nCAPÍTULO I\nDEL ÁMBITO\nArt. 1.- Objeto.- El presente Reglamento establece la normativa para la aplicación de la Ley Orgánica de Empresas Públicas.\nArt. 2.- Ámbito.- Se aplica a las empresas públicas.\nArt. 3.- Directorio.- El directorio sesionará según la Ley.\nArt. 4.- Gerencia.- La gerencia general ejerce la representación legal.\nArt. 5.- Contratación.- Las contrataciones observarán la Ley.';
+  const meta = { sigla: 'RLPRUEBA', titulo: 'Reglamento de prueba (norma ficticia)', tipo: 'reglamento', emisor: 'Presidencia de la República', registroOficial: 'R.O. de prueba', ultimaReforma: '2024-01-01', estado: 'vigente' };
+  assert.equal(NN.idNorma('RLPRUEBA'), 'rlprueba');
+  assert.notEqual(NN.idNorma('RLPRUEBA'), NN.idNorma('LOEP'));
   const indice = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/normas/indice.json'), 'utf8'));
   const pq = NN.paquete(meta, NN.analizar(NN.lineasDeTexto(texto)).articulos, indice, null);
   const leer = repo(pq.archivos);
   const lista = await h(leer, 'listar_normas', {});
-  assert.match(lista, /^- RLOEP: Reglamento General a la Ley Orgánica de Empresas Públicas — versión\/última reforma 2024-01-01/m);
+  assert.match(lista, /^- RLPRUEBA: Reglamento de prueba \(norma ficticia\) — versión\/última reforma 2024-01-01/m);
   assert.match(lista, /^- LOEP: Ley Orgánica de Empresas Públicas/m);
   assert.match(lista, /^- CC: /m);
-  const leido = await h(leer, 'leer_articulos', { norma: 'RLOEP', articulos: ['1'] });
-  assert.match(leido, /### \[RLOEP Art\. 1\] — Objeto/);
+  const leido = await h(leer, 'leer_articulos', { norma: 'RLPRUEBA', articulos: ['1'] });
+  assert.match(leido, /### \[RLPRUEBA Art\. 1\] — Objeto/);
   assert.match(leido, /El presente Reglamento establece la normativa para la aplicación de la Ley Orgánica de Empresas Públicas\./);
-  assert.match(leido, /\[RLOEP Art\. 1\]\(https:\/\/ncp\.test\/#\/doc\/rloep\/art-1\)/);
+  assert.match(leido, /\[RLPRUEBA Art\. 1\]\(https:\/\/ncp\.test\/#\/doc\/rlprueba\/art-1\)/);
   const loep = await h(leer, 'leer_articulos', { norma: 'LOEP', articulos: ['1'] });
   assert.match(loep, /### \[LOEP Art\. 1\]/);
-  assert.doesNotMatch(loep, /RLOEP/);
+  assert.doesNotMatch(loep, /RLPRUEBA/);
+});
+
+test('temas_relacionados: empresas públicas ↔ LOSNCP (régimen especial, giro específico) y COPFP (presupuesto)', async () => {
+  const leer = repo();
+  const r1 = await h(leer, 'temas_relacionados', { consulta: 'empresa pública giro específico del negocio régimen especial', max: 3 });
+  const b1 = r1.split('\n## ').find(b => /Empresas públicas: régimen común, régimen especial y giro específico/.test(b));
+  assert.ok(b1, 'tema de contratación de empresas públicas');
+  for (const ref of ['LOEP Art. 34', 'LOSNCP Art. 38', 'RGLOSNCP Art. 143', 'RGLOSNCP Art. 145']) assert.ok(b1.includes(ref), ref);
+  const r2 = await h(leer, 'temas_relacionados', { consulta: 'presupuesto de la empresa pública directorio aprobación', max: 3 });
+  const b2 = r2.split('\n## ').find(b => /Presupuesto de las empresas públicas/.test(b));
+  assert.ok(b2, 'tema de presupuesto de empresas públicas');
+  for (const ref of ['LOEP Art. 9', 'COPFP Art. 112', 'RCOPFP Art. 72']) assert.ok(b2.includes(ref), ref);
 });
 
 test('LOEP: el conector avisa que hay reformas posteriores a 2020 por cargar', async () => {
@@ -156,22 +168,23 @@ test('LOEP: el conector avisa que hay reformas posteriores a 2020 por cargar', a
 // ---------------------------------------------------------------- las 24 normas no cambian
 test('las 24 normas existentes responden igual con CC y la resolución cargadas', async () => {
   const sin = repo([{ ruta: 'data/normas/indice.json', contenido: '{"normas":[]}' }]);
-  const antes = lineas(await h(sin, 'listar_normas', {}));
+  const nuevas = l => /^- (CC|R\.E-SERCOP-2026-0008):/.test(l);
+  const antes = lineas(await h(sin, 'listar_normas', {})).filter(l => !nuevas(l));
   const corpus = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/mcp/indice.json'), 'utf8')).docs;
   const muestras = [];
   for (const d of corpus) {
     const doc = JSON.parse(fs.readFileSync(path.join(RAIZ, 'data/mcp/docs', d.archivo), 'utf8'));
     const arts = doc.articulos.filter(a => a.n);
-    if (doc.id === 'r-e-sercop-2026-0008' || doc.tipo === 'pge' || !arts.length) continue;
+    if (doc.id === 'r-e-sercop-2026-0008' || doc.id === 'cc' || doc.tipo === 'pge' || !arts.length) continue;
     muestras.push([doc.sigla || doc.id, [arts[0].n, arts[Math.floor(arts.length / 2)].n]]);
   }
   const r1 = {};
   for (const [norma, articulos] of muestras) r1[norma] = await h(sin, 'leer_articulos', { norma, articulos });
   const con = repo();
   const despues = lineas(await h(con, 'listar_normas', {}));
-  assert.deepEqual(despues.filter(l => !/^- (CC|R\.E-SERCOP-2026-0008):/.test(l)), antes, 'las demás líneas de listar_normas no cambian');
+  assert.deepEqual(despues.filter(l => !nuevas(l)), antes, 'las demás líneas de listar_normas no cambian');
+  assert.equal(despues.filter(nuevas).length, 2, 'CC y R.E-SERCOP-2026-0008 aparecen una sola vez');
   assert.equal(antes.length, 24, '23 normas del corpus + la línea de la PGE');
-  assert.equal(despues.length, antes.length + 2, 'solo se agregan CC y R.E-SERCOP-2026-0008');
   assert.equal(muestras.length, 23, 'se prueban las 23 normas del corpus');
   muestras.push(['PGE', ['18561']]);
   r1.PGE = await h(sin, 'leer_articulos', { norma: 'PGE', articulos: ['18561'] });

@@ -2138,6 +2138,34 @@
        ]
       }
      ]
+    },
+    {
+     "titulo": "14. Empresas públicas: contratación y presupuesto",
+     "temas": [
+      {
+       "titulo": "Empresas públicas: régimen común, régimen especial y giro específico del negocio",
+       "resumen": "Las contrataciones de las empresas públicas siguen, como regla, el régimen común: la LOSNCP, su Reglamento General y las disposiciones administrativas aplicables (LOEP Art. 34, num. 2). Si la empresa suscribió alianzas estratégicas, asociaciones, consorcios u otros convenios similares, los procedimientos y la normativa aplicable los fija el convenio o contrato asociativo; en lo no previsto, rige la LOSNCP (LOEP Art. 34, num. 3). La LOSNCP permite a las empresas públicas (y a las de capital público de al menos 50 %) usar el régimen especial solo para las contrataciones del giro específico del negocio; para el giro común se aplica el régimen común, y la determinación del giro específico la hace el Director General del SERCOP (LOSNCP Art. 38, num. 6). El Reglamento define cuándo hay giro específico (RGLOSNCP Art. 143), qué documentos se presentan para pedirlo (Art. 144) y obliga a la empresa a emitir su reglamento de contrataciones de giro específico en 30 días desde la notificación (Art. 145). La contratación interadministrativa no exige garantías de fiel cumplimiento ni de anticipo, salvo los casos que el Reglamento enumera (RGLOSNCP Art. 349). No hay en la app un Reglamento General a la LOEP: no se ha encontrado que se haya expedido.",
+       "refs": [
+        "loep:34",
+        "losncp:38",
+        "rglosncp:143",
+        "rglosncp:144",
+        "rglosncp:145",
+        "rglosncp:349"
+       ]
+      },
+      {
+       "titulo": "Presupuesto de las empresas públicas",
+       "resumen": "El Directorio aprueba las políticas aplicables al presupuesto anual, aprueba el Presupuesto General de la Empresa y evalúa su ejecución (LOEP Art. 9, nums. 4 y 5); el Gerente General informa al Directorio sobre los resultados de los planes, proyectos y presupuestos (LOEP Art. 11). Las contrataciones de la empresa deben observar el presupuesto nacional y empresarial y contar con Plan Estratégico y Plan Anual de Contrataciones aprobados (LOEP Art. 34). Los presupuestos que no forman parte del Presupuesto General del Estado se aprueban según su legislación y se envían con fines informativos al ente rector de las finanzas públicas dentro de 30 días de su aprobación; las empresas públicas nacionales los envían también a la Asamblea Nacional (COPFP Art. 112). En las empresas públicas de la Función Ejecutiva, el Directorio autoriza al Gerente General, después de aprobar el presupuesto, a firmar con el Ministerio de Finanzas el convenio de entrega de excedentes (RCOPFP Art. 72).",
+       "refs": [
+        "loep:9",
+        "loep:11",
+        "loep:34",
+        "copfp:112",
+        "rcopfp:72"
+       ]
+      }
+     ]
     }
    ]
   },
