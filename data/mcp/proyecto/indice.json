@@ -1,6 +1,10 @@
 {
  "archivos": [
   {
+   "archivo": "CC.txt",
+   "bytes": 978960
+  },
+  {
    "archivo": "COA.txt",
    "bytes": 254856
   },
@@ -87,6 +91,10 @@
   {
    "archivo": "RVIS.txt",
    "bytes": 38336
+  },
+  {
+   "archivo": "R_E-SERCOP-2026-0008.txt",
+   "bytes": 24640
   },
   {
    "archivo": "SCC.txt",

@@ -300,6 +300,19 @@
    "archivo": "loep.json"
   },
   {
+   "id": "r-e-sercop-2026-0008",
+   "sigla": "R.E-SERCOP-2026-0008",
+   "titulo": "Resolución R.E-SERCOP-2026-0008: Modelo obligatorio de pliego, formularios de oferta e integridad y modelo de contrato para Licitación de Obras (versión LICO-2026-001)",
+   "subtitulo": "",
+   "instrumento": "Resolución · Servicio Nacional de Contratación Pública (SERCOP) · Sexto Suplemento del Registro Oficial No. 430, 16 de diciembre de 2026",
+   "version": "2026-12-16",
+   "fuente": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2M2MTQyZDUtZGVlZC00MjRiLThlMzAtN2VhNjY3MDgzYTI0LnBkZiJ9",
+   "tipo": "norma",
+   "tipoUnidad": "articulo",
+   "unidades": 11,
+   "archivo": "r-e-sercop-2026-0008.json"
+  },
+  {
    "id": "pge-ro-2eb36fdc4152a5",
    "sigla": "PGE",
    "titulo": "Extracto de pronunciamientos · 26 nov 2026",
@@ -506,6 +519,19 @@
    "tipoUnidad": "pronunciamiento",
    "unidades": 7,
    "archivo": "pge-ro-2e1fe6d171d8c6.json"
+  },
+  {
+   "id": "cc",
+   "sigla": "CC",
+   "titulo": "Código Civil (Codificación No. 2005-010)",
+   "subtitulo": "",
+   "instrumento": "Código · H. Congreso Nacional · Comisión de Legislación y Codificación · Suplemento del Registro Oficial No. 46, 24-VI-2005 · última reforma: Segundo Suplemento del Registro Oficial 61, 17-VI-2025",
+   "version": "2025-06-17",
+   "fuente": "https://www.gob.ec/sites/default/files/regulations/2025-09/Documento_C%C3%B3digo-Civil-2025.pdf",
+   "tipo": "norma",
+   "tipoUnidad": "articulo",
+   "unidades": 2430,
+   "archivo": "cc.json"
   },
   {
    "id": "pge-ro-96fcfac499423e",
