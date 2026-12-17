@@ -52,7 +52,7 @@ jobs:
         timeout-minutes: 20
         continue-on-error: true
         run: |
-          firma=$(cat data/oficial.json data/fuentes.json data/novedades.json js/importador.js js/app.js scripts/corpus_mcp.js data/docs/*.json data/pge/*.json 2>/dev/null | sha256sum | cut -c1-40)
+          firma=$(cat data/oficial.json data/fuentes.json data/novedades.json js/importador.js js/app.js scripts/corpus_mcp.js data/docs/*.json data/pge/*.json data/normas/*.json 2>/dev/null | sha256sum | cut -c1-40)
           if [ -f data/mcp/firma.txt ] && [ "$(cat data/mcp/firma.txt)" = "$firma" ]; then echo "Textos del conector al día."; exit 0; fi
           npm install --no-save --no-package-lock playwright@1.49.1 >/dev/null 2>&1
           npx playwright install --with-deps chromium >/dev/null 2>&1

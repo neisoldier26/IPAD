@@ -14,7 +14,7 @@
  * Los archivos de la app se leen del repositorio de GitHub (siempre la última versión de la rama).
  */
 
-import { atenderMCP } from './mcp.js';
+import { atenderMCP, reiniciarCorpus } from './mcp.js';
 
 const COOKIE = 'ncp_s';
 const SESION_SEG = 14 * 24 * 3600;
@@ -25,7 +25,7 @@ const TIPOS = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8', mjs: 'text/javascript; charset=utf-8',
   css: 'text/css; charset=utf-8', json: 'application/json; charset=utf-8', webmanifest: 'application/manifest+json',
   png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', svg: 'image/svg+xml', ico: 'image/x-icon',
-  pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', woff2: 'font/woff2',
+  pdf: 'application/pdf', gz: 'application/gzip', wasm: 'application/wasm', txt: 'text/plain; charset=utf-8', md: 'text/plain; charset=utf-8', woff2: 'font/woff2',
 };
 const ORIGENES_MIGRACION = ['https://neisoldier26.github.io'];
 
@@ -130,6 +130,28 @@ async function servirArchivo(req, env, ctx, ruta) {
   h.set('cache-control', 'no-cache'); // el navegador siempre consulta (la app maneja su copia sin conexión)
   h.set('x-robots-tag', 'noindex');
   return new Response(req.method === 'HEAD' ? null : r.body, { status: r.status, headers: h });
+}
+
+// Escribe varios archivos en un solo commit (API de datos de Git) sobre la rama de la app.
+async function commitRepo(env, token, archivos, mensaje) {
+  const gh = async (ruta, metodo = 'GET', cuerpo) => {
+    const r = await fetch(`https://api.github.com/repos/${env.REPO}/${ruta}`, {
+      method: metodo,
+      headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'User-Agent': 'normativa-cp-portero', ...(cuerpo ? { 'content-type': 'application/json' } : {}) },
+      body: cuerpo ? JSON.stringify(cuerpo) : undefined,
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) { const e = new Error((j && j.message) || 'HTTP ' + r.status); e.status = r.status; throw e; }
+    return j;
+  };
+  const blobs = await Promise.all(archivos.map(a => gh('git/blobs', 'POST', { content: a.contenido, encoding: 'utf-8' })));
+  for (let intento = 0; intento < 3; intento++) {
+    const ref = await gh(`git/ref/heads/${env.RAMA}`);
+    const base = await gh(`git/commits/${ref.object.sha}`);
+    const arbol = await gh('git/trees', 'POST', { base_tree: base.tree.sha, tree: archivos.map((a, i) => ({ path: a.ruta, mode: '100644', type: 'blob', sha: blobs[i].sha })) });
+    const commit = await gh('git/commits', 'POST', { message: mensaje, tree: arbol.sha, parents: [ref.object.sha] });
+    try { await gh(`git/refs/heads/${env.RAMA}`, 'PATCH', { sha: commit.sha }); return commit.sha; } catch (e) { if (e.status !== 422 || intento === 2) throw e; } // otra publicación llegó antes: se reintenta
+  }
 }
 
 // ------------------------------------------------------------------ API de acceso
@@ -297,6 +319,26 @@ async function api(req, env, ctx, url) {
       const v = await env.ACCESO.get('config:mcp');
       const c = v ? JSON.parse(v) : null;
       return json(c ? { activo: true, url: new URL(req.url).origin + '/mcp/' + c.clave, creado: c.creado } : { activo: false });
+    }
+    if (accion === 'normas/publicar' && req.method === 'POST') {
+      // Módulo «Normas nuevas»: publica en data/normas/ (un solo commit) con el permiso de GitHub guardado.
+      const archivos = Array.isArray(cuerpo.archivos) ? cuerpo.archivos : [];
+      if (!archivos.length || archivos.length > 5) return json({ error: 'Paquete de norma inválido.' }, 400);
+      const rutaOk = r => typeof r === 'string' && /^data\/normas\/[a-z0-9][a-z0-9\-_/.]*\.json$/.test(r) && !r.includes('..');
+      let total = 0;
+      for (const a of archivos) {
+        if (!rutaOk(a.ruta) || typeof a.contenido !== 'string') return json({ error: 'Ruta no permitida: ' + a.ruta }, 400);
+        try { JSON.parse(a.contenido); } catch { return json({ error: 'JSON inválido en ' + a.ruta }, 400); }
+        total += a.contenido.length;
+      }
+      if (total > 25e6) return json({ error: 'La norma es demasiado grande (máximo 25 MB).' }, 413);
+      const cfg = await configGitHub(env);
+      if (!cfg || !cfg.token) return json({ error: 'Falta conectar GitHub: en Biblioteca → «Compartir en todos tus equipos» pega tu permiso de GitHub una vez.' }, 400);
+      try {
+        const sha = await commitRepo(env, cfg.token, archivos, String(cuerpo.mensaje || 'Norma nueva').slice(0, 120));
+        reiniciarCorpus(); // el conector de esta instancia toma la norma de inmediato
+        return json({ ok: true, commit: sha });
+      } catch (e) { return json({ error: 'GitHub rechazó la publicación: ' + e.message }, 502); }
     }
     if (accion === 'recuperacion' && req.method === 'POST') {
       const letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
