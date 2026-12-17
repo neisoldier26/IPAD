@@ -1,6 +1,25 @@
 {
  "items": [
   {
+   "id": "c535c35dd9",
+   "partes": [
+    {
+     "acuerdo": "ACUERDO No. 064-CG-2026",
+     "descripcion": "Reglamento de Ámbito de Control de las Unidades Administrativas de la Contraloría General del Estado",
+     "tipo": "Reglamentos",
+     "anio": "2026",
+     "vigencia": [
+      "Vigente desde su suscripción el 16/diciembre/2026",
+      "Sin perjuicio de su publicación en el Registro Oficial."
+     ]
+    }
+   ],
+   "enlaces": [
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=1010&tipo=nor"
+   ],
+   "contratacion": false
+  },
+  {
    "id": "c20b1c0ab9",
    "partes": [
     {
@@ -712,20 +731,20 @@
      ]
     },
     {
-     "acuerdo": "Acuerdo 044-CG-2026",
+     "acuerdo": "ACUERDO No. 063-CG-2026",
      "descripcion": "REFORMA AL REGLAMENTO PARA LA ELABORACIÓN, TRÁMITE Y APROBACIÓN DE INFORMES DE AUDITORÍA GUBERNAMENTAL",
      "tipo": "Reglamentos",
      "anio": "2026",
      "vigencia": [
-      "Vigente desde su suscripción el 02/octubre/2026",
-      "Publicado en Octavo Suplemento del R.O. 385 de 07/octubre/2026"
+      "Vigente desde su suscripción el 16/diciembre/2026",
+      "Sin perjuicio de su publicación en el Registro Oficial."
      ]
     }
    ],
    "enlaces": [
     "https://www.contraloria.gob.ec/WFDescarga.aspx?id=892&tipo=nor",
     "https://www.contraloria.gob.ec/WFDescarga.aspx?id=896&tipo=nor",
-    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=996&tipo=nor"
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=1009&tipo=nor"
    ],
    "contratacion": false
   },
@@ -1033,36 +1052,6 @@
    ],
    "enlaces": [
     "https://www.contraloria.gob.ec/WFDescarga.aspx?id=856&tipo=nor"
-   ],
-   "contratacion": false
-  },
-  {
-   "id": "6883d14321",
-   "partes": [
-    {
-     "acuerdo": "Acuerdo 014-CG-2024",
-     "descripcion": "REGLAMENTO DE ÁMBITO DE CONTROL DE LAS UNIDADES ADMINISTRATIVAS DE LA CONTRALORÍA GENERAL DEL ESTADO",
-     "tipo": "Reglamentos",
-     "anio": "2024",
-     "vigencia": [
-      "Suscrito el 24/abril/2024",
-      "Vigente desde su publicación en el Primer Suplemento del Registro Oficial No. 554 de 09/mayo/2024"
-     ]
-    },
-    {
-     "acuerdo": "ACUERDO No. 032-CG-2026",
-     "descripcion": "Reforma al Reglamento de Ámbito de Control de las Unidades Administrativas de la Contraloría General del Estado",
-     "tipo": "Reglamentos",
-     "anio": "2026",
-     "vigencia": [
-      "Vigente desde su suscripción el 28/julio/2026",
-      "Publicado en Cuarto Suplemento de R.O. Nº 338 de 31/julio/2026"
-     ]
-    }
-   ],
-   "enlaces": [
-    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=839&tipo=nor",
-    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=990&tipo=nor"
    ],
    "contratacion": false
   },
