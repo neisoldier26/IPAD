@@ -33,12 +33,19 @@ const terminos = q => { const t = palabras(q).map(raiz); return [...new Set(t.co
 
 // ---- carga del corpus (en memoria por instancia del Worker, se renueva cada 10 minutos)
 let CORPUS = null;
+/** Olvida el corpus en memoria (tras publicar una norma, o en las pruebas). */
+export function reiniciarCorpus() { CORPUS = null; }
 async function corpus(leer) {
   if (CORPUS && Date.now() - CORPUS.t < 600000) return CORPUS;
   const pedir = async ruta => { const r = await leer(ruta); if (!r.ok) throw new Error('No se pudo leer ' + ruta + ' (' + r.status + ')'); return r.json(); };
   const [ind, fuentes] = await Promise.all([pedir('data/mcp/indice.json'), pedir('data/fuentes.json').catch(() => ({}))]);
   const docs = await Promise.all(ind.docs.map(d => pedir('data/mcp/docs/' + d.archivo).catch(() => null)));
-  const lista = docs.filter(Boolean);
+  // Normas incorporadas con el módulo «Normas nuevas»: se leen directo de data/normas/ para que el conector
+  // las tenga apenas se publican (sin esperar a que se regenere el corpus) y siempre en su última versión.
+  const registro = await pedir('data/normas/indice.json').catch(() => ({ normas: [] }));
+  const nuevas = (await Promise.all((registro.normas || []).map(n => pedir(n.archivo).catch(() => null)))).filter(Boolean).map(docDeNorma);
+  const idsNuevas = new Set(nuevas.map(d => d.id));
+  const lista = docs.filter(d => d && !idsNuevas.has(d.id)).concat(nuevas);
   const porId = new Map(lista.map(d => [d.id, d]));
   const unidades = [], df = new Map();
   for (const d of lista) for (const a of d.articulos) {
@@ -58,8 +65,31 @@ async function corpus(leer) {
     for (const w of tf.keys()) dfT.set(w, (dfT.get(w) || 0) + 1);
     temas.push({ m, b, t, tf, largo: tit.length * 3 + cuerpo.length });
   }
+  // Normas nuevas: cada capítulo o grupo funciona como tema, con sus artículos como «verificados».
+  for (const d of nuevas) {
+    const grupos = new Map();
+    for (const a of d.articulos) if (a.g && a.i) { if (!grupos.has(a.g)) grupos.set(a.g, []); grupos.get(a.g).push(a); }
+    for (const [g, arts] of grupos) {
+      const tit = palabras(g + ' ' + d.titulo + ' ' + d.sigla).map(raiz);
+      const cuerpo = palabras(arts.map(a => a.t).join(' ')).map(raiz);
+      const tf = new Map();
+      for (const w of tit) tf.set(w, (tf.get(w) || 0) + 3);
+      for (const w of cuerpo) tf.set(w, (tf.get(w) || 0) + 1);
+      for (const w of tf.keys()) dfT.set(w, (dfT.get(w) || 0) + 1);
+      temas.push({ m: { titulo: 'Norma incorporada' }, b: { titulo: d.sigla }, t: { titulo: g.split(' › ').pop(), resumen: `${d.sigla} — ${d.titulo}. Artículos: ${arts.slice(0, 20).map(a => a.n + (a.t ? ' (' + a.t + ')' : '')).join('; ')}`, refs: arts.slice(0, 12).map(a => d.id + ':' + a.n) }, tf, largo: tit.length * 3 + cuerpo.length });
+    }
+  }
   CORPUS = { t: Date.now(), docs: lista, porId, unidades, df, temas, dfT };
   return CORPUS;
+}
+
+// Documento de data/normas/ (formato de la app) → formato compacto del corpus.
+function docDeNorma(d) {
+  return {
+    id: d.id, sigla: d.sigla || '', titulo: d.titulo || '', instrumento: d.instrumento || '', version: d.version || '', fuente: d.fuente || '',
+    origen: 'norma', tipo: 'norma', tipoNorma: d.tipoNorma || '', estado: d.estado || 'vigente', tipoUnidad: d.tipoUnidad || 'articulo',
+    articulos: (d.articulos || []).map(a => ({ i: a.id || '', n: a.num || '', t: a.titulo || '', g: [a.padre, a.capitulo, a.grupo].filter(Boolean).filter((x, i, l) => l.indexOf(x) === i).join(' › '), x: a.texto || '' })),
+  };
 }
 
 function puntuar(tf, terms, idf, tit) {
@@ -79,7 +109,8 @@ function docsDe(C, norma) {
   if (!norma) return null;
   const q = normLen(norma).trim();
   if (q === 'pge' || q.includes('procuradur')) return C.docs.filter(d => d.tipo === 'pge');
-  const exacto = C.docs.filter(d => normLen(d.sigla) === q || normLen(d.id) === q);
+  const compacto = x => normLen(x).replace(/[^a-z0-9ñ]+/g, '');
+  const exacto = C.docs.filter(d => normLen(d.sigla) === q || normLen(d.id) === q || (compacto(q).length > 2 && (compacto(d.sigla) === compacto(q) || compacto(d.id) === compacto(q))));
   if (exacto.length) return exacto;
   const parcial = C.docs.filter(d => normLen(d.titulo).includes(q));
   return parcial.length ? parcial : [];
@@ -106,7 +137,7 @@ function expandir(lista) {
 }
 
 const etiqueta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n} (${d.version})` : `${d.sigla || d.id} ${a.n}`;
-const cabDoc = d => `${d.sigla ? d.sigla + ' — ' : ''}${d.titulo}${d.version ? ' (versión/última reforma: ' + d.version + ')' : ''}`;
+const cabDoc = d => `${d.sigla ? d.sigla + ' — ' : ''}${d.titulo}${d.version ? ' (versión/última reforma: ' + d.version + ')' : ''}${d.estado === 'derogada' ? ' — NORMA DEROGADA: no la uses como vigente' : ''}`;
 let BASE = '';
 const enlaceApp = (d, a) => BASE && a.i ? `${BASE}/#/doc/${encodeURIComponent(d.id)}/${encodeURIComponent(a.i)}` : '';
 const citaCorta = (d, a) => d.tipo === 'pge' ? `PGE ${a.n}` : `${d.sigla || d.id} ${a.n}`;
@@ -166,7 +197,7 @@ async function ejecutar(nombre, args, leer) {
   if (nombre === 'listar_normas') {
     const otras = C.docs.filter(d => d.tipo !== 'pge');
     const pge = C.docs.filter(d => d.tipo === 'pge');
-    return `Normas vigentes en Normativa CP (${otras.length}):\n` + otras.map(d => `- ${d.sigla || d.id}: ${d.titulo}${d.version ? ' — versión/última reforma ' + d.version : ''} (${d.articulos.length} ${d.tipoUnidad === 'pagina' ? 'páginas' : 'unidades'})`).join('\n')
+    return `Normas en Normativa CP (${otras.length}):\n` + otras.map(d => `- ${d.sigla || d.id}: ${d.titulo}${d.estado === 'derogada' ? ' — DEROGADA (solo para consulta histórica)' : ''}${d.version ? ' — versión/última reforma ' + d.version : ''} (${d.articulos.length} ${d.tipoUnidad === 'pagina' ? 'páginas' : 'unidades'})`).join('\n')
       + (pge.length ? `\n- PGE: extractos de pronunciamientos de la Procuraduría General del Estado (${pge.length} ediciones del Registro Oficial, ${pge.reduce((s, d) => s + d.articulos.length, 0)} pronunciamientos, del ${pge.map(d => d.version).sort()[0]} al ${pge.map(d => d.version).sort().pop()})` : '');
   }
   if (nombre === 'temas_relacionados') {
@@ -182,7 +213,7 @@ async function ejecutar(nombre, args, leer) {
     const top = res.filter(r => r.p >= res[0].p * 0.55).slice(0, Math.min(8, args.max || 4));
     if (!top.length) return 'Ningún tema de los módulos coincide. Usa buscar_normativa.';
     return top.map(({ x }) => {
-      const refs = (x.t.refs || []).map(r => { const [id, num] = r.split(':'); const d = C.porId.get(id); return d ? `${d.sigla || id} ${/^\d+$/.test(num || '') ? 'Art. ' + num : num || ''}`.trim() : r; });
+      const refs = (x.t.refs || []).map(r => { const k = r.indexOf(':'); const id = r.slice(0, k), num = r.slice(k + 1); const d = C.porId.get(id); return d ? `${d.sigla || id} ${/^\d+$/.test(num || '') ? 'Art. ' + num : num || ''}`.trim() : r; });
       return `## ${x.t.titulo}\nMódulo: ${x.m.titulo} › ${x.b.titulo}\n${x.t.resumen || ''}${x.t.guia && x.t.guia.items ? '\nGuía: ' + x.t.guia.items.map(i => i.t + (i.d ? ': ' + i.d : '')).join(' | ') : ''}\nArtículos verificados: ${refs.join(', ') || '—'}`;
     }).join('\n\n') + '\n\nLee el texto completo de esos artículos con leer_articulos antes de citarlos (el resumen es orientativo).';
   }
@@ -198,7 +229,7 @@ async function ejecutar(nombre, args, leer) {
       if (ids && !ids.has(u.d.id)) continue;
       const { p, n } = puntuar(u.tf, terms, t => Math.log(1 + total / (C.df.get(t) || 1)), u.tit);
       if (!p) continue;
-      res.push({ u, p: p * (0.5 + n / terms.length) / Math.sqrt(1 + u.largo / 400) * (u.d.tipo === 'pge' && !ids ? 0.6 : 1) });
+      res.push({ u, p: p * (0.5 + n / terms.length) / Math.sqrt(1 + u.largo / 400) * (u.d.tipo === 'pge' && !ids ? 0.6 : 1) * (u.d.estado === 'derogada' && !ids ? 0.4 : 1) });
     }
     res.sort((a, b) => b.p - a.p);
     const max = Math.min(25, args.max || 12);
@@ -212,7 +243,7 @@ async function ejecutar(nombre, args, leer) {
     }
     if (!out.length) return `Sin resultados para «${args.consulta}»${args.norma ? ' en ' + args.norma : ''}. Prueba con sinónimos o términos más generales.`;
     return `Resultados para «${args.consulta}»${args.norma ? ' en ' + args.norma : ''} (fragmentos; lee el texto completo con leer_articulos antes de citar):\n\n`
-      + out.map(({ u }) => `- [${etiqueta(u.d, u.a)}]${u.a.t ? ' ' + u.a.t : ''}${u.d.tipo === 'pge' ? '' : ' · ' + u.d.titulo}${enlaceApp(u.d, u.a) ? '\n  Cita con enlace: [' + citaCorta(u.d, u.a) + '](' + enlaceApp(u.d, u.a) + ')' : ''}\n  ${fragmento(u.a, terms)}`).join('\n');
+      + out.map(({ u }) => `- [${etiqueta(u.d, u.a)}]${u.a.t ? ' ' + u.a.t : ''}${u.d.tipo === 'pge' ? '' : ' · ' + u.d.titulo}${u.d.estado === 'derogada' ? ' [NORMA DEROGADA]' : ''}${enlaceApp(u.d, u.a) ? '\n  Cita con enlace: [' + citaCorta(u.d, u.a) + '](' + enlaceApp(u.d, u.a) + ')' : ''}\n  ${fragmento(u.a, terms)}`).join('\n');
   }
   if (nombre === 'leer_articulos') {
     const ds = docsDe(C, args.norma);

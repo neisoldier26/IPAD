@@ -60,7 +60,7 @@ const nombreArchivo = id => id.replace(/[^a-z0-9-]/gi, '_');
   await p.waitForTimeout(3000); // extractos de la PGE
   const docs = await p.evaluate(() => [...NCP.E.docs.values()].map(d => ({
     id: d.id, sigla: d.sigla || '', titulo: d.titulo || '', subtitulo: d.subtitulo || '', instrumento: d.instrumento || '',
-    version: d.version || '', fuente: d.fuente || '', origen: d.origen || '', tipo: d.tipo || '', tipoUnidad: d.tipoUnidad || 'articulo',
+    version: d.version || '', fuente: d.fuente || '', origen: d.origen || '', tipo: d.tipo || '', estado: d.estado || 'vigente', tipoNorma: d.tipoNorma || '', tipoUnidad: d.tipoUnidad || 'articulo',
     articulos: (d.articulos || []).map(a => ({ i: a.id || '', n: a.num || '', t: a.titulo || '', g: a.grupo || '', x: a.texto || '' })),
   })));
   await b.close(); srv.close();

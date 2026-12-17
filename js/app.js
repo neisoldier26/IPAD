@@ -116,11 +116,21 @@
     E.fuentes = fuentes; E.novedades = nov.items || []; E.contraloria = cge.items || []; E.meta = meta;
     // Texto de cada artículo citado en los módulos tal como estaba al redactar los resúmenes.
     json('data/modulos-base.json').then(b => { E.base = b; if (/^#\/(modulo|inicio)|^#?$/.test(location.hash)) render(); }).catch(() => {});
+    // Normas incorporadas con el módulo «Normas nuevas» (data/normas/): se tratan como cualquier
+    // documento automático, así aparecen en el buscador, el lector, compartir y la consulta legal.
+    try {
+      const reg = await json('data/normas/indice.json');
+      E.normasRegistro = reg.normas || [];
+      for (const n of E.normasRegistro) {
+        if (fuentes.favoritos.some(f => f.id === n.id)) continue;
+        fuentes.favoritos.push({ id: n.id, sigla: n.sigla, titulo: n.titulo, corto: n.sigla, emisor: [n.emisor, n.registroOficial].filter(Boolean).join(' · '), modo: 'automatico', archivo: n.archivo, norma: true, estado: n.estado, ultimaReforma: n.ultimaReforma });
+      }
+    } catch { E.normasRegistro = []; }
     for (const f of fuentes.favoritos) {
       if (f.modo === 'automatico' && f.archivo) {
         try {
           const d = await json(f.archivo);
-          d.sigla = f.sigla; d.origen = 'automatico';
+          d.sigla = f.sigla; d.origen = f.norma ? 'norma' : 'automatico';
           d.version = ultimaFechaNCI(d) || d.version || '';
           E.docs.set(f.id, d);
         } catch (e) { console.warn(e); }
@@ -273,7 +283,8 @@
         : { clase: 'pend', texto: 'Sin datos todavía', alertas: [], doc: null };
     }
     const version = d.version || '';
-    const alertas = alertasDe(fav, version);
+    if (fav.norma && (d.estado || fav.estado) === 'derogada') return { clase: 'alerta', texto: 'Derogada' + (version ? ' · versión ' + fechaCorta(version) : ''), alertas: [], doc: d };
+    const alertas = fav.norma ? [] : alertasDe(fav, version);
     if (fav.ultimaReforma && version && version < fav.ultimaReforma) {
       alertas.unshift({ fecha: fav.ultimaReforma, texto: fav.ultimaReformaTexto || 'Existe una versión más reciente', edicion: '', url: fav.pagina, interna: true });
     }
@@ -309,6 +320,7 @@
     else if (r === 'favoritos') { marcarMenu('favoritos'); vistaFavoritos(); }
     else if (r === 'modulo') { marcarMenu('mod-' + partes[1]); vistaModulo(partes[1], partes[2]); }
     else if (r === 'accesos') { marcarMenu('accesos'); vistaAccesos(); }
+    else if (r === 'normas' && window.NCP.vistas.normas) { marcarMenu('normas'); window.NCP.vistas.normas(partes.slice(1), params); }
     else if (r === 'revisar' && window.NCP.vistas.revisar) { marcarMenu('revisar'); window.NCP.vistas.revisar(); }
     else if (r === 'preguntar' && window.NCP.vistas.preguntar) { marcarMenu('preguntar'); window.NCP.vistas.preguntar(params.get('q') || ''); }
     else { marcarMenu('inicio'); vistaInicio(); }
@@ -833,7 +845,7 @@
         <div class="sigla">${esc(d.sigla || (fav && fav.sigla) || 'DOCUMENTO')}</div>
         <h1>${esc(d.titulo)}</h1>
         ${d.subtitulo ? `<p>${esc(d.subtitulo)}</p>` : ''}
-        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente ' + (d.emisorDescarga === 'Contraloría' ? 'de la Contraloría' : 'del ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
+        <p>${esc([d.instrumento, d.version ? 'Última reforma: ' + fechaLarga(d.version) : '', d.origen === 'importado' ? 'Importado el ' + fechaCorta(d.importado) : d.origen === 'oficial' ? (d.emisorDescarga === 'Carga manual' ? 'Copia oficial compartida en todos tus equipos desde el ' : 'Descargado automáticamente ' + (d.emisorDescarga === 'Contraloría' ? 'de la Contraloría' : 'del ' + (d.emisorDescarga || 'SERCOP')) + ' el ') + fechaCorta(d.importado) : d.origen === 'norma' ? 'Incorporada el ' + fechaCorta((d.publicado || '').slice(0, 10)) + (d.estado === 'derogada' ? ' · DEROGADA' : '') : 'Actualización automática'].filter(Boolean).join(' · '))}</p>
         <div class="acciones">
           ${d.fuente ? `<a class="btn peq" href="${esc(d.fuente)}" target="_blank" rel="noopener">${icono.externo} Fuente oficial</a>` : ''}
           ${fav && fav.pagina ? `<a class="btn peq" href="${esc(fav.pagina)}" target="_blank" rel="noopener">${icono.externo} Página del emisor</a>` : ''}
@@ -846,6 +858,7 @@
       ${fav ? cajaPendientes(fav) : ''}
       ${fav ? historialVersiones(fav) : ''}
       ${st.alertas.length ? `<div class="alerta-caja"><b>Atención:</b> se publicaron reformas posteriores a esta versión (${esc(fechaCorta(d.version))}):<ul class="pasos">${st.alertas.slice(0, 5).map(a => `<li>${fechaCorta(a.fecha)} · ${esc(a.texto)} ${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">ver ↗</a>` : ''}</li>`).join('')}</ul>${fav && fav.modo === 'importar' && d.origen === 'oficial' ? `La app cargará sola la nueva versión en cuanto el SERCOP o la Contraloría publiquen el texto actualizado. Si ya tienes el PDF reformado, puedes <a href="#/importar/${fav.id}">importarlo ahora</a>.` : fav && fav.modo === 'importar' ? `Descarga la versión actualizada del SERCOP e impórtala de nuevo. <a href="#/importar/${fav.id}">Importar</a>` : 'La copia se actualizará automáticamente cuando la fuente oficial publique el texto.'}</div>` : ''}
+      ${window.NCP.cajaNorma ? window.NCP.cajaNorma(d) : ''}
       ${d.reimportar ? `<div class="info-caja"><b>Mejoramos el índice:</b> ahora se reconocen libros, títulos, capítulos y secciones. Vuelve a importar este PDF una vez para ver el índice completo. <a href="#/importar/${esc(fav ? fav.id : 'otro')}">Importar de nuevo</a></div>` : ''}
       ${d.nota ? `<div class="info-caja">${esc(d.nota)}</div>` : ''}
       ${fav && fav.modulo && moduloPorId(fav.modulo) ? `<div class="chips" style="margin:0 0 12px"><a class="chip" href="#/modulo/${esc(fav.modulo)}">← Módulo ${esc(moduloPorId(fav.modulo).titulo)}</a></div>` : ''}
@@ -1081,6 +1094,7 @@
         </div>
         <div id="imp-estado" style="margin-top:14px"></div>
       </section>
+      <a class="tarjeta fila" href="#/normas" style="text-decoration:none;margin-bottom:16px;padding:16px 18px"><div class="grow"><div class="t"><b>Normas nuevas</b></div><div class="s">Incorpora una ley, reglamento, resolución o norma técnica (PDF, escaneado, Word o texto) para todos tus equipos y para Claude.</div></div><span>→</span></a>
       ${E.acceso && E.acceso.admin ? `<a class="tarjeta fila" href="#/accesos" style="text-decoration:none;margin-bottom:16px;padding:16px 18px"><div class="grow"><div class="t"><b>Accesos de tu familia</b></div><div class="s">Autoriza o quita el acceso a cada equipo.</div></div><span class="cuenta" id="cuenta-accesos-bib"></span></a>` : ''}
       ${tarjetaCompartir()}
       <div class="tarjeta fila" style="margin-bottom:16px;padding:14px 18px"><div class="grow"><div class="t"><b>Versión de la app</b></div><div class="s" id="version-app">${VERSION_APP} · si algo nuevo no aparece, toca «Actualizar ahora».</div></div><button class="btn peq" data-accion="actualizar-app">Actualizar ahora</button></div>
@@ -1566,7 +1580,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 35 (16-dic-2026)';
+  const VERSION_APP = 'Versión 36 (17-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
@@ -1844,7 +1858,7 @@
   window.addEventListener('offline', pintarMenu);
 
   // Interfaz compartida con el asistente de consultas (js/asistente.js).
-  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, resolverRef, etiquetaRef, htmlRef, vistas: {}, extrasModulo: {} };
+  window.NCP = { E, esc, norm, normLen, LS, aviso, icono, fechaCorta, resaltar, exportar, resolverRef, etiquetaRef, htmlRef, BD, vistas: {}, extrasModulo: {} };
 
   // ------------------------------------------------------------ arranque
   // Si la app queda abierta (o vuelve del fondo) se entera sola de la última
