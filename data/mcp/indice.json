@@ -300,6 +300,19 @@
    "archivo": "loep.json"
   },
   {
+   "id": "pge-ro-138f551c02b60a",
+   "sigla": "PGE",
+   "titulo": "Extracto de pronunciamientos · 18 dic 2026",
+   "subtitulo": "De pronunciamientos del mes de noviembre de 2026",
+   "instrumento": "Procuraduría General del Estado · Registro Oficial No. 432",
+   "version": "2026-12-18",
+   "fuente": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9",
+   "tipo": "pge",
+   "tipoUnidad": "pronunciamiento",
+   "unidades": 8,
+   "archivo": "pge-ro-138f551c02b60a.json"
+  },
+  {
    "id": "r-e-sercop-2026-0008",
    "sigla": "R.E-SERCOP-2026-0008",
    "titulo": "Resolución R.E-SERCOP-2026-0008: Modelo obligatorio de pliego, formularios de oferta e integridad y modelo de contrato para Licitación de Obras (versión LICO-2026-001)",
