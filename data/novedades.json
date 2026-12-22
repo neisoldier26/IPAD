@@ -1,6 +1,526 @@
 {
  "items": [
   {
+   "id": "fe1ee4e77b9826",
+   "fecha": "2026-12-22",
+   "edicion": "Cuarto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-4542",
+   "texto": "SB-2026-4542 Se reforma la Codificación de las Normas de la SB",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDQ2ODdkNjUtZTc3Ni00MWQ5LWJlN2MtYzQ2MDQwZmQ1MDg4LnBkZiJ9"
+  },
+  {
+   "id": "ef649e988e4ad3",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1804",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1804-4/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas metropolitanas",
+   "codigo": "254-2026-AHHC",
+   "texto": "254-2026-AHHC Concejo del Distrito Metropolitano de Quito: Que aprueba el proceso integral de regularización del asentamiento humano de hecho y consolidado de interés social denominado “Nueva Esperanza”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGNiYjU5N2ItNmM1OC00MGFmLTkzOGEtOWM3YzhmOWI5NWM4LnBkZiJ9"
+  },
+  {
+   "id": "eaeebf5e69f540",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "570",
+   "texto": "570 Se ratifica íntegramente el Protocolo de Privilegios e Inmunidades de la Organización Internacional de Telecomunicaciones Móviles por Satélite",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
+   "id": "e7c714dda8c48a",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1804",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1804-4/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas metropolitanas",
+   "codigo": "255-2026-AHHC",
+   "texto": "255-2026-AHHC Concejo del Distrito Metropolitano de Quito: Que aprueba el proceso integral de regularización del asentamiento humano de hecho y consolidado de interés social denominado Comité Pro mejoras Jardines de San Carlos",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGNiYjU5N2ItNmM1OC00MGFmLTkzOGEtOWM3YzhmOWI5NWM4LnBkZiJ9"
+  },
+  {
+   "id": "d8a5d82bde96dd",
+   "fecha": "2026-12-22",
+   "edicion": "Segundo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Relaciones Exteriores Y Movilidad Humana",
+   "tipo": "",
+   "codigo": "CBF-MREMH-2026-013",
+   "texto": "CBF-MREMH-2026-013 Convenio Básico de Funcionamiento entre el Gobierno de la República del Ecuador y la Organización No Gubernamental (ONG) Extranjera “Fundación CODESPA”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWU4ZGQ4NTQtMGY0My00NGRkLThlYmYtMTBmNzA1OTFiYjQ5LnBkZiJ9"
+  },
+  {
+   "id": "d0cd38fed8098c",
+   "fecha": "2026-12-22",
+   "edicion": "Tercer Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Relaciones Exteriores Y Movilidad Humana",
+   "tipo": "",
+   "codigo": "CBF-MREMH-2026-009",
+   "texto": "CBF-MREMH-2026-009 Convenio Básico de Funcionamiento entre el Gobierno de la República del Ecuador y la Organización No Gubernamental (ONG) Extranjera “AGRONOMES ET VETERINAIRES SANS FRONTIERES (AVSF)”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNWFiNzI4ZGItY2IwOS00ZWY1LTlmNjItODQ2ZTk0ZDNjMTQxLnBkZiJ9"
+  },
+  {
+   "id": "b4b587843b5ca8",
+   "fecha": "2026-12-22",
+   "edicion": "Sexto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/sexto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Consejo Nacional Electoral",
+   "tipo": "",
+   "codigo": "PLE-CNE-12-17-12-2026",
+   "texto": "PLE-CNE-12-17-12-2026 Se expiden reformas al Reglamento de control y fiscalización del gasto electoral",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTg3ODY4ZmUtYjc1OS00N2RkLWI2MjMtYTkxMGUzZGIyMWI0LnBkZiJ9"
+  },
+  {
+   "id": "b187275a138f6a",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-4502",
+   "texto": "SB-2026-4502 Se delegan funciones a varios servidores",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "b118d3b8a2d117",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Economía Popular Y Solidaria",
+   "tipo": "Resoluciones",
+   "codigo": "SEPS-IGT-IGS-IGJ-INSESF-INFMRINSEPS-INGINT-2026-0199",
+   "texto": "SEPS-IGT-IGS-IGJ-INSESF-INFMRINSEPS-INGINT-2026-0199 Se reforma la Resolución No. SEPSIGT-IGS-IGJ-INSESF-INFMRINSEPS-INGINT-2025-0148 de 10 de septiembre de 2025",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "b0bd783527bb5b",
+   "fecha": "2026-12-22",
+   "edicion": "Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Dirección General De Registro Civil, Identificación Y Cedulación",
+   "tipo": "Resoluciones",
+   "codigo": "009-DIGERCIC-CGAJ-DPyN-2026",
+   "texto": "009-DIGERCIC-CGAJ-DPyN-2026 Se expiden medidas excepcionales y temporales para la vigencia de la cédula de identidad y el reconocimiento del certificado de identidad y estado civil en el marco de la emergencia declarada en el cantón San Vicente",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGNmZTQyNTItMWQwOC00NTc2LWI1NDAtZDNmOGE1MzVjZDM3LnBkZiJ9"
+  },
+  {
+   "id": "ae76c3aeeea6e3",
+   "fecha": "2026-12-22",
+   "edicion": "Tercer Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-1692",
+   "texto": "SB-2026-1692 Se reforma la Codificación de las Normas de la SB",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNWFiNzI4ZGItY2IwOS00ZWY1LTlmNjItODQ2ZTk0ZDNjMTQxLnBkZiJ9"
+  },
+  {
+   "id": "a6ce41be692a51",
+   "fecha": "2026-12-22",
+   "edicion": "Segundo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Educación, Deporte Y Cultura",
+   "tipo": "Resoluciones",
+   "codigo": "MINEDEC-VD-2026-0321-R",
+   "texto": "MINEDEC-VD-2026-0321-R Se prorroga el periodo de intervención de la Federación Deportiva Provincial de Chimborazo",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWU4ZGQ4NTQtMGY0My00NGRkLThlYmYtMTBmNzA1OTFiYjQ5LnBkZiJ9"
+  },
+  {
+   "id": "9eb27b1b75980e",
+   "fecha": "2026-12-22",
+   "edicion": "Octavo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/octavo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decreto",
+   "codigo": "565",
+   "texto": "565 Que expide el reglamento general a la ley de armas, municiones, explosivos y materiales relacionados",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzFlNTJkMjctYTQ1OC00NDJhLTgyYWItMmYzZDQ4NzFiOTA2LnBkZiJ9"
+  },
+  {
+   "id": "98abb4627ad4d5",
+   "fecha": "2026-12-22",
+   "edicion": "Cuarto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-4544",
+   "texto": "SB-2026-4544 Se reforma la Codificación de las Normas de la SB",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDQ2ODdkNjUtZTc3Ni00MWQ5LWJlN2MtYzQ2MDQwZmQ1MDg4LnBkZiJ9"
+  },
+  {
+   "id": "8db1e8f72b6299",
+   "fecha": "2026-12-22",
+   "edicion": "Segundo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Educación, Deporte Y Cultura",
+   "tipo": "Resoluciones",
+   "codigo": "MINEDEC-VD-2026-0322-R",
+   "texto": "MINEDEC-VD-2026-0322-R Cesar el directorio de la Federación Ecuatoriana de Baile Deportivo",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWU4ZGQ4NTQtMGY0My00NGRkLThlYmYtMTBmNzA1OTFiYjQ5LnBkZiJ9"
+  },
+  {
+   "id": "892d457684a7e6",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-4395",
+   "texto": "SB-2026-4395 Se designa a la señora Mabel Geoconda Rojas Delgado, como Defensor/a del Cliente",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "7ed82eaa66d1da",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Relaciones Exteriores Y Movilidad Humana",
+   "tipo": "Acuerdos",
+   "codigo": "CBF-MREMH-2026-012",
+   "texto": "CBF-MREMH-2026-012 Convenio Básico de Funcionamiento entre el Gobierno de la República del Ecuador y la Organización No Gubernamental (ONG) Extranjera “Fundación ACRA”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "7b1d0f1e8cfc98",
+   "fecha": "2026-12-22",
+   "edicion": "Tercer Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Economía Popular Y Solidaria",
+   "tipo": "Resoluciones",
+   "codigo": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0198",
+   "texto": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0198 Se declara a la Cooperativa de Vivienda José Rodríguez Flores, en Liquidación, extinguida de pleno derecho",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNWFiNzI4ZGItY2IwOS00ZWY1LTlmNjItODQ2ZTk0ZDNjMTQxLnBkZiJ9"
+  },
+  {
+   "id": "7304d223f2c734",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1803",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1803-4/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanza no. gadmclc-cm-2026-313",
+   "codigo": "",
+   "texto": "Que expide la novena reforma a la ordenanza que contiene el presupuesto para el ejercicio económico del año 2026",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzFkODdhMWYtMTE0Zi00Mzc3LWFlNGYtNDM3NGI0MmYwYTRhLnBkZiJ9"
+  },
+  {
+   "id": "6f2e8418d01f91",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "569",
+   "texto": "569 Se dispone la adhesión al Acuerdo de Ciudad del Cabo de 2012 sobre la implantación de las disposiciones del Protocolo de Torremolinos de 1993 relativo al Convenio Internacional de Torremolinos para la Seguridad de los Buques Pesqueros, 1977",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
+   "id": "6311c935ff4270",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1804",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1804-4/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas metropolitanas",
+   "codigo": "256-2026-AHHC",
+   "texto": "256-2026-AHHC Concejo del Distrito Metropolitano de Quito: Reformatoria a la Ordenanza No. 073-2020-AHC, sancionada el 28 de enero de 2020, que reconoció y aprobó al asentamiento humano de hecho y consolidado de interés social denominado barrio “Caspigasí del Carmen” Etapa III, a favor de sus copropietarios",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGNiYjU5N2ItNmM1OC00MGFmLTkzOGEtOWM3YzhmOWI5NWM4LnBkZiJ9"
+  },
+  {
+   "id": "624a1f5d79b01f",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Educación, Deporte Y Cultura",
+   "tipo": "Acuerdos",
+   "codigo": "MINEDEC-MINEDEC-2026-00092-A",
+   "texto": "MINEDEC-MINEDEC-2026-00092-A Se delega al titular del Viceministerio de Gestión Educativa para que, suscriba el Convenio Marco de Cooperación Interinstitucional entre esta Cartera de Estado y la Secretaría de Educación Intercultural Bilingüe y la Etnoeducación, para el desarrollo del proyecto “TINKINA YACHAYKUNA”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "5a4493e3abb9ea",
+   "fecha": "2026-12-22",
+   "edicion": "Séptimo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC26-00000044 Se ajusta el valor del precio de venta del fabricante y precio ex aduana para la aplicación de la tarifa Ad Valorem del Impuesto a los Consumos Especiales ICE en bebidas alcohólicas, incluida la cerveza, aplicable para el período fiscal 2027",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY5NDNhMmYtOWZmYi00YTlmLWE2NzMtMGU5MWM4YTRiM2ZkLnBkZiJ9"
+  },
+  {
+   "id": "59df5579fc762d",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "568",
+   "texto": "568 Se da de baja del servicio activo de las Fuerzas Armadas y se coloca en situación militar de servicio pasivo, al Vicealmirante Ricardo Manuel Unda Serrano",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
+   "id": "56316d84e773bb",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "566",
+   "texto": "566 Se designa al señor Tito Galo Lara Yépez como Gobernador de la provincia de Los Ríos",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
+   "id": "4c6d2b5a4c66cd",
+   "fecha": "2026-12-22",
+   "edicion": "Quinto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/quinto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Resolución",
+   "codigo": "DP-DPG-DASJ-2026-122",
+   "texto": "DP-DPG-DASJ-2026-122 Se dispone a los servidores el uso y aplicación del “manual de ingreso y permanencia de las y los defensores públicos a los centros penitenciarios a nivel nacional”",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2E2MmJiN2EtNGQ0Zi00MTVmLTlmMjItMjAwNmRhZTBhNzRlLnBkZiJ9"
+  },
+  {
+   "id": "43ce99ef3b6877",
+   "fecha": "2026-12-22",
+   "edicion": "Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Competencia Económica",
+   "tipo": "",
+   "codigo": "SCE-DS-2026-70",
+   "texto": "SCE-DS-2026-70 Se aprueba y se expide la “Guía de Investigación de Abuso de Poder de Mercado”……",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGNmZTQyNTItMWQwOC00NTc2LWI1NDAtZDNmOGE1MzVjZDM3LnBkZiJ9"
+  },
+  {
+   "id": "422e967bd656d0",
+   "fecha": "2026-12-22",
+   "edicion": "Sexto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/sexto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Secretaría General De Integridad Pública",
+   "tipo": "Acuerdo",
+   "codigo": "PR-SGIP-2026-0002-A",
+   "texto": "PR-SGIP-2026-0002-A Se sustituyen los anexos 2 y 3 de la Norma Técnica de Manejo de Conflictos de Interés en las Instituciones de la Función Ejecutiva",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTg3ODY4ZmUtYjc1OS00N2RkLWI2MjMtYTkxMGUzZGIyMWI0LnBkZiJ9"
+  },
+  {
+   "id": "3d6aabb2482cbf",
+   "fecha": "2026-12-22",
+   "edicion": "Segundo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Educación, Deporte Y Cultura",
+   "tipo": "Resoluciones",
+   "codigo": "MINEDEC-VD-2026-0323-R",
+   "texto": "MINEDEC-VD-2026-0323-R Se prorroga el periodo de intervención de la Federación Ecuatoriana de Bolos",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYWU4ZGQ4NTQtMGY0My00NGRkLThlYmYtMTBmNzA1OTFiYjQ5LnBkZiJ9"
+  },
+  {
+   "id": "3650aaecf9a9af",
+   "fecha": "2026-12-22",
+   "edicion": "Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Salud Pública",
+   "tipo": "Resoluciones",
+   "codigo": "MSP-CGAJ-2026-0081-R",
+   "texto": "MSP-CGAJ-2026-0081-R Se concede la personalidad jurídica y se aprueba el estatuto a la Fundación Milly Armijos de Lucha Contra el Cáncer “FAMILCA”, con domicilio en el cantón Machala, provincia de El Oro",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGNmZTQyNTItMWQwOC00NTc2LWI1NDAtZDNmOGE1MzVjZDM3LnBkZiJ9"
+  },
+  {
+   "id": "344ced921ac641",
+   "fecha": "2026-12-22",
+   "edicion": "Séptimo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC26-00000042 Se establecen los precios referenciales para el cálculo de la base imponible del Impuesto a los Consumos Especiales ICE de perfumes y aguas de tocador, comercializados a través de venta directa, para el período fiscal 2027",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY5NDNhMmYtOWZmYi00YTlmLWE2NzMtMGU5MWM4YTRiM2ZkLnBkZiJ9"
+  },
+  {
+   "id": "32eb135865ac1f",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1804",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1804-4/",
+   "categoria": "gen",
+   "institucion": "Consejo De Gobierno Del Régimen Especial De La Provincia De Galápagos",
+   "tipo": "Ordenanza provincial",
+   "codigo": "002-CGREG-27-12-2024",
+   "texto": "002-CGREG-27-12-2024 Que reforma parcialmente al Reglamento de ingreso y control de vehículos y maquinaria a la provincia",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGNiYjU5N2ItNmM1OC00MGFmLTkzOGEtOWM3YzhmOWI5NWM4LnBkZiJ9"
+  },
+  {
+   "id": "32124c6bbe17fa",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "567",
+   "texto": "567 Se coloca en situación militar de disponibilidad, al Brigadier General Juan Oswaldo Cuji Santillán",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
+   "id": "2517e298b79988",
+   "fecha": "2026-12-22",
+   "edicion": "Cuarto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Educación, Deporte Y Cultura",
+   "tipo": "Acuerdo",
+   "codigo": "MINEDEC-MINEDEC-2026-00093-A",
+   "texto": "MINEDEC-MINEDEC-2026-00093-A Se reforma el Acuerdo Ministerial No. MINEDEC-MINEDEC-2026-00088-A de 14 de noviembre de 2026",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDQ2ODdkNjUtZTc3Ni00MWQ5LWJlN2MtYzQ2MDQwZmQ1MDg4LnBkZiJ9"
+  },
+  {
+   "id": "11eb9b9853b04b",
+   "fecha": "2026-12-22",
+   "edicion": "Edición Especial No. 1804",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1804-4/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas metropolitanas",
+   "codigo": "023-2026-DEP",
+   "texto": "023-2026-DEP Concejo del Distrito Metropolitano de Quito: Para la asignación de nomenclatura vial de la calle N12F Linda Cayot, ubicada en la parroquia Calderón",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGNiYjU5N2ItNmM1OC00MGFmLTkzOGEtOWM3YzhmOWI5NWM4LnBkZiJ9"
+  },
+  {
+   "id": "0eacf39201bf8e",
+   "fecha": "2026-12-22",
+   "edicion": "Cuarto Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/cuarto-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Bancos",
+   "tipo": "Resoluciones",
+   "codigo": "SB-2026-4543",
+   "texto": "SB-2026-4543 Se reforma la codificación de las Normas de la SB",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNDQ2ODdkNjUtZTc3Ni00MWQ5LWJlN2MtYzQ2MDQwZmQ1MDg4LnBkZiJ9"
+  },
+  {
+   "id": "0b1f94d661bba0",
+   "fecha": "2026-12-22",
+   "edicion": "Séptimo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC26-00000043 Se establecen las tarifas específicas del Impuesto a los Consumos Especiales ICE, aplicables en el período fiscal 2027",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY5NDNhMmYtOWZmYi00YTlmLWE2NzMtMGU5MWM4YTRiM2ZkLnBkZiJ9"
+  },
+  {
+   "id": "09ea0a8bfaad46",
+   "fecha": "2026-12-22",
+   "edicion": "Séptimo Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/septimo-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Servicio De Rentas Internas",
+   "tipo": "Resoluciones",
+   "codigo": "",
+   "texto": "NAC-DGERCGC26-00000045 Se actualizan los rangos de las tablas establecidas para liquidar el impuesto a la renta, conforme el artículo 36 de la Ley de Régimen Tributario Interno, para el ejercicio fiscal 2027",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTY5NDNhMmYtOWZmYi00YTlmLWE2NzMtMGU5MWM4YTRiM2ZkLnBkZiJ9"
+  },
+  {
+   "id": "097b626f9ec0f6",
+   "fecha": "2026-12-22",
+   "edicion": "Registro Oficial No. 434",
+   "url": "https://www.registroficial.gob.ec/registro-oficial-no-434-20/",
+   "categoria": "gen",
+   "institucion": "Ministerio De Salud Pública",
+   "tipo": "Acuerdos",
+   "codigo": "00023-2026",
+   "texto": "00023-2026 Se reforma el Acuerdo Ministerial No. 00026-2025, que expide las Directrices para la implementación del médico residente asistencial y enfermera residente asistencial en los establecimientos de salud de la red pública integral de salud",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2FiYTAwOTUtNDlkYS00ZDg1LThkMzgtZWZkNjM0Mjg4NDRlLnBkZiJ9"
+  },
+  {
+   "id": "05159e7131aefb",
+   "fecha": "2026-12-22",
+   "edicion": "Noveno Suplemento No. 434",
+   "url": "https://www.registroficial.gob.ec/noveno-suplemento-no-434/",
+   "categoria": "gen",
+   "institucion": "Presidencia De La República",
+   "tipo": "Decretos",
+   "codigo": "571",
+   "texto": "571 Se otorga la Condecoración de la Orden Nacional “Honorato Vásquez”, en el Grado de Gran Cruz, al señor Jae Hyun Shim, Embajador Extraordinario y Plenipotenciario de la República de Corea ante el Gobierno de la República del Ecuador",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzlmM2MyY2MtNzNmOS00MzJkLTliOTgtN2MyZDhiYzc3MDgyLnBkZiJ9"
+  },
+  {
    "id": "eeead9c09e56df",
    "fecha": "2026-12-21",
    "edicion": "Edición Especial No. 1799",
@@ -482,19 +1002,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOTVhYjg0MzctZWI0NS00MjViLThiZjctMGJiNTY5NWFjY2M4LnBkZiJ9"
   },
   {
-   "id": "b51b60f0c84596",
-   "fecha": "2026-12-18",
-   "edicion": "Registro Oficial No. 432",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-432-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Trabajo Y Desarrollo Humano",
-   "tipo": "Acuerdos",
-   "codigo": "MTDH-2026-053",
-   "texto": "MTDH-2026-053 Se designa a la Mgs. Yolanda Estefanía Redín Muñoz, como Directora General del Instituto Nacional de Economía Popular y Solidaria",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9"
-  },
-  {
    "id": "a80b8464245077",
    "fecha": "2026-12-18",
    "edicion": "Edición Constitucional No. 376",
@@ -625,19 +1132,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDBkMWZhYTYtYmU4ZC00NmJhLThhOGYtOTQxM2ZmM2VhNDY0LnBkZiJ9"
   },
   {
-   "id": "694e5828dd5689",
-   "fecha": "2026-12-18",
-   "edicion": "Registro Oficial No. 432",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-432-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Acuerdos",
-   "codigo": "MDEP-MDEP-2026-0067-A",
-   "texto": "MDEP-MDEP-2026-0067-A Se expiden las delegaciones para la representación ante el Comité Interinstitucional de Fomento Artesanal y la suscripción de los acuerdos interministeriales de concesión de beneficios previstos en la Ley de Fomento Artesanal",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9"
-  },
-  {
    "id": "6922382e7a2197",
    "fecha": "2026-12-18",
    "edicion": "Edición Constitucional No. 377",
@@ -664,19 +1158,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGRhM2VmZTgtMWNmOS00MmVlLWExZDctMmM0ZTIwNTBjOGE4LnBkZiJ9"
   },
   {
-   "id": "5d57a54f4304fe",
-   "fecha": "2026-12-18",
-   "edicion": "Registro Oficial No. 432",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-432-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Acuerdos",
-   "codigo": "MDEP-MDEP-2026-0066-A",
-   "texto": "MDEP-MDEP-2026-0066-A Se expide la delegación permanente para la representación del Ministerio ante el Directorio del Instituto de Fomento de las Artes, Innovación y Creatividad",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9"
-  },
-  {
    "id": "54b7c0486e5858",
    "fecha": "2026-12-18",
    "edicion": "Edición Constitucional No. 377",
@@ -688,19 +1169,6 @@
    "texto": "6-26-TI/26 En el Caso No. 6-26-TI Se dictamina que el “Acuerdo de Servicios Aéreos entre el Gobierno de la República del Ecuador y el Gobierno de la República de El Salvador” no se encuentra incurso en las causales previstas en el artículo 419 de la Constitución y, por lo tanto, no requiere aprobación legislativa previa a su ratificación",
    "detectado": "2026-12-18T17:40:33+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOGRhM2VmZTgtMWNmOS00MmVlLWExZDctMmM0ZTIwNTBjOGE4LnBkZiJ9"
-  },
-  {
-   "id": "512bd9e9ef6813",
-   "fecha": "2026-12-18",
-   "edicion": "Registro Oficial No. 432",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-432-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Trabajo Y Desarrollo Humano",
-   "tipo": "Acuerdos",
-   "codigo": "MTDH-2026-052",
-   "texto": "MTDH-2026-052 Se aprueba la reforma total del estatuto de la Asociación Interprofesional de Mecánicos y Anexos del Cantón El Carmen, que en adelante se denominará: “Asociación Interprofesional de Maestros Mecánicos del Cantón El Carmen”, con domicilio en la provincia de Manabí",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9"
   },
   {
    "id": "4ec6ad371f7353",
@@ -871,19 +1339,6 @@
    "detectado": "2026-12-18T17:40:33+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9",
    "pronunciamientos": 8
-  },
-  {
-   "id": "12055ab2cef284",
-   "fecha": "2026-12-18",
-   "edicion": "Registro Oficial No. 432",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-432-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Resolución",
-   "codigo": "MDEP-SC-2026-0063-R",
-   "texto": "MDEP-SC-2026-0063-R Se otorga la designación al Organismo de Validación y Verificación de Proyectos de VERIFIT S.A.S.",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTRhMjZlZTktYzNhMS00ZjEwLTg3MGUtZjE1MjdlYjQ0YmM1LnBkZiJ9"
   },
   {
    "id": "fd7144ee9d3144",
@@ -1133,19 +1588,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmVjOWU4OWQtMDg1YS00MDZlLTk0YTAtYjRlYzFiZjNiMGM0LnBkZiJ9"
   },
   {
-   "id": "7e2d1dd0d4c1b8",
-   "fecha": "2026-12-17",
-   "edicion": "Suplemento No. 431",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-431/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "SENAE-SENAE-2026-0088-RE",
-   "texto": "SENAE-SENAE-2026-0088-RE Se crea y se conforma el Comité de Gestión de Calidad del Servicio y el Desarrollo Institucional",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIxOWU0NjUtNmI1Yy00MzlkLTgzNGEtNTI4YTVkNzZhMDYzLnBkZiJ9"
-  },
-  {
    "id": "7d138f9f113e83",
    "fecha": "2026-12-17",
    "edicion": "Edición Especial No. 1794",
@@ -1224,32 +1666,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTU4MjI4OWYtOWUyMy00YWZiLTg1YTEtYzg3ODczNGQ5YmJjLnBkZiJ9"
   },
   {
-   "id": "47401e385dd012",
-   "fecha": "2026-12-17",
-   "edicion": "Suplemento No. 431",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-431/",
-   "categoria": "gen",
-   "institucion": "Corporación Del Seguro De Depósitos, Fondo De Liquidez Y Fondo De Seguros Privados",
-   "tipo": "Resoluciones",
-   "codigo": "COSEDE-DIR-2026-037",
-   "texto": "COSEDE-DIR-2026-037 Se aprueba la propuesta del monto de la cobertura del Seguro de Seguros Privados",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIxOWU0NjUtNmI1Yy00MzlkLTgzNGEtNTI4YTVkNzZhMDYzLnBkZiJ9"
-  },
-  {
-   "id": "423a64728b1427",
-   "fecha": "2026-12-17",
-   "edicion": "Suplemento No. 431",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-431/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "SENAE-SENAE-2026-0090-RE",
-   "texto": "SENAE-SENAE-2026-0090-RE Se expide el procedimiento documentado denominado SENAE-ISIE-2-3-061-V2 “Instructivo para el uso del Sistema Administración de Guía de Distribución”",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIxOWU0NjUtNmI1Yy00MzlkLTgzNGEtNTI4YTVkNzZhMDYzLnBkZiJ9"
-  },
-  {
    "id": "3f16ce4d7a41f3",
    "fecha": "2026-12-17",
    "edicion": "Registro Oficial No. 431",
@@ -1274,19 +1690,6 @@
    "texto": "Cantón Portoviejo: Que regula y establece los estímulos tributarios para el desarrollo de nuevas inversiones y reinversiones productivas en el cantón",
    "detectado": "2026-12-17T17:39:27+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZGE1ODk5OTctYjdjNC00YjkzLTlmYjQtZDU0ZTY5NzBiMjBjLnBkZiJ9"
-  },
-  {
-   "id": "3a474acb7e0fcb",
-   "fecha": "2026-12-17",
-   "edicion": "Suplemento No. 431",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-431/",
-   "categoria": "gen",
-   "institucion": "Ministerios De Salud Pública Y Del Interior",
-   "tipo": "",
-   "codigo": "MDI-MSP-2026-0001",
-   "texto": "MDI-MSP-2026-0001 Se expide la regulación para fijar las cantidades máximas admisibles de tenencia o posesión de sustancias estupefacientes y psicotrópicas para consumo personal",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmIxOWU0NjUtNmI1Yy00MzlkLTgzNGEtNTI4YTVkNzZhMDYzLnBkZiJ9"
   },
   {
    "id": "3302d6544dd31b",
@@ -1627,19 +2030,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGIyMDVkYjAtYzU1Zi00MmUwLWFiMmMtMjY4OGU5MGVjNjAxLnBkZiJ9"
   },
   {
-   "id": "43bd3f4c7c00cd",
-   "fecha": "2026-12-16",
-   "edicion": "Sexto Suplemento No. 430",
-   "url": "https://www.registroficial.gob.ec/sexto-suplemento-no-430/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Acuerdo",
-   "codigo": "MDEP-MDEP-2026-0070-A",
-   "texto": "MDEP-MDEP-2026-0070-A Se deroga el Acuerdo Ministerial No. MPCEI-MPCEI-2026-0043-A de 31 de julio de 2026",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2M2MTQyZDUtZGVlZC00MjRiLThlMzAtN2VhNjY3MDgzYTI0LnBkZiJ9"
-  },
-  {
    "id": "3d7d7bd98a21d1",
    "fecha": "2026-12-16",
    "edicion": "Quinto Suplemento No. 430",
@@ -1692,6 +2082,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNzk3Mjc4MWYtZWIwZC00MTAwLTk1NTMtNzIwNGEyM2FkMTg0LnBkZiJ9"
   },
   {
+   "id": "2b31ffe6118131",
+   "fecha": "2026-12-16",
+   "edicion": "Edición Especial No. 1787",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1787-2/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "",
+   "texto": "Cantón Isidro Ayora: Se expiden reformas a la Ordenanza Sustitutiva a la Ordenanza de condecoraciones, distinciones y programación de aniversario cívico de cantonización",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmE3ZTkxZjEtNDRhYy00NDRlLWJkZTItYTk5NzgwZjlmMTVkLnBkZiJ9"
+  },
+  {
    "id": "2a6f14df96f718",
    "fecha": "2026-12-16",
    "edicion": "Edición Especial No. 1789",
@@ -1729,6 +2132,19 @@
    "texto": "MDG-SMS-2026-0255-A Se aprueba el estatuto y se reconoce la personería jurídica de la organización religiosa, Misión Evangélica Pentecostés Colaboradores y Labranza de Dios, con domicilio en el cantón Guayaquil, provincia del Guayas",
    "detectado": "2026-12-16T14:19:59+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMGNjZjMxNDQtNzFiMy00OGY3LTlmZWQtNWIzMjY0OTAzNjZhLnBkZiJ9"
+  },
+  {
+   "id": "1d556fe3030859",
+   "fecha": "2026-12-16",
+   "edicion": "Edición Especial No. 1787",
+   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1787-2/",
+   "categoria": "gen",
+   "institucion": "",
+   "tipo": "Ordenanzas municipales",
+   "codigo": "09-GADMCH-2026",
+   "texto": "09-GADMCH-2026 Cantón Chillanes: Sustitutiva que regula la adscripción, organización, funcionamiento y gestión de los servicios de prevención, protección, socorro y extinción de incendios del Cuerpo de Bomberos",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZmE3ZTkxZjEtNDRhYy00NDRlLWJkZTItYTk5NzgwZjlmMTVkLnBkZiJ9"
   },
   {
    "id": "1b83a2dde0571b",
@@ -2017,19 +2433,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWMwYmM0NWItYTJmYi00NzUyLWEwOWEtZTU2ZDllNWE2MWNjLnBkZiJ9"
   },
   {
-   "id": "8fb7242b14bbbe",
-   "fecha": "2026-12-15",
-   "edicion": "Edición Especial No. 1783",
-   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1783-2/",
-   "categoria": "gen",
-   "institucion": "",
-   "tipo": "Ordenanzas municipales",
-   "codigo": "",
-   "texto": "Cantón San Cristóbal de Patate: Que expide la primera reforma a la Ordenanza que regula la formación del catastro predial urbano para la determinación y administración del impuesto a los predios urbanos para el bienio 2026-2027",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2I3ZTI3NjctN2U4YS00MGM3LWI2MzktZTY0OWRlMTViYzUzLnBkZiJ9"
-  },
-  {
    "id": "7eae5215f89bda",
    "fecha": "2026-12-15",
    "edicion": "Quinto Suplemento No. 429",
@@ -2080,19 +2483,6 @@
    "texto": "NAC-DGERCGC26-00000041 Se determina la instancia encargada de aprobar el informe de costo – beneficio dentro de los procesos de transacción tributaria llevados a cabo por el SRI",
    "detectado": "2026-12-15T23:20:09+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZDFkMmRmYmItNTRhNy00NzUzLThlOTYtM2Y2NmExOTE2OWYxLnBkZiJ9"
-  },
-  {
-   "id": "7465b7a647f722",
-   "fecha": "2026-12-15",
-   "edicion": "Edición Especial No. 1783",
-   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1783-2/",
-   "categoria": "gen",
-   "institucion": "",
-   "tipo": "Ordenanzas municipales",
-   "codigo": "",
-   "texto": "Cantón Cuenca: Que complementa la regulación de circulación de personas en motocicletas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2I3ZTI3NjctN2U4YS00MGM3LWI2MzktZTY0OWRlMTViYzUzLnBkZiJ9"
   },
   {
    "id": "6fa0ec66b3148d",
@@ -2667,6 +3057,19 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2I4ZjNkZjgtYWVhNC00M2NkLWE1ZWEtY2I2M2JlMTI4NjNjLnBkZiJ9"
   },
   {
+   "id": "5a487f9c2bde71",
+   "fecha": "2026-12-14",
+   "edicion": "Segundo Suplemento No. 428",
+   "url": "https://www.registroficial.gob.ec/segundo-suplemento-no-428/",
+   "categoria": "gen",
+   "institucion": "Superintendencia De Economía Popular Y Solidaria",
+   "tipo": "Resolución",
+   "codigo": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0195",
+   "texto": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0195 Se declara disuelta y liquidada a la “Asociación de Servicios de Alimentación Cazares ASOCAZARES”, con domicilio en el cantón Ibarra, provincia de Imbabura",
+   "detectado": "2026-12-22T19:11:42+00:00",
+   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiM2U2NjFkNTUtZDMxNi00NDkzLThhODAtMjQ5ZGM0OTk5NWE1LnBkZiJ9"
+  },
+  {
    "id": "4fa33a29592aa7",
    "fecha": "2026-12-14",
    "edicion": "Registro Oficial No. 428",
@@ -2810,19 +3213,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2IyNzQ5ZDYtNjFiMC00ZjgyLWI4NTUtOGQ0NzU2ZmRhY2EyLnBkZiJ9"
   },
   {
-   "id": "f935842777f39c",
-   "fecha": "2026-12-11",
-   "edicion": "Tercer Suplemento No. 427",
-   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-427/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Gobierno",
-   "tipo": "Acuerdos",
-   "codigo": "MDG-SMS-2026-0268-A",
-   "texto": "MDG-SMS-2026-0268-A Se aprueba la primera reforma, codificación del estatuto y cambio de denominación de la Iglesia Evangélica Quichua Pedro Vicente Maldonado a Iglesia Evangélica Bilingüe “Más que Vencedores Romanos. 8:37”, con domicilio en el cantón Pedro Vicente Maldonado, provincia de Pichincha",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzg5ZTJlYTYtZTlhNi00OGUwLTg1ZDktNTRhMWIzYWQ3OTJhLnBkZiJ9"
-  },
-  {
    "id": "f7c555caec8d5e",
    "fecha": "2026-12-11",
    "edicion": "Quinto Suplemento No.427",
@@ -2938,32 +3328,6 @@
    "texto": "548 Se ratifica íntegramente el Tratado de Extradición entre el Gobierno de la República del Ecuador y la República de Costa Rica………………",
    "detectado": "2026-12-12T04:06:23+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiN2IyNzQ5ZDYtNjFiMC00ZjgyLWI4NTUtOGQ0NzU2ZmRhY2EyLnBkZiJ9"
-  },
-  {
-   "id": "e353da9d1b96c0",
-   "fecha": "2026-12-11",
-   "edicion": "Tercer Suplemento No. 427",
-   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-427/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Gobierno",
-   "tipo": "Acuerdos",
-   "codigo": "MDG-SMS-2026-0269-A",
-   "texto": "MDG-SMS-2026-0269-A Se aprueba el estatuto y se reconoce la personería jurídica de la Iglesia Bíblica Bautista Jesús mi Fundamento, con domicilio en el cantón Guayaquil, provincia del Guayas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzg5ZTJlYTYtZTlhNi00OGUwLTg1ZDktNTRhMWIzYWQ3OTJhLnBkZiJ9"
-  },
-  {
-   "id": "e1fc2c0b45fe9f",
-   "fecha": "2026-12-11",
-   "edicion": "Tercer Suplemento No. 427",
-   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-427/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "",
-   "texto": "Se declara disuelta y liquidada a la Asociación de Producción Textil Calidad y Moda ASOPROTEXMODA, con domicilio en el cantón Piñas, provincia de El Oro",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzg5ZTJlYTYtZTlhNi00OGUwLTg1ZDktNTRhMWIzYWQ3OTJhLnBkZiJ9"
   },
   {
    "id": "df4c605b244483",
@@ -3302,19 +3666,6 @@
    "texto": "Cantón Pablo Sexto: Que regula el uso y ocupación del espacio público y el mantenimiento de los bienes inmuebles de propiedad privada",
    "detectado": "2026-12-11T13:38:24+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTcxNGFiYWEtNjczNC00Y2YxLWIzNDctN2YyY2QyNjBmMzRiLnBkZiJ9"
-  },
-  {
-   "id": "8291379db1c021",
-   "fecha": "2026-12-11",
-   "edicion": "Tercer Suplemento No. 427",
-   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-427/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "SEPS-IGT-IGJ-INSOEPS-INFMR-2026-0181",
-   "texto": "SEPS-IGT-IGJ-INSOEPS-INFMR-2026-0181",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMzg5ZTJlYTYtZTlhNi00OGUwLTg1ZDktNTRhMWIzYWQ3OTJhLnBkZiJ9"
   },
   {
    "id": "81d5ca17a180d2",
@@ -4422,19 +4773,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjE4MDg5MTEtMTJkZi00ZGM0LTg4Y2QtNjUyZjYxMDIzNDkzLnBkZiJ9"
   },
   {
-   "id": "e28e8fb0ef6502",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Competencia Económica",
-   "tipo": "",
-   "codigo": "SCE-DS-2026-63",
-   "texto": "SCE-DS-2026-63 Se expide el Reglamento para la creación, integración y funcionamiento del Comité Institucional de Protección de Datos Personales",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
-  },
-  {
    "id": "e27e5cc49b5d75",
    "fecha": "2026-12-08",
    "edicion": "Segundo Suplemento No. 424",
@@ -4446,32 +4784,6 @@
    "texto": "00021-2026 Se expide la Normativa que regula el procedimiento de postulación, calificación y certificación para la aplicación de deducibilidad adicional del impuesto a la renta por concepto de publicidad, promoción, auspicio y/o patrocinio de los ámbitos de atención a personas con enfermedades catastróficas, huérfanas o raras, o la atención integral del cáncer",
    "detectado": "2026-12-08T13:21:06+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjE4MDg5MTEtMTJkZi00ZGM0LTg4Y2QtNjUyZjYxMDIzNDkzLnBkZiJ9"
-  },
-  {
-   "id": "dd3a6bd480c997",
-   "fecha": "2026-12-08",
-   "edicion": "Edición Especial No. 1771",
-   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1771-4/",
-   "categoria": "gen",
-   "institucion": "",
-   "tipo": "Ordenanzas municipales",
-   "codigo": "016-GADMIPA-2026",
-   "texto": "016-GADMIPA-2026 Cantón Arajuno: Sustitutiva a la Ordenanza que regula la administración, control, determinación, liquidación y recaudación del impuesto de patentes municipales",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZWMyYjA4YTUtZjUyNi00ZTk3LTgyMmMtNWFjOGE3MDMxMzgwLnBkZiJ9"
-  },
-  {
-   "id": "db955578c2643e",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "",
-   "texto": "Los Orientales “ASOPROTAL”, con domicilio en el cantón Morona, provincia de Morona Santiago",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
   },
   {
    "id": "d45e7eef2dc58f",
@@ -4511,19 +4823,6 @@
    "texto": "MINEDEC-VD-2026-0302-R Se prorroga el periodo de intervención de la Liga Deportiva Cantonal de Pedro Moncayo",
    "detectado": "2026-12-08T13:21:06+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTM1MDY3NmMtNThhZi00NmJmLWJiOTctNmU3ZjVkZGRjNzYyLnBkZiJ9"
-  },
-  {
-   "id": "c707da1ad6c9c9",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0183",
-   "texto": "SEPS-IGT-IGJ-INFMR-DNILO-2026-0183 Se declara disuelta y liquidada a la Asociación de Productores Agrícolas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
   },
   {
    "id": "c019130e224e12",
@@ -4604,19 +4903,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTM1MDY3NmMtNThhZi00NmJmLWJiOTctNmU3ZjVkZGRjNzYyLnBkZiJ9"
   },
   {
-   "id": "819ef5941ba1af",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Agencia De Regulación Y Control De Hidrocarburos",
-   "tipo": "Resoluciones",
-   "codigo": "ARCH-DE-2026-0037-RES",
-   "texto": "ARCH-DE-2026-0037-RES Se modifica la Resolución No. ARCH-2019-0281-RES",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
-  },
-  {
    "id": "748572dc180a27",
    "fecha": "2026-12-08",
    "edicion": "Tercer Suplemento No. 424",
@@ -4654,19 +4940,6 @@
    "texto": "MDG-SMS-2026-0256-A Se aprueba el estatuto y se reconoce la personería jurídica de la Iglesia Cristiana Ministerio Casa del Espíritu Santo “CES”, con domicilio en el cantón y provincia de Esmeraldas",
    "detectado": "2026-12-08T13:21:06+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTJkZWI1ZjgtZTU4Ni00YTQ5LWJhMjItOWRjZGIyNTk4NjIwLnBkZiJ9"
-  },
-  {
-   "id": "6d0d05deb85936",
-   "fecha": "2026-12-08",
-   "edicion": "Edición Especial No. 1771",
-   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1771-4/",
-   "categoria": "gen",
-   "institucion": "",
-   "tipo": "Ordenanzas municipales",
-   "codigo": "693-2026",
-   "texto": "693-2026 Cantón Lago Agrio: Para la implementación de los recursos de la Ley Amazónica para la Prevención y Erradicación de la Violencia de Género",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZWMyYjA4YTUtZjUyNi00ZTk3LTgyMmMtNWFjOGE3MDMxMzgwLnBkZiJ9"
   },
   {
    "id": "6a8b01272aa661",
@@ -4760,19 +5033,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNTQwZGEwOTMtOTgwMy00YzJhLWI0M2ItNWUxMTBlODhjNGFkLnBkZiJ9"
   },
   {
-   "id": "42f401c4128e94",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Gobierno",
-   "tipo": "Acuerdo",
-   "codigo": "MDG-SMS-2026-0247-A",
-   "texto": "MDG-SMS-2026-0247-A Se aprueba la segunda reforma y codificación al estatuto de la Iglesia Evangélica Maranatha Cristo Viene, con domicilio en el cantón El Carmen, provincia de Manabí",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
-  },
-  {
    "id": "3d073c3ea9bbd7",
    "fecha": "2026-12-08",
    "edicion": "Segundo Suplemento No. 424",
@@ -4799,19 +5059,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTNmNTBjODUtYTAwYS00MzRhLWE0NTYtNDI4YTFlMDk2MWI4LnBkZiJ9"
   },
   {
-   "id": "39ca23a74654b5",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "",
-   "texto": "“En Liquidación”, extinguida de pleno derecho",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
-  },
-  {
    "id": "36fb1676c47526",
    "fecha": "2026-12-08",
    "edicion": "Cuarto Suplemento No. 424",
@@ -4823,19 +5070,6 @@
    "texto": "MINEDEC-VD-2026-0303-R Se designa a la ingeniera comercial Alejandra Lucía Reascos Guamán, como Delegada Financiera ante el Directorio de la Federación Deportiva Provincial de Orellana",
    "detectado": "2026-12-08T13:21:06+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTM1MDY3NmMtNThhZi00NmJmLWJiOTctNmU3ZjVkZGRjNzYyLnBkZiJ9"
-  },
-  {
-   "id": "367e68e738bc6e",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Salud Pública",
-   "tipo": "Resoluciones",
-   "codigo": "MSP-CGAJ-2026-0078-R",
-   "texto": "MSP-CGAJ-2026-0078-R Se concede personalidad jurídica y se aprueba el estatuto de la Fundación Odontológica El Oso Molar, con domicilio en la cuidad de Ambato, provincia de Tungurahua",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
   },
   {
    "id": "2a2dd55e53a21a",
@@ -4875,19 +5109,6 @@
    "texto": "MINEDEC-VD-2026-0305-R Se designa a la economista Ana Isabel Acuña Zapata, como Delegada Financiera ante el Directorio de la Federación Deportiva Provincial de Napo",
    "detectado": "2026-12-08T13:21:06+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYTM1MDY3NmMtNThhZi00NmJmLWJiOTctNmU3ZjVkZGRjNzYyLnBkZiJ9"
-  },
-  {
-   "id": "135630b1d20fe8",
-   "fecha": "2026-12-08",
-   "edicion": "Suplemento No. 424",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-424/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Salud Pública",
-   "tipo": "Resoluciones",
-   "codigo": "MSP-CGAJ-2026-0077-R",
-   "texto": "MSP-CGAJ-2026-0077-R Se aprueba la reforma al estatuto de la Fundación Promesa IFI, con domicilio en el cantón Quito, provincia de Pichincha",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMTY1YmJmYWQtOWRjYy00MjhkLTkzNDEtY2Q1ZDRhMjE4M2UxLnBkZiJ9"
   },
   {
    "id": "0c6f148e0b35c4",
@@ -4955,32 +5176,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjk2ODcxNmEtNWRiYS00N2Y2LWIzNTktNzQ4MWVlZTRjMmQ0LnBkZiJ9"
   },
   {
-   "id": "f1214a1c32dc84",
-   "fecha": "2026-12-04",
-   "edicion": "Edición Especial No. 1769",
-   "url": "https://www.registroficial.gob.ec/edicion-especial-no-1769-4/",
-   "categoria": "gen",
-   "institucion": "Resolución Parroquial Rural",
-   "tipo": "Ordenanza municipal",
-   "codigo": "003",
-   "texto": "003 Gobierno Autónomo Descentralizado Parroquial Rural de Guayquichuma: De aprobación para la alineación del Plan de Desarrollo y Ordenamiento Territorial 2023-2027 al Plan de Nacional de Desarrollo “Ecuador no se Detiene” 2025-2029",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiOWU1ZjJjYzUtMDk3Zi00NTI1LTg1MDEtZTgzZDBiNjAxNmI5LnBkZiJ9"
-  },
-  {
-   "id": "e3c88c9391fbe8",
-   "fecha": "2026-12-04",
-   "edicion": "Registro Oficial No. 423",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-423-20/",
-   "categoria": "gen",
-   "institucion": "Dirección General De Registro Civil, Identificación Y Cedulación",
-   "tipo": "Resolución",
-   "codigo": "008-DIGERCIC-CGAJ-DPyN-2026",
-   "texto": "008-DIGERCIC-CGAJ-DPyN-2026 Se expide la reforma al Reglamento para el acceso y verificación de datos del estado civil e identidad de las personas, a través de los servicios de interoperabilidad",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjE1OTk4M2MtNTgyZS00MmZhLTk3ZWEtNWRkMzYwYzIyYmNiLnBkZiJ9"
-  },
-  {
    "id": "d11c3863e695bb",
    "fecha": "2026-12-04",
    "edicion": "Suplemento No. 423",
@@ -5044,19 +5239,6 @@
    "texto": "MINEDEC-VD-2026-0292-R Se prorroga el periodo de intervención de la Federación Ecuatoriana de Vela-Fevela",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjA4ZGU1YjctOWVhNy00NDUyLTk1ZGMtNDEzMTU0YjJhMzJhLnBkZiJ9"
-  },
-  {
-   "id": "91ba9c1d55632f",
-   "fecha": "2026-12-04",
-   "edicion": "Registro Oficial No. 423",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-423-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Infraestructura Y Transporte",
-   "tipo": "Acuerdos",
-   "codigo": "MIT-MIT-26-43-ACU",
-   "texto": "MIT-MIT-26-43-ACU Se delegan atribuciones al titular de la Coordinación General de Planificación y Gestión Estratégica",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjE1OTk4M2MtNTgyZS00MmZhLTk3ZWEtNWRkMzYwYzIyYmNiLnBkZiJ9"
   },
   {
    "id": "8d4f11ce35f9d0",
@@ -5150,19 +5332,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYjA4ZGU1YjctOWVhNy00NDUyLTk1ZGMtNDEzMTU0YjJhMzJhLnBkZiJ9"
   },
   {
-   "id": "324670495452e6",
-   "fecha": "2026-12-04",
-   "edicion": "Registro Oficial No. 423",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-423-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Gobierno",
-   "tipo": "Acuerdos",
-   "codigo": "MDG-SMS-2026-0232-A",
-   "texto": "MDG-SMS-2026-0232-A Se aprueba el estatuto y se reconoce la personería jurídica de la organización religiosa, Obra Evangélica Luz del Mundo “MENORÁH” Éxodo 25:31, con domicilio en el cantón y provincia de Esmeraldas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjE1OTk4M2MtNTgyZS00MmZhLTk3ZWEtNWRkMzYwYzIyYmNiLnBkZiJ9"
-  },
-  {
    "id": "21c328548babed",
    "fecha": "2026-12-04",
    "edicion": "Segundo Suplemento No. 423",
@@ -5241,19 +5410,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWRmM2M2MDAtNDZhMC00ZmM4LThkOTAtODU4NTllNTZmZjMzLnBkZiJ9"
   },
   {
-   "id": "ea1bfc4fe15e1e",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Banco Central Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "BCE-GG-022-2026",
-   "texto": "BCE-GG-022-2026 Se expide el Reglamento interno para el ejercicio de la Secretaría Técnica de la Junta de Política y Regulación Financiera y Monetaria en la gestión de propuestas normativas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
-  },
-  {
    "id": "e965c662ce1886",
    "fecha": "2026-12-03",
    "edicion": "Tercer Suplemento No. 422",
@@ -5291,19 +5447,6 @@
    "texto": "SCE-CRPI-31-2026 Se autoriza la operación de concentración económica notificada por el operador económico SEB INTERNATIONALE S.A.S.",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWRmM2M2MDAtNDZhMC00ZmM4LThkOTAtODU4NTllNTZmZjMzLnBkZiJ9"
-  },
-  {
-   "id": "d53490b4efcd1d",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Instituto De Investigación Geológico Y Energético",
-   "tipo": "Fe de erratas",
-   "codigo": "",
-   "texto": "Oficial No. 242 de 12 de marzo de 2026",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
   },
   {
    "id": "ce9248227fe369",
@@ -5397,45 +5540,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMWRmM2M2MDAtNDZhMC00ZmM4LThkOTAtODU4NTllNTZmZjMzLnBkZiJ9"
   },
   {
-   "id": "8661098d77b938",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "SEPS-IGT-IGJ-INFMR-DNLESF-2026-0185",
-   "texto": "SEPS-IGT-IGJ-INFMR-DNLESF-2026-0185 Se declara a la Cooperativa de Ahorro y Crédito Santa Clara de San Millán Ltda. “En Liquidación”, extinguida de pleno derecho",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
-  },
-  {
-   "id": "83ba81545da6b2",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Gobierno",
-   "tipo": "Acuerdos",
-   "codigo": "MDG-SMS-2026-0257-A",
-   "texto": "MDG-SMS-2026-0257-A Se aprueba el estatuto y se reconoce la personería jurídica de la organización religiosa Ministerio Evangelístico Pentecostés Consagración a Jehová 1 Pedro 1:15-16, con domicilio en el cantón y provincia de Esmeraldas",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
-  },
-  {
-   "id": "73d8d4a5e22239",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Instituto De Investigación Geológico Y Energético",
-   "tipo": "Fe de erratas",
-   "codigo": "",
-   "texto": "A la publicación de la Resolución No. 2026-020-DE, efectuada en el Segundo Suplemento del Registro",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
-  },
-  {
    "id": "481c917fc0f645",
    "fecha": "2026-12-03",
    "edicion": "Cuarto Suplemento No. 422",
@@ -5512,32 +5616,6 @@
    "texto": "SPDP-SPD-2026-0051-R Se expide la Normativa general que regula la forma de portabilidad de datos personales",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYzcxOTUwM2UtNjA2NC00MTY2LTkyMmEtZjVkYTIyMjVlY2JiLnBkZiJ9"
-  },
-  {
-   "id": "0c1ce2f0bbc2b2",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Acuerdos",
-   "codigo": "MDEP-MDEP-2026-0060-A",
-   "texto": "MDEP-MDEP-2026-0060-A Se designa al servidor Voroshilov Coloma Garófalo como Responsable Institucional de Cumplimiento Principal (RIC Principal)",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
-  },
-  {
-   "id": "051972d4f5c28f",
-   "fecha": "2026-12-03",
-   "edicion": "Registro Oficial No. 422",
-   "url": "https://www.registroficial.gob.ec/registro-oficial-no-422-20/",
-   "categoria": "gen",
-   "institucion": "Superintendencia De Economía Popular Y Solidaria",
-   "tipo": "",
-   "codigo": "SEPS-IGT-IGJ-INFMR-DNLESF-2026-0189",
-   "texto": "SEPS-IGT-IGJ-INFMR-DNLESF-2026-0189 Se amplía el plazo para la liquidación de la Cooperativa de Ahorro y Crédito Pilahuin, “En Liquidación”, domiciliada en el cantón Salcedo, provincia de Cotopaxi",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiODYzMzgyNmMtN2I1NS00Y2U4LTgzMWUtNzIzZjg5MGZiZDM0LnBkZiJ9"
   },
   {
    "id": "ec143b2905e159",
@@ -6801,19 +6879,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNjhlODNlZmMtZjBhMC00NjM4LThhNjAtNGQ2YjdhOGIyNGYxLnBkZiJ9"
   },
   {
-   "id": "94d8a6caf74c95",
-   "fecha": "2026-11-27",
-   "edicion": "Tercer Suplemento No. 418",
-   "url": "https://www.registroficial.gob.ec/tercer-suplemento-no-418/",
-   "categoria": "gen",
-   "institucion": "Consejo De La Judicatura",
-   "tipo": "Resolución",
-   "codigo": "237-2026",
-   "texto": "237-2026 Se aprueba el Plan Institucional del Consejo de la Judicatura al 2029",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGZjZWRkYzEtNDQwMy00OTA4LThkYjEtOTRlYTcyZGNlYTFjLnBkZiJ9"
-  },
-  {
    "id": "8f14ea10235fee",
    "fecha": "2026-11-27",
    "edicion": "Registro Oficial No. 418",
@@ -7061,19 +7126,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiYmE5ZjU4MDItZDM3My00N2Q3LWJiNmUtZjU3Y2NlZTk4Y2Q5LnBkZiJ9"
   },
   {
-   "id": "ff97d2e82dd937",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Ministerio De Desarrollo Económico Y Productivo",
-   "tipo": "Acuerdo",
-   "codigo": "MDEP-MDEP-2026-0057-A",
-   "texto": "MDEP-MDEP-2026-0057-A Se expide la delegación permanente para la representación del Ministerio ante la Comisión Ejecutiva Provincial de Pichincha",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
-  },
-  {
    "id": "e9f7904a65c7bb",
    "fecha": "2026-11-26",
    "edicion": "Quinto Suplemento No. 417",
@@ -7111,32 +7163,6 @@
    "texto": "Se clasifican las siguientes mercancías:",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTkwMGZmM2ItMmEyMy00MjI1LTllMTItNjUzOTZkZDFlOTA3LnBkZiJ9"
-  },
-  {
-   "id": "dd0248504c6b7a",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Atención Integral A Personas Adultas Privadas De La Libertad Y A Adolescentes Infractores",
-   "tipo": "Resoluciones",
-   "codigo": "",
-   "texto": "Aguilar Apolo, funcionaria de la Dirección de Asesoría Jurídica, en calidad de delegada de Protección de Datos Personales",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
-  },
-  {
-   "id": "d9047b4994cdee",
-   "fecha": "2026-11-26",
-   "edicion": "Quinto Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/quinto-suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Consejo De La Judicatura",
-   "tipo": "",
-   "codigo": "240-2026",
-   "texto": "240-2026 Se expide el Protocolo institucional para la prevención, protección, atención, investigación y seguimiento de casos de discriminación, violencia y acoso laboral, incluidos el acoso sexual y violencia por razones de género",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTViNjcxYzQtMTVkNC00OGEyLThiOTktNmU2ZDUxZjVlMzFiLnBkZiJ9"
   },
   {
    "id": "d7dab3d5eca059",
@@ -7256,19 +7282,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGQxMGIxYjEtNzJjMS00ZTZjLTgzNTktOTU2MDYzMzU1MDU4LnBkZiJ9"
   },
   {
-   "id": "9900bc7f965cc2",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "",
-   "texto": "Se clasifican las siguientes mercancías:",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
-  },
-  {
    "id": "9837a1059f8424",
    "fecha": "2026-11-26",
    "edicion": "Edición Constitucional No. 353",
@@ -7306,19 +7319,6 @@
    "texto": "Cantón La Libertad: General que regula el procedimiento administrativo de expropiación especial y adjudicación de lotes en asentamientos humanos de hecho consolidados de interés social",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiY2E2MzRlZTUtNDQ3Mi00OTg2LWEwZmYtODhjOWMzZDQwNjU2LnBkZiJ9"
-  },
-  {
-   "id": "8654afa87457b7",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "SENAE-SGN-2026-0169-RE",
-   "texto": "SENAE-SGN-2026-0169-RE «SISTEMA DE GENERA-CIÓN FOTOVOLTAICA INTERCONECTADO A RED SIN ALMACENAMIENTO DE ENERGÍA, CON POTENCIA PICO INSTALADA DE 11.61 MWp»",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
   },
   {
    "id": "83c650c8cfe8ce",
@@ -7386,19 +7386,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMDg1Mjc1YWEtMWFkYS00NGQzLTg0NjgtM2NhMWJiZGFmMjUzLnBkZiJ9"
   },
   {
-   "id": "673bf5e0547579",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "SENAE-SGN-2026-0168-RE",
-   "texto": "SENAE-SGN-2026-0168-RE «SISTEMA DE GENERA-CIÓN FOTOVOLTAICA INTERCONECTADO A RED SIN ALMACENAMIENTO DE ENERGÍA, CON POTENCIA PICO INSTALADA DE 11.61 MWp»",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
-  },
-  {
    "id": "5cc89daa7c00ee",
    "fecha": "2026-11-26",
    "edicion": "Cuarto Suplemento No. 417",
@@ -7425,19 +7412,6 @@
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiZTkwMGZmM2ItMmEyMy00MjI1LTllMTItNjUzOTZkZDFlOTA3LnBkZiJ9"
   },
   {
-   "id": "50b1e87fa76b9f",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Aduana Del Ecuador",
-   "tipo": "Resoluciones",
-   "codigo": "SENAE-SGN-2026-0170-RE",
-   "texto": "SENAE-SGN-2026-0170-RE PX BROILER ENGORDE FINALIZADOR, fabricada por TROUW NUTRITION, presentada en sacos de 25 kg.",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
-  },
-  {
    "id": "4d85387ecbd6a8",
    "fecha": "2026-11-26",
    "edicion": "Cuarto Suplemento No. 417",
@@ -7462,19 +7436,6 @@
    "texto": "MD-DM-2025-1564-R Se ratifica la personería jurídica, se aprueba la reforma total del estatuto y el cambio de denominación de Club Deportivo Profesional “Atlético Salcedo” a Club Deportivo Especializado Dedicado a la Práctica del Deporte Profesional “Deportistas con Propósito”, con domicilio en el cantón Latacunga, provincia de Cotopaxi",
    "detectado": "2026-12-07T00:30:07+00:00",
    "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiNGQxMGIxYjEtNzJjMS00ZTZjLTgzNTktOTU2MDYzMzU1MDU4LnBkZiJ9"
-  },
-  {
-   "id": "4576f7e671fd69",
-   "fecha": "2026-11-26",
-   "edicion": "Suplemento No. 417",
-   "url": "https://www.registroficial.gob.ec/suplemento-no-417/",
-   "categoria": "gen",
-   "institucion": "Servicio Nacional De Atención Integral A Personas Adultas Privadas De La Libertad Y A Adolescentes Infractores",
-   "tipo": "Resoluciones",
-   "codigo": "SNAI-SNAI-2026-0111-R",
-   "texto": "SNAI-SNAI-2026-0111-R Se delega a la aboagada Magíster María Gabriela",
-   "detectado": "2026-12-22T09:32:27+00:00",
-   "pdf": "https://esacc.corteconstitucional.gob.ec/storage/api/v1/10_DWL_FL/eyJjYXJwZXRhIjoicm8iLCJ1dWlkIjoiMmFhZGNkN2YtZjY3OC00YjcxLWIyMmEtYzRjNTNlZmViMjQyLnBkZiJ9"
   },
   {
    "id": "427a5c2c5e660b",
