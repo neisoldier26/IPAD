@@ -91,7 +91,7 @@ test('MCP: listar_normas devuelve CC; leer CC 7 y 30 completos; buscar «fuerza 
   const leer = repo();
   const lista = await h(leer, 'listar_normas', {});
   assert.match(lista, /^- CC: Código Civil \(Codificación No\. 2005-010\) — versión\/última reforma 2025-06-17 \(24\d\d unidades\)$/m);
-  assert.match(lista, /^- R\.E-SERCOP-2026-0008: /m);
+  assert.doesNotMatch(lista, /^- R\.E-SERCOP-2026-0008: /m, "la resolución ya no es norma fija: es documento del Registro Oficial");
   const leido = await h(leer, 'leer_articulos', { norma: 'CC', articulos: ['7', '30'] });
   const A = Object.fromEntries(CC.articulos.map(a => [a.num, a]));
   assert.ok(leido.includes(A['Art. 7'].texto), 'Art. 7 íntegro');
@@ -191,7 +191,7 @@ test('las 24 normas existentes responden igual con CC y la resolución cargadas'
   const despues = lineas(await h(con, 'listar_normas', {}));
   assert.deepEqual(despues.filter(l => !nuevas(l)), antes, 'las demás líneas de listar_normas no cambian');
   assert.equal(despues.filter(l => /^- CC:/.test(l)).length, 1, 'CC aparece una sola vez');
-  assert.ok(despues.filter(l => /^- R\.E-SERCOP-2026-0008:/.test(l)).length <= 1, 'la resolución ya no es norma fija (solo queda en el corpus anterior hasta que el robot lo regenere)');
+  assert.equal(despues.filter(l => /^- R\.E-SERCOP-2026-0008:/.test(l)).length, 0, "la resolución ya no es norma fija");
   assert.equal(antes.length, 24, '23 normas del corpus + la línea de la PGE');
   assert.equal(muestras.length, 23, 'se prueban las 23 normas del corpus');
   muestras.push(['PGE', ['18561']]);
