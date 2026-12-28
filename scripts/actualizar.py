@@ -1155,6 +1155,12 @@ def main() -> int:
             import traceback
             log(f"! Extractos PGE: {e}\n{traceback.format_exc()}")
         guardar("novedades.json", {"items": novedades})
+        try:
+            import ro_textos  # resoluciones, decretos y acuerdos para consulta del conector de Claude
+            estado["textos_ro"] = {"ok": True, "nuevos": ro_textos.textos_ro(novedades, descargar, log)}
+        except Exception as e:  # noqa: BLE001
+            import traceback
+            log(f"! Textos del Registro Oficial: {e}\n{traceback.format_exc()}")
         estado["registro_oficial"] = {"ok": True, "items": len(novedades)}
     except Exception as e:  # noqa: BLE001
         log(f"! Registro Oficial: {e}")
