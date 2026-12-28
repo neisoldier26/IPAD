@@ -1,9 +1,13 @@
 {
- "actualizado": "2026-12-28T10:25:22+00:00",
+ "actualizado": "2026-12-28T21:22:43+00:00",
  "fuentes": {
+  "textos_ro": {
+   "ok": true,
+   "nuevos": 281
+  },
   "registro_oficial": {
    "ok": true,
-   "items": 1247
+   "items": 1244
   },
   "contraloria": {
    "ok": true,
