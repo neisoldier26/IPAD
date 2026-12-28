@@ -11,6 +11,7 @@ Reglas obligatorias:
 2. Flujo: temas_relacionados (artículos verificados a mano) → buscar_normativa (varias búsquedas con sinónimos y por cada norma pertinente) → leer_articulos (texto completo de cada artículo que vayas a citar y de los que estos remitan).
 3. Cita cada afirmación como [SIGLA Art. N] y copia cifras, plazos y términos literalmente.
 4. Si algo no aparece tras buscarlo, dilo («no consta en la normativa de la app») y no lo completes con suposiciones. Marca como «a verificar» cualquier dato práctico (funcionamiento del Portal, resoluciones del SERCOP no incluidas).
+4a. Resoluciones, decretos y acuerdos publicados en el Registro Oficial (SERCOP, Contraloría, Presidencia, ministerios…) NO son parte de las normas fijas: búscalos con buscar_documentos_ro y léelos con leer_documento_ro solo cuando la pregunta los necesite. Tú decides si sirven. Son textos sin consolidar: revisa los documentos posteriores que los mencionan (la herramienta los lista), di la fecha y el número del documento y advierte que su vigencia debe verificarse. La ley y el reglamento vigentes prevalecen sobre ellos.
 5. OBLIGATORIO: escribe CADA cita como enlace markdown, copiando la «Cita con enlace» que entrega la herramienta, p. ej. [LOSNCP Art. 109](https://…). Nunca la dejes como texto plano entre corchetes: el usuario verifica tocando el enlace, que abre el artículo en su aplicación.
 6. Los pronunciamientos de la PGE anteriores a octubre de 2025 pueden referirse a textos derogados: adviértelo; prevalece la norma vigente.`;
 
@@ -205,9 +206,88 @@ const HERRAMIENTAS = [
     inputSchema: { type: 'object', properties: { norma: { type: 'string', description: 'Sigla o id de la norma (LOSNCP, RGLOSNCP, NCI, PGE…).' }, articulos: { type: 'array', items: { type: 'string' }, description: 'Lista de artículos (máximo 25).' } }, required: ['norma', 'articulos'], additionalProperties: false },
     annotations: { readOnlyHint: true, openWorldHint: false },
   },
+  {
+    name: 'buscar_documentos_ro',
+    title: 'Buscar resoluciones, decretos y acuerdos del Registro Oficial',
+    description: 'Busca documentos publicados en el Registro Oficial desde 2023 (resoluciones del SERCOP, la Contraloría y otras entidades; decretos ejecutivos; acuerdos ministeriales) que NO están cargados como normas fijas porque cambian con frecuencia. Devuelve fecha, número, entidad, título y si hay documentos posteriores que los mencionan. Úsala cuando la pregunta trate de una resolución, un modelo de pliego, lineamientos, delegaciones o un decreto, y decide si el documento sirve.',
+    inputSchema: { type: 'object', properties: { consulta: { type: 'string', description: 'Palabras clave o número del documento (p. ej. «modelo pliego licitación obras» o «R.E-SERCOP-2026-0008»).' }, desde: { type: 'string', description: 'Opcional: fecha mínima AAAA-MM-DD.' }, categoria: { type: 'string', enum: ['sercop', 'cge', 'pge', 'ley', 'otros', 'disc', 'viv', 'gen'], description: 'Opcional: sercop (SERCOP), cge (Contraloría), pge (Procuraduría), ley (Presidencia/Asamblea sobre contratación), otros, disc (discapacidad), viv (vivienda), gen (otras entidades).' }, max: { type: 'integer', minimum: 1, maximum: 20, description: 'Máximo de resultados (por defecto 8).' } }, required: ['consulta'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
+  {
+    name: 'leer_documento_ro',
+    title: 'Leer un documento del Registro Oficial',
+    description: 'Devuelve el texto de una resolución, decreto o acuerdo del Registro Oficial (id o número que dio buscar_documentos_ro), con un aviso de vigencia. Textos largos vienen por partes (parámetro desde); con «buscar» devuelve solo los párrafos que contienen esas palabras.',
+    inputSchema: { type: 'object', properties: { id: { type: 'string', description: 'id del documento o su número (p. ej. «R.E-SERCOP-2026-0008»).' }, buscar: { type: 'string', description: 'Opcional: palabras para devolver solo los párrafos pertinentes.' }, desde: { type: 'integer', minimum: 0, description: 'Opcional: carácter desde el que continuar la lectura.' } }, required: ['id'], additionalProperties: false },
+    annotations: { readOnlyHint: true, openWorldHint: false },
+  },
 ];
 
+// ---- documentos del Registro Oficial (resoluciones, decretos, acuerdos): consulta, no normas fijas
+let RO = null;
+async function indiceRO(leer) {
+  if (RO && Date.now() - RO.t < 600000) return RO;
+  const r = await leer('data/ro-textos/indice.json');
+  const ind = r.ok ? await r.json() : { documentos: [] };
+  const docs = ind.documentos || [], df = new Map();
+  for (const d of docs) {
+    const toks = palabras([d.codigo, d.titulo, d.institucion, d.tipo, d.titulo, (d.claves || []).join(' ')].join(' ')).map(raiz);
+    d.tf = new Map(); for (const w of toks) d.tf.set(w, (d.tf.get(w) || 0) + 1);
+    for (const w of d.tf.keys()) df.set(w, (df.get(w) || 0) + 1);
+    d.clave = normLen(d.codigo || '').replace(/[^a-z0-9]/g, '');
+  }
+  RO = { t: Date.now(), docs, df, aviso: ind.aviso || '' };
+  return RO;
+}
+export function reiniciarRO() { RO = null; }
+const fichaRO = d => `- id: ${d.id} · ${d.fecha} · ${d.tipo || 'Documento'}${d.codigo ? ' ' + d.codigo : ''} · ${d.institucion || ''}\n  ${d.titulo}\n  ${d.edicion} del Registro Oficial${d.url ? ' · ' + d.url : ''}`;
+function posteriores(R, d) {
+  if (!d.clave || d.clave.length < 5) return [];
+  return R.docs.filter(x => x.id !== d.id && x.fecha >= d.fecha && normLen(x.titulo).replace(/[^a-z0-9]/g, '').includes(d.clave));
+}
+
 async function ejecutar(nombre, args, leer) {
+  args = args || {};
+  if (nombre === 'buscar_documentos_ro') {
+    const R = await indiceRO(leer);
+    if (!R.docs.length) return 'Todavía no hay documentos del Registro Oficial procesados.';
+    const q = String(args.consulta || ''), terms = terminos(q), qc = normLen(q).replace(/[^a-z0-9]/g, '');
+    const res = [];
+    for (const d of R.docs) {
+      if (args.desde && d.fecha < args.desde) continue;
+      if (args.categoria && d.categoria !== args.categoria) continue;
+      let p = 0, n = 0;
+      for (const t of terms) { const f = d.tf.get(t); if (f) { n++; p += (1 + Math.log(f)) * Math.log(1 + R.docs.length / (R.df.get(t) || 1)); } }
+      if (d.clave && d.clave.length >= 5 && qc.includes(d.clave)) p += 100;
+      if (!p) continue;
+      res.push({ d, p: p * (0.5 + n / Math.max(1, terms.length)) });
+    }
+    res.sort((a, b) => b.p - a.p || b.d.fecha.localeCompare(a.d.fecha));
+    const top = res.filter(r => r.p >= res[0].p * 0.3).slice(0, Math.min(20, args.max || 8));
+    if (!top.length) return `Ningún documento del Registro Oficial procesado coincide con «${q}». Puede que no se haya publicado o que no esté en la app: dilo y márcalo «a verificar».`;
+    return `Documentos del Registro Oficial (NO son normas consolidadas; ${R.aviso})\n\n` + top.map(({ d }) => {
+      const pos = posteriores(R, d);
+      return fichaRO(d) + (pos.length ? `\n  ⚠ Documentos posteriores que lo mencionan (posible reforma o derogatoria): ${pos.map(x => x.codigo || x.id).join(', ')}` : '');
+    }).join('\n') + '\n\nLee el que te sirva con leer_documento_ro (id).';
+  }
+  if (nombre === 'leer_documento_ro') {
+    const R = await indiceRO(leer);
+    const id = String(args.id || '').trim(), idc = normLen(id).replace(/[^a-z0-9]/g, '');
+    const d = R.docs.find(x => x.id === id) || R.docs.find(x => x.clave && x.clave === idc);
+    if (!d) return `No hay un documento «${id}». Búscalo primero con buscar_documentos_ro.`;
+    const r = await leer('data/ro-textos/' + d.id + '.json');
+    if (!r.ok) throw new Error('No se pudo leer el documento ' + d.id);
+    const doc = await r.json();
+    const texto = doc.texto || '', largo = 40000;
+    let desde = Math.max(0, parseInt(args.desde, 10) || 0), cuerpo;
+    if (args.buscar) {
+      const terms = terminos(args.buscar);
+      const parr = texto.split('\n');
+      const hits = parr.map((t, i) => ({ i, n: terms.filter(w => palabras(t).map(raiz).includes(w)).length })).filter(h => h.n).sort((a, b) => b.n - a.n).slice(0, 15).sort((a, b) => a.i - b.i);
+      cuerpo = hits.length ? hits.map(h => parr.slice(Math.max(0, h.i - 1), h.i + 2).map((t, k) => t.length > 1500 && k !== (h.i ? 1 : 0) ? t.slice(0, 300) + '…' : t.slice(0, 4000)).join('\n')).join('\n[…]\n') : `(«${args.buscar}» no aparece en el texto)`;
+    } else cuerpo = texto.slice(desde, desde + largo) + (desde + largo < texto.length ? `\n\n[… continúa: pide leer_documento_ro con desde=${desde + largo}; total ${texto.length} caracteres]` : '');
+    const pos = posteriores(R, d);
+    return `${d.tipo || 'Documento'} ${d.codigo || ''} — ${d.titulo}\n${d.institucion} · ${d.edicion} del Registro Oficial, ${d.fecha}${d.url ? ' · ' + d.url : ''}${d.pdf ? '\nPDF: ' + d.pdf : ''}\nATENCIÓN: ${doc.aviso}${pos.length ? '\n⚠ Documentos posteriores que lo mencionan (revisa si lo reforman o derogan): ' + pos.map(x => `${x.codigo || x.id} (${x.fecha}): ${x.titulo}`).join(' | ') : ''}\n\n${cuerpo}`;
+  }
   const C = await corpus(leer);
   args = args || {};
   if (nombre === 'listar_normas') {

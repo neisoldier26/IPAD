@@ -190,7 +190,8 @@ test('las 24 normas existentes responden igual con CC y la resolución cargadas'
   const con = repo();
   const despues = lineas(await h(con, 'listar_normas', {}));
   assert.deepEqual(despues.filter(l => !nuevas(l)), antes, 'las demás líneas de listar_normas no cambian');
-  assert.equal(despues.filter(nuevas).length, 2, 'CC y R.E-SERCOP-2026-0008 aparecen una sola vez');
+  assert.equal(despues.filter(l => /^- CC:/.test(l)).length, 1, 'CC aparece una sola vez');
+  assert.ok(despues.filter(l => /^- R\.E-SERCOP-2026-0008:/.test(l)).length <= 1, 'la resolución ya no es norma fija (solo queda en el corpus anterior hasta que el robot lo regenere)');
   assert.equal(antes.length, 24, '23 normas del corpus + la línea de la PGE');
   assert.equal(muestras.length, 23, 'se prueban las 23 normas del corpus');
   muestras.push(['PGE', ['18561']]);

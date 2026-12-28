@@ -127,7 +127,8 @@
       }
     } catch { E.normasRegistro = []; }
     for (const f of fuentes.favoritos) {
-      if (f.modo === 'automatico' && f.archivo) {
+      // Las normas que descarga el robot (modo importar) usan su copia anterior mientras llega el PDF oficial.
+      if (f.archivo && (f.modo === 'automatico' || (f.modo === 'importar' && !(E.oficial || {})[f.id]))) {
         try {
           const d = await json(f.archivo);
           d.sigla = f.sigla; d.origen = f.norma ? 'norma' : 'automatico';
@@ -1580,7 +1581,7 @@
     return j;
   }
 
-  const VERSION_APP = 'Versión 39 (17-dic-2026)';
+  const VERSION_APP = 'Versión 40 (28-dic-2026)';
 
   function cajaSolicitudes() {
     const n = E.solicitudes || 0;
