@@ -371,10 +371,13 @@
    "titulo": "Ley de Régimen Tributario Interno",
    "emisor": "Codificación 26 (Suplemento del R.O. 463, 17-nov-2004) con sus reformas · texto codificado",
    "modo": "importar",
-   "pdf": "https://www.dspace.espol.edu.ec/bitstream/123456789/55934/3/LEY%20DE%20R%C3%89GIMEN%20TRIBUTARIO%20INTERNO%202026.pdf",
    "corto": "LRTI",
    "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}ley (org[aá]nica )?de r[eé]gimen tributario interno|ley (org[aá]nica )?de r[eé]gimen tributario interno[^.]{0,120}(reforma|reformatoria)",
-   "excluirAlerta": "ordenanza|cant[oó]n"
+   "excluirAlerta": "ordenanza|cant[oó]n",
+   "fichas": [
+    "https://www.dspace.espol.edu.ec/handle/123456789/55934"
+   ],
+   "patronPdf": "R[EÉ]GIMEN TRIBUTARIO INTERNO.*\\.pdf$"
   },
   {
    "id": "ralrti",
@@ -382,10 +385,14 @@
    "titulo": "Reglamento para la Aplicación de la Ley de Régimen Tributario Interno",
    "emisor": "Decreto Ejecutivo 374 (Suplemento del R.O. 209, 8-jun-2010) con sus reformas · texto codificado",
    "modo": "importar",
-   "pdf": "https://www.dspace.espol.edu.ec/bitstream/123456789/55935/3/REGLAMENTO%20PARA%20LA%20APLICACI%C3%93N%20DE%20LA%20LEY%20DE%20R%C3%89GIMEN%20TRIBUTARIO%20INTERNO..pdf",
    "corto": "Reglamento LRTI",
    "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}reglamento (para la aplicaci[oó]n|de aplicaci[oó]n) de la ley (org[aá]nica )?de r[eé]gimen tributario",
-   "excluirAlerta": "ordenanza|cant[oó]n"
+   "excluirAlerta": "ordenanza|cant[oó]n",
+   "fichas": [
+    "https://www.dspace.espol.edu.ec/handle/123456789/68672",
+    "https://www.dspace.espol.edu.ec/handle/123456789/55935"
+   ],
+   "patronPdf": "REGLAMENTO.*R[EÉ]GIMEN TRIBUTARIO.*\\.pdf$"
   },
   {
    "id": "rcv",
@@ -393,10 +400,13 @@
    "titulo": "Reglamento de Comprobantes de Venta, Retención y Documentos Complementarios",
    "emisor": "Decreto Ejecutivo 430 (R.O. 247, 30-jul-2010) con sus reformas · texto codificado",
    "modo": "importar",
-   "pdf": "https://www.dspace.espol.edu.ec/bitstream/123456789/55937/3/REGLAMENTO%20DE%20COMPROBANTES%20DE%20VENTA%2C%20RETENCI%C3%93N%20Y%20DOCUMENTOS.pdf",
    "corto": "Comprobantes de venta",
    "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}reglamento de comprobantes de venta",
-   "excluirAlerta": "ordenanza|cant[oó]n"
+   "excluirAlerta": "ordenanza|cant[oó]n",
+   "fichas": [
+    "https://www.dspace.espol.edu.ec/handle/123456789/55937"
+   ],
+   "patronPdf": "COMPROBANTES DE VENTA.*\\.pdf$"
   },
   {
    "id": "lcia",
