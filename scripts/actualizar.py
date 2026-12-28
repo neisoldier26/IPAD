@@ -888,7 +888,10 @@ def pdf_edicion_ro(ro: dict) -> str:
 def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
     """Fuentes oficiales del PDF en orden: portal del SERCOP, la base legal de la Contraloría
     y la edición del Registro Oficial donde se publicó (normas sin texto consolidado)."""
-    salida = [("SERCOP", pdf_mas_reciente(fav))] if fav.get("pdf") else []
+    salida = []
+    if fav.get("pdf"):
+        host = urllib.parse.urlparse(fav["pdf"]).hostname or ""
+        salida.append(("SERCOP" if "compraspublicas" in host else host.removeprefix("www."), pdf_mas_reciente(fav)))
     cge = fav.get("contraloria")
     if cge:
         try:
