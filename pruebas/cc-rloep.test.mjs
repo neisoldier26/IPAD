@@ -173,7 +173,7 @@ test('LOEP: sin alerta general; la reforma de 2025 se avisa en el Art. 17', asyn
 });
 
 // ---------------------------------------------------------------- las 24 normas no cambian
-test('las 24 normas existentes responden igual con CC y la resolución cargadas', async () => {
+test('las normas existentes responden igual con CC y la resolución cargadas', async () => {
   const sin = repo([{ ruta: 'data/normas/indice.json', contenido: '{"normas":[]}' }]);
   const nuevas = l => /^- (CC|R\.E-SERCOP-2026-0008):/.test(l);
   const antes = lineas(await h(sin, 'listar_normas', {})).filter(l => !nuevas(l));
@@ -192,8 +192,8 @@ test('las 24 normas existentes responden igual con CC y la resolución cargadas'
   assert.deepEqual(despues.filter(l => !nuevas(l)), antes, 'las demás líneas de listar_normas no cambian');
   assert.equal(despues.filter(l => /^- CC:/.test(l)).length, 1, 'CC aparece una sola vez');
   assert.equal(despues.filter(l => /^- R\.E-SERCOP-2026-0008:/.test(l)).length, 0, "la resolución ya no es norma fija");
-  assert.equal(antes.length, 24, '23 normas del corpus + la línea de la PGE');
-  assert.equal(muestras.length, 23, 'se prueban las 23 normas del corpus');
+  assert.equal(antes.length, muestras.length + 1, 'normas del corpus + la línea de la PGE');
+  assert.ok(muestras.length >= 26, 'se prueban todas las normas del corpus (incluidas las tributarias)');
   muestras.push(['PGE', ['18561']]);
   r1.PGE = await h(sin, 'leer_articulos', { norma: 'PGE', articulos: ['18561'] });
   for (const [norma, articulos] of muestras) {
