@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -30,6 +31,11 @@ DESDE = "2023-01-01"          # documentos anteriores rara vez siguen sin reform
 MAX_CARACTERES = 200_000      # anexos muy largos (pliegos, formularios) se recortan
 TIEMPO_MAX = 8 * 60           # por ejecución; el resto se procesa en la siguiente
 TIPOS_EXCLUIDOS = re.compile(r"ordenanza|sentencia|extracto|fe de erratas|dictamen|auto\b|causa", re.I)
+# Nombramientos, designaciones y similares: no sirven para consultas normativas.
+PERSONAL = re.compile(r"^\W*(se designa|se nombra|se coloca|se agradece|se acepta la renuncia|se dan? por terminad|se otorga la condecoraci|"
+                      r"se confiere|se concede (la|el) (baja|ascenso|condecora)|se ratifica [ií]ntegramente|se dispone la baja|se asciende)", re.I)
+OCR_MAX_PAGINAS = 25
+MIN_TEXTO = 800                # menos que esto suele ser solo la certificación de un documento escaneado
 TIPOS_GENERALES = re.compile(r"decreto|acuerdo|resoluci", re.I)
 # De las entidades «generales» solo interesan los decretos y las de rectores de la gestión pública y tributaria.
 INSTITUCIONES_GENERALES = re.compile(r"presidencia|econom[ií]a y finanzas|trabajo|planificaci|servicio de rentas internas|"
@@ -54,15 +60,33 @@ def _plano(s: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", s or "") if unicodedata.category(c) != "Mn").lower()
 
 
-def paginas(pdf: bytes) -> list[str]:
+def paginas(pdf: bytes, diseno: bool = False) -> list[str]:
+    """Texto por página. Con diseno=True conserva las columnas (sirve para el SUMARIO, donde el
+    número del decreto va en una columna aparte de su título)."""
     with tempfile.NamedTemporaryFile(suffix=".pdf") as f:
         f.write(pdf)
         f.flush()
-        r = subprocess.run(["pdftotext", "-enc", "UTF-8", f.name, "-"], capture_output=True, timeout=180)
+        opc = ["-layout"] if diseno else []
+        if diseno:
+            opc += ["-l", "6"]
+        r = subprocess.run(["pdftotext", "-enc", "UTF-8", *opc, f.name, "-"], capture_output=True, timeout=180)
     return r.stdout.decode("utf-8", errors="ignore").split("\f")
 
 
-def sumario(pags: list[str]) -> list[dict]:
+def sumario_pdf(pdf: bytes, pags: list[str]) -> list[dict]:
+    """Sumario leído con columnas; si así no se entiende, con el texto corrido."""
+    try:
+        ents = sumario(paginas(pdf, diseno=True), len(pags))
+    except Exception:  # noqa: BLE001
+        ents = []
+    return ents if len(ents) >= len(sumario(pags)) else sumario(pags)
+
+
+def es_encabezado(l: str) -> bool:
+    return l.upper() == l and not re.search(r"[a-z]", l)
+
+
+def sumario(pags: list[str], total: int | None = None) -> list[dict]:
     """Entradas del SUMARIO en orden: {'texto': ..., 'pagina': N} (página impresa = página del PDF)."""
     entradas, buf, vistos = [], [], False
     en_sumario = "SUMARIO" not in pags[0].upper()
@@ -76,7 +100,8 @@ def sumario(pags: list[str]) -> list[dict]:
             if not l or not en_sumario or re.fullmatch(r"P[áa]gs?\.?", l, re.I):
                 continue
             m = RE_LIDER.search(l)
-            if not m and re.fullmatch(r"\d{1,4}", l) and buf and buf[-1].endswith(("..", "…")):
+            if not m and re.fullmatch(r"\d{1,4}", l) and buf and (buf[-1].endswith(("..", "…")) or (
+                    buf[-1].endswith(".") and not es_encabezado(buf[-1]) and len(" ".join(buf)) > 25)):
                 m = re.match(r"(\d+)", l)
                 l = ""
             if m:
@@ -97,7 +122,7 @@ def sumario(pags: list[str]) -> list[dict]:
     # la página debe crecer; descarta lecturas erróneas
     salida, ultima = [], 0
     for e in entradas:
-        if ultima <= e["pagina"] <= len(pags):
+        if ultima <= e["pagina"] <= (total or len(pags)):
             salida.append(e)
             ultima = e["pagina"]
     return salida
@@ -141,9 +166,12 @@ def _ubicar(pags: list[str], codigo: str, desde: int, hasta: int) -> tuple[int, 
     c = _clave(codigo)
     if len(c) < 3:
         return None
+    # un número solo (decretos) debe aparecer como «No. 555», «Nro. 555» o «Decreto Ejecutivo 555»
+    patron = re.compile(r"(no|nro|n|decreto|ejecutivo)" + c + r"(?![0-9])") if c.isdigit() else None
     for p in range(max(1, desde), min(len(pags), hasta + 1)):
         for j, l in enumerate(pags[p].split("\n")[:40]):
-            if c in _clave(l):
+            k = _clave(l)
+            if (patron.search(k) and len(k) < 40) if patron else c in k:
                 return p, j
     return None
 
@@ -161,7 +189,7 @@ def extraer(pags: list[str], entradas: list[dict], indice: int, codigo: str) -> 
     if indice + 1 < len(entradas):
         sig = entradas[indice + 1]
         fin_p, fin_l = sig["pagina"] - 1, None
-        cod_sig = codigo_de(sig["texto"])
+        cod_sig = sig.get("codigo") or codigo_de(sig["texto"])
         u = _ubicar(pags, cod_sig, sig["pagina"] - 2, sig["pagina"] + 1) if cod_sig else None
         if u and (u[0], u[1]) > (ini_p, ini_l):
             fin_p, fin_l = u
@@ -189,17 +217,38 @@ def codigo_de(texto: str) -> str:
     return m.group(2) if m else ""
 
 
+def _titulo(novedad: dict) -> str:
+    """Clave del título de la novedad sin su número inicial."""
+    t = novedad.get("texto", "")
+    cod = novedad.get("codigo") or ""
+    if cod and t.startswith(cod):
+        t = t[len(cod):]
+    return _clave(t)
+
+
 def entrada_de(entradas: list[dict], novedad: dict) -> int | None:
     cod = _clave(novedad.get("codigo") or "")
     for i, e in enumerate(entradas):
-        if cod and _clave(codigo_de(e["texto"])) == cod:
+        if cod and (_clave(e.get("codigo", "")) == cod or _clave(codigo_de(e["texto"])) == cod):
             return i
-    # sin código: por las primeras palabras del título
-    t = _clave(novedad.get("texto", ""))[:40]
-    for i, e in enumerate(entradas):
-        if t and len(t) > 15 and t[:25] in _clave(e["texto"]):
-            return i
+    # por el título (el número puede estar en otra columna del sumario)
+    t = _titulo(novedad)
+    for largo in (60, 30):
+        if len(t) < largo:
+            continue
+        hallados = [i for i, e in enumerate(entradas) if t[:largo] in _clave(e["texto"])]
+        if len(hallados) == 1:
+            return hallados[0]
     return None
+
+
+def asignar_codigos(entradas: list[dict], novedades: list[dict]) -> None:
+    """Pone a cada entrada del sumario el número de la novedad que le corresponde (misma edición)."""
+    for n in novedades:
+        if n.get("codigo"):
+            i = entrada_de(entradas, {"texto": n.get("texto", ""), "codigo": n["codigo"]})
+            if i is not None and not entradas[i].get("codigo"):
+                entradas[i]["codigo"] = n["codigo"]
 
 
 VACIAS = set("""a al ante bajo con contra de del desde durante el en entre la las lo los mediante para por que se segun sin
@@ -226,8 +275,73 @@ def seleccionar(novedades: list[dict]) -> list[dict]:
             continue
         if len((n.get("texto") or "").split()) < 3:   # fragmentos sueltos del sumario
             continue
+        titulo = n.get("texto", "")
+        if n.get("codigo") and titulo.startswith(n["codigo"]):
+            titulo = titulo[len(n["codigo"]):]
+        if PERSONAL.search(titulo):
+            continue
+        # fragmentos del sumario partidos por el robot (sin número y sin verbo inicial)
+        if not n.get("codigo") and not re.match(r"^\W*(Se |Que |Para |Exp[ií]d|Ref[oó]rm|Reglamento|A la |De |Sustitutiv|Codificaci|Normas?|Lineamientos)", titulo):
+            continue
         out.append(n)
     return sorted(out, key=lambda n: n["fecha"], reverse=True)
+
+
+def ocr(pdf: bytes, ini: int, fin: int) -> str:
+    """Reconoce el texto de las páginas ini..fin (1 = primera) de una edición escaneada."""
+    if not (shutil.which("pdftoppm") and shutil.which("tesseract")) or fin < ini or fin - ini + 1 > OCR_MAX_PAGINAS:
+        return ""
+    lineas = []
+    with tempfile.TemporaryDirectory() as tmp:
+        ruta = Path(tmp) / "e.pdf"
+        ruta.write_bytes(pdf)
+        subprocess.run(["pdftoppm", "-f", str(ini), "-l", str(fin), "-r", "200", "-gray", str(ruta), f"{tmp}/p"], check=True, timeout=300)
+        for img in sorted(Path(tmp).glob("p*.pgm")):
+            r = subprocess.run(["tesseract", str(img), "-", "-l", "spa", "--psm", "1"], capture_output=True, timeout=180)
+            lineas += r.stdout.decode("utf-8", errors="ignore").split("\n") + [""]
+    return _limpiar(lineas)
+
+
+def rango(pags: list[str], entradas: list[dict], i: int) -> tuple[int, int]:
+    """Páginas (1 = primera) que ocupa la entrada i del sumario."""
+    ini = entradas[i]["pagina"]
+    fin = entradas[i + 1]["pagina"] - 1 if i + 1 < len(entradas) else len(pags) - 1
+    return ini, max(ini, fin)
+
+
+def _encabezado_con(texto: str, codigo: str) -> bool:
+    c = _clave(codigo)
+    cab = _clave(texto[:400])
+    if not c:
+        return True
+    return bool(re.search(r"(no|nro|n)" + re.escape(c) + r"(?![0-9])", cab)) if c.isdigit() else c in cab
+
+
+def ocr_verificado(pdf: bytes, pags: list[str], entradas: list[dict], i: int, codigo: str) -> str:
+    """OCR de la entrada i; si el encabezado no trae su número (el sumario a veces desfasa las
+    páginas), prueba con las entradas vecinas."""
+    vistos = set()
+    for j in [i, i - 1, i + 1, i - 2, i + 2]:
+        if not 0 <= j < len(entradas):
+            continue
+        r = rango(pags, entradas, j)
+        if r in vistos:
+            continue
+        vistos.add(r)
+        t = ocr(pdf, *r)
+        if t and _encabezado_con(t, codigo):
+            return t
+        if not codigo:
+            return t
+    # último recurso: revisar el encabezado de cada página donde empieza algún documento
+    inicios = sorted({e["pagina"] for e in entradas} | {e["pagina"] for e in sumario(pags)})
+    for k, pag in enumerate(inicios[:40]):
+        if any(a <= pag <= b for a, b in vistos):
+            continue
+        if _encabezado_con(ocr(pdf, pag, pag)[:400], codigo):
+            fin = inicios[k + 1] - 1 if k + 1 < len(inicios) else len(pags) - 1
+            return ocr(pdf, pag, max(pag, fin))
+    return ""
 
 
 def documento(n: dict, texto: str) -> dict:
@@ -249,8 +363,19 @@ def textos_ro(novedades: list[dict], descargar, log=print) -> int:
         ind = json.loads(ruta_ind.read_text(encoding="utf-8"))
     except Exception:  # noqa: BLE001
         ind = {"documentos": [], "sin_texto": {}}
-    hechos = {d["id"] for d in ind["documentos"]}
     fallidos = ind.setdefault("sin_texto", {})
+    # depura: textos demasiado cortos (decretos escaneados de versiones anteriores) y documentos que
+    # ya no interesan (nombramientos); se vuelven a procesar o se descartan
+    elegibles = {n["id"] for n in seleccionar(novedades)}
+    conocidos = {n["id"] for n in novedades}
+    quedan = []
+    for d in ind["documentos"]:
+        if d.get("caracteres", 0) < MIN_TEXTO or (d["id"] in conocidos and d["id"] not in elegibles):
+            (DIR / f"{d['id']}.json").unlink(missing_ok=True)
+            continue
+        quedan.append(d)
+    ind["documentos"] = quedan
+    hechos = {d["id"] for d in ind["documentos"]}
     faltan = [n for n in seleccionar(novedades) if n["id"] not in hechos and fallidos.get(n["id"], 0) < 3]
     por_pdf: dict[str, list[dict]] = {}
     for n in faltan:
@@ -265,7 +390,8 @@ def textos_ro(novedades: list[dict], descargar, log=print) -> int:
             if not datos.startswith(b"%PDF"):
                 raise ValueError("la respuesta no es un PDF")
             pags = paginas(datos)
-            ents = sumario(pags)
+            ents = sumario_pdf(datos, pags)
+            asignar_codigos(ents, [x for x in novedades if x.get("pdf") == pdf])
         except Exception as e:  # noqa: BLE001
             log(f"  ! texto RO {grupo[0]['edicion']} ({grupo[0]['fecha']}): {e}")
             for n in grupo:
@@ -273,8 +399,15 @@ def textos_ro(novedades: list[dict], descargar, log=print) -> int:
             continue
         for n in grupo:
             i = entrada_de(ents, n)
-            texto = extraer(pags, ents, i, n.get("codigo", "")) if i is not None else ""
-            if len(texto) < 300:
+            texto = extraer(pags, ents, i, n.get("codigo") or ents[i].get("codigo", "")) if i is not None else ""
+            if i is not None and len(texto) < 1500 and time.time() - inicio < TIEMPO_MAX:
+                try:   # decretos y otros documentos publicados como imagen
+                    leido = ocr_verificado(datos, pags, ents, i, n.get("codigo") or ents[i].get("codigo", ""))
+                    if len(leido) > len(texto) + 300:
+                        texto = leido
+                except Exception as e:  # noqa: BLE001
+                    log(f"  ! OCR {n.get('codigo') or n['texto'][:40]}: {e}")
+            if len(texto) < MIN_TEXTO:
                 fallidos[n["id"]] = fallidos.get(n["id"], 0) + 1
                 log(f"  · sin texto: {n.get('codigo') or n['texto'][:50]} ({n['edicion']})")
                 continue
@@ -293,8 +426,9 @@ def textos_ro(novedades: list[dict], descargar, log=print) -> int:
 
 
 if __name__ == "__main__":
-    pags = paginas(Path(sys.argv[1]).read_bytes())
-    ents = sumario(pags)
+    pdf = Path(sys.argv[1]).read_bytes()
+    pags = paginas(pdf)
+    ents = sumario_pdf(pdf, pags)
     for e in ents:
         print(e["pagina"], "|", e["texto"][:110])
     if len(sys.argv) > 2:
