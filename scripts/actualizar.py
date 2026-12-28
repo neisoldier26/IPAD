@@ -891,14 +891,18 @@ def pdf_de_fichas(fav: dict) -> str:
     mejor, url = (-1, -1), ""
     patron = re.compile(fav.get("patronPdf") or r"\.pdf$", re.I)
     for k, ficha in enumerate(fav.get("fichas") or []):
-        try:
-            pagina = descargar(ficha, intentos=2, timeout=60).decode("utf-8", errors="ignore")
-        except Exception as e:  # noqa: BLE001
-            log(f"  ficha {ficha}: {e}")
-            continue
-        for m in re.finditer(r'href=["\']([^"\']+?\.pdf)(?:\?[^"\']*)?["\']', pagina, re.I):
-            enlace = urllib.parse.urljoin(ficha, html.unescape(m.group(1)))
-            nombre = unicodedata.normalize("NFC", urllib.parse.unquote(enlace.rsplit("/", 1)[-1]))
+        archivos = archivos_dspace(ficha)
+        if not archivos:   # ficha HTML clásica con enlaces directos a .pdf
+            try:
+                pagina = descargar(ficha, intentos=2, timeout=60).decode("utf-8", errors="ignore")
+                for m in re.finditer(r'href=["\']([^"\']+?\.pdf)(?:\?[^"\']*)?["\']', pagina, re.I):
+                    enlace = urllib.parse.urljoin(ficha, html.unescape(m.group(1)))
+                    archivos.append((urllib.parse.unquote(enlace.rsplit("/", 1)[-1]), enlace))
+            except Exception as e:  # noqa: BLE001
+                log(f"  ficha {ficha}: {e}")
+        log(f"  ficha {ficha}: {len(archivos)} archivos · " + " | ".join(n for n, _ in archivos[:6]))
+        for nombre, enlace in archivos:
+            nombre = unicodedata.normalize("NFC", nombre)
             if not patron.search(nombre):
                 continue
             anios = [int(x) for x in re.findall(r"20\d\d", nombre)]
@@ -906,6 +910,31 @@ def pdf_de_fichas(fav: dict) -> str:
             if clave > mejor:
                 mejor, url = clave, enlace
     return url
+
+
+def archivos_dspace(ficha: str) -> list[tuple[str, str]]:
+    """Archivos (nombre, enlace de descarga) de un ítem DSpace 7 a partir de su ficha /handle/...,
+    usando la API REST pública del repositorio."""
+    m = re.search(r"^(https?://[^/]+)/handle/(\d+/\d+)", ficha)
+    if not m:
+        return []
+    base, handle = m.groups()
+    cab = {"Accept": "application/json"}
+    try:
+        item = json.loads(descargar(f"{base}/server/api/pid/find?id=hdl:{handle}", cabeceras=cab, intentos=2, timeout=60))
+        bundles = json.loads(descargar(item["_links"]["bundles"]["href"] + "?embed=bitstreams&size=50", cabeceras=cab, intentos=2, timeout=60))
+    except Exception as e:  # noqa: BLE001
+        log(f"  API DSpace {ficha}: {e}")
+        return []
+    salida = []
+    for b in bundles.get("_embedded", {}).get("bundles", []):
+        if b.get("name") != "ORIGINAL":
+            continue
+        for bs in b.get("_embedded", {}).get("bitstreams", {}).get("_embedded", {}).get("bitstreams", []):
+            enlace = bs.get("_links", {}).get("content", {}).get("href")
+            if enlace:
+                salida.append((bs.get("name", ""), enlace))
+    return salida
 
 
 def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
