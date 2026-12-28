@@ -97,5 +97,38 @@
   "descargado": "2026-12-07T14:46:21+00:00",
   "verificado": "2026-12-07T14:46:22+00:00",
   "pendientes": 0
+ },
+ "lrti": {
+  "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/e2acd6b3-b636-4820-9f29-c5d4938b2434/content",
+  "sha256": "467d41be598ff56e8d0db3af0676edbcd621987b17cbf3d4e9c5afba9b11ba56",
+  "bytes": 791700,
+  "archivo": "data/oficial/lrti.pdf",
+  "origen": "dspace.espol.edu.ec",
+  "reforma": "2026-10-19",
+  "descargado": "2026-12-28T22:46:22+00:00",
+  "verificado": "2026-12-28T22:46:22+00:00",
+  "pendientes": 0
+ },
+ "ralrti": {
+  "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/a5212961-1b29-4fb7-a141-ca3deda55b1b/content",
+  "sha256": "148017694576f37468c07d512d7bbd8b8487179c158a9f759ed7840306084b3f",
+  "bytes": 1791435,
+  "archivo": "data/oficial/ralrti.pdf",
+  "origen": "dspace.espol.edu.ec",
+  "reforma": "2026-05-22",
+  "descargado": "2026-12-28T22:46:25+00:00",
+  "verificado": "2026-12-28T22:46:26+00:00",
+  "pendientes": 0
+ },
+ "rcv": {
+  "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/8364c8f2-f79f-4e4f-ae59-b7b992d61317/content",
+  "sha256": "edf5c0744ef7d5064f8114020c7e8d60322673bcd767c344c9aedee30ea0c48f",
+  "bytes": 267180,
+  "archivo": "data/oficial/rcv.pdf",
+  "origen": "dspace.espol.edu.ec",
+  "reforma": "2024-02-09",
+  "descargado": "2026-12-28T22:46:28+00:00",
+  "verificado": "2026-12-28T22:46:28+00:00",
+  "pendientes": 0
  }
 }

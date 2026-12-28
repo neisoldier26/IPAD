@@ -1,0 +1,620 @@
+RCV — Reglamento de Comprobantes de Venta, Retención y Documentos Complementarios
+Decreto Ejecutivo 430 (R.O. 247, 30-jul-2010) con sus reformas · texto codificado
+Versión / última reforma: 2024-02-09
+Fuente: https://www.dspace.espol.edu.ec/server/api/core/bitstreams/8364c8f2-f79f-4e4f-ae59-b7b992d61317/content
+TEXTO VIGENTE tomado de la aplicación Normativa CP. Cita como [RCV Art. N].
+======================================================================
+Preámbulo — Encabezado y considerandos
+Registro Oficial No. 247, 30 de Julio 2010 Normativa: Vigente Última Reforma: Tercer Suplemento del Registro Oficial 496, 9-II-2024 REGLAMENTO DE COMPROBANTES DE VENTA, RETENCIÓN Y DOCUMENTOS COMPLEMENTARIOS (Decreto No. 430)
+Nota: Mediante Disposición Reformatoria Décimo Tercera del Código s/n, publicado en el Suplemento del Registro Oficial No. 899 de 9 de diciembre de 2016, se dispone sustituir en todas las disposiciones de carácter legal y reglamentario donde diga: "Ley de Propiedad Intelectual" por "Código Orgánico de la Economía Social de los Conocimientos, Creatividad e Innovación".
+Nota: - En aplicación a la reforma establecida en la Disposición Reformatoria Primera del Código Orgánico Integral Penal (R.O. 180-S, 10-II-2014), la denominación del "Código Penal" y del "Código de Procedimiento Penal" fue sustituida por "Código Orgánico Integral Penal". -En aplicación a la reforma establecida en el Art. 6 de la Resolución 094-2014, publicada en el Tercer Suplemento del Registro Oficial 268 de 16 de junio de 2014, la denominación "Tribunales Distritales Fiscales" fue sustituida por "Tribunales Distritales de lo Contencioso Tributario".
+- De conformidad con la Disposición Transitoria Décimo Cuarta de la Ley s/n publicada en el Suplemento del Registro Oficial 759 de 20 de mayo de 2016 se despone que: "Durante el tiempo de vigencia de la Disposición Transitoria Primera la misma que manifiesta; "Se incrementa la tarifa del IVA al 14% durante el período de hasta un año contado a partir del primer día del mes siguiente a la publicación de la presente ley. (....)"; antes de cumplido el año., en las leyes, reglamentos y resoluciones generales en donde diga o se haga referencia a la tarifa 12% del Impuesto al Valor Agregado, se deberá leer o entender que la tarifa del IVA es del 14%.
+Rafael Correa Delgado PRESIDENTE CONSTITUCIONAL DE LA REPÚBLICA Considerando:
+Que mediante Decreto Ejecutivo No. 3055, publicado en el Registro Oficial No. 679 de octubre 8 del 2002 se expidió el Reglamento de Comprobantes de Venta y Retención;
+Que es pertinente ajustar las disposiciones reglamentarias relativas a los comprobantes de venta y de retención a las necesidades actuales de los contribuyentes y de la administración, con el objeto de facilitar el cumplimiento de las obligaciones tributarias; y, En ejercicio de la atribución que le confiere el número 13 del artículo 147 de la Constitución de la República, Decreta:
+El siguiente REGLAMENTO DE COMPROBANTES DE VENTA, RETENCIÓN Y DOCUMENTOS COMPLEMENTARIOS.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 1 — Comprobantes de venta
+Son comprobantes de venta los siguientes documentos que acreditan la transferencia de bienes o la prestación de servicios o la realización de otras transacciones gravadas con tributos:
+a) Facturas;
+b) (Sustituido por el Art. 82 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Notas de venta - RIMPE;
+c) Liquidaciones de compra de bienes y prestación de servicios;
+d) Tiquetes emitidos por máquinas registradoras;
+e) Boletos o entradas a espectáculos públicos; y, f) Otros documentos autorizados en el presente reglamento.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 2 — Documentos complementarios
+Son documentos complementarios a los comprobantes de venta, los siguientes:
+a) Notas de crédito;
+b) Notas de débito; y, c) Guías de remisión.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 3 — Comprobantes de retención
+Son comprobantes de retención los documentos que acreditan las retenciones de impuestos realizadas por los agentes de retención en cumplimiento de lo dispuesto en la Ley de Régimen Tributario Interno, este reglamento y las resoluciones que para el efecto emita el Director General del Servicio de Rentas Internas.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 4 — Otros documentos autorizados
+Son documentos autorizados, siempre que se identifique, por una parte, al emisor con su razón social o denominación, completa o abreviada, o con sus nombres y apellidos y número de Registro Único de Contribuyentes; por otra, al adquirente o al sujeto al que se le efectúe la retención de impuestos mediante su número de Registro Único de Contribuyentes o cédula de identidad o pasaporte, razón social, denominación; y, además, se haga constar la fecha de emisión y por separado el valor de los tributos que correspondan, los siguientes:
+1. Los documentos emitidos por instituciones del sistema financiero nacional y las instituciones de servicios financieros emisoras o administradoras de tarjetas de crédito que se encuentren bajo el control de la Superintendencia de Bancos, siempre que cumplan los requisitos que se establezcan en la resolución que para el efecto emita el Director General del Servicio de Rentas Internas.
+2. Boletos aéreos o tiquetes electrónicos y documentos de pago por sobrecargas por el servicio de transporte aéreo de personas, emitidos por las compañías de aviación, siempre que cumplan con los siguientes requisitos adicionales:
+a) Identificación del pasajero, el importe total de la transacción y la fecha de emisión.
+Cuando el pasajero fuera distinto al comprador se incluirá el número de Registro Único de Contribuyentes de este último, en lugar del número del documento de identificación del pasajero; y, b) Impuesto al valor agregado bajo la nomenclatura EC, asignada internacionalmente como codificación de este impuesto en el Ecuador.
+El adquirente deberá recibir una copia indeleble del boleto, tiquete electrónico o documento de pago de sobrecarga, la que le servirá como comprobante de venta.
+3. Guías aéreas o cartas de porte aéreo, físicas o electrónicas y los conocimientos de embarque, cuando cumplan los requisitos que se establezcan en la resolución que para el efecto emita el Director General del Servicio de Rentas Internas.
+4. Documentos emitidos por instituciones del Estado en la prestación de servicios administrativos, en los términos establecidos en la Ley de Régimen Tributario Interno.
+5. La declaración aduanera y demás documentos recibidos en las operaciones de comercio exterior.
+6. En el caso de los contratos para la exploración y explotación de hidrocarburos, las liquidaciones que PETROECUADOR o las partes del contrato efectúen por el pago de la tasa de servicios, el costo de operación o cualquier otra remuneración, constituyen el comprobante de venta para los efectos legales pertinentes.
+7. Otros que por su contenido y sistema de emisión, permitan un adecuado control por parte del Servicio de Rentas Internas y se encuentren expresamente autorizados por dicha institución.
+En todos los casos, los nombres de emisor y adquirente deben coincidir con el Registro Único de Contribuyentes o con su documento de identidad de ser el caso.
+Si cualquiera de los documentos referidos en el presente artículo, no cumplen con los requisitos señalados en el presente reglamento, el emisor está en la obligación de emitir el correspondiente comprobante de venta.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 5 — Autorización de impresión de los comprobantes de venta, documentos complementarios y comprobantes de retención
+Los sujetos pasivos solicitarán al Servicio de Rentas Internas la autorización para la impresión y emisión de los comprobantes de venta y sus documentos complementarios, así como de los comprobantes de retención, a través de los establecimientos gráficos autorizados, en los términos y condiciones del presente reglamento.
+Los sujetos pasivos también podrán solicitar al Servicio de Rentas Internas la autorización para que dichos documentos puedan emitirse mediante sistemas computarizados, en los términos y condiciones que establezca dicha entidad.
+El Servicio de Rentas Internas autorizará la utilización de máquinas registradoras para la emisión de tiquetes, siempre que correspondan a las marcas y modelos previamente calificados por dicha institución.
+Los sujetos pasivos que tengan autorización para emitir comprobantes de venta, documentos complementarios y comprobantes de retención, mediante sistemas computarizados, podrán solicitar autorización para la emisión y entrega de comprobantes impresos por establecimientos gráficos autorizados, para cuando se requiera la emisión de estos, por cualquier circunstancia.
+Los sujetos pasivos autorizados a emitir tiquetes de máquinas registradoras deben, además, contar obligatoriamente con facturas o notas de venta autorizadas, las que deberán entregar al adquirente del bien o servicio, con los datos que lo identifiquen como tal, cuando lo solicite, para justificar sus deducciones del impuesto sobre la renta.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 6 — Período de vigencia de la autorización para imprimir y emitir comprobantes de venta, documentos complementarios y comprobantes de retención
+(Reformado por la Disposición Reformatoria Tercera del D.E. 1073, R.O. 774-S, 13-VI-2016); (Reformado por el Art. 102 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- El período de vigencia de los comprobantes de venta, documentos complementarios y comprobantes de retención, será de hasta un año para los sujetos pasivos, cuando cumplan las condiciones siguientes:
+1. Haber presentado sus declaraciones tributarias y sus anexos cuando corresponda, y realizado el pago de las obligaciones declaradas o, de mantener concesión de facilidades para el pago de ellas, no estar en mora de las correspondientes cuotas.
+2. No tener pendiente de pago, deuda firme alguna, por tributos administrados por el Servicio de Rentas Internas, multas e intereses provenientes de los mismos. Se exceptúan de esta disposición los casos en los cuales exista un convenio de facilidades de pago o se haya iniciado un recurso de revisión de oficio o a insinuación del contribuyente en relación al acto administrativo que contenga la obligación en firme.
+Por consiguiente, se mantendrán vigentes dentro del plazo autorizado por el SRI, los comprobantes de venta, documentos complementarios y comprobantes de retención, aún cuando se encuentren pendientes de resolución las impugnaciones en vía judicial o administrativa, presentadas por los sujetos pasivos, por las que no se encuentren en firme los respectivos actos administrativos.
+3. (Reformado por el Art. único del D.E. 1063, R.O. 651, 1-III-2012); (Reformado por el Art. 102 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- Que la información proporcionada por el sujeto pasivo en el Registro Único de Contribuyentes, en caso de comprobación realizada por la Administración Tributaria, sea correcta, conforme a lo establecido en la Ley de Registro Único de Contribuyentes.
+El Servicio de Rentas Internas, cuando el sujeto pasivo no hubiere presentado y pagado cuando corresponda, alguna declaración, autorizará la impresión de los documentos con un plazo de vigencia de hasta tres meses, tiempo dentro del cual el contribuyente deberá cumplir con todas sus obligaciones pendientes. Dicho plazo podrá ser ampliado hasta doce meses, en casos debidamente justifi cados, conforme las condiciones que para el efecto establezca el Servicio de Rentas Internas.
+La autorización de los documentos referidos en el presente reglamento, mediante mensajes de datos firmados electrónicamente, será por cada comprobante, mismo que se validará en línea, de acuerdo a lo establecido en la resolución que para el efecto emitirá el Servicio de Rentas Internas.
+Nota: El numeral 2 del Art. 102 del D.E. 1114 (R.O. 260-2S, 4-VIII-2020), indica que se incluya el siguiente texto en el inciso segundo del presente artículo: luego del texto "autorizará la impresión de los documentos con un plazo de vigencia de " inclúyase: "hasta", sin embargo su contenido es concordante con el inciso segundo del numeral 3, por ello se ha realizado la reforma al referido inciso.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 7 — De la suspensión de los comprobantes de venta, retención y documentos complementarios
+La Administración Tributaria podrá suspender la vigencia de la autorización para emitir comprobantes de venta, retención y documentos complementarios previa notificación al contribuyente, cuando este no haya cumplido con la obligación de presentación de sus declaraciones tributarias, sus anexos cuando corresponda, realizado el pago de las obligaciones declaradas o cuando la información proporcionada por el sujeto pasivo en el Registro Único de Contribuyentes, no pueda ser verificada por la Administración Tributaria.
+Para el caso de los contribuyentes autorizados a utilizar sistemas computarizados, la suspensión procederá también cuando no cumplan los requerimientos establecidos por el Servicio de Rentas Internas, derivados de dicha autorización.
+No sustentarán crédito tributario, ni costos o gastos, los comprobantes de venta, de retención y documentos complementarios que hayan sido emitidos mientras dure la suspensión de la autorización. Para este efecto, el Servicio de Rentas Internas pondrá a disposición de la ciudadanía los mecanismos necesarios para verificar la vigencia de los mencionados comprobantes.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 8 — Obligación de emisión de comprobantes de venta y comprobantes de retención
+(Reformado por el Art. 83 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Están obligados a emitir y entregar comprobantes de venta todos los sujetos pasivos de impuestos, a pesar de que el adquirente no los solicite o exprese que no los requiere.
+Dicha obligación nace con ocasión de la transferencia de bienes, aún cuando se realicen a título gratuito, autoconsumo o de la prestación de servicios de cualquier naturaleza, incluso si las operaciones se encuentren gravadas con tarifa cero (0%) del impuesto al valor agregado.
+La emisión de estos documentos será efectuada únicamente por transacciones propias del sujeto pasivo autorizado.
+El Servicio de Rentas Internas, mediante resolución, establecerá el monto sobre el cual las personas naturales no obligadas a llevar contabilidad y aquellas consideradas como negocios populares incluidas en el Régimen RIMPE, deberán emitir comprobantes de venta.
+De igual manera, se establecerá la periodicidad de la emisión de un comprobante de venta resumen por las transacciones efectuadas correspondientes a valores inferiores a los establecidos en la mencionada resolución.
+No obstante lo señalado en el inciso anterior, a petición del adquirente del bien o servicio, se deberá emitir y entregar comprobantes de venta, por cualquier monto.
+En las transferencias de combustibles líquidos derivados de hidrocarburos y gas licuado de petróleo se deberá emitir comprobantes de venta por cualquier valor.
+Los sujetos pasivos considerados como negocios populares incluidos en el Régimen RIMPE deberán sujetarse a las normas particulares de dicho régimen.
+Las sociedades y las personas naturales obligadas a llevar contabilidad deberán emitir comprobantes de venta de manera obligatoria en todas las transacciones que realicen, independientemente del monto de las mismas.
+En los casos en que se efectúen transacciones al exterior gravadas con Impuesto a la Salida de Divisas, el agente de percepción emitirá el comprobante de venta por el servicio prestado en el que además de los requisitos establecidos en este reglamento se deberá detallar el valor transferido y el monto del Impuesto a la Salida de Divisas percibido.
+Los trabajadores en relación de dependencia no están obligados a emitir comprobantes de venta por sus remuneraciones.
+Los agentes de retención en forma obligatoria emitirán el comprobante de retención en el momento que se realice el pago o se acredite en cuenta, lo que ocurra primero y estará disponible para la entrega al proveedor dentro de los cinco días hábiles siguientes al de presentación del comprobante de venta.
+Sin perjuicio de lo dispuesto en el inciso anterior, las instituciones del sistema financiero nacional, podrán emitir un solo comprobante de retención a sus clientes y proveedores, individualmente considerados, cuando realicen más de una transacción por mes. El comprobante de retención así emitido deberá estar disponible para la entrega dentro de los cinco primeros días del mes siguiente.
+Los agentes de retención del impuesto a la salida de divisas, cuando realicen la transferencia de valores gravados con el impuesto, emitirán el respectivo comprobante de retención al momento en que se realice la retención del impuesto, de conformidad a lo dispuesto en la Ley Reformatoria para la Equidad Tributaria del Ecuador y en su reglamento de aplicación. Los comprobantes de retención deberán estar a disposición de los contribuyentes del impuesto a la salida de divisas, dentro de los dos días hábiles siguientes a la fecha de retención.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 9 — Sustento del crédito tributario
+Para ejercer el derecho al crédito tributario del impuesto al valor agregado por parte del adquirente de los bienes o servicios, se considerarán válidas las facturas, liquidaciones de compras de bienes y prestación de servicios y los documentos detallados en el Art. 4 de este reglamento, siempre que se identifique al comprador mediante su número de RUC, nombre o razón social, denominación o nombres y apellidos, se haga constar por separado el impuesto al valor agregado y se cumplan con los demás requisitos establecidos en este reglamento.
+
+[Capítulo I · De los comprobantes de venta, retención y documentos complementarios]
+Art. 10 — Sustento de costos y gastos
+Para sustentar costos y gastos del adquirente de bienes o servicios, a efectos de la determinación y liquidación del impuesto a la renta, se considerarán como comprobantes válidos los determinados en este reglamento, siempre que cumplan con los requisitos establecidos en el mismo y permitan una identificación precisa del adquirente o beneficiario.
+También sustentarán gastos, para efectos de la determinación y liquidación del impuesto a la renta, los documentos que se emitan por el pago de cuotas o aportes que realice el contribuyente a condominios, siempre que en los mismos esté plenamente identificado el condominio, número de RUC y dirección, y se identifique también a quien realiza el pago, con su nombre, razón social o denominación, número de RUC o cédula de identificación y dirección.
+Estos comprobantes deberán también ser pre impresos y pre numerados.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 11 — Facturas
+Se emitirán y entregarán facturas con ocasión de la transferencia de bienes, de la prestación de servicios o la realización de otras transacciones gravadas con impuestos, considerando lo siguiente:
+a) Desglosando el importe de los impuestos que graven la transacción, cuando el adquirente tenga derecho al uso de crédito tributario o sea consumidor final que utilice la factura como sustento de gastos personales;
+b) Sin desglosar impuestos, en transacciones con consumidores finales; y, c) Cuando se realicen operaciones de exportación.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 12 — Notas de venta
+(Sustituido por el Art. 84 del D.E. 304, R.O. 608-2S, 30-XII- 2021).- Emitirán y entregarán notas de venta exclusivamente los contribuyentes considerados como negocios populares incluidos en el Régimen RIMPE.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 13 — Liquidaciones de compras de bienes y prestación de servicios
+Las liquidaciones de compras de bienes y prestación de servicios se emitirán y entregarán por los sujetos pasivos, en las siguientes adquisiciones:
+a) De servicios prestados en el Ecuador o en el exterior por personas naturales no residentes en el país, en los términos de la Ley de Régimen Tributario Interno, las que serán identificadas con sus nombres, apellidos y número de documento de identidad;
+b) De servicios prestados en el Ecuador o en el exterior por sociedades extranjeras que no posean domicilio ni establecimiento permanente en el país, las que serán identificadas con su nombre o razón social;
+c) (Sustituido por el Art. 30 lit. a del D.E. 586, R.O. 186-3S, 10-XI-2022).- De bienes muebles y de servicios a personas naturales no obligadas a llevar contabilidad que no se encuentren inscritos en el Registro Único de Contribuyentes (RUC) o mantengan su RUC en estado Suspendido; y, que por su nivel cultural o rusticidad no se encuentren en posibilidad de emitir comprobantes de venta;
+d) (Reformado por el Art. 30 lit. b del D.E. 586, R.O. 186-3S, 10-XI-2022; y Sustituido por la Disp. Reformatoria Séptima num. 1 del D.E. 157, R.O. 496-3S, 9-II-2024).- De bienes muebles y servicios realizadas para el sujeto pasivo por uno de sus empleados en relación de dependencia, con comprobantes de venta a nombre del empleado. En este caso la liquidación se emitirá a nombre del empleado, esté o no inscrito en el RUC en estado activo, sin que estos valores constituyan ingresos gravados para el mismo ni se realicen retenciones del impuesto a la renta ni de IVA;
+e) (Reformado por el Art. 30 lit. c del D.E. 586, R.O. 186-3S, 10-XI-2022).- De servicios prestados por quienes han sido elegidos como miembros de cuerpos colegiados de elección popular en entidades del sector público, exclusivamente en ejercicio de su función pública en el respectivo cuerpo colegiado y que no posean Registro Único de Contribuyentes (RUC) activo; y, f) (Agregado por el Art. 30 lit. d del D.E. 586, R.O. 186-3S, 10-XI-2022).- Otros casos que sean establecidos mediante resolución por el Servicio de Rentas Internas.
+Con excepción de lo previsto en la letra d) del presente artículo, para que la liquidación de compras de bienes y prestación de servicios, den lugar al crédito tributario y sustente costos y gastos, deberá efectuarse la retención de la totalidad del impuesto al valor agregado y el porcentaje respectivo del impuesto a la renta, declararse y pagarse dichos valores, en la forma y plazos establecidos en el Reglamento para la Aplicación de la Ley de Régimen Tributario Interno.
+Las personas naturales y las sucesiones indivisas no obligadas a llevar contabilidad, deberán actuar como agentes de retención en los términos establecidos en el inciso anterior, cuando emitan liquidaciones de compras de bienes y prestación de servicios.
+El Director General del Servicio de Rentas Internas, mediante resolución, podrá establecer límites a la emisión de liquidaciones de compra de bienes y prestación de servicios a las que hace referencia este artículo, tales como montos máximos por transacción y por proveedor, tipos de bienes y servicios, número de transacciones por período, entre otros.
+Las liquidaciones de compra emitidas a contribuyentes con Registro Único de Contribuyentes (RUC) en estado ACTIVO a la fecha de la transacción, no servirán para sustentar crédito tributario de IVA, ni costos y/o gastos deducibles para efectos de impuesto a la renta.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 14 — Tiquetes emitidos por máquinas registradoras y boletos o entradas a espectáculos
+Estos documentos se utilizarán únicamente en transacciones con consumidores finales, no dan lugar a crédito tributario por el IVA, ni sustentan costos y gastos al no identificar al adquirente. Sin embargo, en caso de que el adquirente requiera sustentar costos y gastos o tenga derecho a crédito tributario, podrá exigir a cambio la correspondiente factura o nota de venta, según el caso; estando obligado el emisor a realizar el cambio de manera inmediata.
+No se podrá emitir tiquetes de máquinas registradoras cuando se realicen operaciones que tengan por objeto efectuar el envío de divisas al exterior a nombre de terceros.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 15 — Notas de crédito
+Las notas de crédito son documentos que se emitirán para anular operaciones, aceptar devoluciones y conceder descuentos o bonificaciones.
+Las notas de crédito deberán consignar la denominación, serie y número de los comprobantes de venta a los cuales se refieren.
+El adquirente o quien a su nombre reciba la nota de crédito, deberá consignar en su original y copia, el nombre del adquirente, su número de Registro Único de Contribuyentes o cédula de ciudadanía o pasaporte y fecha de recepción.
+Las facturas que tengan el carácter de “comercial negociables”, a las que se refiere el Código de Comercio y que en efecto sean negociadas, no podrán ser modificadas con notas de crédito.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 16 — Notas de débito
+(Reformado por el Art. 103 del D.E. 1114, R.O. 260-2S, 4-VIII- 2020).- Las notas de débito se emitirán para el cobro de intereses de mora y para recuperar costos y gastos, incurridos por el vendedor con posterioridad a la emisión del comprobante de venta así como para el cobro de tributos u otros recargos complementarios a la transacción cuando así lo disponga el Servicio de Rentas Internas mediante resolución de carácter general.
+Las notas de débito deberán consignar la denominación, serie y número de los comprobantes de venta a los cuales se refieren.
+Las facturas que tengan el carácter de “comercial negociables”, a las que se refiere el Código de Comercio y en efecto sean negociadas no podrán ser modificadas con notas de débito.
+
+[Capítulo II · De la emisión y entrega de comprobantes de venta, notas de crédito y notas de débito]
+Art. 17 — Oportunidad de entrega de los comprobantes de venta y documentos autorizados
+(Reformado por el Art. 104 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- Los comprobantes de venta y los documentos autorizados, referidos en este reglamento, deberán ser entregados en las siguientes oportunidades:
+a) De manera general, los comprobantes de venta serán emitidos y entregados en el momento en el que se efectúe el acto o se celebre el contrato que tenga por objeto la transferencia de dominio de los bienes o la prestación de los servicios;
+b) En el caso de transferencia de bienes pactada por medios electrónicos, teléfono, telefax u otros medios similares, en que el pago se efectúe mediante tarjeta de crédito, débito, abono en cuenta o pago contra entrega, el comprobante de venta será entregado conjuntamente con el bien o a través de mensajes de datos, según corresponda;
+c) En el caso de pago de servicios a través de convenios de débito en cuentas corrientes, cuentas de ahorros o tarjetas de crédito, los comprobantes de venta emitidos por el prestador del servicio deberán ser obligatoriamente entregados al cliente por cualquier medio, pudiendo serlo conjuntamente con su estado de cuenta;
+d) Cuando el giro del negocio sea la transferencia de bienes inmuebles, el comprobante de venta se entregará en la fecha en que se perciba el ingreso o en la que se celebre la escritura pública, lo que ocurra primero;
+e) En el caso de los contratos de acuerdo con los cuales se realice la transferencia de bienes o la prestación de servicios por etapas, avance de obras o trabajos y, en general, aquellos que adopten la forma de tracto sucesivo, el comprobante de venta se entregará al cumplirse las condiciones para cada período, fase o etapa; y, f) En el caso de servicios prestados de manera continua, de telecomunicaciones, agua potable, alcantarillado, aseo de calles, recolección de basura, energía eléctrica, financieros y otros de naturaleza semejante, que mediante resolución de carácter general establezca el Servicio de Rentas Internas, el comprobante de venta deberá ser generado por el prestador del servicio en sus sistemas computarizados, emitido y entregado al adquirente o usuario cuando este lo requiera.
+Aquellos sujetos pasivos autorizados para emitir comprobantes de venta en los que no se requiera identificar al adquirente, deberán contar con comprobantes de venta en los que se lo pueda identificar, para el caso en el que este lo solicite con su identificación.
+El Servicio de Rentas Internas, mediante resolución de carácter general, podrá establecer plazos diferentes a los indicados en el presente reglamento para la emisión y entrega de comprobantes de venta, retención y documentos complementarios.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 18 — Requisitos pre impresos para las facturas, notas de venta, liquidaciones de compras de bienes y prestación de servicios, notas de crédito y notas de débito
+Estos documentos deberán contener los siguientes requisitos pre impresos:
+1. Número, día, mes y año de la autorización de impresión del documento, otorgado por el Servicio de Rentas Internas.
+2. Número del registro único de contribuyentes del emisor.
+3. Apellidos y nombres, denominación o razón social del emisor, en forma completa o abreviada conforme conste en el RUC. Adicionalmente podrá incluirse el nombre comercial o de fantasía, si lo hubiere.
+4. Denominación del documento.
+5. Numeración de quince dígitos, que se distribuirá de la siguiente manera:
+a) Los tres primeros dígitos corresponden al número del establecimiento conforme consta en el registro único de contribuyentes;
+b) Separados por un guión (-), los siguientes tres dígitos corresponden al código asignado por el contribuyente a cada punto de emisión dentro de un mismo establecimiento; y, c) Separado también por un guión (-), constará el número secuencial de nueve dígitos.
+Podrán omitirse la impresión de los ceros a la izquierda del número secuencial, pero deberán completarse los nueve dígitos antes de iniciar la nueva numeración.
+6. Dirección de la matriz y del establecimiento emisor cuando corresponda.
+7. Fecha de caducidad del documento, expresada en día, mes y año, según la autorización del Servicio de Rentas Internas.
+8. Número del registro único de contribuyentes, nombres y apellidos, denominación o razón social y número de autorización otorgado por el Servicio de Rentas Internas, del establecimiento gráfico que realizó la impresión.
+9. Los destinatarios de los ejemplares. El original del documento se entregará al adquirente, debiendo constar la indicación “ADQUIRENTE”, “COMPRADOR”, “USUARIO” o cualquier leyenda que haga referencia al adquirente. Una copia la conservará el emisor o vendedor, debiendo constar la identificación “EMISOR”, “VENDEDOR” o cualquier leyenda que haga referencia al emisor. Se permitirá consignar en todos los ejemplares de los comprobantes de venta la leyenda: original-adquirente/copia-emisor, siempre y cuando el original se diferencie claramente de la copia.
+Tratándose de facturas que, de conformidad con el Código de Comercio, sean de aquellas consideradas como “facturas comerciales negociables”, se emitirán junto con el original, una primera y una segunda copia, debiendo constar en el original y en la segunda copia la leyenda “no negociable”, toda vez que la primera copia será la única transferible. El original será entregado al adquirente y la segunda copia será conservada por el emisor.
+Para el caso de los comprobantes de venta que permiten sustentar crédito tributario, en las copias adicionales a la que corresponda al emisor deberá consignarse, además, la leyenda “copia sin derecho a crédito tributario”. Igual leyenda se hará constar en la primera copia de las facturas comerciales negociables.
+10. Los contribuyentes designados por el SRI como especiales deberán imprimir en los comprobantes de venta las palabras: “Contribuyente Especial” y el número de la resolución con la que fueron calificados. En el caso de contribuyentes especiales que a la fecha de su designación tuviesen comprobantes de venta vigentes en inventario, podrán imprimir la leyenda de “Contribuyente Especial” y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de “Contribuyente Especial”, deberán dar de baja todos aquellos documentos con la leyenda indicada;
+11. (Sustituido por el Art. 85 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Los contribuyentes que sean incluidos en el Régimen RIMPE deberán imprimir en los comprobantes de venta autorizados para este régimen la leyenda: “Contribuyente Régimen RIMPE”. Si estos contribuyentes, a la fecha de su inscripción, mantuviesen otros comprobantes de venta vigentes, deberán darlos de baja siguiendo el procedimiento establecido en este reglamento.
+Si por cualquier motivo fueran excluidos del régimen, los contribuyentes deberán dar de baja todos aquellos documentos autorizados para el mismo.
+12. Las personas naturales y las sucesiones indivisas, que de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación, estén obligadas a llevar contabilidad deberán imprimir en los comprobantes de venta la frase: “Obligado a Llevar Contabilidad”. En el caso de personas naturales y sucesiones indivisas que al inicio del ejercicio impositivo tuviesen comprobantes de venta vigentes, podrán imprimir la leyenda de “Obligado a Llevar Contabilidad” mediante sello o cualquier otra forma de impresión.
+Si de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación los contribuyentes dejasen de ser obligados a llevar contabilidad, deberán dar de baja todos aquellos documentos que contengan la leyenda antes indicada.
+13. (Agregado por el Art. 105 del D.E. 1114, R.O. 260-2S, 4-VIII-2020; y, sustituido por el Art. 85 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Los contribuyentes considerados como negocios populares incluidos en el Régimen RIMPE deberán imprimir en los comprobantes de venta autorizados la leyenda: "Contribuyente Negocio Popular - Régimen RIMPE". Si estos contribuyentes, a la fecha de su inscripción, mantuviesen comprobantes de venta vigentes, podrán imprimir la leyenda indicada mediante sello o cualquier otra forma de impresión. En estos casos no será aplicable la inclusión del requisito previsto en el numeral 11 del presente artículo.
+Si por cualquier motivo dejaren de tener la consideración de negocio popular, los contribuyentes deberán dar de baja todos aquellos documentos con la leyenda indicada.
+14. (Agregado por el Art. 105 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- Los contribuyentes designados por el SRI como agentes de retención deberán imprimir en los comprobantes de venta las palabras: "Agente de Retención " y el número de la resolución que fueron calificados. En el caso de agentes de retención que a la fecha de su designación tuviesen comprobantes de venta vigentes, podrán imprimir la leyenda de "Agente de Retención "y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de agente de retención, deberán dar de baja todos aquellos documentos con la leyenda indicada.
+15. (Agregado por el Art. 2 num. 1 del D.E. 99, R.O. 467, 29-XII-2023).- Los sujetos pasivos calificados por la Administración Tributaria como Grandes Contribuyentes, deberán incorporar, mediante los medios pertinentes, en sus comprobantes de venta electrónicos, la leyenda: "Gran Contribuyente " y el número de la resolución mediante la cual fueron calificados como tal
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 19 — Requisitos de llenado para facturas
+Las facturas contendrán la siguiente información no impresa sobre la transacción:
+1. (Reformado por el Art. 1 del D.E. 539, R.O. 407-3S, 31-XII-2014; y, por el Art. 1 del D.E. 580, R.O. 448, 28-II-2015; Reformado por el Art. 31 del D.E. 586, R.O. 186-3S, 10-XI- 2022).- Identificación del adquirente con sus nombres y apellidos, denominación o razón social y número de Registro Único de Contribuyentes (RUC) o cédula de identidad o pasaporte, cuando la transacción se realice con contribuyentes que requieran sustentar costos y gastos, para efectos de la determinación del impuesto a la renta o crédito tributario para el impuesto al valor agregado; caso contrario, y si la transacción no supera los US $50,00 (cincuenta dólares de los Estados Unidos de América), podrá consignar la leyenda “CONSUMIDOR FINAL”, no siendo necesario en este caso tampoco consignar el detalle de lo referido en los números del 4 al 7 de este artículo;
+2. Descripción o concepto del bien transferido o del servicio prestado, indicando la cantidad y unidad de medida, cuando proceda. Tratándose de bienes que están identificados mediante códigos, número de serie o número de motor, deberá consignarse obligatoriamente dicha información.
+En los casos en que se refiera a envíos de divisas al exterior, se deberá indicar el valor transferido al exterior y si la transacción se encuentra exenta del impuesto a la salida de divisas, junto con la razón de exención.
+3. Precio unitario de los bienes o precio del servicio.
+4. Valor subtotal de la transacción, sin incluir impuestos.
+5. Descuentos o bonificaciones.
+6. Impuesto al valor agregado, señalando la tarifa respectiva.
+7. En el caso de los servicios prestados por hoteles bares y restaurantes, debidamente calificados, la propina establecida por el Decreto Supremo No. 1269, publicado en el Registro Oficial No. 295 del 25 de agosto de 1971. Dicha propina no será parte de la base imponible del IVA.
+8. En el caso de que se refiera a servicios para efectuar transferencias de divisas al exterior, prestados por agentes de percepción del impuesto a la salida de divisas, se consignará el impuesto a la salida de divisas percibido.
+9. En el caso de las ventas efectuadas por los productores nacionales de bienes gravados con el ICE, se consignará el impuesto a los consumos especiales por separado.
+10. Importe total de la transacción.
+11. Signo y denominación de la moneda en la cual se efectúa la transacción, únicamente en los casos en que se utilice una moneda diferente a la de curso legal en el país.
+12. Fecha de emisión.
+13. Número de las guías de remisión, cuando corresponda.
+14. Firma del adquirente del bien o servicio, como constancia de la entrega del comprobante de venta.
+Cada factura debe ser totalizada y cerrada individualmente, debiendo emitirse conjuntamente el original y sus copias o, en el caso de utilización de sistemas computarizados autorizados, de manera consecutiva. En el caso de facturas emitidas por sistemas computarizados autorizados por el Servicio de Rentas Internas, que tuvieran más de una página, deberá numerarse cada una de las páginas que comprende la factura, especificando en cada página el número de la misma y el total de páginas que conforman la factura.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 20 — Requisitos de llenado para facturas comerciales negociables
+Las facturas comerciales negociables cumplirán los requisitos señalados en el artículo anterior y los que correspondan para su constitución como título valor, acorde con las disposiciones del Código de Comercio y demás normas aplicables conforme a lo dispuesto por las entidades reguladoras.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 21 — Requisitos de llenado para notas de venta
+Adicional a lo dispuesto en el Reglamento para la Aplicación de la Ley de Régimen Tributario Interno, las notas de venta contendrán la siguiente información no impresa sobre la transacción:
+1. Descripción o concepto del bien transferido o del servicio prestado, indicando la cantidad y unidad de medida, cuando proceda. Tratándose de bienes que están identificados mediante códigos, número de serie o número de motor, deberá consignarse obligatoriamente dicha información.
+2. Precio de los bienes o servicios incluyendo impuestos.
+3. Importe total de la transacción, incluyendo impuestos y la propina establecida por el Decreto Supremo No. 1269, publicado en el Registro Oficial No. 295 del 25 de agosto de 1971. Dicha propina no será parte de la base imponible del IVA.
+4. Fecha de emisión.
+Cuando la transacción se realice con contribuyentes que requieran sustentar costos y gastos para efectos de la determinación del Impuesto a la Renta, se deberá consignar el número de RUC o cédula de identidad y el nombre, denominación o razón social del comprador, por cualquier monto.
+Cada nota de venta debe ser totalizada y cerrada individualmente debiendo emitirse conjuntamente el original y sus copias o, en el caso de utilización de sistemas computarizados autorizados, de manera consecutiva.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 22 — Requisitos de llenado para liquidaciones de compras de bienes y prestación de servicios
+Las liquidaciones de compra de bienes y prestación de servicios contendrán la siguiente información no impresa sobre la transacción:
+1. Datos de identificación del proveedor, apellidos y nombres, número de cédula de identidad o pasaporte, domicilio con indicación de los datos necesarios para su ubicación, consignando la provincia, ciudad y lugar donde se realizó la operación.
+2. Descripción o concepto del bien transferido o del servicio prestado, indicando la cantidad y unidad de medida, cuando proceda. Tratándose de bienes que están identificados mediante códigos, número de serie o número de motor, deberá consignarse obligatoriamente dicha información.
+3. Precios unitarios de los bienes o precio del servicio.
+4. Valor subtotal de la transacción, sin incluir el IVA.
+5. Impuesto al valor agregado, con indicación de la tarifa respectiva.
+6. Importe total de la transacción, incluido impuestos.
+7. Fecha de emisión.
+Cada liquidación de compra de bienes y prestación de servicios debe ser cerrada o totalizada individualmente, debiendo emitirse conjuntamente el original y sus copias o, en el caso de utilización de sistemas computarizados autorizados, de manera consecutiva.
+En el caso de liquidaciones de compras emitidas por sistemas computarizados autorizados por el Servicio de Rentas Internas, que tuvieran más de una página, deberá numerarse cada una de las páginas que comprende la liquidación de compra de bienes y prestación de servicios, especificando en cada página el número de la misma y el total de páginas que conforman dicho comprobante.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 23 — Requisitos de los tiquetes emitidos por máquinas registradoras
+Los tiquetes emitidos por máquinas registradoras autorizadas por el Servicio de Rentas Internas, deberán contener la siguiente información:
+1. Número de registro único de contribuyentes, nombre o razón social y el domicilio del emisor, completo o en forma abreviada, según conste en el RUC, permitiendo su identificación y ubicación. Adicionalmente, podrá incluirse el lugar de emisión y el nombre comercial.
+2. Número secuencial auto generado por la máquina registradora que deberá constar de al menos cuatro dígitos pudiendo omitirse la impresión de los ceros a la izquierda. Deberá emplearse hasta el último número que permita la máquina, antes de reiniciar la numeración.
+3. Marca, modelo de fabricación y número de serie de la máquina registradora.
+4. Número de autorización otorgada por el Servicio de Rentas Internas, incluido mediante cualquier mecanismo.
+5. Descripción o concepto del bien vendido o del servicio prestado que podrá ser expresado en letras o códigos numéricos pre definidos.
+6. Importe de la venta o del servicio prestado, pudiendo constar de manera desglosada el impuesto.
+7. Fecha y hora de emisión.
+8. Destino opcional de los ejemplares: original para el adquirente o usuario y copia para el emisor, debiendo emitirse conjuntamente el original y sus copias.
+9. Opcionalmente, la denominación del documento, esto es “Tiquete”.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 24 — Boletos para espectáculos públicos
+Los boletos de entradas a espectáculos públicos obligatoriamente serán pre impresos por un establecimiento gráfico autorizado o impresos por sistemas computarizados autorizados y contendrán los siguientes requisitos:
+1. Número, día, mes y año de la autorización de impresión del documento, otorgado por el Servicio de Rentas Internas.
+2. Número del registro único de contribuyentes del emisor.
+3. Apellidos y nombres, denominación o razón social del emisor, en forma completa o abreviada conforme conste en el RUC.
+4. Denominación del documento: “Boleto”.
+5. Numeración de quince dígitos, que se distribuirá de la siguiente manera:
+a) Los tres primeros dígitos corresponden al código del establecimiento, conforme consta en el registro único de contribuyentes;
+b) Separados por un guión (-), los siguientes tres dígitos corresponden al código asignado por el contribuyente a cada punto de emisión dentro de un mismo establecimiento. Cada punto de emisión será distinto, de acuerdo a la localidad autorizada por el organismo competente; y, c) Separado también por un guión (-), constará el número secuencial de nueve dígitos.
+Podrán omitirse la impresión de ceros a la izquierda de números secuencial, pero deberán completarse los nueve dígitos antes de iniciar la nueva numeración.
+6. Fecha de caducidad de la autorización, expresada en día, mes y año.
+7. Número del registro único de contribuyentes, nombres y apellidos, denominación o razón social y número de autorización otorgado por el Servicio de Rentas Internas, del establecimiento gráfico que realizó la impresión.
+8. Importe total incluido impuestos.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 25 — Requisitos de llenado para notas de crédito y notas de débito
+Las notas de crédito y de débito contendrán la siguiente información no pre impresa:
+1. Apellidos y nombres, denominación o razón social del adquirente.
+2. Número del registro único de contribuyentes o cédula de identidad o pasaporte del adquirente.
+3. Denominación y número del comprobante de venta que se modifica.
+4. La razón por la que se efectúa la modificación.
+5. Valor por el que se modifica la transacción.
+6. Monto del impuesto a los consumos especiales correspondiente, cuando proceda.
+7. Monto del impuesto al valor agregado respectivo.
+8. Valor total de la modificación incluido impuestos.
+9. Fecha de emisión.
+Las notas de crédito y débito se emitirán en original y copia, debiendo emitirse conjuntamente el original y sus copias o, en el caso de utilización de sistemas computarizados autorizados, de manera consecutiva.
+
+[Capítulo III · De los requisitos y características de los comprobantes de venta, notas de crédito y notas de debito]
+Art. 26 — Puntos de emisión
+(Reformado por el Art. 32 del D.E. 586, R.O. 186-3S, 10-XI- 2022).- El contribuyente, en cada establecimiento de su negocio, podrá ubicar uno o más puntos de emisión, en función de sus necesidades operativas. A cada punto de emisión se asignará un número secuencial que se iniciará con el 001, en cada establecimiento.
+El Servicio de Rentas Internas mediante resolución podrá ampliar el número de dígitos de puntos de emisión para los comprobantes de venta, retención y documentos complementarios.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 27 — Guía de remisión
+La guía de remisión es el documento que sustenta el traslado de mercaderías por cualquier motivo dentro del territorio nacional.
+Se entenderá que la guía de remisión acredita el origen lícito de la mercadería, cuando la información consignada en ella sea veraz, se refiera a documentos legítimos, válidos, y los datos expresados en la guía de remisión concuerden con la mercadería que efectivamente se traslade.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 28 — Obligados a emitir guías de remisión
+(Reformado por el Art. 4 del D.E. 1287, R.O. 918-S, 09-I-2017).- Están obligados a emitir guías de remisión toda sociedad, persona natural o sucesión indivisa que traslade mercadería, debiendo emitirlas en especial en los siguientes casos:
+1. El importador o el Agente de Aduanas, según el caso.
+2. En la movilización de mercaderías entre establecimientos del mismo contribuyente.
+3. El proveedor, cuando el contrato incluya la obligación de entrega de la mercadería en el sitio señalado por el adquirente o acordado por las partes.
+4. El adquirente, cuando el contrato determine la entrega de la mercadería en el establecimiento del proveedor.
+5. El exportador, en el transporte de las mercaderías entre sus establecimientos y el puerto de embarque.
+6. Quien acopia o almacena mercaderías en las actividades de recolección de éstas, destinadas a una o varias empresas de transformación o de exportación.
+7. El arrendador, en el caso que el contrato de alquiler de bienes incluya la entrega de los mismos en el sitio que señale el arrendatario; o, por este, en el caso que el contrato de alquiler señale como sitio de entrega de los bienes, cualquier establecimiento del arrendador.
+8. El proveedor o el adquirente, según el caso, en la devolución de mercaderías.
+9. El consignatario o el consignante, según el caso, en la consignación de mercaderías.
+10. La sociedad, persona natural o sucesión indivisa que traslade mercaderías para su exposición, exhibición o venta, en ferias nacionales o internacionales.
+11. La sociedad, persona natural o sucesión indivisa que traslade mercaderías para su reparación, mantenimiento u otro proceso especial.
+12. La Corporación Aduanera Ecuatoriana, en el caso de traslado de mercaderías desde un distrito aduanero a otro o de un distrito aduanero a un depósito industrial o comercial o de un depósito aduanero a otro, en el caso de mercaderías en tránsito.
+13. En el caso de traslado de los productos derivados de hidrocarburos, gas licuado de petróleo, gas natural y biocombustibles, adquiridos a las sociedades o personas naturales debidamente autorizadas por la Dirección Nacional de Hidrocarburos, la guía de remisión solo podrá ser emitida por PETROCOMERCIAL o por los sujetos de control que efectúen la venta, que fueren designados observando principios de generalidad mediante acuerdo ministerial, por parte del Ministerio de Recursos Naturales no Renovables.
+Supletoriamente, la guia de remisión deberá ser emitida por la operadora de transporte cuando quien remita la mercadería carezca de establecimiento de emisión en el punto de partida del transporte de las mercaderías o no se haya emitido la guía por parte del remitente de las mismas.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 29 — Requisitos pre impresos de la guía de remisión
+Las guías de remisión tendrán la siguiente información pre impresa relacionada con el emisor:
+1. Número, día, mes y año de la autorización de impresión del documento, otorgado por el Servicio de Rentas Internas;
+2. Número de registro único de contribuyentes;
+3. Apellidos y nombres, denominación o razón social en forma completa o abreviada conforme conste en el RUC. Podrá incluirse el nombre comercial o de fantasía, si lo tuviere;
+4. Denominación del documento: “Guía de Remisión”;
+5. Numeración de quince dígitos, que se distribuirá de la siguiente manera:
+a) Los tres primeros dígitos corresponden al código del establecimiento conforme consta en el registro único de contribuyentes;
+b) Separados por un guión (-), los siguientes tres dígitos corresponden al código asignado por el contribuyente a cada punto de emisión dentro de un mismo establecimiento; y, c) Separado también por un guión (-), constará el número secuencial de nueve dígitos.
+Podrá omitirse la impresión los ceros a la izquierda del número secuencial, pero deberán completarse los nueve dígitos antes de iniciar la nueva numeración.
+6. Dirección de la matriz y del establecimiento donde está localizado el punto de emisión.
+7. Fecha de caducidad del documento, expresada en día, mes y año, según autorización del Servicio de Rentas Internas.
+8. Número del registro único de contribuyente, nombres y apellidos, denominación o razón social y número de autorización otorgado por el Servicio de Rentas Internas, del establecimiento gráfico que realizó la impresión.
+9. Los destinatarios de los ejemplares: El original del documento que debe ser entregado al destinatario de la mercadería, contendrá la leyenda “DESTINATARIO”. La primera copia para el emisor con la leyenda “EMISOR”. La segunda copia se entregará al SRI cuando se la requiera. Se permitirá consignar en todos los ejemplares de las guías de remisión las leyendas: original - destinatario / copia - emisor / copia - SRI, siempre y cuando el original se diferencie claramente de las copias.
+10. Los contribuyentes designados por el SRI como especiales deberán imprimir en las guías de remisión las palabras: “Contribuyente Especial” y el número de la resolución con la que fueron calificados como tales. En el caso de contribuyentes especiales que a la fecha de su designación tuviesen guías de remisión vigentes en inventario, podrán imprimir la leyenda de “Contribuyente Especial” y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de “Contribuyente Especial”, deberán dar de baja todas las guías de remisión con la leyenda indicada.
+11. (Sustituido por el Art. 86 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Los contribuyentes que sean incluidos en el Régimen RIMPE deberán imprimir en las guías de remisión la leyenda: “Contribuyente Régimen RIMPE”. Si estos contribuyentes, a la fecha de su inscripción, mantuviesen guías de remisión, deberán darlas de baja siguiendo el procedimiento establecido en este reglamento.
+Si por cualquier motivo fueran excluidos del régimen, los contribuyentes deberán dar de baja todas las guías de remisión para el mismo.
+12. Las personas naturales y las sucesiones indivisas, que de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación, estén obligadas a llevar contabilidad deberán imprimir en las guías de remisión la frase: “Obligado a Llevar Contabilidad”. En el caso de personas naturales y sucesiones indivisas que al inicio del ejercicio impositivo tuviesen guías de remisión vigentes, podrán imprimir la leyenda de “Obligado a Llevar Contabilidad” mediante sello o cualquier otra forma de impresión.
+Si de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación los contribuyentes dejasen de ser obligados a llevar contabilidad, deberán dar de baja todas las guías de remisión que contengan la leyenda antes indicada.
+13. (Agregado por el Art. 106 del D.E. 1114, R.O. 260-2S, 4-VIII-2020; y, sustituido por el Art. 86 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Los contribuyentes considerados como negocios populares incluidos en el Régimen RIMPE deberán imprimir en las guías de remisión la leyenda: "Contribuyente Negocio Popular - Régimen RIMPE". Si estos contribuyentes, a la fecha de su inscripción, mantuviesen guías de remisión vigentes, podrán imprimir la leyenda indicada mediante sello o cualquier otra forma de impresión.
+En estos casos no será aplicable la inclusión del requisito previsto en el numeral 11 del presente artículo.
+Si por cualquier motivo dejaren de tener la consideración de negocio popular, los contribuyentes deberán dar de baja todos aquellos documentos con la leyenda indicada.
+14. (Agregado por el Art. 106 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- Los contribuyentes designados por el SRI como agentes de retención deberán imprimir en las guías de remisión la leyenda: "Agente de Retención" y el número de la resolución con la que fueron calificados como tales. En el caso de agentes de retención que a la fecha de su designación tuviesen guías de remisión vigentes, podrán imprimir la leyenda de "Agente de Retención" y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de agente de retención, deberán dar de baja todas las guías de remisión con la leyenda indicada.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 30 — Requisitos de llenado de las guías de remisión
+En las guías de remisión se incluirá como información no pre impresa, la siguiente:
+1. Identificación del destinatario de la mercadería, para lo que se incluirá su número del registro único de contribuyentes, cédula de identidad o pasaporte, según el caso, apellidos y nombres, denominación o razón social.
+2. Dirección del punto de partida y del destino o destinos.
+3. Identificación del conductor que transporta la mercadería, para lo que se incluirá su número del registro único de contribuyentes, cédula de identidad o pasaporte según el caso, apellidos y nombres.
+4. Número de placas del vehículo en el que se realice el traslado.
+5. Identificación del remitente, cuando la guía de remisión ha sido emitida por el transportista o destinatario.
+6. Descripción detallada de las mercaderías transportadas, denominación, características, unidad de medida y cantidad. De ser necesario, esta información podrá constar en un anexo a la guía de remisión, en la cual se consignará el número de páginas del anexo.
+7. Motivo del traslado.
+8. Denominación, número de la autorización, fecha de emisión y numeración del comprobante de venta, salvo en los siguientes casos:
+a) Venta itinerante, en esta circunstancia los números de los comprobantes de venta respectivos se harán constar en la guía de remisión, al final de la jornada, indicando el saldo de mercadería que no fue vendida o entregada;
+b) Cuando el volumen o cantidad de la mercadería trasladada y el precio de la transacción pueda ser determinado solo cuando los bienes han sido efectivamente transferidos al adquirente;
+c) Traslado para ventas en consignación, excepto de productos gravados con el impuesto a los consumos especiales, cuando la transferencia la haga el sujeto pasivo del mismo;
+d) Traslado entre establecimientos de un mismo contribuyente; y, e) Traslado para exhibiciones o demostraciones.
+9. Número de la declaración aduanera, cuando corresponda.
+10. Fechas de inicio y terminación del traslado.
+Las guías de remisión se emitirán en original y copia, debiendo emitirse conjuntamente el original y sus copias o, en el caso utilización de sistemas computarizados autorizados, de manera consecutiva.
+Cuando se emplee más de un medio de transporte deberá consignarse este hecho en la guía de remisión, con la identificación de sus placas y de sus conductores.
+En las guías de remisión que sustenten el traslado de combustibles líquidos derivados de hidrocarburos y gas licuado de petróleo, se deberán agregar como requisitos adicionales de llenado no pre impresos, las rutas establecidas para el traslado y el código del establecimiento del destinatario del producto, según conste en el registro único de contribuyentes. Los productos antes indicados, que se encuentren siendo trasladados fuera de la ruta declarada en la guía de remisión, serán considerados carentes de documentación de sustento del traslado y, por ende, de conformidad con las disposiciones legales pertinentes, serán incautados, sin perjuicio de las demás acciones que correspondan.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 31 — Transporte de bienes importados a consumo
+Una vez cumplidas con todas las formalidades aduaneras que permiten la nacionalización de los bienes importados a consumo, el propietario, consignatario o consignante, según el caso, o el transportista contratado para el efecto, emitirá la guía de remisión, sin cuyo requisito, la Corporación Aduanera Ecuatoriana, CAE no permitirá la salida de las mercaderías.
+La CAE verificará la emisión de la guía de remisión y receptará una copia de esta, que adjuntará a los documentos que sustenten la nacionalización.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 32 — Transporte de mercaderías importadas bajo regímenes especiales
+Para el transporte de las mercaderías ingresadas al país bajo regímenes especiales, previstos en la Ley Orgánica de Aduanas, el propietario, consignatario, consignante o transportista emitirá la correspondiente guía de remisión indicando en ella que se trata de bienes importados bajo el correspondiente régimen especial.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 33 — Exportación de mercaderías
+En forma previa a la recepción en los recintos aduaneros de las mercaderías destinadas a la exportación, la Corporación Aduanera Ecuatoriana exigirá la presentación y entrega de la correspondiente guía de remisión.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 34 — Caso especial
+Únicamente cuando el proveedor se comprometa a entregar los bienes en el sitio que señale el adquirente, el comprobante de venta respectivo podrá amparar el transporte de las mercaderías, caso en el cual el comprobante de venta incluirá la información relacionada con el punto de partida y de llegada y las fechas en las que se vaya a efectuar el traslado.
+En estos casos, se emitirá una copia adicional del comprobante de venta, la misma que amparará el transporte de la mercadería. En tal copia se hará constar la leyenda "sustitutiva de guía de remisión" y no tendrá ningún valor tributario adicional.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 35 — Puntos de emisión itinerantes
+En el caso particular de los puntos móviles de ventas y emisión itinerante de comprobantes de venta, en la guía de remisión que sustente los bienes transportados, deberá constar la leyenda "Emisor Itinerante", en el lugar en el que corresponde consignar los datos de identificación del destinatario.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 36 — Normas complementarias para el traslado de mercaderías
+1. Las guías de remisión deberán ser emitidas en forma previa al traslado de mercaderías, en forma nítida, sin tachones ni enmendaduras y ser portada por cada unidad de transporte.
+2. En el caso de traslado de bienes por parte del adquirente que sea consumidor final, bastará la tenencia del comprobante de venta respectivo.
+3. En el caso de los contribuyentes cuya actividad económica es el servicio de transporte de documentos y paquetes, para ese solo efecto, podrán utilizar sus propias guías de transporte siempre que las mismas contengan la información especificada en este reglamento respecto de las guías de remisión.
+4. No se requerirá de guías de remisión en el traslado de recipientes vacíos cuando estos, por sí mismos, no constituyan mercadería.
+5. Las guías de remisión que sustenten el transporte de mercaderías quedarán en poder del destinatario de las mismas, quien está obligado a mantenerlas en un archivo ordenado secuencialmente, para los casos en que el Servicio de Rentas Internas lo solicite.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 37 — Interrupción de transporte
+Cuando el traslado de las mercaderías no pudiere culminar en la forma prevista originalmente, se procederá de la siguiente manera:
+1. Si la mercadería no pudo ser entregada a su destinatario y retorna al punto de partida, deberá hacerse constar este hecho en la guía de remisión.
+2. Si la mercadería no puede llegar al punto de destino originalmente previsto y se la entrega en otro punto, deberá hacerse constar este particular en la guía de remisión con la indicación clara del motivo del cambio de destino.
+3. En el caso que la llegada al punto de destino se haya producido en fecha distinta a la originalmente prevista, se hará constar el particular en la guía de remisión, con indicación clara del motivo.
+4. Si se modifica el transporte original de la mercadería se hará constar este particular en la guía de remisión.
+
+[Capítulo IV · Del régimen de traslado de bienes]
+Art. 38 — Traslado de armas y municiones
+El transporte de mercadería constituida por armas, municiones y explosivos dentro del territorio nacional, deberá estar amparado por el permiso correspondiente otorgado por el Comando Conjunto de las Fuerzas Armadas.
+
+[Capítulo V · De los requisitos y características de los comprobantes de retención]
+Art. 39 — Requisitos pre impresos
+Los comprobantes de retención deberán contener los siguientes requisitos pre impresos:
+1. Número, día, mes y año de la autorización de impresión del comprobante de retención, otorgado por el Servicio de Rentas Internas.
+2. Número del registro único de contribuyentes del emisor.
+3. Apellidos y nombres, denominación o razón social del emisor, en forma completa o en la abreviada conforme conste en el RUC. Adicionalmente, podrá incluirse el nombre comercial o de fantasía, si lo hubiere.
+4. Denominación del documento, esto es: “comprobante de retención”.
+5. Numeración de quince dígitos, que se distribuirá de la siguiente manera:
+a) Los tres primeros dígitos corresponden al código del establecimiento conforme consta en el registro único de contribuyentes;
+b) Separados por un guión (-), los siguientes tres dígitos corresponden al código asignado por el contribuyente a cada punto de emisión, dentro de un mismo establecimiento; y, c) Separado también por un guión (-), constará el número secuencial de nueve dígitos.
+Podrá omitirse la impresión de los ceros a la izquierda del número secuencial, pero deberán completarse los nueve dígitos antes de iniciar la nueva numeración.
+6. Dirección de la matriz y del establecimiento emisor cuando corresponda.
+7. Fecha de caducidad, expresada en día, mes y año, según autorización del Servicio de Rentas Internas.
+8. Número del registro único de contribuyentes, nombres y apellidos, denominación o razón social y número de autorización otorgado por el Servicio de Rentas Internas, del establecimiento gráfico que realizó la impresión.
+9. Los destinatarios de los ejemplares. El original del documento se entregará al sujeto pasivo a quien se le efectuó la retención, debiendo constar la indicación “ORIGINAL:
+SUJETO PASIVO RETENIDO”. La copia la conservará el Agente de Retención, debiendo constar la identificación “COPIA-AGENTE DE RETENCIÓN”. Se permitirá consignar en todos los ejemplares de los comprobantes de retención la leyenda: original - sujeto pasivo retenido/copia - Agente de Retención, siempre y cuando el original se diferencie claramente de la copia.
+10. Los contribuyentes designados por el SRI como especiales deberán imprimir en los comprobantes de retención las palabras: "Contribuyente Especial" y el número de la resolución con la que fueron calificados como tales. En el caso de contribuyentes especiales que a la fecha de su designación tuviesen comprobantes de retención vigentes en inventario, podrán imprimir la leyenda de "Contribuyente Especial" y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de “Contribuyente Especial”, deberán dar de baja todos aquellos comprobantes de retención con la leyenda indicada.
+11. Las personas naturales y las sucesiones indivisas, que de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación, estén obligadas a llevar contabilidad deberán imprimir en los comprobantes de retención la frase: “Obligado a Llevar Contabilidad”. En el caso de personas naturales y sucesiones indivisas que al inicio del ejercicio impositivo tuviesen comprobantes de retención vigentes, podrán imprimir la leyenda de “Obligado a Llevar Contabilidad” mediante sello o cualquier otra forma de impresión.
+Si de conformidad con la Ley de Régimen Tributario Interno y su reglamento de aplicación los contribuyentes dejasen de ser obligados a llevar contabilidad, deberán dar de baja todos aquellos comprobantes de retención que contengan la leyenda antes indicada.
+12. (Agregado por el Art. 107 del D.E. 1114, R.O. 260-2S, 4-VIII-2020; y, sustituido por el Art. 87 del D.E. 304, R.O. 608-2S, 30-XII-2021).- Los contribuyentes que sean incluidos en el Régimen RIMPE deberán imprimir en los comprobantes de retención la leyenda:
+"Contribuyente Régimen RIMPE". Si estos contribuyentes, a la fecha de su inscripción, mantuviesen comprobantes de retención vigentes, podrán imprimir la leyenda indicada mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo fueran excluidos del régimen, los contribuyentes deberán dar de baja todos aquellos documentos con la leyenda indicada.
+13. (Agregado por el Art. 107 del D.E. 1114, R.O. 260-2S, 4-VIII-2020).- Los contribuyentes designados por el SRI como agentes de retención deberán imprimir en los comprobantes de retención la leyenda: "Agente de Retención" y el número de la resolución con la que fueron calificados como tales. En el caso de agentes de retención que a la fecha de su designación tuviesen comprobantes de retención vigentes, podrán imprimir la leyenda de "Agente de Retención " y el número de resolución con el cual fueron calificados mediante sello o cualquier otra forma de impresión.
+Si por cualquier motivo perdieran la designación de agente de retención, deberán dar de baja todos aquellos comprobantes de retención con la leyenda indicada.
+
+[Capítulo V · De los requisitos y características de los comprobantes de retención]
+Art. 40 — Requisitos de llenado para los comprobantes de retención
+Se incluirá en los comprobantes de retención como información no pre impresa la siguiente:
+1. Apellidos y nombres, denominación o razón social de la persona natural o sociedad o sucesión indivisa a la cual se le efectuó la retención.
+2. Número del registro único de contribuyentes o cédula de identidad o pasaporte del sujeto al que se le efectúa la retención.
+3. Impuesto por el cual se efectúa la retención en la fuente: Impuesto a la Renta, Impuesto al Valor Agregado o Impuesto a la Salida de Divisas.
+4. Denominación y número del comprobante de venta que motiva la retención, cuando corresponda.
+5. El valor de la transacción o del monto de la transferencia de divisas al exterior que constituye la base para la retención.
+6. El porcentaje aplicado para la retención.
+7. Valor del impuesto retenido.
+8. El ejercicio fiscal al que corresponde la retención.
+9. La fecha de emisión del comprobante de retención.
+10. La firma del agente de retención.
+11. (Reformado por el num. 1 del Art. 5 del D.E. 1064, R.O. 771-S, 8-VI-2016).- Cuando corresponda, el convenio internacional para evitar la doble tributación en el cual se ampara la retención.
+Los comprobantes de retención se emitirán conjuntamente en original y copias o, en el caso de utilización de sistemas computarizados autorizados, de manera consecutiva.
+El comprobante de retención deberá ser emitido en todos los casos de aplicación de un convenio internacional para evitar la doble tributación, indicando la tarifa de la retención realizada, incluso la del 0%.” La información sobre los impuestos retenidos que se registre en los comprobantes respectivos podrá ser consolidada mensualmente, por cada sujeto al que se efectúen las retenciones, en los pagos o acreditaciones en cuenta por servicios, realizados con intermediación de instituciones del sistema financiero, en las que éstas sean agentes de retención.
+El detalle de la información de los comprobantes de venta que originaron la retención constará en este documento o en un anexo que constituirá parte integrante del mismo y será entregado al sujeto al que se le efectuó la retención.
+Cada comprobante de retención debe ser totalizado y cerrado individualmente. En el caso de comprobantes de retención emitidos por sistemas computarizados autorizados por el Servicio de Rentas Internas, que tuvieran más de una página, deberá numerarse cada una de ellas, especificando el número de la misma y el total de páginas que conforman el comprobante de retención.
+
+[Capítulo VI · De las normas generales para el archivo de los comprobantes de venta, guías de remisión y comprobantes de retención]
+Art. 41 — Archivo de comprobantes de venta, documentos complementarios y comprobantes de retención
+(Reformado por el Art. 2 num. 2 del D.E. 99, R.O. 467, 29- XII-2023).- Los comprobantes de venta, documentos complementarios y comprobantes de retención, deberán conservarse durante el plazo mínimo de 7 años.
+Los sujetos pasivos que fueren autorizados a emitir e imprimir sus comprobantes de venta, documentos complementarios o comprobantes de retención, por medios electrónicos, deberán mantener obligatoriamente el archivo magnético de todos esos documentos en la forma que determine el Servicio de Rentas Internas.
+Dicha información estará disponible ante cualquier requerimiento de la Administración Tributaria.
+
+[Capítulo VI · De las normas generales para el archivo de los comprobantes de venta, guías de remisión y comprobantes de retención]
+Art. 42 — Formas de impresión y llenado de los comprobantes de venta, documentos complementarios y comprobantes de retención
+Los comprobantes de venta, documentos complementarios y comprobantes de retención físicos, deberán ser impresos por establecimientos gráficos autorizados o mediante sistemas computarizados o máquinas registradoras debidamente autorizadas por el Servicio de Rentas Internas.
+Deberán ser emitidos secuencialmente y podrán ser llenados en forma manual, mecánica o por sistemas computarizados.
+Las copias de los comprobantes de venta, documentos complementarios y comprobantes de retención deberán llenarse mediante el empleo de papel carbón, carbonado o autocopiativo químico. Aquellas copias que se emitan mediante sistemas de computación, podrán ser llenadas sin la utilización de papel carbón, carbonado o autocopiativo químico, siempre que los programas permitan la emisión de la copia en forma simultánea o consecutiva a la emisión del original. En cualquier caso, las copias deberán ser idénticas al original.
+En el caso que la Administración Tributaria observe diferencias entre la información constante del original y la copia o que no existiere la copia, de conformidad con las disposiciones legales vigentes, podrá denunciar el particular al Ministerio Público, sin perjuicio de las demás acciones a que hubiere lugar.
+Si se detectan comprobantes de venta, documentos complementarios o comprobantes de retención que no han sido llenados en forma conjunta o consecutiva con sus copias respectivas, se considerará que no cumplen con los requisitos establecidos en el presente reglamento, debiendo aplicarse la sanción correspondiente.
+El sistema de impresión térmica únicamente podrá ser utilizado por sujetos pasivos que emitan comprobantes de venta, documentos complementarios y comprobantes de retención mediante sistemas computarizados previamente autorizados por el Servicio de Rentas Internas, siempre que la impresión de los referidos e pueda conservar legible durante el período mínimo de siete años.
+Los comprobantes de venta, documentos complementarios y comprobantes de retención no deberán presentar borrones, tachones o enmendaduras. Los documentos que registren defectos de llenado se anularán y archivarán en original y copias.
+En los casos expresamente autorizados por el Servicio de Rentas Internas, los sujetos pasivos que emitan los comprobantes de venta, documentos complementarios y comprobantes de retención, a través de sistemas computarizados o medios electrónicos, no tendrán la obligación de emitir copias de dichos documentos, siempre que mantengan la información relativa a los mismos, por un plazo mínimo de siete años desde su emisión.
+
+[Capítulo VI · De las normas generales para el archivo de los comprobantes de venta, guías de remisión y comprobantes de retención]
+Art. 43 — Tiquetes emitidos por máquinas registradoras
+Las máquinas registradoras que emitan los tiquetes a los que se refiere este reglamento deberán ser exclusivamente del tipo de “programa cerrado”, que no permita realizar modificaciones o alteraciones en los tiquetes emitidos, ni en su copia, cinta de auditoría o cinta testigo, ni en la impresión de los reportes de ventas.
+En todos los casos las máquinas registradoras deben imprimir el tiquete en original y copia de forma simultánea.
+El programa debe garantizar que los datos de control no puedan ser alterados.
+La copia del tiquete constituye la cinta testigo o de auditoría. De manera adicional a la copia del tiquete pueden emitirse otras utilizando papel carbonado o autocopiativo químico.
+No se considera como cinta testigo o de auditoría a los reportes de ventas o resúmenes de venta que emiten las máquinas registradoras.
+Los contribuyentes que estén autorizados a utilizar máquinas registradoras deberán reportar todos los cambios que se produzcan a la información previamente consignada al solicitar la autorización, dentro de los ocho días siguientes al suceso.
+El Servicio de Rentas Internas autorizará los tipos de máquinas y marcas que cumplan con los requisitos técnicos previstos en este artículo y el proceso para aprobar su utilización, así mismo podrá retirar la autorización de los tipos de máquinas y marcas que no cumplan con los requisitos técnicos o se hallen obsoletos.
+
+[Capítulo VII · De los establecimientos gráficos autorizados]
+Art. 44 — Autorizaciones a los establecimientos gráficos
+El Servicio de Rentas Internas autorizará a cada uno de los establecimientos gráficos, para que impriman comprobantes de venta, documentos complementarios y comprobantes de retención, siempre que cumplan con los siguientes requisitos:
+1. Tener como actividad económica la impresión de documentos. Dicha información deberá estar consignada en el registro único de contribuyentes.
+2. Ser propietario o arrendatario exclusivo de la maquinaria que utilice para los trabajos de impresión, mediante sistema offset, tipográfico u otros que el Servicio de Rentas Internas autorice expresamente. La maquinaria deberá mantenerse en los establecimientos declarados por el solicitante.
+3. Haber presentado sus declaraciones tributarias, sus anexos cuando corresponda y realizado el pago de las obligaciones declaradas.
+4. Que la información proporcionada en el Registro Único de Contribuyentes, sea la verificada por la Administración Tributaria.
+5. Disponer de línea telefónica, fax y correo electrónico. Los números de teléfono y fax, así como la dirección de correo electrónico deberán constar en el Registro Único de Contribuyentes.
+6. Tener acceso a sistemas de cómputo e internet.
+La autorización otorgada a los establecimientos gráficos se mantendrá en vigencia, siempre y cuando estos cumplan con los requisitos señalados en este artículo y con las obligaciones y deberes formales previstos en el Código Tributario, Ley de Régimen Tributario Interno y demás normativa tributaria pertinente.
+El Servicio de Rentas Internas está facultado para otorgar autorizaciones a establecimientos gráficos que se encuentren ubicados en lugares donde no existan los medios de comunicación exigidos en este artículo.
+El Servicio de Rentas Internas pondrá a disposición de los contribuyentes la forma de consulta de los establecimientos gráficos autorizados.
+
+[Capítulo VII · De los establecimientos gráficos autorizados]
+Art. 45 — De las obligaciones
+Los establecimientos gráficos autorizados por el Servicio de Rentas Internas estarán obligados a:
+1. Tramitar ante el Servicio de Rentas Internas la solicitud de autorización para imprimir comprobantes de venta, documentos complementarios y comprobantes de retención.
+2. Verificar los datos pertinentes en el registro único de contribuyentes e imprimir obligatoriamente los datos consignados en la autorización de impresión otorgada por el Servicio de Rentas Internas, de aquellos contribuyentes que soliciten la impresión de comprobantes de venta, documentos complementarios y comprobantes de retención. Se podrán imprimir datos adicionales a solicitud del contribuyente.
+3. Verificar la identidad y los datos de los contribuyentes que solicitan la autorización de impresión.
+4. Imprimir y conservar en orden cronológico la autorización otorgada por el Servicio de Rentas Internas, como respaldo de las solicitudes que hayan tramitado y obtenido. Las autorizaciones deberán estar firmadas por el dueño o representante legal del establecimiento gráfico y por el sujeto pasivo que solicitó la impresión. Una copia de cada tipo de documento autorizado, debidamente firmado también se archivará junto con la solicitud.
+5. Imprimir los comprobantes de venta, documentos complementarios y comprobantes de retención con los requisitos señalados en este reglamento.
+6. Declarar en la forma y plazos que determine el Servicio de Rentas Internas, la información sobre los trabajos realizados.
+7. Expedir facturas por la prestación de los servicios de impresión de comprobantes de venta, documentos complementarios y de retención.
+8. Informar al Servicio de Rentas Internas sobre cualquier modificación que se hubiere efectuado en los equipos o establecimientos declarados para obtener la autorización.
+9. Informar al Servicio de Rentas Internas sobre el hurto, robo, extravío o destrucción de documentos impresos y no entregados al cliente, presentando la documentación justificativa pertinente.
+10. Cumplir oportunamente con sus obligaciones y deberes formales previstos en el Código Tributario, la Ley de Régimen Tributario Interno y demás leyes y reglamentos tributarios.
+11. Cumplir permanentemente con los requisitos por los cuales fueron calificados como establecimientos gráficos autorizados.
+
+[Capítulo VII · De los establecimientos gráficos autorizados]
+Art. 46 — De las prohibiciones
+Los establecimientos gráficos autorizados no podrán:
+1. Imprimir comprobantes de venta, documentos complementarios y comprobantes de retención a contribuyentes que no hayan sido autorizados por el Servicio de Rentas Internas.
+2. Reponer documentos del contribuyente que le hubieren sido robados, extraviados o estén deteriorados.
+3. Ceder a terceros a cualquier título o subcontratar, el trabajo de impresión que se le hubiere encomendado.
+4. Imprimir comprobantes de venta, documentos complementarios y comprobantes de retención que hayan sido declarados como no impresos por el establecimiento gráfico.
+5. Imprimir comprobantes de venta, documentos complementarios y comprobantes de retención que no hayan sido solicitados expresamente por el contribuyente.
+6. Entregar tardíamente la información sobre trabajos de impresión realizados.
+7. Presentar información incompleta o con errores, sobre trabajos de impresión realizados.
+8. Consignar datos distintos a aquellos que sirvieron para la obtención de cada autorización de impresión.
+9. Imprimir un número de comprobantes de venta mayor al autorizado.
+10. Imprimir comprobantes autorizados previamente a otro establecimiento gráfico, en cuyo caso el representante del establecimiento presuntamente infractor será denunciado a las autoridades competentes.
+11. Imprimir comprobantes de venta, documentos complementarios y comprobantes de retención, sin estar autorizados.
+Cuando cualquier persona tuviere conocimiento de que un establecimiento gráfico estuviere inmerso en alguna de las prohibiciones contempladas en la normativa tributaria, deberá ponerla en conocimiento del Servicio de Rentas Internas.
+
+[Capítulo VII · De los establecimientos gráficos autorizados]
+Art. 47 — De las sanciones
+Los establecimientos gráficos autorizados que incumplan sus obligaciones o incurran en las prohibiciones antes descritas, serán sancionados de acuerdo a lo establecido en el Código Tributario y demás leyes pertinentes.
+
+[Capítulo VIII · De la autorización temporal de comprobantes de venta, documentos complementarios y comprobantes de retención]
+Art. 48 — Uso temporal de documentos
+Procederá al uso temporal de comprobantes de venta, documentos complementarios y comprobantes de retención cuya impresión fue autorizada previamente, en los siguientes casos:
+1. Cuando se cambie la dirección de la matriz del contribuyente o cualquiera de sus establecimientos, siempre que dicho cambio haya sido declarado en el registro único de contribuyentes.
+2. Cuando se haya modificado el nombre comercial o de fantasía del contribuyente, siempre que dicho cambio haya sido registrado en el registro único de contribuyentes.
+3. Cuando los documentos se empleen en ferias, eventos o exposiciones temporales en cuyo caso la información de la ubicación de la feria, evento o exposición deberá ser consignada en cualquier forma en los documentos que se emitan.
+4. Cuando se cambien o modifiquen nombres, apellidos, denominación o razón social del contribuyente, siempre que dicho cambio haya sido declarado en el registro único de contribuyentes.
+5. En los demás casos que expresamente autorice el Servicio de Rentas Internas.
+
+[Capítulo IX · De la baja y anulación de comprobantes de venta, documentos complementarios y comprobantes de retención]
+Art. 49 — Motivos para dar de baja
+Los contribuyentes deberán dar de baja comprobantes de venta, documentos complementarios y comprobantes de retención que no vayan a ser utilizados, para lo cual presentarán la correspondiente declaración de baja ante el Servicio de Rentas Internas en el plazo máximo de quince días hábiles, cuando se produzcan los siguientes hechos:
+1. Vencimiento del plazo de vigencia de los documentos.
+2. Cierre del establecimiento.
+3. Cierre del punto de emisión.
+4. Deterioro de los documentos.
+5. Robo, hurto o extravío de los documentos.
+6. Cese de operaciones.
+7. Existencia de fallas técnicas generalizadas en los documentos.
+8. Pérdida de la calidad de contribuyente especial o ser obligado a llevar contabilidad del emisor.
+9. Cambio de nombres, apellidos, razón social, denominación, dirección u otras condiciones del emisor que hayan sido registradas en el RUC.
+10. Suspensión por parte del Servicio de Rentas Internas de la autorización para emitir los documentos a los que se refiere este reglamento.
+11. Falta de retiro, por parte del contribuyente, luego del plazo de tres meses, de los trabajos de impresión solicitados. En este caso será el mismo establecimiento gráfico autorizado, el que solicite la baja.
+12. Cambio del régimen impositivo del contribuyente.
+13. Impresión de documentos sin solicitud del contribuyente. En este caso, el contribuyente deberá presentar la respectiva denuncia y reportar el hecho a la Administración Tributaria.
+14. No utilización de boletos o entradas en el espectáculo público para el que fueron autorizados.
+Cuando se trate de robo o hurto de los documentos a los que se refiere este reglamento se deberá presentar la denuncia correspondiente, de conformidad con las disposiciones del Código de Procedimiento Penal, no obstante, la sola presentación de la denuncia no exime al sujeto pasivo de sus responsabilidades.
+La denuncia, además de cumplir con los requisitos legales, deberá hacer referencia a los documentos robados o hurtados, especificando el tipo de documento y su numeración.
+En el caso de extravío de los documentos el contribuyente deberá dar aviso escrito, a la autoridad detallándolos en su totalidad.
+El sujeto pasivo destruirá los documentos que estando en su poder hayan sido dados de baja y su numeración, en consecuencia, no podrá volver a utilizarse.
+La declaración de baja de comprobantes de venta, documentos complementarios y comprobantes de retención no eximen al contribuyente de la responsabilidad por la circulación posterior de los mismos, en el caso de no acatar la disposición de destrucción de los mismos. En caso de que la Administración detectare que los comprobantes no fueron dados de baja de acuerdo con lo dispuesto en este artículo, el contribuyente será sancionado de conformidad con el Código Tributario, la Ley de Régimen Tributario Interno y demás normas correspondientes.
+
+[Capítulo IX · De la baja y anulación de comprobantes de venta, documentos complementarios y comprobantes de retención]
+Art. 50 — Anulación
+Los comprobantes de venta, documentos complementarios y comprobantes de retención emitidos con errores y que hayan sido anulados, deberán ser conservados por siete años en los archivos del contribuyente en original, junto con todas las copias, y ordenados cronológicamente.
+
+[Disposiciones generales]
+DG Primera
+Para efectos de justificación por parte del adquirente, de costos y gastos o crédito tributario, los sujetos pasivos que hayan emitido tiquetes u otros comprobantes de venta que no permitan tal justificación, están obligados a canjearlos por otros que, permitiendo la identificación del adquirente, sirvan para justificar costos y gastos o crédito tributario. El cometimiento de esta infracción y de las demás infracciones a este reglamento podrá ser establecido por fedatarios fiscales, aplicando, de ser el caso, las normas de procedimiento establecidas en la disposición general séptima de la Ley para la Reforma de las Finanzas Públicas.
+
+[Disposiciones generales]
+DG Segunda
+En los procesos de control de inventarios, adquisiciones y transporte de mercaderías, el funcionario competente levantará el acta probatoria en la que dé fe de la infracción cometida, en base a la que se emitirá la resolución de incautación provisional por parte del funcionario competente o de aquel a quien este hubiere delegado, con la que se procederá a notificar a la persona que se encuentre en tenencia de los bienes. Si esta se negare a firmar la notificación o por cualquier motivo no se pudiere notificar al infractor, se dejará constancia del hecho, se aprehenderá la mercadería y se procederá a notificar conforme a lo previsto en el Código Tributario para estos casos.
+La facultad de resolver el abandono o la incautación definitiva o devolución de las mercaderías incautadas provisionalmente, la ejercerán los funcionarios expresamente delegados para el efecto por el Director del Servicio de Rentas Internas.
+La devolución de las mercaderías previo el pago de los tributos que debieron satisfacerse en su adquisición, procederá únicamente en el caso previsto en la letra i) de la letra d) de la Disposición General Séptima de la Ley para la Reforma de las Finanzas Públicas.
+
+[Disposiciones generales]
+DG Tercera — (Reformado por la Disp. Reformatoria Séptima num. 2 del D.E. 157, R.O. 496-3S, 9-II-2024)
+Para efectos de la recuperación de las mercaderías incautadas, según lo previsto en la disposición general séptima de la Ley para la Reforma de las Finanzas Públicas, se entenderá que se ha probado la propiedad de la mercadería cuando se presenten ante la Administración Tributaria dentro del término legal, los documentos de importación, los comprobantes de venta válidos u otros documentos justificativos de dominio, siempre que estos describan y concuerden con el detalle y características de la mercadería incautada. La devolución de la mercadería procederá sobre la base de la prueba aportada, y se ordenará mediante resolución debidamente motivada del funcionario competente.
+No obstante, en el caso en que, habiéndose acreditado la propiedad, el contribuyente no hubiese comparecido a recuperar los bienes dentro del plazo de 6 meses desde que se hubiese notificado la resolución de devolución de los mismos, se podrá ordenar la incautación definitiva.
+En el caso de que la Administración Tributaria, una vez que ha emitido su resolución y que esta se encuentre firme y ejecutoriada, de considerar que existen indicios de la existencia de un delito, deberá poner en conocimiento de la autoridad competente.
+
+[Disposiciones generales]
+DG Cuarta
+Para la transferencia de gas licuado de petróleo, se incorporará como requisito adicional de llenado en todo comprobante de venta que se emitiere, el número de la cédula de identidad o ciudadanía del adquirente. Para el caso de combustibles líquidos derivados de hidrocarburos, se podrá incorporar dicha obligatoriedad mediante resolución emitida por el Servicio de Rentas Internas, conforme a las necesidades y prioridades del control.
+
+[Disposiciones generales]
+DG Quinta
+El Ministerio de Recursos Naturales no Renovables, dentro del ámbito de sus competencias, mediante acuerdo ministerial podrá establecer de manera adicional a los requisitos establecidos en el presente reglamento, otros requisitos, condiciones o exigencias.
+
+[Disposiciones generales]
+DG Sexta
+El Servicio de Rentas Internas podrá autorizar la emisión de los documentos referidos en el presente reglamento mediante mensajes de datos (modalidad electrónica), en los términos y bajo las condiciones que establezca a través de la resolución general que se expida para el efecto y que guardará conformidad con las disposiciones pertinentes de la Ley de Comercio Electrónico y su reglamento. Los documentos emitidos electrónicamente deberán contener y cumplir, en esa modalidad, con todos los requisitos que se establecen en este reglamento para aquellos documentos que se emitan de forma física, en lo que corresponda, constarán con la firma electrónica de quien los emita y tendrán su mismo valor y efectos jurídicos.
+
+[Disposiciones generales]
+DG Séptima
+La utilización de comprobantes de venta podrá ser autorizada por el Servicio de Rentas Internas sobre el monto de cada transacción que realice el contribuyente.
+El Director General del Servicio de Rentas Internas, mediante resolución, establecerá las categorías que tendrán los comprobantes de venta y asignará su utilización dependiendo de la actividad económica del emisor, el precio promedio y volumen de sus ventas de bienes y servicios, entre otros.
+La categoría que se otorgue a cada documento necesariamente deberá ser un requisito pre impreso adicional a los establecidos en el presente reglamento.
+
+[Disposiciones generales]
+DG Octava
+Solamente las imprentas autorizadas podrán utilizar el logotipo del SRI con la leyenda “Establecimiento Gráfico Autorizado”. El uso indebido del logotipo por parte de cualquier contribuyente será denunciado ante las autoridades pertinentes por encontrarse este protegido por la Ley de Propiedad Intelectual.
+
+[Disposiciones generales]
+DG Novena
+Ningún establecimiento podrá imprimir y/o negociar para fines educativos, documentos denominados: factura, recibo, nota de venta, etcétera, cuando estos no sean documentos autorizados por el Servicio de Rentas Internas.
+Los establecimientos gráficos están autorizados a imprimir para su venta con fines educativos los documentos que a través de resolución establezca el Servicio de Rentas Internas, bajo el formato señalado en la misma.
+
+[Disposiciones generales]
+DG Décima — (Agregada por el Art. 17 del D.E. 1414, R.O. 877, 23-I-2013)
+Los sujetos pasivos que hayan sido autorizados para emitir comprobantes de venta, retención y documentos complementarios electrónicamente mediante mensajes de datos, no están obligados a emitir y entregar de manera física dichos documentos.
+
+[Disposiciones generales]
+DG Undécima — (Reformado por el num. 1 del Art. 5 del D.E. 1064, R.O. 771-S, 8-VI-2016)
+El Servicio de Rentas Internas, mediante resolución, podrá establecer nuevos requisitos de impresión y llenado en los comprobantes de venta, retención y documentos complementarios.
+
+[Disposiciones transitorias]
+DT Primera
+Los contribuyentes que mantengan comprobantes de venta, documentos complementarios, otros documentos autorizados y comprobantes de retención emitidos conforme el Reglamento de Comprobantes de Venta y Retención contenido en el Decreto 3055, publicado en el Registro Oficial No. 679 de 8 de octubre del 2002, con plazos de caducidad pendientes de vencimiento, podrán emitirlos mientras dure el plazo de la autorización respectiva.
+
+[Disposiciones transitorias]
+DT Segunda
+En el plazo de 180 días a partir de la publicación de esta norma, el Servicio de Rentas Internas deberá ajustar sus sistemas informáticos para la implementación del presente reglamento.
+
+[Disposiciones transitorias]
+DT Tercera
+Todos los procesos de control y sanción que hayan sido iniciados por el Administración Tributaria o impugnados ante el Tribunal Distrital de lo Fiscal, con anterioridad a la entrada en vigencia de este reglamento, continuarán tramitándose de conformidad con lo previsto en el Reglamento de Comprobantes de Venta y Retención emitido mediante Decreto Ejecutivo No. 3055, publicado en el Registro Oficial No. 679 de 8 de octubre del 2002.
+
+[Disposiciones finales]
+DF Primera
+Derógase el Reglamento de Comprobantes de Venta y Retención emitido mediante Decreto Ejecutivo No. 3055, publicado en el Registro Oficial No. 679 de 8 de octubre del 2002.
+
+[Disposiciones finales]
+DF Segunda
+Las disposiciones constantes en resoluciones generales y circulares expedidas por el Servicio de Rentas Internas que expresamente contradigan lo previsto en el presente reglamento, dejarán de tener vigencia a partir de la publicación del presente reglamento.
+De la ejecución del presente decreto ejecutivo, que entrará en vigencia a partir de su publicación en el Registro Oficial, encárguese al Servicio de Rentas Internas.
+Dado en el Palacio Nacional, en Quito, a 15 de julio del 2010.
+FUENTES DE LA PRESENTE EDICIÓN DEL REGLAMENTO DE COMPROBANTES DE VENTA, RETENCIÓN Y DOCUMENTOS COMPLEMENTARIOS 1.- Decreto 430 (Registro Oficial 247, 30-VII-2010) 2.- Decreto 1063 (Registro Oficial 651, 1-III-2012) 3.- Decreto 1414 (Registro Oficial 877, 23-I-2013) 4.- Decreto 539 (Tercer Suplemento del Registro Oficial 407, 31-XII-2014) 5.- Decreto 580 (Registro Oficial 448, 28-II-2015) 6.- Decreto 1064 (Suplemento del Registro Oficial 771, 8-VI-2016) 7.- Decreto 1073 (Segundo Suplemento del Registro Oficial 774, 13-VI-2016). 8.- Decreto 1287 (Suplemento del Registro Ofiical 918, 09-I-2017). 9.- Decreto 1114 (Segundo Suplemento del Registro Oficial 260, 4-VIII-2020). 10.- Decreto 304 (Segundo Suplemento del Registro Oficial 608, 30-XII-2021). 11.- Decreto 586 (Tercer Suplemento del Registro Oficial 186, 10-XI-2022) 12.- Decreto 99 (Segundo Suplemento del Registro Oficial 467, 29-XII-2023) 13.- Reglamento General de la Ley de Eficiencia Económica y Generación de Empleo (Tercer Suplemento del Registro Oficial 496, 9-II-2024)

@@ -1,13 +1,13 @@
 {
- "actualizado": "2026-12-28T22:16:25+00:00",
+ "actualizado": "2026-12-28T22:47:40+00:00",
  "fuentes": {
   "textos_ro": {
    "ok": true,
-   "nuevos": 20
+   "nuevos": 12
   },
   "registro_oficial": {
    "ok": true,
-   "items": 1246
+   "items": 1281
   },
   "contraloria": {
    "ok": true,
@@ -27,6 +27,9 @@
     "losep",
     "losncp",
     "lrdl",
+    "lrti",
+    "ralrti",
+    "rcv",
     "rglosncp",
     "scc-1937-19-jp"
    ]
