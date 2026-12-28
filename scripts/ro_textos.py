@@ -212,6 +212,17 @@ def extraer(pags: list[str], entradas: list[dict], indice: int, codigo: str) -> 
     return _limpiar(lineas)
 
 
+RE_CODIGO_LARGO = re.compile(r"^(?:No\.\s*)?([A-Z][A-Z0-9.]*(?:-[A-Z0-9.]+)*-\d{2,10}(?:-[A-Z0-9]+)*)\s")
+
+
+def codigo_novedad(n: dict) -> str:
+    """Número del documento: el que trae la novedad o el que encabeza su título (p. ej. NAC-DGERCGC26-00000045)."""
+    if n.get("codigo"):
+        return n["codigo"]
+    m = RE_CODIGO_LARGO.match((n.get("texto") or "") + " ")
+    return m.group(1) if m else ""
+
+
 def codigo_de(texto: str) -> str:
     m = re.match(r"^(No\.\s*)?([A-ZÁÉÍÓÚ0-9][A-Za-zÁÉÍÓÚ0-9.\-]*-\d{2,4}(-[A-Za-z0-9]+)*|\d{1,4}(-\d{2,4})?)\b", texto or "")
     return m.group(2) if m else ""
@@ -268,6 +279,8 @@ def seleccionar(novedades: list[dict]) -> list[dict]:
     """Novedades cuyo texto vale la pena tener a mano: resoluciones, decretos y acuerdos recientes."""
     out = []
     for n in novedades:
+        if not n.get("codigo") and codigo_novedad(n):
+            n = n | {"codigo": codigo_novedad(n)}
         if not n.get("pdf") or n.get("fecha", "") < DESDE or TIPOS_EXCLUIDOS.search(n.get("tipo", "")):
             continue
         if n.get("categoria") == "gen" and not (re.search(r"decreto", n.get("tipo", ""), re.I) or (
