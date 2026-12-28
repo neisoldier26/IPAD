@@ -377,7 +377,8 @@
    "fichas": [
     "https://www.dspace.espol.edu.ec/handle/123456789/55934"
    ],
-   "patronPdf": "R[EÉ]GIMEN TRIBUTARIO INTERNO.*\\.pdf$"
+   "patronPdf": "R[EÉ]GIMEN TRIBUTARIO INTERNO.*\\.pdf$",
+   "modulo": "rentas"
   },
   {
    "id": "ralrti",
@@ -392,7 +393,8 @@
     "https://www.dspace.espol.edu.ec/handle/123456789/68672",
     "https://www.dspace.espol.edu.ec/handle/123456789/55935"
    ],
-   "patronPdf": "REGLAMENTO.*R[EÉ]GIMEN TRIBUTARIO.*\\.pdf$"
+   "patronPdf": "REGLAMENTO.*R[EÉ]GIMEN TRIBUTARIO.*\\.pdf$",
+   "modulo": "rentas"
   },
   {
    "id": "rcv",
@@ -406,7 +408,8 @@
    "fichas": [
     "https://www.dspace.espol.edu.ec/handle/123456789/55937"
    ],
-   "patronPdf": "COMPROBANTES DE VENTA.*\\.pdf$"
+   "patronPdf": "COMPROBANTES DE VENTA.*\\.pdf$",
+   "modulo": "rentas"
   },
   {
    "id": "lcia",
@@ -417,7 +420,8 @@
    "pdf": "https://portal.compraspublicas.gob.ec/sercop/wp-content/uploads/2026/08/LEY-DE-COMPANIAS.pdf",
    "corto": "Ley de Compañías",
    "alertaReforma": "(reforma|reformatoria|deroga)[^.]{0,160}ley de compa[ñn][ií]as|ley de compa[ñn][ií]as[^.]{0,120}(reforma|reformatoria)",
-   "excluirAlerta": "ordenanza|cant[oó]n|estatuto"
+   "excluirAlerta": "ordenanza|cant[oó]n|estatuto",
+   "modulo": "rentas"
   }
  ],
  "enlaces": [
@@ -7636,6 +7640,295 @@
          }
         ]
        }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "rentas",
+   "sigla": "REN",
+   "titulo": "Rentas: RUC, facturación, declaraciones y Superintendencia de Compañías",
+   "corto": "Rentas y SRI",
+   "descripcion": "Para quien tiene RUC y factura (persona natural o sociedad): en qué régimen estás (RIMPE negocio popular, RIMPE emprendedor o régimen general) y cuáles son los montos anuales que cambian tus obligaciones; cuándo debes llevar contabilidad; cómo y cuándo facturar; qué declarar (IVA, impuesto a la renta, retenciones) y en qué fechas según el noveno dígito del RUC; tablas del impuesto a la renta; multas; y obligaciones ante la Superintendencia de Compañías. Según la Ley de Régimen Tributario Interno (reforma de octubre de 2026), su Reglamento (reforma de mayo de 2026), el Reglamento de Comprobantes de Venta y la Ley de Compañías. Las resoluciones del SRI (tablas anuales, porcentajes de retención, calendarios) se leen del Registro Oficial a medida que se publican.",
+   "pregunta": "Tengo RUC como persona natural y facturo servicios: ¿en qué régimen estoy, qué debo declarar y hasta qué monto puedo facturar sin llevar contabilidad?",
+   "placeholder": "Buscar: RIMPE, negocio popular, contabilidad, factura, IVA, retención, noveno dígito…",
+   "documentos": [
+    "lrti",
+    "ralrti",
+    "rcv",
+    "lcia"
+   ],
+   "patronNovedades": "servicio de rentas internas|\\bSRI\\b|NAC-DGERC|r[eé]gimen tributario|c[oó]digo (org[aá]nico )?tributario|\\bRIMPE\\b|comprobantes? de (venta|retenci[oó]n)|facturaci[oó]n electr[oó]nica|impuesto a la renta|impuesto al valor agregado|\\bIVA\\b|retenci[oó]n en la fuente|superintendencia de compa[ñn][ií]as|ley de compa[ñn][ií]as|\\bSCVS\\b",
+   "excluirNovedades": "ordenanza|cant[oó]n|se designa|\\bse delega\\b|embajad|c[oó]nsul",
+   "enlaces": [
+    {
+     "sigla": "SRI",
+     "titulo": "Servicio de Rentas Internas: SRI en línea",
+     "url": "https://www.sri.gob.ec/",
+     "nota": "Declaraciones, facturación electrónica, consulta del RUC y de tu régimen, calendario tributario y porcentajes de retención vigentes."
+    },
+    {
+     "sigla": "SCVS",
+     "titulo": "Superintendencia de Compañías, Valores y Seguros",
+     "url": "https://www.supercias.gob.ec/",
+     "nota": "Constitución de compañías, presentación anual de estados financieros y otros documentos, contribución societaria."
+    }
+   ],
+   "bloques": [
+    {
+     "titulo": "1. Tu régimen y los montos anuales",
+     "temas": [
+      {
+       "titulo": "RIMPE: negocio popular (hasta USD 20.000) y emprendedor (hasta USD 300.000)",
+       "resumen": "El régimen RIMPE (régimen para emprendedores y negocios populares) es para personas naturales y sociedades con ingresos brutos anuales de hasta USD 300.000. Dentro de él, son negocios populares las personas naturales con ingresos brutos de hasta USD 20.000; todos los demás son emprendedores. Ingresos brutos son los ingresos gravados menos descuentos y devoluciones (los negocios populares también restan los sueldos de empleados afiliados al IESS). El régimen es obligatorio durante tres años desde la primera declaración, siempre que no superes USD 300.000; si los superas, liquidas la renta en el régimen general y, una vez excluido, no puedes volver. Quien es negocio popular se mantiene en el RIMPE mientras conserve esa condición. El SRI te inscribe, recategoriza o excluye actualizando tu RUC (te lo notifica) y los nuevos deberes rigen desde el mes siguiente. Si como negocio popular pasas de USD 20.000 en el año, debes actualizar tu RUC y cobrar IVA en tus ventas; tu renta de ese año se liquida con la tabla de emprendedores.",
+       "refs": [
+        "lrti:97.1",
+        "lrti:97.3",
+        "lrti:97.5",
+        "ralrti:221",
+        "ralrti:230"
+       ],
+       "guia": {
+        "titulo": "¿En qué régimen estoy?",
+        "items": [
+         {
+          "t": "Persona natural con ingresos brutos anuales de hasta USD 20.000 (actividad no excluida)",
+          "d": "RIMPE negocio popular: renta con cuota fija anual, ventas con IVA 0%, sin declaraciones de IVA, puede emitir notas de venta.",
+          "base": "LRTI 97.3, 97.6, 97.9"
+         },
+         {
+          "t": "Ingresos de más de USD 20.000 y hasta USD 300.000 (actividad no excluida)",
+          "d": "RIMPE emprendedor: renta con la tabla RIMPE sobre ingresos brutos, IVA semestral, emite facturas.",
+          "base": "LRTI 97.3, 97.6; Reglamento 236"
+         },
+         {
+          "t": "Ingresos de más de USD 300.000, o una actividad excluida (servicios profesionales, arriendos, relación de dependencia, etc.)",
+          "d": "Régimen general: renta con la tabla del artículo 36 (personas naturales) o tarifa de sociedades, IVA mensual (o semestral si solo vendes con tarifa 0%).",
+          "base": "LRTI 36, 37, 67, 97.4"
+         },
+         {
+          "t": "Revisa tu certificado de RUC",
+          "d": "El régimen que vale es el que consta en tu RUC (SRI en línea); el SRI puede cambiarlo de oficio y debe notificarte.",
+          "base": "Reglamento 221"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Quién NO puede estar en el RIMPE (actividades excluidas)",
+       "resumen": "No pueden acogerse al RIMPE quienes realicen o tengan registrada en su RUC al menos una de estas actividades: contratos de construcción y urbanización o lotización (artículos 28 y 29 de la LRTI); prestación de servicios profesionales (personas naturales y sociedades), mandatos y representaciones, comisionistas, transporte (excepto taxis), actividades agropecuarias, comercialización de combustibles, relación de dependencia y arrendamiento de bienes muebles e inmuebles; regímenes especiales de renta; hidrocarburos, minería, petroquímica, laboratorios médicos y farmacéuticas, industrias básicas, sector financiero, economía popular y solidaria y seguros; y bienes o servicios con ICE. Basta tener una de ellas en el RUC para quedar excluido aunque tengas otras. Tampoco pueden los artesanos calificados, los receptores de inversión extranjera directa ni quienes actúan en asociaciones público-privadas. Si facturas honorarios profesionales o consultorías, normalmente estás en el régimen general: compruébalo en tu RUC.",
+       "refs": [
+        "lrti:97.4",
+        "ralrti:216"
+       ]
+      },
+      {
+       "titulo": "Cuándo debes llevar contabilidad (USD 300.000, 180.000 y 240.000)",
+       "resumen": "Todas las sociedades llevan contabilidad. Una persona natural debe llevarla si, en el ejercicio anterior, sus ingresos de la actividad superaron USD 300.000, o si su capital propio al 1 de enero (o al iniciar actividades) supera USD 180.000, o si sus costos y gastos anuales de la actividad superaron USD 240.000. No cuentan para esos límites los ingresos ajenos a tu actividad económica (sueldo en relación de dependencia, pensiones, herencias, dividendos, rendimientos financieros, venta ocasional de inmuebles, entre otros). La obligación se valora al 1 de enero de cada año. Si no alcanzas esos montos, llevas un registro (cuenta) de ingresos y egresos. En el RIMPE, los negocios populares llevan registro de ingresos y gastos, y los emprendedores llevan contabilidad solo cuando la norma lo exige.",
+       "refs": [
+        "lrti:19",
+        "ralrti:37",
+        "lrti:97.7"
+       ]
+      },
+      {
+       "titulo": "¿Hay un monto máximo que puedo facturar?",
+       "resumen": "La normativa tributaria no fija un tope máximo de facturación: puedes facturar lo que efectivamente vendas o cobres. Lo que hacen los montos anuales es cambiar tus obligaciones: al pasar de USD 20.000 dejas de ser negocio popular (cobras IVA, ya no emites notas de venta y la renta se calcula con la tabla de emprendedores); al pasar de USD 300.000 sales del RIMPE y liquidas la renta en el régimen general, y si eres persona natural, desde el año siguiente debes llevar contabilidad. También importan: la fracción básica de la tabla del impuesto a la renta (si tus ingresos brutos no la superan, como persona natural no estás obligado a declarar renta, salvo otras obligaciones) y el pago por el sistema financiero en operaciones de más de USD 500.",
+       "refs": [
+        "lrti:97.3",
+        "lrti:97.5",
+        "ralrti:221",
+        "lrti:19",
+        "ralrti:37",
+        "lrti:42",
+        "lrti:103"
+       ],
+       "guia": {
+        "titulo": "Montos que cambian tus obligaciones",
+        "items": [
+         {
+          "t": "USD 50",
+          "d": "Hasta este valor puedes facturar a «consumidor final» sin identificar al comprador, si este no necesita sustentar gastos.",
+          "base": "Reglamento de Comprobantes 19"
+         },
+         {
+          "t": "USD 500",
+          "d": "Operaciones de más de este valor se pagan por el sistema financiero (transferencia, tarjeta, cheque) para que el gasto sea deducible y haya crédito tributario.",
+          "base": "LRTI 103"
+         },
+         {
+          "t": "Fracción básica (USD 12.208 en 2026; USD 12.452 en 2027)",
+          "d": "Si tus ingresos brutos como persona natural no la superan, no estás obligado a declarar renta.",
+          "base": "LRTI 36 y 42; Resolución NAC-DGERCGC26-00000045"
+         },
+         {
+          "t": "USD 20.000",
+          "d": "Tope de negocio popular.",
+          "base": "LRTI 97.3"
+         },
+         {
+          "t": "USD 180.000 / 240.000 / 300.000",
+          "d": "Capital propio / costos y gastos / ingresos que obligan a llevar contabilidad (persona natural).",
+          "base": "Reglamento LRTI 37"
+         },
+         {
+          "t": "USD 300.000",
+          "d": "Tope del RIMPE.",
+          "base": "LRTI 97.3 y 97.5"
+         }
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "titulo": "2. Facturación y comprobantes de venta",
+     "temas": [
+      {
+       "titulo": "Obligación de facturar: siempre, aunque no te la pidan",
+       "resumen": "Todos los sujetos pasivos deben emitir y entregar comprobantes de venta aunque el comprador no los pida o diga que no los necesita, incluso en ventas con tarifa 0% de IVA, a título gratuito o por autoconsumo, y solo por transacciones propias. Las sociedades y las personas obligadas a llevar contabilidad emiten comprobante en todas las transacciones, sin importar el monto. Para personas no obligadas a llevar contabilidad y negocios populares, el SRI fija por resolución el monto desde el cual se emite comprobante (y el comprobante resumen por ventas menores), pero si el comprador lo pide se emite por cualquier monto. Los trabajadores en relación de dependencia no facturan su sueldo. Los comprobantes de venta son facturas, notas de venta RIMPE, liquidaciones de compra, tiquetes de máquinas registradoras y boletos de espectáculos.",
+       "refs": [
+        "rcv:1",
+        "rcv:8",
+        "lrti:64",
+        "lrti:103"
+       ]
+      },
+      {
+       "titulo": "Factura o nota de venta: qué emite cada régimen",
+       "resumen": "Solo los negocios populares del RIMPE emiten notas de venta (a su elección, también facturas electrónicas); cuando dejan de serlo deben dar de baja las notas de venta autorizadas y emitir facturas. Los demás contribuyentes del RIMPE emiten facturas, liquidaciones de compra y comprobantes de retención cuando proceda, con la leyenda «Contribuyente Régimen RIMPE». La factura desglosa el IVA cuando el comprador tiene derecho a crédito tributario o sustenta gastos personales; con consumidores finales puede emitirse sin desglosar.",
+       "refs": [
+        "rcv:11",
+        "rcv:12",
+        "ralrti:223",
+        "lrti:97.7"
+       ]
+      },
+      {
+       "titulo": "Qué debe contener la factura y cuándo se entrega",
+       "resumen": "La factura identifica al comprador (nombres o razón social y RUC, cédula o pasaporte) cuando este necesita sustentar costos, gastos o crédito tributario; si no y la venta no supera USD 50, puede ir como «CONSUMIDOR FINAL». Debe tener la descripción del bien o servicio, precio unitario, subtotal sin impuestos, descuentos, IVA con su tarifa, total y fecha de emisión. Se entrega al momento de la venta o del contrato; en servicios por etapas o avance de obra, al cumplirse cada etapa. El IVA nace con la entrega del bien o la prestación del servicio, o con el pago (lo que ocurra primero), y en ese momento se emite el comprobante. Conserva tus comprobantes de venta y de retención al menos 7 años.",
+       "refs": [
+        "rcv:19",
+        "rcv:17",
+        "lrti:61",
+        "rcv:41"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "3. Qué declarar y cuándo",
+     "temas": [
+      {
+       "titulo": "IVA: mensual, semestral o nunca",
+       "resumen": "En el régimen general, quien vende bienes o servicios gravados con tarifa distinta de 0% declara el IVA cada mes, dentro del mes siguiente; si solo vende con tarifa 0% o le retienen todo el IVA, declara cada semestre, salvo que sea agente de retención de IVA (entonces es mensual). Los RIMPE emprendedores declaran y pagan el IVA en forma semestral (enero-junio hasta julio; julio-diciembre hasta enero, según el noveno dígito del RUC), aunque pueden hacerlo mensualmente si lo necesitan. Los negocios populares venden con tarifa 0% y no presentan declaraciones de IVA. Las declaraciones se presentan aunque no hayas tenido ventas ni compras en el periodo. La tarifa general está fijada por la ley en el rango de 13% a 15% y la determina el Presidente por decreto (a verificar la tarifa vigente en el SRI).",
+       "refs": [
+        "lrti:67",
+        "ralrti:158",
+        "ralrti:236",
+        "lrti:97.9",
+        "lrti:65"
+       ]
+      },
+      {
+       "titulo": "Impuesto a la renta: plazos por noveno dígito del RUC",
+       "resumen": "La declaración anual de renta se presenta desde el 1 de febrero del año siguiente. Personas naturales: vence entre el 10 y el 28 de marzo según el noveno dígito del RUC o cédula (1 → 10 de marzo, 2 → 12, 3 → 14 … 9 → 26, 0 → 28). Sociedades: entre el 10 y el 28 de abril con la misma escala. Los contribuyentes RIMPE declaran y pagan la renta anual hasta junio, según las resoluciones del SRI, aunque no hayan tenido ingresos. Si la fecha cae en feriado o descanso, pasa al siguiente día hábil (salvo que eso la lleve al mes siguiente). Las personas naturales cuyos ingresos brutos no superan la fracción básica no están obligadas a declarar renta; todas las demás sí, incluso si sus ingresos están exentos. Las personas naturales también presentan declaración patrimonial en las condiciones del Reglamento.",
+       "refs": [
+        "lrti:40",
+        "ralrti:72",
+        "lrti:97.8",
+        "ralrti:230",
+        "lrti:42"
+       ],
+       "guia": {
+        "titulo": "Calendario según el noveno dígito del RUC",
+        "items": [
+         {
+          "t": "1 → día 10 · 2 → 12 · 3 → 14 · 4 → 16 · 5 → 18",
+          "d": "Mismo día del mes que corresponda: marzo (renta persona natural), abril (renta sociedades), mes siguiente (IVA mensual y retenciones), julio y enero (IVA semestral RIMPE)."
+         },
+         {
+          "t": "6 → día 20 · 7 → 22 · 8 → 24 · 9 → 26 · 0 → 28",
+          "d": "Domicilio principal en Galápagos: hasta el 28 sin importar el dígito.",
+          "base": "Reglamento LRTI 72, 102 y 236"
+         }
+        ]
+       }
+      },
+      {
+       "titulo": "Multas por declarar tarde",
+       "resumen": "Si declaras fuera de plazo pagas, además del impuesto e intereses, una multa del 3% del impuesto causado por cada mes o fracción de retraso, sin exceder el 100% del impuesto (en IVA se calcula sobre el valor a pagar después del crédito tributario). Si la declaración no tiene impuesto a pagar, la multa es el 0,1% de las ventas o ingresos brutos del periodo por cada mes o fracción, hasta un máximo del 5%. Las multas las calculas y pagas tú en la misma declaración; si no lo haces, el SRI las cobra con un recargo del 20%. Una declaración en cero que luego sustituyes con valores reales se considera no presentada y debe incluir la multa.",
+       "refs": [
+        "lrti:100",
+        "ralrti:72"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "4. Cuánto impuesto a la renta",
+     "temas": [
+      {
+       "titulo": "Tabla del impuesto a la renta de personas naturales (régimen general)",
+       "resumen": "Las personas naturales del régimen general liquidan la renta aplicando a su base imponible la tabla progresiva del artículo 36 de la LRTI. Para 2026 la fracción básica sin impuesto es USD 12.208 y la tarifa marginal sube de 5% a 37%. El SRI actualiza los rangos cada año con la inflación (al 30 de noviembre) mediante una resolución publicada en el Registro Oficial: para el ejercicio 2027 la Resolución NAC-DGERCGC26-00000045 fijó la fracción básica en USD 12.452. Busca la resolución del año en las novedades de este módulo o pídele al conector la tabla vigente. Las sociedades pagan la tarifa del artículo 37.",
+       "refs": [
+        "lrti:36",
+        "lrti:37",
+        "lrti:16"
+       ]
+      },
+      {
+       "titulo": "Tabla RIMPE: cuota fija o porcentaje sobre ingresos brutos",
+       "resumen": "En el RIMPE la renta se calcula sobre los ingresos brutos del año, no sobre la utilidad. Negocios populares y emprendedores de hasta USD 20.000: USD 0 hasta 2.500; USD 5 hasta 5.000; USD 15 hasta 10.000; USD 35 hasta 15.000; USD 60 hasta 20.000. Emprendedores de más de USD 20.000: USD 60 más el 1% del excedente hasta 50.000; USD 360 más 1,25% hasta 75.000; USD 672,50 más 1,50% hasta 100.000; USD 1.047,50 más 1,75% hasta 200.000; USD 2.797,52 más 2% hasta 300.000. Si al cierre del año superaste USD 300.000, declaras y pagas en el régimen general. Las retenciones que te hicieron son crédito tributario.",
+       "refs": [
+        "lrti:97.6",
+        "lrti:97.10",
+        "ralrti:230"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "5. Retenciones",
+     "temas": [
+      {
+       "titulo": "Cuándo te retienen y cuándo debes retener",
+       "resumen": "Retienen impuesto a la renta los contribuyentes designados por el SRI como agentes de retención (incluidos los contribuyentes especiales), sobre los pagos que constituyen ingresos gravados; los porcentajes los fija el SRI por resolución (máximo 10%). Si no eres agente de retención, solo retienes en casos puntuales: dividendos, pagos al exterior, sueldos de tus trabajadores, liquidaciones de compra e importación de servicios, entre otros. Los contribuyentes RIMPE no son agentes de retención de renta ni de IVA, salvo esos casos puntuales. A los negocios populares no se les retiene renta; a los emprendedores sí, renta e IVA, en los porcentajes del SRI. Lo retenido es crédito tributario para quien lo sufre.",
+       "refs": [
+        "lrti:45",
+        "ralrti:92",
+        "ralrti:147",
+        "lrti:63",
+        "lrti:97.7",
+        "lrti:97.10"
+       ]
+      },
+      {
+       "titulo": "Obligaciones del agente de retención",
+       "resumen": "La retención se hace al momento del pago o del crédito en cuenta, lo que ocurra primero. El comprobante de retención debe estar disponible para el proveedor dentro de los cinco días hábiles siguientes a la presentación del comprobante de venta. Las retenciones se declaran y pagan cada mes, hasta la fecha que corresponde al noveno dígito del RUC (del 10 al 28 del mes siguiente). No retener se sanciona con multa igual al valor no retenido más intereses; no entregar el comprobante, con multa del 5% de la retención.",
+       "refs": [
+        "lrti:50",
+        "rcv:8",
+        "ralrti:102"
+       ]
+      }
+     ]
+    },
+    {
+     "titulo": "6. Compañías y Superintendencia",
+     "temas": [
+      {
+       "titulo": "Si tienes una compañía: obligaciones tributarias y societarias",
+       "resumen": "Para efectos tributarios, sociedad es toda persona jurídica, sociedad de hecho, fideicomiso, consorcio y demás patrimonios independientes. Toda sociedad debe llevar contabilidad y declarar con base en ella; declara la renta en abril según el noveno dígito y paga la tarifa de sociedades (artículo 37), o la tabla RIMPE si sus ingresos no superan USD 300.000 y su actividad no está excluida. Ante la Superintendencia de Compañías, Valores y Seguros rige la Ley de Compañías: constitución, aumentos de capital, presentación anual de estados financieros y demás documentos, y contribución societaria. El texto de la Ley de Compañías se descarga automáticamente de la copia del SERCOP; si aún no aparece en Documentos, consulta el portal de la Superintendencia.",
+       "refs": [
+        "lrti:98",
+        "lrti:19",
+        "lrti:37",
+        "ralrti:72",
+        "lrti:97.3",
+        "lcia"
+       ]
       }
      ]
     }
