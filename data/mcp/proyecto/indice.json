@@ -57,6 +57,10 @@
    "bytes": 25712
   },
   {
+   "archivo": "LRTI.txt",
+   "bytes": 427893
+  },
+  {
    "archivo": "MDT.txt",
    "bytes": 25932
   },
@@ -77,8 +81,16 @@
    "bytes": 709224
   },
   {
+   "archivo": "RALRTI.txt",
+   "bytes": 1090231
+  },
+  {
    "archivo": "RCOPFP.txt",
    "bytes": 404284
+  },
+  {
+   "archivo": "RCV.txt",
+   "bytes": 100993
   },
   {
    "archivo": "RGLOSNCP.txt",

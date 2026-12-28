@@ -13,7 +13,7 @@
    "vigencia": "Normativa: Vigente · Última Reforma: Cuarto Suplemento del Registro Oficial 140, 7-X-2025",
    "estado": "vigente",
    "verificado": "2026-12-03T06:29:14+00:00",
-   "ultima_consulta": "2026-12-28T22:26:11+00:00",
+   "ultima_consulta": "2026-12-28T22:41:02+00:00",
    "ro": [
     {
      "fecha": "2025-10-08",
@@ -123,7 +123,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:35+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:28:47+00:00"
+   "ultima_consulta": "2026-12-28T22:43:35+00:00"
   }
  ],
  "lopd": [
@@ -141,7 +141,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:36+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:28:47+00:00"
+   "ultima_consulta": "2026-12-28T22:43:36+00:00"
   }
  ],
  "lrdl": [
@@ -159,7 +159,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:37+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:28:48+00:00"
+   "ultima_consulta": "2026-12-28T22:43:36+00:00"
   }
  ],
  "ctrabajo": [
@@ -177,7 +177,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:39+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:28:51+00:00"
+   "ultima_consulta": "2026-12-28T22:43:38+00:00"
   }
  ],
  "losep": [
@@ -195,7 +195,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:51+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:29:07+00:00"
+   "ultima_consulta": "2026-12-28T22:43:54+00:00"
   }
  ],
  "scc-1937-19-jp": [
@@ -213,7 +213,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:52+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:29:07+00:00"
+   "ultima_consulta": "2026-12-28T22:43:54+00:00"
   }
  ],
  "coa": [
@@ -231,12 +231,60 @@
    "estado": "vigente",
    "verificado": "2026-12-07T14:46:22+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-28T22:28:45+00:00"
+   "ultima_consulta": "2026-12-28T22:43:33+00:00"
   }
  ],
  "loep": [],
- "lrti": [],
- "ralrti": [],
- "rcv": [],
+ "lrti": [
+  {
+   "sha256": "467d41be598ff56e8d0db3af0676edbcd621987b17cbf3d4e9c5afba9b11ba56",
+   "archivo": "data/versiones/lrti/2026-12-28-467d41be59.pdf",
+   "bytes": 791700,
+   "nombre": "content",
+   "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/e2acd6b3-b636-4820-9f29-c5d4938b2434/content",
+   "origen": "dspace.espol.edu.ec",
+   "consultado": "2026-12-28T22:46:22+00:00",
+   "detectado": "2026-12-28T22:46:22+00:00",
+   "reforma": "2026-10-19",
+   "vigencia": "Normativa: Vigente · Última Reforma: Noveno Suplemento del Registro Oficial 392, 19-X-2026",
+   "estado": "vigente",
+   "verificado": "2026-12-28T22:46:22+00:00",
+   "ro": []
+  }
+ ],
+ "ralrti": [
+  {
+   "sha256": "148017694576f37468c07d512d7bbd8b8487179c158a9f759ed7840306084b3f",
+   "archivo": "data/versiones/ralrti/2026-12-28-1480176945.pdf",
+   "bytes": 1791435,
+   "nombre": "content",
+   "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/a5212961-1b29-4fb7-a141-ca3deda55b1b/content",
+   "origen": "dspace.espol.edu.ec",
+   "consultado": "2026-12-28T22:46:25+00:00",
+   "detectado": "2026-12-28T22:46:25+00:00",
+   "reforma": "2026-05-22",
+   "vigencia": "Normativa: Vigente · Última Reforma: Séptimo Suplemento del Registro Oficial 290, 22-V-2026",
+   "estado": "vigente",
+   "verificado": "2026-12-28T22:46:26+00:00",
+   "ro": []
+  }
+ ],
+ "rcv": [
+  {
+   "sha256": "edf5c0744ef7d5064f8114020c7e8d60322673bcd767c344c9aedee30ea0c48f",
+   "archivo": "data/versiones/rcv/2026-12-28-edf5c0744e.pdf",
+   "bytes": 267180,
+   "nombre": "content",
+   "url": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/8364c8f2-f79f-4e4f-ae59-b7b992d61317/content",
+   "origen": "dspace.espol.edu.ec",
+   "consultado": "2026-12-28T22:46:28+00:00",
+   "detectado": "2026-12-28T22:46:28+00:00",
+   "reforma": "2024-02-09",
+   "vigencia": "Normativa: Vigente · Última Reforma: Tercer Suplemento del Registro Oficial 496, 9-II-2024",
+   "estado": "vigente",
+   "verificado": "2026-12-28T22:46:28+00:00",
+   "ro": []
+  }
+ ],
  "lcia": []
 }

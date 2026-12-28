@@ -300,6 +300,45 @@
    "archivo": "loep.json"
   },
   {
+   "id": "lrti",
+   "sigla": "LRTI",
+   "titulo": "Ley de Régimen Tributario Interno",
+   "subtitulo": "",
+   "instrumento": "Codificación 26 (Suplemento del R.O. 463, 17-nov-2004) con sus reformas · texto codificado",
+   "version": "2026-10-19",
+   "fuente": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/e2acd6b3-b636-4820-9f29-c5d4938b2434/content",
+   "tipo": "lrti",
+   "tipoUnidad": "articulo",
+   "unidades": 184,
+   "archivo": "lrti.json"
+  },
+  {
+   "id": "ralrti",
+   "sigla": "RALRTI",
+   "titulo": "Reglamento para la Aplicación de la Ley de Régimen Tributario Interno",
+   "subtitulo": "",
+   "instrumento": "Decreto Ejecutivo 374 (Suplemento del R.O. 209, 8-jun-2010) con sus reformas · texto codificado",
+   "version": "2026-05-22",
+   "fuente": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/a5212961-1b29-4fb7-a141-ca3deda55b1b/content",
+   "tipo": "ralrti",
+   "tipoUnidad": "articulo",
+   "unidades": 547,
+   "archivo": "ralrti.json"
+  },
+  {
+   "id": "rcv",
+   "sigla": "RCV",
+   "titulo": "Reglamento de Comprobantes de Venta, Retención y Documentos Complementarios",
+   "subtitulo": "",
+   "instrumento": "Decreto Ejecutivo 430 (R.O. 247, 30-jul-2010) con sus reformas · texto codificado",
+   "version": "2024-02-09",
+   "fuente": "https://www.dspace.espol.edu.ec/server/api/core/bitstreams/8364c8f2-f79f-4e4f-ae59-b7b992d61317/content",
+   "tipo": "rcv",
+   "tipoUnidad": "articulo",
+   "unidades": 67,
+   "archivo": "rcv.json"
+  },
+  {
    "id": "pge-ro-138f551c02b60a",
    "sigla": "PGE",
    "titulo": "Extracto de pronunciamientos · 18 dic 2026",
