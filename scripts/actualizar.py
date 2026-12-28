@@ -885,10 +885,39 @@ def pdf_edicion_ro(ro: dict) -> str:
     return url
 
 
+def pdf_de_fichas(fav: dict) -> str:
+    """Enlace al PDF más reciente publicado en las fichas de un repositorio (p. ej. DSpace):
+    el nombre del archivo debe cumplir «patronPdf»; gana el que menciona el año más reciente."""
+    mejor, url = (-1, -1), ""
+    patron = re.compile(fav.get("patronPdf") or r"\.pdf$", re.I)
+    for k, ficha in enumerate(fav.get("fichas") or []):
+        try:
+            pagina = descargar(ficha, intentos=2, timeout=60).decode("utf-8", errors="ignore")
+        except Exception as e:  # noqa: BLE001
+            log(f"  ficha {ficha}: {e}")
+            continue
+        for m in re.finditer(r'href=["\']([^"\']+?\.pdf)(?:\?[^"\']*)?["\']', pagina, re.I):
+            enlace = urllib.parse.urljoin(ficha, html.unescape(m.group(1)))
+            nombre = unicodedata.normalize("NFC", urllib.parse.unquote(enlace.rsplit("/", 1)[-1]))
+            if not patron.search(nombre):
+                continue
+            anios = [int(x) for x in re.findall(r"20\d\d", nombre)]
+            clave = (max(anios) if anios else 0, -k)
+            if clave > mejor:
+                mejor, url = clave, enlace
+    return url
+
+
 def candidatos_pdf(fav: dict) -> list[tuple[str, str]]:
     """Fuentes oficiales del PDF en orden: portal del SERCOP, la base legal de la Contraloría
     y la edición del Registro Oficial donde se publicó (normas sin texto consolidado)."""
     salida = []
+    if fav.get("fichas"):
+        url = pdf_de_fichas(fav)
+        if url:
+            salida.append((urllib.parse.urlparse(url).hostname.removeprefix("www."), url))
+        else:
+            log("  fichas: no se encontró un PDF que cumpla el patrón")
     if fav.get("pdf"):
         host = urllib.parse.urlparse(fav["pdf"]).hostname or ""
         salida.append(("SERCOP" if "compraspublicas" in host else host.removeprefix("www."), pdf_mas_reciente(fav)))
