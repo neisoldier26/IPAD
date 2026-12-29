@@ -13,7 +13,7 @@
    "vigencia": "Normativa: Vigente · Última Reforma: Cuarto Suplemento del Registro Oficial 140, 7-X-2025",
    "estado": "vigente",
    "verificado": "2026-12-03T06:29:14+00:00",
-   "ultima_consulta": "2026-12-29T10:02:15+00:00",
+   "ultima_consulta": "2026-12-29T19:57:09+00:00",
    "ro": [
     {
      "fecha": "2025-10-08",
@@ -123,7 +123,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:35+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:04:55+00:00"
+   "ultima_consulta": "2026-12-29T20:00:11+00:00"
   }
  ],
  "lopd": [
@@ -141,7 +141,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:36+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:04:56+00:00"
+   "ultima_consulta": "2026-12-29T20:00:12+00:00"
   }
  ],
  "lrdl": [
@@ -159,7 +159,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:37+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:04:57+00:00"
+   "ultima_consulta": "2026-12-29T20:00:12+00:00"
   }
  ],
  "ctrabajo": [
@@ -177,7 +177,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:39+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:04:59+00:00"
+   "ultima_consulta": "2026-12-29T20:00:16+00:00"
   }
  ],
  "losep": [
@@ -195,7 +195,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:51+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:05:12+00:00"
+   "ultima_consulta": "2026-12-29T20:00:32+00:00"
   }
  ],
  "scc-1937-19-jp": [
@@ -213,7 +213,7 @@
    "estado": "vigente",
    "verificado": "2026-12-06T21:41:52+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:05:13+00:00"
+   "ultima_consulta": "2026-12-29T20:00:33+00:00"
   }
  ],
  "coa": [
@@ -231,7 +231,7 @@
    "estado": "vigente",
    "verificado": "2026-12-07T14:46:22+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:04:53+00:00"
+   "ultima_consulta": "2026-12-29T20:00:08+00:00"
   }
  ],
  "loep": [],
@@ -250,7 +250,7 @@
    "estado": "vigente",
    "verificado": "2026-12-28T22:46:22+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:05:25+00:00"
+   "ultima_consulta": "2026-12-29T20:03:02+00:00"
   }
  ],
  "ralrti": [
@@ -268,7 +268,7 @@
    "estado": "vigente",
    "verificado": "2026-12-28T22:46:26+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:05:31+00:00"
+   "ultima_consulta": "2026-12-29T20:03:07+00:00"
   }
  ],
  "rcv": [
@@ -286,7 +286,7 @@
    "estado": "vigente",
    "verificado": "2026-12-28T22:46:28+00:00",
    "ro": [],
-   "ultima_consulta": "2026-12-29T10:05:34+00:00"
+   "ultima_consulta": "2026-12-29T20:03:10+00:00"
   }
  ],
  "lcia": []
