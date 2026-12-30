@@ -126,10 +126,21 @@
       "Vigente desde su suscripción el 16/julio/2026",
       "Publicado en Cuarto Suplemento Registro Oficial Nº 332 de 23/julio/2026"
      ]
+    },
+    {
+     "acuerdo": "ACUERDO No. 067-CG-2026",
+     "descripcion": "REFORMA AL REGLAMENTO INTERNO DE VIÁTICOS POR CUMPLIMIENTO DE SERVICIOS INSTITUCIONALES PARA EL PERSONAL DE LA CONTRALORÍA GENERAL DEL ESTADO",
+     "tipo": "Reglamentos",
+     "anio": "2026",
+     "vigencia": [
+      "Vigente desde su suscripción el 29/diciembre/2026",
+      "Sin perjuicio de su publicación en el Registro Oficial."
+     ]
     }
    ],
    "enlaces": [
-    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=988&tipo=nor"
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=988&tipo=nor",
+    "https://www.contraloria.gob.ec/WFDescarga.aspx?id=1012&tipo=nor"
    ],
    "contratacion": false
   },
@@ -239,6 +250,16 @@
      "vigencia": [
       "Vigente desde su suscripción el 16/abril/2026",
       "Publicado en Quinto Suplemento del R.O. 268 de 20/abril/2026"
+     ]
+    },
+    {
+     "acuerdo": "ACUERDO No. 066-CG-2026",
+     "descripcion": "REFORMA AL REGLAMENTO PARA LA EJECUCIÓN DE VERIFICACIONES PRELIMINARES",
+     "tipo": "Reglamentos",
+     "anio": "2026",
+     "vigencia": [
+      "Vigente desde su suscripción el 29/diciembre/2026",
+      "Sin perjuicio de su publicación en el Registro Oficial."
      ]
     }
    ],
